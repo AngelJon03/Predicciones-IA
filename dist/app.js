@@ -147,7 +147,13 @@ async function iniciar(){
   $('selectBtn').onclick=()=>elegir();$('navSaved').onclick=()=>{vista='guardados';pintar();};$('navAnalysis').onclick=()=>{vista='analisis';pintar();};document.querySelector('.brand').onclick=e=>{e.preventDefault();vista='analisis';pintar();};$('methodBtn').onclick=metodologia;$('explainBtn').onclick=metodologia;
   document.querySelectorAll('[data-pane]').forEach(b=>b.onclick=()=>{pane=b.dataset.pane;pintarTabs();});
   $('scenarioBtn').onclick=editarEscenario;$('saveBtn').onclick=()=>{const x={id:idActual(),liga:liga.id,local,visita,esc:structuredClone(esc)};if(persistir([x,...guardados.filter(y=>y.id!==x.id)])){pintar();mensaje('Análisis guardado en este navegador.');}};
-  const first=ligas[0];cambiar(first,first.equipos.includes('Arsenal')?'Arsenal':first.equipos[0],first.equipos.includes('Chelsea')?'Chelsea':first.equipos[1]);$('loading').hidden=true;
+  const solicitada=new URL(document.URL).searchParams.get('liga');
+  const first=ligas.find(l=>l.id===solicitada)||ligas[0];
+  const sugeridos={premier:['Arsenal','Chelsea'],'liga-mx':['Club America','Guadalajara Chivas']}[first.id]||[];
+  const h=first.equipos.includes(sugeridos[0])?sugeridos[0]:first.equipos[0];
+  const v=first.equipos.includes(sugeridos[1])?sugeridos[1]:first.equipos.find(equipo=>equipo!==h);
+  cambiar(first,h,v);
+  $('loading').hidden=true;
  }catch(err){console.error(err);$('loading').textContent='No se pudo abrir el catálogo. Recarga la página para volver a intentarlo.';}
 }
 iniciar();

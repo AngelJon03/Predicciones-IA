@@ -3,7 +3,10 @@ import {analizar} from './modelo/predicciones.js';
 export const plantillas = {habitual:['Sin ajuste',1], titulares:['Titulares habituales',1], mixta:['Rotación parcial',0.93], suplentes:['Mayoría suplente',0.83]};
 export const tacticas = {normal:['Equilibrado',1], ataque:['Necesita proponer',1.09], defensa:['Proteger el resultado',0.92]};
 export const inicial = () => ({neutral:false, lh:'habitual', lv:'habitual', th:'normal', tv:'normal', manual:null, enlace:''});
-const pretty = {'Man United':'Manchester United','Man City':'Manchester City','Ath Madrid':'Atlético de Madrid','Ath Bilbao':'Athletic Club','Sociedad':'Real Sociedad','Bayern Munich':'Bayern Múnich','Dortmund':'Borussia Dortmund','Paris SG':'PSG','Inter':'Inter de Milán','Ajaccio GFCO':'Gazélec Ajaccio'};
+const pretty = {
+  'Atl. San Luis':'Atlético de San Luis','Club America':'América','Club Leon':'León','Club Tijuana':'Tijuana',
+  'Guadalajara Chivas':'Chivas de Guadalajara','Juarez':'FC Juárez','Queretaro':'Querétaro','UNAM Pumas':'Pumas UNAM',
+  'Man United':'Manchester United','Man City':'Manchester City','Ath Madrid':'Atlético de Madrid','Ath Bilbao':'Athletic Club','Sociedad':'Real Sociedad','Bayern Munich':'Bayern Múnich','Dortmund':'Borussia Dortmund','Paris SG':'PSG','Inter':'Inter de Milán','Ajaccio GFCO':'Gazélec Ajaccio'};
 export const nombre = raw => pretty[raw] || raw;
 export const formNames = {V:'Victoria',E:'Empate',D:'Derrota'};
 export function resumenEquipo(partidos, equipo, lado, neutral) {

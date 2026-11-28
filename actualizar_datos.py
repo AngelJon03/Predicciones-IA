@@ -22,6 +22,7 @@ LIGAS = [
     ('argentina', 'Liga Profesional', 'Argentina', 'ar', 'ARG', 'argentina/liga-profesional-de-futbol/155'),
     ('eredivisie', 'Eredivisie', 'Países Bajos', 'nl', 'N1', 'netherlands/eredivisie/37'),
     ('primeira', 'Primeira Liga', 'Portugal', 'pt', 'P1', 'portugal/liga-portugal-betclic/238'),
+    ('liga-mx', 'Liga MX · Apertura', 'México', 'mx', 'MEX', 'mexico/liga-mx-apertura/11621#id:96191'),
     ('mls', 'MLS', 'Estados Unidos', 'us', 'USA', 'usa/mls/242'),
 ]
 
@@ -33,7 +34,7 @@ def descargar(url):
 
 def leer_liga(config, hasta):
     clave, nombre, pais, bandera, codigo, sofa = config
-    americano = codigo in {'BRA', 'ARG', 'USA'}
+    americano = codigo in {'BRA', 'ARG', 'USA', 'MEX'}
     inicio = hasta.year if hasta.month >= 8 else hasta.year - 1
     urls = [f'{BASE}/new/{codigo}.csv'] if americano else [
         f'{BASE}/mmz4281/{a % 100:02}{(a + 1) % 100:02}/{codigo}.csv' for a in range(inicio - 2, inicio + 1)]
@@ -48,6 +49,9 @@ def leer_liga(config, hasta):
             if not hasta - timedelta(days=950) <= fecha <= hasta:
                 continue
             temporada = fila['Season'] if americano else url.split('/')[-2]
+            # En MEX.csv, AAAA/AAAA+1 agrupa Apertura y Clausura.
+            if codigo == 'MEX' and fecha.year != int(temporada.split('/')[0]):
+                continue
             planteles.setdefault(temporada, set()).update((local, visita))
             resultados.add((fecha.isoformat(), local, visita, int(gf), int(gc)))
     if not resultados:
