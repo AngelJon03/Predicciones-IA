@@ -9,6 +9,8 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.request import urlopen
 
+from escudos import actualizar_escudos
+
 BASE = 'https://www.football-data.co.uk'
 LIGAS = [
     ('premier', 'Premier League', 'Inglaterra', 'gb-eng', 'E0', 'england/premier-league/17#id:96668'),
@@ -60,6 +62,10 @@ def actualizar(hasta):
     with ThreadPoolExecutor(max_workers=5) as pool:
         ligas = list(pool.map(lambda liga: leer_liga(liga, hasta), LIGAS))
     destino = Path(__file__).resolve().parent / 'dist/data/ligas.json'
+    anterior = json.loads(destino.read_text(encoding='utf-8')) if destino.exists() else []
+    por_liga = {liga['id']: liga.get('escudos', {}) for liga in anterior}
+    for liga in ligas:
+        actualizar_escudos(liga, por_liga.get(liga['id'], {}), destino.parent.parent / 'assets/escudos')
     temporal = destino.with_suffix('.tmp')
     temporal.write_text(json.dumps(ligas, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     os.replace(temporal, destino)
