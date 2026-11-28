@@ -1,25 +1,47 @@
-# Predicciones IA
+# Predicciones IA · Cancha Lab
 
-Este primer ejemplo en Python usa las ventas de varios días para estimar las del día siguiente. Los datos son ficticios.
+Un panel de fútbol en español para estudiar un cruce antes del partido. Elige dos equipos de una de tus diez ligas, compara su rendimiento en casa y fuera y prueba qué cambiaría con otra alineación. Usa resultados históricos de liga y funciona sin claves de API.
 
-## Pruébalo desde GitHub
+## Abrir el panel
 
-1. En la página del repositorio, abre el botón verde **Code**, entra en **Codespaces** y pulsa **Create codespace on main**.
-2. Cuando se abra el editor, escribe `python predicciones.py` en la terminal y pulsa **Enter**.
-3. Abre `predicciones.py`, cambia el último valor de `ventas` de 16 a 20, guarda el archivo y vuelve a ejecutar el comando. La estimación para el quinto día pasará de 18 a 22 unidades.
-
-## Pruébalo en tu computadora
-
-Necesitas Python 3.10 o posterior. En GitHub, abre **Code** y pulsa **Download ZIP**. Descomprime el archivo, abre una terminal en la carpeta que contiene `predicciones.py` y ejecuta el comando.
+En GitHub, pulsa **Code → Codespaces → Create codespace on main**. Cuando se abra la terminal ejecuta:
 
 ```sh
-python predicciones.py
+python app.py --host 0.0.0.0
 ```
 
-En Windows también puedes usar `py predicciones.py`. En macOS y Linux puedes usar `python3 predicciones.py`.
+En la pestaña **Ports / Puertos**, abre el **8080** con el icono del navegador. Si lo ejecutas en tu computadora, descarga el ZIP del proyecto, descomprímelo y, dentro de la carpeta, ejecuta `python app.py`. Abre <http://127.0.0.1:8080>. Necesitas Python 3.10 o posterior. En Windows también puedes usar `py app.py`.
 
-## Cómo funciona
+## Tu primer análisis
 
-Cada número de `ventas` representa las unidades vendidas en un día. Con 10, 12, 14 y 16 unidades, las ventas suben dos unidades por día, así que la estimación para el quinto día es 18.
+1. Pulsa **Cambiar partido** y elige liga, local y visitante. Puedes comparar dos equipos aunque no tengan un partido programado.
+2. En **Resumen**, observa las probabilidades a 90 minutos y el marcador individual más probable. **Estadísticas** incluye la muestra de goles, más de 2.5 goles y ambos marcan. **Cara a cara** muestra los últimos cruces de liga.
+3. Abre **Consultar en SofaScore** para revisar el contexto. En **Ajustar escenario** puedes simular rotaciones, necesidad de atacar o proteger el resultado, y sede neutral. También puedes introducir los totales que consultaste y el enlace del encuentro.
+4. Pulsa **Guardar** para conservar los ajustes en **Mis análisis** en ese navegador. Cada cruce admite un escenario guardado. **Actualizar** lo reemplaza con los ajustes actuales.
 
-El programa utiliza regresión lineal de la biblioteca estándar de Python. Ajusta una recta a los datos y la prolonga un día para calcular la predicción.
+## Procedencia y vigencia
+
+El catálogo incluye Premier League, LaLiga, Bundesliga, Serie A de Italia, Ligue 1, Brasileirão, Liga Profesional argentina, Eredivisie, Primeira Liga y MLS. Cada competición muestra la fecha del último resultado incluido. Los equipos seleccionables son los de la temporada más reciente disponible.
+
+Se incluyen únicamente fechas, equipos y marcadores finalizados de [Football-Data.co.uk](https://www.football-data.co.uk/data.php) y de sus [ligas adicionales](https://www.football-data.co.uk/all_new_data.php). No hay actualización en vivo. Los enlaces de SofaScore son referencias de consulta manual. Las alineaciones y la motivación son supuestos del escenario. Esta versión no utiliza Gemini.
+
+Para actualizar el catálogo, ejecuta `python actualizar_datos.py`. El programa consulta las diez ligas y reemplaza el archivo de datos cuando todas han terminado. Por defecto toma los resultados hasta ayer. También acepta un corte explícito, por ejemplo `python actualizar_datos.py --hasta 2026-11-27`. Publica el archivo actualizado para reflejar los cambios en otra instalación.
+
+## Modelo en Python
+
+`predicciones.py` estima las tasas de gol con los últimos ocho resultados locales en casa y visitantes fuera. En sede neutral toma los últimos ocho en cualquier sede. Combina los goles anotados de un equipo y recibidos por el rival y suaviza la tasa con tres partidos equivalentes a 1.35 goles. Aplica un ajuste fijo de localía, el balance de los últimos cinco resultados y un ajuste menor por hasta cinco enfrentamientos directos. Los escenarios permiten variar el ataque de cada equipo. Todas las muestras son de liga.
+
+Con dos distribuciones de Poisson independientes calcula probabilidades de local, empate y visita, goles y marcador modal. Los porcentajes mostrados de resultado suman 100 %. Los factores son heurísticos y no se ha medido su calibración predictiva. No se modelan prórrogas, penales ni eventos en vivo.
+
+La web incluye una copia compilada del mismo modelo con Transcrypt 3.9.5. Para **modificar** el modelo, edita el Python y regenera la versión web:
+
+```sh
+python -m pip install transcrypt==3.9.5
+python -m transcrypt -b -n -od dist/modelo predicciones.py
+```
+
+La interfaz está en `dist/index.html`, `dist/estilos.css` y `dist/app.js`. La preparación de las muestras y la selección de equipos están en `dist/partidos.js`.
+
+## Recursos visuales
+
+[Fotografía de estadio en Unsplash](https://images.unsplash.com/photo-1522778119026-d647f0596c20), escudos identificativos de [Arsenal](https://a.espncdn.com/i/teamlogos/soccer/500/359.png) y [Chelsea](https://a.espncdn.com/i/teamlogos/soccer/500/363.png) distribuidos por ESPN, banderas de [Flagcdn](https://flagcdn.com/) y familias Barlow y Barlow Condensed de [Google Fonts](https://fonts.google.com/). Los avisos de las tipografías y del runtime se incluyen con los recursos.

@@ -1,0 +1,48 @@
+import {analizar} from './modelo/predicciones.js';
+
+export const plantillas = {habitual:['Sin ajuste',1], titulares:['Titulares habituales',1], mixta:['Rotación parcial',0.93], suplentes:['Mayoría suplente',0.83]};
+export const tacticas = {normal:['Equilibrado',1], ataque:['Necesita proponer',1.09], defensa:['Proteger el resultado',0.92]};
+export const inicial = () => ({neutral:false, lh:'habitual', lv:'habitual', th:'normal', tv:'normal', manual:null, enlace:''});
+const pretty = {'Man United':'Manchester United','Man City':'Manchester City','Ath Madrid':'Atlético de Madrid','Ath Bilbao':'Athletic Club','Sociedad':'Real Sociedad','Bayern Munich':'Bayern Múnich','Dortmund':'Borussia Dortmund','Paris SG':'PSG','Inter':'Inter de Milán','Ajaccio GFCO':'Gazélec Ajaccio'};
+export const nombre = raw => pretty[raw] || raw;
+export const formNames = {V:'Victoria',E:'Empate',D:'Derrota'};
+export function resumenEquipo(partidos, equipo, lado, neutral) {
+  const recientes = partidos.filter(p=>p[1]===equipo || p[2]===equipo);
+  const separados = (neutral ? recientes : recientes.filter(p=>p[lado]===equipo)).slice(-8);
+  const marcador = p=>p[1]===equipo ? [p[3],p[4]] : [p[4],p[3]];
+  let gf=0,gc=0;
+  for (const partido of separados) {
+    const [a,b]=marcador(partido); gf+=a; gc+=b;
+  }
+  const forma=recientes.slice(-5).map(p=>{const [a,b]=marcador(p);return a>b?'V':a===b?'E':'D'}).join('');
+  return {pj:separados.length,gf,gc,forma};
+}
+export function calcular(liga, local, visita, esc) {
+  const h2h = liga.partidos.filter(p=>(p[1]===local && p[2]===visita) || (p[1]===visita && p[2]===local)).slice(-5).reverse();
+  const record=[0,0,0];
+  for(const [,h,,a,b] of h2h) {
+    const dif=h===local?a-b:b-a;
+    record[dif>0?0:dif===0?1:2]++;
+  }
+  const hogar=esc.manual?.hogar ?? resumenEquipo(liga.partidos,local,1,esc.neutral);
+  const fuera=esc.manual?.fuera ?? resumenEquipo(liga.partidos,visita,2,esc.neutral);
+  const entradas=(info,l,t)=>{
+    const forma=[...info.forma].reduce((n,v)=>n+(v==='V'?1:v==='D'?-1:0),0)/Math.max(1,info.forma.length);
+    return [info.pj,info.gf,info.gc,forma,plantillas[l][1],tacticas[t][1]];
+  };
+  const pred = analizar(entradas(hogar,esc.lh,esc.th),entradas(fuera,esc.lv,esc.tv),record,esc.neutral);
+  return {hogar,fuera,h2h,record,pred};
+}
+export function porcentajes(probs) {
+  const total=probs.reduce((a,b)=>a+b,0);
+  const exactos=probs.map(v=>v*100/total);
+  const enteros=exactos.map(Math.floor);
+  const orden=exactos.map((v,i)=>[v-enteros[i],i]).sort((a,b)=>b[0]-a[0]);
+  const restantes=100-enteros.reduce((a,b)=>a+b,0);
+  for (let i=0;i<restantes;i++) enteros[orden[i][1]]++;
+  return enteros;
+}
+export function sofaValida(texto) {
+  if (!texto) return true;
+  try {const u=new URL(texto);return u.protocol==='https:' && ['sofascore.com','www.sofascore.com','www.sofascore.es','sofascore.es'].includes(u.hostname) && !u.username && !u.password;} catch {return false;}
+}
