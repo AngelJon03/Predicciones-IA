@@ -17,7 +17,8 @@ En la pestaña **Ports / Puertos**, abre el **8080** con el icono del navegador.
 1. Pulsa **Cambiar partido** y elige liga, local y visitante. Puedes comparar dos equipos aunque no tengan un partido programado.
 2. En **Resumen**, observa las probabilidades a 90 minutos y el marcador individual más probable. **Estadísticas** incluye la muestra de goles, más de 2.5 goles y ambos marcan. **Cara a cara** muestra los últimos cruces de liga.
 3. Abre **Consultar en SofaScore** para revisar el contexto. En **Ajustar escenario** puedes simular rotaciones, necesidad de atacar o proteger el resultado, y sede neutral. También puedes introducir los totales que consultaste y el enlace del encuentro.
-4. Pulsa **Guardar** para conservar los ajustes en **Mis análisis** en ese navegador. Cada cruce admite un escenario guardado. **Actualizar** lo reemplaza con los ajustes actuales.
+4. Abre **¿Cómo se calcula?** para ver cómo se traducen los goles estimados en probabilidades del cruce actual.
+5. Pulsa **Guardar** para conservar los ajustes en **Mis análisis** en ese navegador. Cada cruce admite un escenario guardado. **Actualizar** lo reemplaza con los ajustes actuales.
 
 ## Procedencia y vigencia
 
@@ -42,6 +43,8 @@ python -m transcrypt -b -n -od dist/modelo predicciones.py
 
 La interfaz está en `dist/index.html`, `dist/estilos.css` y `dist/app.js`. La preparación de las muestras y la selección de equipos están en `dist/partidos.js`.
 
+Los escudos se sirven desde el propio sitio. El catálogo asocia cada nombre de equipo con su archivo en `dist/assets/escudos/`. Al actualizar, los equipos que conservan su escudo no requieren descargas. Para un alta ambigua, identifica el club, guarda su imagen y añade la relación en `escudos` de su liga antes de repetir la actualización.
+
 ## Recursos visuales
 
-[Fotografía de estadio en Unsplash](https://images.unsplash.com/photo-1522778119026-d647f0596c20), escudos identificativos de [Arsenal](https://a.espncdn.com/i/teamlogos/soccer/500/359.png) y [Chelsea](https://a.espncdn.com/i/teamlogos/soccer/500/363.png) distribuidos por ESPN, banderas de [Flagcdn](https://flagcdn.com/) y familias Barlow y Barlow Condensed de [Google Fonts](https://fonts.google.com/). Los avisos de las tipografías y del runtime se incluyen con los recursos.
+[Fotografía de estadio en Unsplash](https://images.unsplash.com/photo-1522778119026-d647f0596c20), escudos identificativos distribuidos por [ESPN](https://www.espn.com/soccer/teams) y [escudo vectorial del Racing Club de Strasbourg Alsace](https://www.rcstrasbourgalsace.fr/wp-content/uploads/2019/06/Racing_Club_de_Strasbourg_Alsace_RC_Strasbourg_-_RCS_-_RCSA_logo_officiel.svg), banderas de [Flagcdn](https://flagcdn.com/) y familias Barlow y Barlow Condensed de [Google Fonts](https://fonts.google.com/). Los avisos de las tipografías y del runtime se incluyen con los recursos.
