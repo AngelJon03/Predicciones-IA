@@ -1,3 +1,5 @@
+import {crearEstimaciones} from './estimaciones.js';
+import {crearDirecto} from './directo.js';
 import {calcular, porcentajes, plantillas, tacticas, inicial, nombre, formNames, resumenEquipo, sofaValida} from './partidos.js';
 const $=id=>document.getElementById(id);
 const icons={
@@ -19,6 +21,19 @@ const opciones=(list,actual)=>list.map(([k,v])=>'<option value="'+escapeHTML(k)+
 const grupo=(obj,actual)=>opciones(Object.entries(obj).map(([k,[v]])=>[k,v]),actual);
 const KEY='cancha-lab-analisis-v1';
 let ligas=[], liga, local, visita, esc=inicial(), pane='resumen', vista='analisis', guardados=[], aviso;
+const estimaciones=crearEstimaciones($('marketRows'));
+let extras=null, estadoExtras='pendiente', mostrarDirecto=()=>{};
+async function cargarExtras(){
+  estadoExtras='pendiente';$('retryMarkets').hidden=true;
+  try{
+    const r=await fetch('./data/estadisticas.json');
+    if(!r.ok)throw Error();
+    const data=await r.json();
+    if(!Object.values(data).some(v=>Array.isArray(v.partidos)&&v.fuente))throw Error();
+    extras=data;estadoExtras='listo';
+  }catch{estadoExtras='error';$('retryMarkets').hidden=false;}
+  if(vista==='analisis'&&liga)pintar();
+}
 const idActual=()=>JSON.stringify([liga.id,local,visita]);
 try {const data=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(data)) guardados=data.filter(x=>x && typeof x.id==='string' && x.esc && typeof x.esc==='object');} catch {}
 const modal=$('modal');
@@ -57,11 +72,17 @@ function pintarTabs(){document.querySelectorAll('[data-pane]').forEach(b=>{const
 function formaRow(equipo,datos){return '<div class="formrow"><strong>'+clubConEscudo(equipo)+'</strong><div class="dots">'+([...datos.forma].map(v=>'<b class="'+({V:'w',E:'d',D:'l'}[v])+'" aria-label="'+formNames[v]+'" title="'+formNames[v]+'">'+v+'</b>').join('')||'Sin muestra')+'</div></div>';}
 function filaStat(a,etiqueta,b){return '<div class="statrow"><strong class="localColor">'+escapeHTML(a)+'</strong><span>'+escapeHTML(etiqueta)+'</span><strong class="awayColor">'+escapeHTML(b)+'</strong></div>';}
 function pintar(){
-  const activo=vista==='analisis';$('analysis').hidden=!activo;$('savedView').hidden=activo;$('navSaved').classList.toggle('active',!activo);$('navAnalysis').classList.toggle('active',activo);
-  $('title').textContent=activo?'Análisis de partido':'Mis análisis';$('crumbPage').textContent=$('title').textContent;$('savedCount').textContent=guardados.length;
+  const activo=vista==='analisis',directo=vista==='directo',guardado=vista==='guardados';
+  $('analysis').hidden=!activo;$('savedView').hidden=!guardado;$('liveView').hidden=!directo;
+  $('navSaved').classList.toggle('active',guardado);$('navAnalysis').classList.toggle('active',activo);$('navLive').classList.toggle('active',directo);
+  $('title').textContent=activo?'Análisis de partido':directo?'Partidos en vivo':'Mis análisis';
+  $('pageKicker').textContent=directo?'JORNADA':'PREPARTIDO';
+  $('crumbPage').textContent=$('title').textContent;$('savedCount').textContent=guardados.length;
+  mostrarDirecto(directo);
   $('leagueNav').querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',String(activo&&b.dataset.liga===liga.id)));
-  if(!activo){pintarGuardados();return;}
+  if(!activo){if(guardado)pintarGuardados();return;}
   const {hogar,fuera,h2h,pred}=calcular(liga,local,visita,esc);
+  estimaciones({liga,local,visita,nombre,neutral:esc.neutral,pred,extra:extras,estado:estadoExtras});
   $('heroLeague').textContent=liga.nombre;$('homeName').textContent=nombre(local);$('awayName').textContent=nombre(visita);
   $('crestHome').innerHTML=crest(local,liga,true);$('crestAway').innerHTML=crest(visita,liga,true);$('venueText').textContent=esc.neutral?'Cruce hipotético · sede neutral':'Cruce hipotético · local vs. visitante';$('cutoff').textContent='Datos al '+fecha(liga.hasta);
   const item=guardados.find(x=>x.id===idActual()),igual=item && JSON.stringify(item.esc)===JSON.stringify(esc);
@@ -144,6 +165,9 @@ async function iniciar(){
   const resp=await fetch('./data/ligas.json');if(!resp.ok)throw Error();ligas=await resp.json();
   $('leagueNav').innerHTML=ligas.map(l=>'<button class="leaguebtn" data-liga="'+escapeHTML(l.id)+'"><img class="flag" alt="" src="assets/flags/'+escapeHTML(l.bandera)+'.png">'+escapeHTML(l.nombre)+'</button>').join('');
   $('leagueNav').querySelectorAll('button').forEach(b=>b.onclick=()=>elegir(ligas.find(l=>l.id===b.dataset.liga)));
+  mostrarDirecto=crearDirecto(ligas,cambiar);
+  $('navLive').onclick=()=>{vista='directo';pintar();};
+  $('retryMarkets').onclick=cargarExtras;
   $('selectBtn').onclick=()=>elegir();$('navSaved').onclick=()=>{vista='guardados';pintar();};$('navAnalysis').onclick=()=>{vista='analisis';pintar();};document.querySelector('.brand').onclick=e=>{e.preventDefault();vista='analisis';pintar();};$('methodBtn').onclick=metodologia;$('explainBtn').onclick=metodologia;
   document.querySelectorAll('[data-pane]').forEach(b=>b.onclick=()=>{pane=b.dataset.pane;pintarTabs();});
   $('scenarioBtn').onclick=editarEscenario;$('saveBtn').onclick=()=>{const x={id:idActual(),liga:liga.id,local,visita,esc:structuredClone(esc)};if(persistir([x,...guardados.filter(y=>y.id!==x.id)])){pintar();mensaje('Análisis guardado en este navegador.');}};
@@ -153,7 +177,9 @@ async function iniciar(){
   const h=first.equipos.includes(sugeridos[0])?sugeridos[0]:first.equipos[0];
   const v=first.equipos.includes(sugeridos[1])?sugeridos[1]:first.equipos.find(equipo=>equipo!==h);
   cambiar(first,h,v);
+  if(new URL(document.URL).searchParams.get('vista')==='directo'){vista='directo';pintar();}
   $('loading').hidden=true;
+  cargarExtras();
  }catch(err){console.error(err);$('loading').textContent='No se pudo abrir el catálogo. Recarga la página para volver a intentarlo.';}
 }
 iniciar();

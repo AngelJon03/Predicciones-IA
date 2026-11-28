@@ -26,7 +26,7 @@ El catálogo incluye Premier League, LaLiga, Bundesliga, Serie A de Italia, Ligu
 
 Para México se incluyen los torneos de Apertura dentro de la ventana histórica y sus partidos de fase final. La fuente reúne Apertura y Clausura en una temporada; se seleccionan los resultados del primer año de esa temporada. [Consultar el Apertura en SofaScore](https://www.sofascore.com/es/football/tournament/mexico/liga-mx-apertura/11621#id:96191).
 
-Se incluyen únicamente fechas, equipos y marcadores finalizados de [Football-Data.co.uk](https://www.football-data.co.uk/data.php) y de sus [ligas adicionales](https://www.football-data.co.uk/all_new_data.php). No hay actualización en vivo. Los enlaces de SofaScore son referencias de consulta manual. Las alineaciones y la motivación son supuestos del escenario. Esta versión no utiliza Gemini.
+Se incluyen únicamente fechas, equipos y marcadores finalizados de [Football-Data.co.uk](https://www.football-data.co.uk/data.php) y de sus [ligas adicionales](https://www.football-data.co.uk/all_new_data.php). El histórico prepartido se actualiza por separado de los marcadores en vivo. Los enlaces de SofaScore son referencias de consulta manual. Las alineaciones y la motivación son supuestos del escenario. Esta versión no utiliza Gemini.
 
 Para actualizar el catálogo, ejecuta `python actualizar_datos.py`. El programa consulta las once ligas y reemplaza el archivo de datos cuando todas han terminado. Por defecto toma los resultados hasta ayer. También acepta un corte explícito, por ejemplo `python actualizar_datos.py --hasta 2026-11-27`. Publica el archivo actualizado para reflejar los cambios en otra instalación.
 
@@ -50,3 +50,11 @@ Los escudos se sirven desde el propio sitio. Cada escudo del catálogo cuenta co
 ## Recursos visuales
 
 [Fotografía de estadio en Unsplash](https://images.unsplash.com/photo-1522778119026-d647f0596c20), escudos identificativos distribuidos por [ESPN](https://www.espn.com/soccer/teams) y [escudo vectorial del Racing Club de Strasbourg Alsace](https://www.rcstrasbourgalsace.fr/wp-content/uploads/2019/06/Racing_Club_de_Strasbourg_Alsace_RC_Strasbourg_-_RCS_-_RCSA_logo_officiel.svg), banderas de [Flagcdn](https://flagcdn.com/) y familias Barlow y Barlow Condensed de [Google Fonts](https://fonts.google.com/). Los avisos de las tipografías y del runtime se incluyen con los recursos.
+
+## Cantidades y partidos en vivo
+
+En **Resumen**, elige un mínimo de goles (totales, local o visitante), córners, amarillas o rojas. Se muestra la media y la probabilidad de igualar o superar el mínimo. Verde indica 70 % o más; rojo, menos de 70 %. Las probabilidades prepartido son estimaciones sin calibración histórica.
+
+Los goles usan las distribuciones del mismo modelo de Poisson que el ganador. Para córners y tarjetas se usan los últimos ocho partidos con datos del local en casa y del visitante fuera (cualquier sede en campo neutral), sin duplicar cruces. Se necesitan tres partidos por equipo y seis partidos distintos como mínimo. La estimación es (aciertos + 1) / (partidos + 2). Una estadística ausente no cuenta como cero. Para actualizar la muestra después del catálogo ejecuta `python actualizar_estadisticas.py`. Las siete ligas europeas usan Football-Data.co.uk. Para las cuatro americanas se reúnen fichas de ESPN de hasta los últimos seis partidos por sede y equipo, con solo finales de tiempo reglamentario y Apertura para México.
+
+**En vivo** consulta los marcadores de ESPN al abrir la vista y cada minuto mientras está visible. Permite buscar equipos, filtrar por liga y ver la jornada local. Abre **Estadísticas del partido** para los datos disponibles por equipo. Las previsiones prepartido se mantienen independientes del marcador en curso. El proveedor puede tener demoras o cobertura parcial. [Disponibilidad de API de SofaScore](https://sofascore.helpscoutdocs.com/article/129-sports-data-api-availability).

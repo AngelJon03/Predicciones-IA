@@ -11,13 +11,14 @@
   <a href="#analisis" class="brand" aria-label="Cancha Lab, inicio"><span class="brand-icon" aria-hidden="true"><b></b><b></b><b></b></span>CANCHA<span>LAB</span></a>
   <div class="navsection"><p class="eyebrow">ESPACIO DE TRABAJO</p>
   <button id="navAnalysis" class="navitem active"><i data-icon="pulse"></i>Análisis de partido</button>
+  <button id="navLive" class="navitem"><i data-icon="pulse"></i>En vivo</button>
   <button id="navSaved" class="navitem"><i data-icon="bookmark"></i>Mis análisis<span id="savedCount" class="count">0</span></button></div>
   <div class="navsection leagues"><p class="eyebrow">COMPETICIONES</p><nav id="leagueNav" aria-label="Competiciones"></nav></div>
   <button id="methodBtn" class="navitem bottom"><i data-icon="info"></i>Datos y modelo</button>
 </aside>
 <main id="principal" tabindex="-1">
   <div class="topline"><span class="crumb"><i data-icon="field"></i> Fútbol <b>/</b> <span id="crumbPage">Análisis de partido</span></span><span class="topmark"><span></span> CANCHA LAB</span></div>
-  <header class="heading"><div><div class="kicker"><b></b> PREPARTIDO</div><h1 id="title">Análisis de partido</h1></div><button id="selectBtn" class="btn primary"><i data-icon="sliders"></i>Cambiar partido</button></header>
+  <header class="heading"><div><div class="kicker"><b></b><span id="pageKicker">PREPARTIDO</span></div><h1 id="title">Análisis de partido</h1></div><button id="selectBtn" class="btn primary"><i data-icon="sliders"></i>Cambiar partido</button></header>
   <p id="loading" role="status">Cargando resultados históricos…</p>
   <section id="analysis" hidden>
     <article class="hero">
@@ -32,11 +33,25 @@
       <div class="cards"><article class="panel prediction"><div class="panel-title"><span class="ico accent"><i data-icon="pulse"></i></span><h2>Probabilidad de resultado</h2></div>
         <p class="sub">Estimación a 90 minutos</p><div id="probabilities" class="probabilities"></div><div class="probbar" id="probbar" aria-hidden="true"></div><div class="scoreline"><i data-icon="target"></i><span>Marcador más probable</span><strong id="score"></strong></div><button class="textbutton model-action" id="explainBtn">¿Cómo se calcula?</button></article>
       <article class="panel form"><div class="panel-title"><span class="ico rose"><i data-icon="trend"></i></span><h2>Forma reciente</h2></div><p class="sub">Últimos 5 partidos · más reciente a la derecha</p><div id="formRows"></div><div class="legend"><span><b class="win"></b>Victoria</span><span><b class="draw"></b>Empate</span><span><b class="loss"></b>Derrota</span></div></article></div>
+      <article class="panel mercados"><div class="panel-title"><span class="ico accent"><i data-icon="bars"></i></span><h2>Goles, córners y tarjetas</h2></div>
+        <p class="sub">Pronóstico a 90 minutos. Elige un mínimo para ver la probabilidad de alcanzarlo.</p>
+        <table class="tabla-mercados"><thead><tr><th scope="col">Medida</th><th scope="col">Media</th><th scope="col">Mínimo</th><th scope="col">Prob.</th></tr></thead><tbody id="marketRows"></tbody></table>
+        <button id="retryMarkets" class="btn secondary" hidden>Reintentar histórico</button>
+        <div class="clave-chance"><span class="alta">● Alta · 70 % o más</span><span class="menor">● Menor de 70 %</span></div>
+        <details><summary>Cómo leer estas cifras</summary><p class="sub">La media es la cantidad esperada. Un mínimo de 2+ significa dos o más. Los goles usan el modelo de este escenario. Para córners y tarjetas contamos en cuántos partidos comparables se alcanzó el mínimo, con un pequeño ajuste por tamaño de muestra. La rotación modifica el modelo de goles. Las frecuencias de córners y tarjetas se basan en lo observado.</p></details>
+      </article>
     </section>
     <section id="stats" class="pane" hidden><article class="panel"><div class="panel-title"><span class="ico accent"><i data-icon="bars"></i></span><h2>Comparativa de equipos</h2></div><p class="sub" id="sampleNote"></p><div id="statRows"></div></article></section>
     <section id="h2h" class="pane" hidden><article class="panel"><div class="panel-title"><span class="ico rose"><i data-icon="cross"></i></span><h2>Enfrentamientos directos</h2></div><p class="sub">Hasta cinco cruces de esta liga, del más reciente al más antiguo.</p><div id="pastRows"></div></article></section>
     <article class="panel scenario"><div class="scenario-info"><span class="ico accent"><i data-icon="sliders"></i></span><div><h2>Simulador de escenarios</h2><p class="sub" id="scenarioDetail">Ajusta la convocatoria, el planteamiento y la sede del partido.</p></div></div><button id="scenarioBtn" class="btn secondary">Ajustar escenario</button></article>
     <footer class="analysis-footer"><span id="sourceTag"></span><a id="sofaLink" target="_blank" rel="noopener noreferrer">Consultar en SofaScore <i data-icon="external"></i></a></footer>
+  </section>
+  <section id="liveView" hidden>
+    <article class="panel"><div class="live-controls"><label>Competición<select id="liveLeague"><option value="">Todas mis ligas</option></select></label>
+    <label>Buscar equipo<input id="liveSearch" type="search" placeholder="Manchester United" autocomplete="off"></label>
+    <label>Mostrar<select id="liveFilter"><option value="in">En juego</option><option value="all">Toda la jornada</option></select></label><button class="btn secondary" id="liveRefresh">Actualizar</button></div>
+    <p class="sub" id="liveStatus" role="status"></p><p class="sub" id="liveError"></p></article>
+    <div id="liveList"></div><p class="sub">Fuente: ESPN. Consulta cada 60 segundos mientras esta vista esté abierta. Los horarios se muestran en tu hora local.</p>
   </section>
   <section id="savedView" hidden><div id="savedList"></div></section>
 </main>
