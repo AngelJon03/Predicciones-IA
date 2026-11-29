@@ -43,3 +43,24 @@ main{margin-left:230px;padding:0 clamp(22px,3.2vw,55px) 38px;max-width:1970px}.t
 @media(max-width:390px){.live-check{flex-wrap:wrap}.fixture-banner .btn{padding:6px 10px}.live-card .live-meta{padding-inline:10px}}
 
 .live-match .score-box{display:grid;justify-items:center;gap:4px}.shootout{font:600 .8rem/1.2 Barlow,sans-serif;color:var(--muted);text-align:center}
+
+/* Historial de un cruce y forma individual */
+.fila-h2h {border-top:1px solid var(--line);padding:12px 0}
+.datos-cruce {display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;color:var(--muted);font-size:.82rem}
+.datos-cruce a {margin-left:auto}
+.datos-cruce a,.fuentes-h2h a {color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.marcador-h2h {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;margin-top:7px}
+.marcador-h2h .club-id {overflow-wrap:anywhere;line-height:1.25}
+.marcador-h2h .club-id:first-child {flex-direction:row-reverse;text-align:right}
+.marcador-h2h strong {white-space:nowrap;font-variant-numeric:tabular-nums;font-size:1.12rem;padding:4px 10px;border-radius:5px;background:var(--line)}
+.fuentes-h2h {border-top:1px solid var(--line);padding-top:10px;font-size:.88rem}
+.fuentes-h2h summary {cursor:pointer;color:var(--muted)}
+.recientes {margin-top:16px}
+#recentMatches {display:grid;grid-template-columns:1fr 1fr;gap:24px}
+#recentMatches h3 {margin:15px 0 4px} #recentMatches ul {list-style:none;padding:0;margin:0}
+#recentMatches li {display:grid;grid-template-columns:6em 1fr auto 1.45em;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:.9rem}
+#recentMatches time,#recentMatches small {font-size:.78rem;color:var(--muted)}
+#recentMatches small {display:block} #recentMatches strong {font-variant-numeric:tabular-nums}
+#recentMatches [data-signo] {text-align:center;line-height:1.4;border:1px solid var(--line);border-radius:4px}
+#recentMatches [data-signo="D"] {color:var(--accent)}
+@media(max-width:740px){.sidebar .navsection.leagues{display:none}#recentMatches{grid-template-columns:1fr;gap:5px}.marcador-h2h{gap:6px}.marcador-h2h .club-id{font-size:.92rem}.marcador-h2h .club-id img{width:22px;height:22px}}

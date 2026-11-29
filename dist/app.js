@@ -1,3 +1,4 @@
+import {crearHistorial, claveCruce, idClub, ultimosDelEquipo} from './historial.js';
 import {crearEstimaciones} from './estimaciones.js';
 import {crearDirecto} from './directo.js';
 import {calcular, porcentajes, plantillas, tacticas, inicial, nombre, formNames, resumenEquipo, sofaValida} from './partidos.js';
@@ -69,6 +70,54 @@ function clubConEscudo(equipo, competicion=liga) {
   return '<span class="club-id">'+crest(equipo,competicion)+escapeHTML(nombre(equipo))+'</span>';
 }
 function pintarTabs(){document.querySelectorAll('[data-pane]').forEach(b=>{const activa=b.dataset.pane===pane;b.classList.toggle('active',activa);b.setAttribute('aria-pressed',String(activa));$(b.dataset.pane).hidden=!activa;});}
+const consultarHistorial=crearHistorial();
+let fichaVisible='';
+function urlSofa() {
+  if (esc.enlace) return esc.enlace;
+  if (liga.id==='laliga' && claveCruce(liga,local,visita)==='83-90')
+    return 'https://www.sofascore.com/es/football/match/deportivo-de-la-coruna-fc-barcelona/rgbsHgb';
+  return liga.sofa;
+}
+function pintarRecientes(){
+  $('recentCutoff').textContent='Partidos de '+liga.nombre+' hasta el '+fecha(liga.hasta)+', del más reciente al más antiguo.';
+  $('recentMatches').innerHTML=[local,visita].map(equipo=>{
+    const filas=ultimosDelEquipo(liga,equipo).map(([d,h,v,a,b])=>{
+      const casa=h===equipo, diferencia=casa?a-b:b-a, signo=diferencia>0?'V':diferencia<0?'D':'E';
+      return '<li><time datetime="'+d+'">'+fecha(d)+'</time><span>'+escapeHTML(nombre(casa?v:h))+'<small>'+(casa?'En casa':'De visita')+'</small></span><strong aria-label="Goles a favor y en contra">'+(casa?a:b)+'–'+(casa?b:a)+'</strong><b data-signo="'+signo+'" title="'+formNames[signo]+'">'+signo+'</b></li>';
+    }).join('');
+    return '<section><h3>'+clubConEscudo(equipo)+'</h3><ul>'+filas+'</ul></section>';
+  }).join('');
+}
+async function pintarHistorial(forzar=false){
+  if (pane!=='h2h' || vista!=='analisis') return;
+  const ficha=idActual();
+  if (!forzar && ficha===fichaVisible) return;
+  fichaVisible=ficha;
+  pintarRecientes();
+  $('pastRows').replaceChildren();$('retryPast').hidden=true;
+  $('pastStatus').textContent='Consultando los enfrentamientos…';
+  try{
+    const archivo=await consultarHistorial(liga);
+    if (ficha!==idActual()) return;
+    const par=claveCruce(liga,local,visita), filas=archivo.pares[par];
+    if (!Array.isArray(filas)) throw Error();
+    const equipos=new Map(liga.equipos.map(e=>[idClub(liga,e),e]));
+    const cuenta=filas.length;
+    $('pastStatus').textContent=(cuenta===5?'Últimos cinco cruces oficiales registrados':cuenta===0?'Sin enfrentamientos confirmados en las fuentes consultadas':
+      cuenta===1?'Solo encontramos un cruce oficial en las fuentes consultadas':'Solo encontramos '+cuenta+' cruces oficiales en las fuentes consultadas')+' hasta el '+fecha(archivo.hasta)+'.';
+    if (archivo.sinCalendario?.[par]?.length && cuenta<5) $('pastStatus').textContent+=' Hay temporadas con cobertura incompleta.';
+    $('pastRows').innerHTML=filas.map(([d,h,v,a,b,torneo,evento,periodo])=>{
+      const fuente=/^\d+$/.test(evento)?'<a href="https://www.espn.com.mx/futbol/partido/_/juegoId/'+evento+'" target="_blank" rel="noopener">ESPN</a>':
+        '<a href="https://www.football-data.co.uk/data.php" target="_blank" rel="noopener">Football-Data</a>';
+      return '<div class="fila-h2h"><div class="datos-cruce"><time datetime="'+d+'">'+fecha(d)+'</time><span>'+escapeHTML(torneo)+'</span>'+fuente+'</div><div class="marcador-h2h">'+clubConEscudo(equipos.get(h))+'<strong>'+a+' – '+b+'</strong>'+clubConEscudo(equipos.get(v))+'</div>'+(periodo?'<small class="sub">'+(periodo==='penaltis'?'Se decidió en penaltis · marcador sin tanda':'Marcador tras prórroga')+'</small>':'')+'</div>';
+    }).join('');
+  }catch{
+    if (ficha!==idActual()) return;
+    $('pastStatus').textContent='No se pudo cargar el histórico de este cruce.';
+    $('retryPast').hidden=false;
+  }
+}
+$('retryPast').onclick=()=>pintarHistorial(true);
 function formaRow(equipo,datos){return '<div class="formrow"><strong>'+clubConEscudo(equipo)+'</strong><div class="dots">'+([...datos.forma].map(v=>'<b class="'+({V:'w',E:'d',D:'l'}[v])+'" aria-label="'+formNames[v]+'" title="'+formNames[v]+'">'+v+'</b>').join('')||'Sin muestra')+'</div></div>';}
 function filaStat(a,etiqueta,b){return '<div class="statrow"><strong class="localColor">'+escapeHTML(a)+'</strong><span>'+escapeHTML(etiqueta)+'</span><strong class="awayColor">'+escapeHTML(b)+'</strong></div>';}
 function pintar(){
@@ -81,7 +130,7 @@ function pintar(){
   directoUI?.mostrar(vista,liga,local,visita);
   $('leagueNav').querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',String(activo&&b.dataset.liga===liga.id)));
   if(!activo){if(guardado)pintarGuardados();return;}
-  const {hogar,fuera,h2h,pred}=calcular(liga,local,visita,esc);
+  const {hogar,fuera,pred}=calcular(liga,local,visita,esc);
   estimaciones({liga,local,visita,nombre,neutral:esc.neutral,pred,extra:extras,estado:estadoExtras});
   $('heroLeague').textContent=liga.nombre;$('homeName').textContent=nombre(local);$('awayName').textContent=nombre(visita);
   $('crestHome').innerHTML=crest(local,liga,true);$('crestAway').innerHTML=crest(visita,liga,true);$('venueText').textContent=esc.neutral?'Escenario · sede neutral':'Escenario · local vs. visitante';$('cutoff').textContent='Datos al '+fecha(liga.hasta);
@@ -94,11 +143,11 @@ function pintar(){
   $('sampleNote').textContent=(esc.manual?'Estadísticas introducidas a mano.':esc.neutral?'Últimos ocho partidos en cualquier sede.':'Últimos ocho del local en casa y del visitante fuera.')+' '+nombre(local)+' / '+nombre(visita)+'.';
   $('statRows').innerHTML=filaStat(hogar.pj,'Partidos en la muestra',fuera.pj)+filaStat(hogar.gf,'Goles a favor',fuera.gf)+filaStat(hogar.gc,'Goles en contra',fuera.gc)+filaStat(num(pred[3]),'Goles estimados por el modelo',num(pred[4]))+
     '<div class="scoreline">Más de 2.5 goles<strong>'+Math.round(pred[7]*100)+'%</strong></div><div class="scoreline">Ambos equipos marcan<strong>'+Math.round(pred[8]*100)+'%</strong></div>';
-  $('pastRows').innerHTML=h2h.map(([d,h,v,a,b])=>'<div class="pastrow"><time>'+fecha(d)+'</time>'+clubConEscudo(h)+'<strong>'+a+' – '+b+'</strong>'+clubConEscudo(v)+'</div>').join('')||'<p class="empty">Sin cruces en el histórico de esta liga. El modelo aplica un ajuste neutral.</p>';
+  pintarHistorial();
   const cambios=[esc.neutral?'Sede neutral':'',esc.lh!=='habitual'?nombre(local)+' · '+plantillas[esc.lh][0]:'',esc.lv!=='habitual'?nombre(visita)+' · '+plantillas[esc.lv][0]:'',esc.th!=='normal'?nombre(local)+' · '+tacticas[esc.th][0]:'',esc.tv!=='normal'?nombre(visita)+' · '+tacticas[esc.tv][0]:'',esc.manual?'Estadísticas manuales':''].filter(Boolean);
   $('scenarioDetail').textContent=cambios.join(' / ')||'Ajusta la convocatoria, el planteamiento y la sede del partido.';
   $('sourceTag').innerHTML='<button class="textbutton" id="methodInline">Datos y modelo</button> · '+(esc.manual?'Datos manuales + histórico':'Histórico de Football-Data.co.uk');
-  $('methodInline').onclick=metodologia;$('sofaLink').href=esc.enlace||liga.sofa;pintarTabs();
+  $('methodInline').onclick=metodologia;$('sofaLink').href=urlSofa();pintarTabs();
 }
 function cambiar(l,h,v,estado=inicial()){liga=l;local=h;visita=v;esc=structuredClone(estado);pane='resumen';vista='analisis';pintar();}
 function elegir(pref=liga){
@@ -134,7 +183,7 @@ function metodologia(){
   const casa=escapeHTML(nombre(local)), fuera=escapeHTML(nombre(visita));
   abrir('Cómo se calcula el pronóstico','<div class="modeltext">'+
     '<h3>1. Estimar los goles de cada equipo</h3><p>Usamos hasta ocho partidos del local en casa y del visitante fuera. Combinamos lo que anota cada equipo con lo que concede el rival. Para suavizar muestras pequeñas añadimos el equivalente a tres partidos de 1.35 goles. En sede neutral usamos partidos de cualquier sede.</p>'+
-    '<h3>2. Ajustar al contexto</h3><p>Pesan la localía, la forma en los últimos cinco partidos y, en menor medida, hasta cinco cruces directos. Puedes ajustar las alineaciones y el planteamiento en el simulador. Las rotaciones que elijas son hipótesis.</p>'+
+    '<h3>2. Ajustar al contexto</h3><p>Pesan la localía, la forma en los últimos cinco partidos y, en menor medida, hasta cinco cruces directos del archivo reciente de esa liga. En la pestaña Cara a cara puedes consultar un archivo más amplio. Puedes ajustar las alineaciones y el planteamiento en el simulador. Las rotaciones que elijas son hipótesis.</p>'+
     '<h3>3. Sumar marcadores</h3><p>Con una distribución de Poisson para cada equipo estimamos la probabilidad de cada marcador a 90 minutos. Sumamos el 1–0, 2–0, 2–1 y los demás triunfos locales para calcular la victoria local. Hacemos lo mismo con los empates y las victorias visitantes.</p>'+
     '<div class="model-example"><strong>En tu escenario actual</strong><p>'+casa+' tiene una media estimada de '+num(pred[3])+' goles y '+fuera+' de '+num(pred[4])+'. El reparto es '+gana+' % para '+casa+', '+empata+' % de empate y '+pierde+' % para '+fuera+'. El marcador individual más probable es '+pred[5]+'–'+pred[6]+'.</p></div>'+
     '<h3>Datos y alcance</h3><p>Los marcadores de liga provienen de <a href="https://www.football-data.co.uk/data.php" target="_blank" rel="noopener">Football-Data.co.uk</a>. El modelo supone que los goles de ambos equipos son independientes. Sus porcentajes aún no se han calibrado con una prueba histórica. Puedes consultar convocatorias en SofaScore y ajustar el escenario a mano.</p></div>');
@@ -177,16 +226,19 @@ async function iniciar(){
   $('navLive').onclick=()=>{directoUI.verJornada();irAlDirecto();};
   $('retryMarkets').onclick=cargarExtras;
   $('selectBtn').onclick=()=>elegir();$('navSaved').onclick=()=>{vista='guardados';pintar();};$('navAnalysis').onclick=()=>{vista='analisis';pintar();};document.querySelector('.brand').onclick=e=>{e.preventDefault();vista='analisis';pintar();};$('methodBtn').onclick=metodologia;$('explainBtn').onclick=metodologia;
-  document.querySelectorAll('[data-pane]').forEach(b=>b.onclick=()=>{pane=b.dataset.pane;pintarTabs();});
+  document.querySelectorAll('[data-pane]').forEach(b=>b.onclick=()=>{pane=b.dataset.pane;pintarTabs();pintarHistorial();});
   $('scenarioBtn').onclick=editarEscenario;$('saveBtn').onclick=()=>{const x={id:idActual(),liga:liga.id,local,visita,esc:structuredClone(esc)};if(persistir([x,...guardados.filter(y=>y.id!==x.id)])){pintar();mensaje('Análisis guardado en este navegador.');}};
-  const solicitada=new URL(document.URL).searchParams.get('liga');
+  const parametros=new URL(document.URL).searchParams;
+  const solicitada=parametros.get('liga');
   const first=ligas.find(l=>l.id===solicitada)||ligas[0];
   const sugeridos={premier:['Arsenal','Chelsea'],'liga-mx':['Club America','Guadalajara Chivas']}[first.id]||[];
-  const h=first.equipos.includes(sugeridos[0])?sugeridos[0]:first.equipos[0];
-  const v=first.equipos.includes(sugeridos[1])?sugeridos[1]:first.equipos.find(equipo=>equipo!==h);
+  const porId=id=>first.equipos.find(equipo=>idClub(first,equipo)===id);
+  const h=porId(parametros.get('local')) || sugeridos[0] || first.equipos[0];
+  const candidato=porId(parametros.get('visita')) || sugeridos[1];
+  const v=first.equipos.includes(candidato) && h!==candidato?candidato:first.equipos.find(equipo=>equipo!==h);
   if(new URL(document.URL).searchParams.get('vista')==='directo'){
     liga=first;local=h;visita=v;vista='directo';pintar();
-  }else cambiar(first,h,v);
+  }else {cambiar(first,h,v);if(parametros.get('seccion')==='h2h'){pane='h2h';pintarTabs();pintarHistorial();}}
   $('loading').hidden=true;
   cargarExtras();
  }catch(err){console.error(err);$('loading').textContent='No se pudo abrir el catálogo. Recarga la página para volver a intentarlo.';}

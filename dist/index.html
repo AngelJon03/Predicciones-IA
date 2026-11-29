@@ -48,7 +48,19 @@
       </article>
     </section>
     <section id="stats" class="pane" hidden><article class="panel"><div class="panel-title"><span class="ico accent"><i data-icon="bars"></i></span><h2>Comparativa de equipos</h2></div><p class="sub" id="sampleNote"></p><div id="statRows"></div></article></section>
-    <section id="h2h" class="pane" hidden><article class="panel"><div class="panel-title"><span class="ico rose"><i data-icon="cross"></i></span><h2>Enfrentamientos directos</h2></div><p class="sub">Hasta cinco cruces de esta liga, del más reciente al más antiguo.</p><div id="pastRows"></div></article></section>
+    <section id="h2h" class="pane" hidden>
+      <article class="panel"><div class="panel-title"><span class="ico rose"><i data-icon="cross"></i></span><h2>Enfrentamientos directos</h2></div>
+        <p class="sub" id="pastStatus" role="status"></p><div id="pastRows"></div>
+        <button id="retryPast" class="btn secondary" hidden>Reintentar histórico</button>
+        <details class="fuentes-h2h"><summary>Fuentes y cobertura</summary>
+          <p class="sub">Revisamos partidos oficiales de liga, ascenso y copa. Los archivos históricos tienen distinta cobertura según el país y la temporada. El pronóstico conserva su muestra reciente de liga.</p>
+          <a href="data/h2h/cobertura.csv" download>Descargar cobertura de todos los cruces (CSV)</a>
+        </details>
+      </article>
+      <article class="panel recientes"><div class="panel-title"><span class="ico rose"><i data-icon="trend"></i></span><h2>Últimos partidos de cada equipo</h2></div>
+        <p id="recentCutoff" class="sub"></p><div id="recentMatches"></div>
+      </article>
+    </section>
     <article class="panel scenario"><div class="scenario-info"><span class="ico accent"><i data-icon="sliders"></i></span><div><h2>Simulador de escenarios</h2><p class="sub" id="scenarioDetail">Ajusta la convocatoria, el planteamiento y la sede del partido.</p></div></div><button id="scenarioBtn" class="btn secondary">Ajustar escenario</button></article>
     <footer class="analysis-footer"><span id="sourceTag"></span><a id="sofaLink" target="_blank" rel="noopener noreferrer">Consultar en SofaScore <i data-icon="external"></i></a></footer>
   </section>

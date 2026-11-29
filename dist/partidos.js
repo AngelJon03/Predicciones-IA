@@ -6,7 +6,7 @@ export const inicial = () => ({neutral:false, lh:'habitual', lv:'habitual', th:'
 const pretty = {
   'Atl. San Luis':'Atlético de San Luis','Club America':'América','Club Leon':'León','Club Tijuana':'Tijuana',
   'Guadalajara Chivas':'Chivas de Guadalajara','Juarez':'FC Juárez','Queretaro':'Querétaro','UNAM Pumas':'Pumas UNAM',
-  'Man United':'Manchester United','Man City':'Manchester City','Ath Madrid':'Atlético de Madrid','Ath Bilbao':'Athletic Club','Sociedad':'Real Sociedad','Bayern Munich':'Bayern Múnich','Dortmund':'Borussia Dortmund','Paris SG':'PSG','Inter':'Inter de Milán','Ajaccio GFCO':'Gazélec Ajaccio'};
+  'La Coruna':'Deportivo de La Coruña','Man United':'Manchester United','Man City':'Manchester City','Ath Madrid':'Atlético de Madrid','Ath Bilbao':'Athletic Club','Sociedad':'Real Sociedad','Bayern Munich':'Bayern Múnich','Dortmund':'Borussia Dortmund','Paris SG':'PSG','Inter':'Inter de Milán','Ajaccio GFCO':'Gazélec Ajaccio'};
 export const nombre = raw => pretty[raw] || raw;
 export const formNames = {V:'Victoria',E:'Empate',D:'Derrota'};
 export function resumenEquipo(partidos, equipo, lado, neutral) {
