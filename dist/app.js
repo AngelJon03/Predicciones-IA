@@ -22,7 +22,7 @@ const grupo=(obj,actual)=>opciones(Object.entries(obj).map(([k,[v]])=>[k,v]),act
 const KEY='cancha-lab-analisis-v1';
 let ligas=[], liga, local, visita, esc=inicial(), pane='resumen', vista='analisis', guardados=[], aviso;
 const estimaciones=crearEstimaciones($('marketRows'));
-let extras=null, estadoExtras='pendiente', mostrarDirecto=()=>{};
+let extras=null, estadoExtras='pendiente', directoUI;
 async function cargarExtras(){
   estadoExtras='pendiente';$('retryMarkets').hidden=true;
   try{
@@ -78,13 +78,13 @@ function pintar(){
   $('title').textContent=activo?'Análisis de partido':directo?'Partidos en vivo':'Mis análisis';
   $('pageKicker').textContent=directo?'JORNADA':'PREPARTIDO';
   $('crumbPage').textContent=$('title').textContent;$('savedCount').textContent=guardados.length;
-  mostrarDirecto(directo);
+  directoUI?.mostrar(vista,liga,local,visita);
   $('leagueNav').querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',String(activo&&b.dataset.liga===liga.id)));
   if(!activo){if(guardado)pintarGuardados();return;}
   const {hogar,fuera,h2h,pred}=calcular(liga,local,visita,esc);
   estimaciones({liga,local,visita,nombre,neutral:esc.neutral,pred,extra:extras,estado:estadoExtras});
   $('heroLeague').textContent=liga.nombre;$('homeName').textContent=nombre(local);$('awayName').textContent=nombre(visita);
-  $('crestHome').innerHTML=crest(local,liga,true);$('crestAway').innerHTML=crest(visita,liga,true);$('venueText').textContent=esc.neutral?'Cruce hipotético · sede neutral':'Cruce hipotético · local vs. visitante';$('cutoff').textContent='Datos al '+fecha(liga.hasta);
+  $('crestHome').innerHTML=crest(local,liga,true);$('crestAway').innerHTML=crest(visita,liga,true);$('venueText').textContent=esc.neutral?'Escenario · sede neutral':'Escenario · local vs. visitante';$('cutoff').textContent='Datos al '+fecha(liga.hasta);
   const item=guardados.find(x=>x.id===idActual()),igual=item && JSON.stringify(item.esc)===JSON.stringify(esc);
   $('saveBtn').setAttribute('aria-pressed',String(Boolean(igual)));$('saveBtn').querySelector('span').textContent=igual?'Guardado':item?'Actualizar':'Guardar';$('saveBtn').setAttribute('aria-label',igual?'Análisis guardado':item?'Actualizar análisis guardado':'Guardar análisis');
   const porcent=porcentajes(pred.slice(0,3));
@@ -165,8 +165,16 @@ async function iniciar(){
   const resp=await fetch('./data/ligas.json');if(!resp.ok)throw Error();ligas=await resp.json();
   $('leagueNav').innerHTML=ligas.map(l=>'<button class="leaguebtn" data-liga="'+escapeHTML(l.id)+'"><img class="flag" alt="" src="assets/flags/'+escapeHTML(l.bandera)+'.png">'+escapeHTML(l.nombre)+'</button>').join('');
   $('leagueNav').querySelectorAll('button').forEach(b=>b.onclick=()=>elegir(ligas.find(l=>l.id===b.dataset.liga)));
-  mostrarDirecto=crearDirecto(ligas,cambiar);
-  $('navLive').onclick=()=>{vista='directo';pintar();};
+  const irAlDirecto=()=>{vista='directo';pintar();};
+  directoUI=crearDirecto(ligas,{
+    crest, irAlDirecto,
+    abrirAnalisis(p){
+      if(liga.id===p.liga.id&&local===p.h.catalogo&&visita===p.a.catalogo){vista='analisis';pintar();}
+      else cambiar(p.liga,p.h.catalogo,p.a.catalogo);
+      $('title').focus();
+    }
+  });
+  $('navLive').onclick=()=>{directoUI.verJornada();irAlDirecto();};
   $('retryMarkets').onclick=cargarExtras;
   $('selectBtn').onclick=()=>elegir();$('navSaved').onclick=()=>{vista='guardados';pintar();};$('navAnalysis').onclick=()=>{vista='analisis';pintar();};document.querySelector('.brand').onclick=e=>{e.preventDefault();vista='analisis';pintar();};$('methodBtn').onclick=metodologia;$('explainBtn').onclick=metodologia;
   document.querySelectorAll('[data-pane]').forEach(b=>b.onclick=()=>{pane=b.dataset.pane;pintarTabs();});
@@ -176,8 +184,9 @@ async function iniciar(){
   const sugeridos={premier:['Arsenal','Chelsea'],'liga-mx':['Club America','Guadalajara Chivas']}[first.id]||[];
   const h=first.equipos.includes(sugeridos[0])?sugeridos[0]:first.equipos[0];
   const v=first.equipos.includes(sugeridos[1])?sugeridos[1]:first.equipos.find(equipo=>equipo!==h);
-  cambiar(first,h,v);
-  if(new URL(document.URL).searchParams.get('vista')==='directo'){vista='directo';pintar();}
+  if(new URL(document.URL).searchParams.get('vista')==='directo'){
+    liga=first;local=h;visita=v;vista='directo';pintar();
+  }else cambiar(first,h,v);
   $('loading').hidden=true;
   cargarExtras();
  }catch(err){console.error(err);$('loading').textContent='No se pudo abrir el catálogo. Recarga la página para volver a intentarlo.';}
