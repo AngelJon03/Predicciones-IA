@@ -22,6 +22,10 @@
   <p id="loading" role="status">Cargando resultados históricos…</p>
   <section id="analysis" hidden>
     <article class="hero">
+      <picture class="estadio" aria-hidden="true">
+        <source type="image/avif" srcset="assets/estadio-480.avif 480w, assets/estadio-800.avif 800w, assets/estadio-1440.avif 1440w" sizes="(max-width: 900px) 100vw, (max-width: 1150px) calc(100vw - 244px), calc(100vw - 300px)">
+        <img src="assets/estadio.webp" srcset="assets/estadio-480.webp 480w, assets/estadio-800.webp 800w, assets/estadio.webp 1440w" sizes="(max-width: 900px) 100vw, (max-width: 1150px) calc(100vw - 244px), calc(100vw - 300px)" width="1440" height="960" fetchpriority="high" alt="">
+      </picture>
       <div class="hero-top"><span class="tournament"><i data-icon="trophy"></i><span id="heroLeague"></span></span><button id="saveBtn" class="save" title="Guardar análisis" aria-label="Guardar análisis"><i data-icon="bookmark"></i><span>Guardar</span></button></div>
       <div class="match"><div class="club home"><div id="crestHome" class="crest"></div><div><small>LOCAL</small><h2 id="homeName"></h2></div></div>
       <div class="versus">VS</div>
@@ -34,8 +38,8 @@
       <button id="fixtureAction" class="btn primary" hidden>Ver en vivo</button>
       <button id="fixtureRetry" class="btn secondary" hidden>Reintentar consulta</button>
     </section>
-    <div class="tabs" aria-label="Secciones del análisis"><button class="tab active" data-pane="resumen"><i data-icon="grid"></i>Resumen</button><button class="tab" data-pane="stats"><i data-icon="bars"></i>Estadísticas</button><button class="tab" data-pane="h2h"><i data-icon="cross"></i>Cara a cara</button></div>
-    <section id="resumen" class="pane">
+    <div class="tabs" id="tabsAnalisis" role="tablist" focusgroup="tablist wrap nomemory" aria-label="Secciones del análisis"><button class="tab active" type="button" role="tab" id="tab-resumen" aria-selected="true" focusgroupstart data-pane="resumen"><i data-icon="grid"></i>Resumen</button><button class="tab" type="button" role="tab" id="tab-stats" aria-selected="false" tabindex="-1" data-pane="stats"><i data-icon="bars"></i>Estadísticas</button><button class="tab" type="button" role="tab" id="tab-h2h" aria-selected="false" tabindex="-1" data-pane="h2h"><i data-icon="cross"></i>Cara a cara</button></div>
+    <section id="resumen" class="pane" role="tabpanel" aria-labelledby="tab-resumen">
       <div class="cards"><article class="panel prediction"><div class="panel-title"><span class="ico accent"><i data-icon="pulse"></i></span><h2>Probabilidad de resultado</h2></div>
         <p class="sub" id="alcanceModelo">Estimación a 90 minutos</p><div id="probabilities" class="probabilities"></div><div class="probbar" id="probbar" aria-hidden="true"></div><div class="scoreline"><i data-icon="target"></i><span>Marcador más probable</span><strong id="score"></strong></div><button class="textbutton model-action" id="explainBtn">¿Cómo se calcula?</button></article>
       <article class="panel form"><div class="panel-title"><span class="ico rose"><i data-icon="trend"></i></span><h2>Forma reciente</h2></div><p class="sub">Últimos 5 partidos · más reciente a la derecha</p><div id="formRows"></div><div class="legend"><span><b class="win"></b>Victoria</span><span><b class="draw"></b>Empate</span><span><b class="loss"></b>Derrota</span></div></article></div>
@@ -50,8 +54,8 @@
         <details><summary>Cómo leer estas cifras</summary><p class="sub">La media es la cantidad esperada. Un mínimo de 2+ significa dos o más. Los goles usan el modelo de este escenario. Para córners y tarjetas contamos en cuántos partidos comparables se alcanzó el mínimo, con un pequeño ajuste por tamaño de muestra. La rotación modifica el modelo de goles. Las frecuencias de córners y tarjetas se basan en lo observado.</p></details>
       </article>
     </section>
-    <section id="stats" class="pane" hidden><article class="panel"><div class="panel-title"><span class="ico accent"><i data-icon="bars"></i></span><h2>Comparativa de equipos</h2></div><p class="sub" id="sampleNote"></p><div id="statRows"></div></article></section>
-    <section id="h2h" class="pane" hidden>
+    <section id="stats" class="pane" role="tabpanel" aria-labelledby="tab-stats" tabindex="0" hidden><article class="panel"><div class="panel-title"><span class="ico accent"><i data-icon="bars"></i></span><h2>Comparativa de equipos</h2></div><p class="sub" id="sampleNote"></p><div id="statRows"></div></article></section>
+    <section id="h2h" class="pane" role="tabpanel" aria-labelledby="tab-h2h" hidden>
       <article class="panel"><div class="panel-title"><span class="ico rose"><i data-icon="cross"></i></span><h2>Enfrentamientos directos</h2></div>
         <label id="officialFilter" hidden><input type="checkbox" id="officialOnly"> Solo partidos oficiales</label><p class="sub" id="pastStatus" role="status"></p><div id="pastRows"></div><p id="pastMore" class="sub"></p>
         <button id="retryPast" class="btn secondary" hidden>Reintentar histórico</button>
@@ -65,7 +69,7 @@
       </article>
     </section>
     <article class="panel scenario"><div class="scenario-info"><span class="ico accent"><i data-icon="sliders"></i></span><div><h2>Simulador de escenarios</h2><p class="sub" id="scenarioDetail">Ajusta la convocatoria, el planteamiento y la sede del partido.</p></div></div><button id="scenarioBtn" class="btn secondary">Ajustar escenario</button></article>
-    <footer class="analysis-footer"><span id="sourceTag"></span><a id="sofaLink" target="_blank" rel="noopener noreferrer"><span id="refLabel">Consultar en SofaScore</span> <i data-icon="external"></i></a></footer>
+    <footer class="analysis-footer"><span id="sourceTag"><button type="button" class="textbutton" id="methodInline">Datos y modelo</button> · <span id="sourceName"></span></span><a id="sofaLink" target="_blank" rel="noopener noreferrer"><span id="refLabel">Consultar en SofaScore</span> <i data-icon="external"></i></a></footer>
   </section>
   <section id="liveView" hidden>
     <article class="panel live-toolbar">
@@ -79,7 +83,7 @@
   </section>
   <section id="savedView" hidden><div id="savedList"></div></section>
 </main>
-<dialog id="modal" aria-labelledby="modalTitle"><div class="modalhead"><h2 id="modalTitle"></h2><button class="iconbtn" id="closeModal" aria-label="Cerrar"><i data-icon="close"></i></button></div><div id="modalBody"></div></dialog>
+<dialog id="modal" closedby="any" aria-labelledby="modalTitle"><div class="modalhead"><h2 id="modalTitle"></h2><button class="iconbtn" id="closeModal" aria-label="Cerrar"><i data-icon="close"></i></button></div><div id="modalBody"></div></dialog>
 <p class="toast" id="message" role="status"></p>
 <noscript>Activa JavaScript para calcular los escenarios en tu navegador.</noscript>
 <script type="module" src="./app.js"></script></body></html>

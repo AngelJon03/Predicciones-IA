@@ -35,23 +35,28 @@ function gruposCatalogo(){
 const KEY='cancha-lab-analisis-v1';
 let ligas=[], liga, local, visita, esc=inicial(), pane='resumen', vista='analisis', guardados=[], aviso;
 const estimaciones=crearEstimaciones($('marketRows'));
-let extras=null, estadoExtras='pendiente', directoUI;
-async function cargarExtras(){
-  estadoExtras='pendiente';$('retryMarkets').hidden=true;
+let directoUI;
+const extras={}, estadosExtras=new Map();
+const archivoExtras=()=>liga.grupo?'estadisticas-competiciones':'estadisticas';
+async function cargarExtras(reintentar=false){
+  const archivo=archivoExtras(), estado=estadosExtras.get(archivo);
+  if(estado && !(reintentar && estado==='error'))return;
+  estadosExtras.set(archivo,'pendiente');
+  $('retryMarkets').hidden=true;
   try{
-    const archivos=await Promise.allSettled(['estadisticas','estadisticas-competiciones'].map(leerDatos));
-    const data=Object.assign({},...archivos.filter(r=>r.status==='fulfilled').map(r=>r.value));
-    if(!Object.values(data).some(v=>Array.isArray(v.partidos)&&v.fuente))throw Error();
-    extras=data;estadoExtras='listo';$('retryMarkets').hidden=archivos.every(r=>r.status==='fulfilled');
-  }catch{estadoExtras='error';$('retryMarkets').hidden=false;}
-  if(vista==='analisis'&&liga)pintar();
+    const data=await leerDatos(archivo);
+    if(!Object.values(data).length || !Object.values(data).every(v=>Array.isArray(v.partidos)&&v.fuente))throw Error();
+    Object.assign(extras,data);
+    estadosExtras.set(archivo,'listo');
+  }catch{estadosExtras.set(archivo,'error');}
+  if(vista==='analisis' && pane==='resumen' && archivoExtras()===archivo)pintar();
 }
 const idActual=()=>JSON.stringify([liga.id,local,visita]);
 try {const data=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(data)) guardados=data.filter(x=>x && typeof x.id==='string' && x.esc && typeof x.esc==='object');} catch {}
 const modal=$('modal');
 function abrir(titulo,contenido){$('modalTitle').textContent=titulo;$('modalBody').innerHTML=contenido;pintarIconos($('modalBody'));if(!modal.open) modal.showModal();}
 $('closeModal').onclick=()=>modal.close();
-modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();}});
+if(!('closedBy' in modal))modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();}});
 function mensaje(s){$('message').textContent=s;clearTimeout(aviso);aviso=setTimeout(()=>$('message').textContent='',3800);}
 function persistir(lista){try{localStorage.setItem(KEY,JSON.stringify(lista));guardados=lista;return true;}catch{mensaje('El navegador no pudo guardar el análisis en este dispositivo.');return false;}}
 function avisoEscudo(equipo) {
@@ -84,7 +89,33 @@ document.addEventListener('error', event=>{
 function clubConEscudo(equipo, competicion=liga) {
   return '<span class="club-id">'+crest(equipo,competicion)+escapeHTML(nombre(equipo))+'</span>';
 }
-function pintarTabs(){document.querySelectorAll('[data-pane]').forEach(b=>{const activa=b.dataset.pane===pane;b.classList.toggle('active',activa);b.setAttribute('aria-pressed',String(activa));$(b.dataset.pane).hidden=!activa;});}
+const listaTabs=$('tabsAnalisis'), tabs=[...listaTabs.querySelectorAll('[role="tab"]')];
+const focoNativo='focusGroup' in listaTabs;
+function pintarTabs(){
+  for(const tab of tabs){
+    const activa=tab.dataset.pane===pane;
+    tab.setAttribute('aria-selected',String(activa));
+    tab.toggleAttribute('focusgroupstart',activa);
+    if(focoNativo)tab.removeAttribute('tabindex');
+    else tab.tabIndex=(listaTabs.contains(document.activeElement)?tab===document.activeElement:activa)?0:-1;
+    $(tab.dataset.pane).hidden=!activa;
+  }
+}
+if(!focoNativo){
+  listaTabs.addEventListener('keydown',e=>{
+    const i=tabs.indexOf(e.target);
+    if(i<0 || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey)return;
+    const indices={ArrowRight:(i+1)%tabs.length,ArrowLeft:(i+tabs.length-1)%tabs.length,Home:0,End:tabs.length-1};
+    if(!Object.hasOwn(indices,e.key))return;
+    e.preventDefault();
+    const destino=tabs[indices[e.key]];
+    tabs.forEach(tab=>tab.tabIndex=tab===destino?0:-1);
+    destino.focus();
+  });
+  listaTabs.addEventListener('focusout',e=>{
+    if(!listaTabs.contains(e.relatedTarget))tabs.forEach(t=>t.tabIndex=t.dataset.pane===pane?0:-1);
+  });
+}
 const consultarHistorial=crearHistorial();
 let fichaVisible='';
 function urlSofa() {
@@ -241,7 +272,12 @@ function pintar(){
   const base=ligaPronostico;
   const {hogar,fuera,pred,muestras}=calcular(base,local,visita,esc);
   pintarContexto(pred);
-  estimaciones({liga,local,visita,nombre,neutral:esc.neutral,pred,extra:extras,estado:estadoExtras,antesDe:base.fechaPronostico});
+  if(pane==='resumen'){
+    cargarExtras();
+    const estado=estadosExtras.get(archivoExtras());
+    $('retryMarkets').hidden=estado!=='error';
+    estimaciones({liga,local,visita,nombre,neutral:esc.neutral,pred,extra:extras,estado,antesDe:base.fechaPronostico});
+  }
   $('heroLeague').textContent=liga.nombre;$('homeName').textContent=nombre(local);$('awayName').textContent=nombre(visita);
   $('crestHome').innerHTML=crest(local,liga,true);$('crestAway').innerHTML=crest(visita,liga,true);$('venueText').textContent=esc.neutral?'Escenario · sede neutral':'Escenario · local vs. visitante';$('cutoff').textContent=base.hasta?'Datos al '+fecha(base.hasta)+(base.incorporados?' · incluye finales de ESPN':''):'Sin partidos anteriores';
   const item=guardados.find(x=>x.id===idActual()),igual=item && JSON.stringify(item.esc)===JSON.stringify(esc);
@@ -260,8 +296,7 @@ function pintar(){
   pintarHistorial();
   const cambios=[esc.neutral?'Sede neutral':'',esc.lh!=='habitual'?nombre(local)+' · '+plantillas[esc.lh][0]:'',esc.lv!=='habitual'?nombre(visita)+' · '+plantillas[esc.lv][0]:'',esc.th!=='normal'?nombre(local)+' · '+tacticas[esc.th][0]:'',esc.tv!=='normal'?nombre(visita)+' · '+tacticas[esc.tv][0]:'',esc.manual?'Estadísticas manuales':''].filter(Boolean);
   $('scenarioDetail').textContent=cambios.join(' / ')||'Ajusta la convocatoria, el planteamiento y la sede del partido.';
-  $('sourceTag').innerHTML='<button class="textbutton" id="methodInline">Datos y modelo</button> · '+(esc.manual?'Datos manuales + histórico':escapeHTML(liga.fuente||'Histórico de Football-Data.co.uk'));
-  $('methodInline').onclick=metodologia;
+  $('sourceName').textContent=esc.manual?'Datos manuales + histórico':liga.fuente||'Histórico de Football-Data.co.uk';
   $('sofaLink').href=urlSofa();$('refLabel').textContent=liga.referencia&&!esc.enlace?'Consultar competición':'Consultar en SofaScore';
   $('historicScope').hidden=!liga.alcance;$('historicScope').textContent=liga.alcance||'';
   $('sourcesBase').hidden=Boolean(liga.grupo);
@@ -269,7 +304,7 @@ function pintar(){
 }
 function cambiar(l,h,v,estado=inicial()){fichaVisible='';$('officialOnly').checked=false;liga=l;local=h;visita=v;esc=structuredClone(estado);pane='resumen';vista='analisis';pintar();}
 function elegir(pref=liga){
-  abrir('Elegir partido','<form id="matchForm"><div class="controls"><label class="wide">Competición<select id="selLiga"></select></label><label>Equipo local<span class="team-select"><span class="select-crest" id="previewH"></span><select id="selH"></select></span></label><label>Equipo visitante<span class="team-select"><span class="select-crest" id="previewV"></span><select id="selV"></select></span></label></div><p class="sub">Puedes simular cualquier cruce entre equipos de la misma liga.</p><div class="actions"><button class="btn primary" type="submit">Analizar partido</button></div></form>');
+  abrir('Elegir partido','<form id="matchForm"><div class="controls"><label class="wide">Competición<select id="selLiga" autofocus></select></label><label>Equipo local<span class="team-select"><span class="select-crest" id="previewH"></span><select id="selH"></select></span></label><label>Equipo visitante<span class="team-select"><span class="select-crest" id="previewV"></span><select id="selV"></select></span></label></div><p class="sub">Puedes simular cualquier cruce entre equipos de la misma liga.</p><div class="actions"><button class="btn primary" type="submit">Analizar partido</button></div></form>');
   $('selLiga').innerHTML=[...gruposCatalogo()].map(([titulo,lista])=>'<optgroup label="'+escapeHTML(titulo)+'">'+opciones(lista.map(l=>[l.id,l.nombre+' · '+l.pais]),pref.id)+'</optgroup>').join('');
   const elegida=()=>ligas.find(l=>l.id===$('selLiga').value);
   function actualizarEscudos() {
@@ -348,9 +383,9 @@ async function iniciar(){
     }
   });
   $('navLive').onclick=()=>{directoUI.verJornada();irAlDirecto();};
-  $('retryMarkets').onclick=cargarExtras;
-  $('selectBtn').onclick=()=>elegir();$('navSaved').onclick=()=>{vista='guardados';pintar();};$('navAnalysis').onclick=()=>{vista='analisis';pintar();};document.querySelector('.brand').onclick=e=>{e.preventDefault();vista='analisis';pintar();};$('methodBtn').onclick=metodologia;$('explainBtn').onclick=metodologia;
-  document.querySelectorAll('[data-pane]').forEach(b=>b.onclick=()=>{pane=b.dataset.pane;pintarTabs();pintarHistorial();});
+  $('retryMarkets').onclick=()=>cargarExtras(true);
+  $('selectBtn').onclick=()=>elegir();$('navSaved').onclick=()=>{vista='guardados';pintar();};$('navAnalysis').onclick=()=>{vista='analisis';pintar();};document.querySelector('.brand').onclick=e=>{e.preventDefault();vista='analisis';pintar();};$('methodBtn').onclick=metodologia;$('methodInline').onclick=metodologia;$('explainBtn').onclick=metodologia;
+  tabs.forEach(tab=>tab.onclick=()=>{pane=tab.dataset.pane;pintar();});
   $('scenarioBtn').onclick=editarEscenario;$('saveBtn').onclick=()=>{const x={id:idActual(),liga:liga.id,local,visita,esc:structuredClone(esc)};if(persistir([x,...guardados.filter(y=>y.id!==x.id)])){pintar();mensaje('Análisis guardado en este navegador.');}};
   const parametros=new URL(document.URL).searchParams;
   const solicitada=parametros.get('liga');
@@ -362,9 +397,12 @@ async function iniciar(){
   const v=first.equipos.includes(candidato) && h!==candidato?candidato:first.equipos.find(equipo=>equipo!==h);
   if(new URL(document.URL).searchParams.get('vista')==='directo'){
     liga=first;local=h;visita=v;vista='directo';pintar();
-  }else {cambiar(first,h,v);if(parametros.get('seccion')==='h2h'){pane='h2h';pintarTabs();pintarHistorial();}}
+  }else {
+    liga=first;local=h;visita=v;
+    pane=tabs.some(t=>t.dataset.pane===parametros.get('seccion'))?parametros.get('seccion'):'resumen';
+    pintar();
+  }
   $('loading').hidden=true;
-  cargarExtras();
  }catch(err){console.error(err);$('loading').textContent='No se pudo abrir el catálogo. Recarga la página para volver a intentarlo.';}
 }
 iniciar();
