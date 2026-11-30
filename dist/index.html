@@ -52,7 +52,7 @@
       <article class="panel"><div class="panel-title"><span class="ico rose"><i data-icon="cross"></i></span><h2>Enfrentamientos directos</h2></div>
         <label id="officialFilter" hidden><input type="checkbox" id="officialOnly"> Solo partidos oficiales</label><p class="sub" id="pastStatus" role="status"></p><div id="pastRows"></div><p id="pastMore" class="sub"></p>
         <button id="retryPast" class="btn secondary" hidden>Reintentar histórico</button>
-        <details class="fuentes-h2h"><summary>Fuentes y cobertura</summary>
+        <p class="sub" id="historicScope" hidden></p><details class="fuentes-h2h" id="sourcesBase"><summary>Fuentes y cobertura</summary>
           <p class="sub">Revisamos liga, ascenso, copa y amistosos documentados de primeros equipos. Cada amistoso lleva esa etiqueta. Los archivos históricos tienen distinta cobertura según el país y la temporada. El pronóstico conserva su muestra reciente de liga. Para Argentina también consultamos registros de Wikipedia recopilados por <a href="https://github.com/rhinoah/futbol-argentino-data">Fútbol Argentino Data</a> bajo <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>.</p>
           <a href="data/h2h/cobertura.csv" download>Descargar cobertura de todos los cruces (CSV)</a> · <a href="cruces-pendientes.html">Ver tabla de cruces con menos de cinco</a>
         </details>
@@ -62,7 +62,7 @@
       </article>
     </section>
     <article class="panel scenario"><div class="scenario-info"><span class="ico accent"><i data-icon="sliders"></i></span><div><h2>Simulador de escenarios</h2><p class="sub" id="scenarioDetail">Ajusta la convocatoria, el planteamiento y la sede del partido.</p></div></div><button id="scenarioBtn" class="btn secondary">Ajustar escenario</button></article>
-    <footer class="analysis-footer"><span id="sourceTag"></span><a id="sofaLink" target="_blank" rel="noopener noreferrer">Consultar en SofaScore <i data-icon="external"></i></a></footer>
+    <footer class="analysis-footer"><span id="sourceTag"></span><a id="sofaLink" target="_blank" rel="noopener noreferrer"><span id="refLabel">Consultar en SofaScore</span> <i data-icon="external"></i></a></footer>
   </section>
   <section id="liveView" hidden>
     <article class="panel live-toolbar">

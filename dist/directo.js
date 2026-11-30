@@ -23,8 +23,11 @@ const medidas=[['wonCorners','Córners'],['yellowCards','Amarillas'],['redCards'
 export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest}){
   const selector=$('liveLeague'),filtro=$('liveFilter'),busqueda=$('liveSearch'),lista=$('liveList');
   const leer=crearFuenteJornada(),fichas=new Map();
+  const grupos=new Map();
   for(const liga of ligas){
-    const op=elemento('option',null,liga.nombre);op.value=liga.id;selector.append(op);
+    const grupo=liga.grupo||'Ligas varoniles';
+    if(!grupos.has(grupo)){const bloque=document.createElement('optgroup');bloque.label=grupo;grupos.set(grupo,bloque);selector.append(bloque);}
+    const op=elemento('option',null,liga.nombre);op.value=liga.id;grupos.get(grupo).append(op);
   }
   let modo='guardados',seleccion=null,enfocado=null,preferido=null,abierto=null,cruce=null;
   let datos=[],fallos=[],ultima=null,cargando=false,temporizador,peticion,detalleReq,generacion=0;
@@ -141,7 +144,7 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest}){
       const card=elemento('article','panel live-card'+(enfocado?' focused':''));
       card.setAttribute('aria-label',nombreEquipo(p.h)+' contra '+nombreEquipo(p.a));
       const cabeza=elemento('div','live-meta'),torneo=elemento('span','live-league',p.liga.nombre);
-      const bandera=elemento('img','flag');bandera.src='assets/flags/'+encodeURIComponent(p.liga.bandera)+'.png';bandera.alt='';torneo.prepend(bandera);
+      if(p.liga.bandera){const bandera=elemento('img','flag');bandera.src='assets/flags/'+encodeURIComponent(p.liga.bandera)+'.png';bandera.alt='';torneo.prepend(bandera);}
       cabeza.append(torneo,estado(p));card.append(cabeza);
       const match=elemento('div','live-match');
       const tanteo=elemento('div','score-box');tanteo.append(elemento('b','live-score',marcador(p)));

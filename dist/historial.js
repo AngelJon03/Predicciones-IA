@@ -1,5 +1,5 @@
 export function idClub(liga, equipo) {
-  return liga.escudos[equipo]?.split('.')[0];
+  return liga.ids?.[equipo] || liga.escudos[equipo]?.split('.')[0];
 }
 
 export function claveCruce(liga, local, visita) {
@@ -24,5 +24,6 @@ export function crearHistorial(cargar = fetch) {
 }
 
 export function ultimosDelEquipo(liga,equipo) {
+  if (liga.formaReciente) return liga.formaReciente[equipo] || [];
   return liga.partidos.filter(p=>p[1]===equipo || p[2]===equipo).slice(-5).reverse();
 }

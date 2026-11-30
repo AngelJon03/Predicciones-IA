@@ -64,3 +64,5 @@ main{margin-left:230px;padding:0 clamp(22px,3.2vw,55px) 38px;max-width:1970px}.t
 #recentMatches [data-signo] {text-align:center;line-height:1.4;border:1px solid var(--line);border-radius:4px}
 #recentMatches [data-signo="D"] {color:var(--accent)}
 @media(max-width:740px){.sidebar .navsection.leagues{display:none}#recentMatches{grid-template-columns:1fr;gap:5px}.marcador-h2h{gap:6px}.marcador-h2h .club-id{font-size:.92rem}.marcador-h2h .club-id img{width:22px;height:22px}}
+
+.catalog-group{font-size:.75rem;color:var(--muted);letter-spacing:.03em;margin:14px 0 5px;padding:0 8px}.leaguebtn i{width:18px;display:inline-flex}.leaguebtn i svg{width:100%}

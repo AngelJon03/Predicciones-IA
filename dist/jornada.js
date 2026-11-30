@@ -21,12 +21,12 @@ async function solicitar(url,signal){
   return r.json();
 }
 export function consultarFicha(p,signal){
-  return solicitar(base+codigos[p.liga.id]+'/summary?event='+encodeURIComponent(p.id),signal);
+  return solicitar(base+(p.liga.codigo||codigos[p.liga.id])+'/summary?event='+encodeURIComponent(p.id),signal);
 }
 function lado(t,liga){
   if(!t?.team?.id)return null;
   const id=String(t.team.id);
-  const catalogo=liga.equipos.find(n=>liga.escudos?.[n]?.split('.')[0]===id);
+  const catalogo=liga.equipos.find(n=>(liga.ids?.[n]||liga.escudos?.[n]?.split('.')[0])===id);
   const marcador=typeof t.score==='object'?t.score?.displayValue??t.score?.value:t.score;
   return {id,nombre:t.team.displayName||t.team.name||catalogo||'Equipo',catalogo,marcador:marcador==null||marcador===''?null:String(marcador),penales:t.shootoutScore==null?null:String(t.shootoutScore)};
 }
@@ -72,7 +72,7 @@ export function crearFuenteJornada(){
         const clave=liga.id+':'+dia,prev=cache.get(clave);
         if(!forzar && prev && !prev.revalidar && ahora-prev.instante<35000)return {...prev,liga,ok:true};
         try{
-          const j=await solicitar(base+codigos[liga.id]+'/scoreboard?dates='+dia,signal);
+          const j=await solicitar(base+(liga.codigo||codigos[liga.id])+'/scoreboard?dates='+dia,signal);
           if(!Array.isArray(j.events))throw Error('Jornada inválida');
           const valor={eventos:j.events,instante:new Date()};
           if(!signal.aborted)cache.set(clave,valor);
