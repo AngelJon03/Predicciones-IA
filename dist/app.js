@@ -121,7 +121,9 @@ async function pintarHistorial(forzar=false){
     const completa=archivo.revision?.[par] || {};
     const revision=solo?(completa.soloOficiales || {}):completa;
     let estado=solo?'Últimos cinco cruces oficiales registrados':'Últimos cinco enfrentamientos documentados';
-    if (revision.estado==='insuficientes') {
+    if (revision.primerOficial) {
+      estado='Un enfrentamiento oficial confirmado. El club documentó que fue el primero';
+    } else if (revision.estado==='insuficientes') {
       estado='No hay suficientes enfrentamientos documentados: '+cuenta+' de cinco. Revisamos el calendario oficial de '+nombre(revision.club)+' desde su debut en '+revision.desde;
     } else if (cuenta===0) {
       estado='No tenemos datos de este cruce. La existencia de encuentros anteriores queda no verificada';
@@ -130,6 +132,7 @@ async function pintarHistorial(forzar=false){
     }
     $('pastStatus').textContent=estado+'. Corte: '+fecha(archivo.hasta)+'.';
     const enlaces=[];
+    if (revision.primerOficial) enlaces.push(linkExterno(revision.primerOficial,'Confirmación del club'));
     if (revision.ficha) enlaces.push(linkExterno(revision.ficha,'Ver el cruce en SofaScore'));
     if (cuenta<5) enlaces.push('<a href="cruces-pendientes.html">Ver la revisión de los cruces incompletos</a>');
     $('pastMore').innerHTML=enlaces.join(' · ');

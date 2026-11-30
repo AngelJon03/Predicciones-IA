@@ -64,6 +64,10 @@ def auditar(archivo,par,filas,referencias,carreras):
     meta['estado']='parcial' if filas else 'sin_datos'
     oficiales=[f for f in filas if f[5]!='Amistoso']
     meta['amistosos']=len(filas)-len(oficiales)
+    debut=ref.get('primerOficial',{})
+    if archivo.corte==debut.get('corte') and len(oficiales)==1 and oficiales[0][0]==debut['fecha']:
+        meta.update(estado='insuficientes',primerOficial=debut['fuente'])
+        return meta
     for club in sorted(par.split('-'),key=lambda x:DEBUTS.get(x,0),reverse=True):
         if club not in carreras:continue
         ms=[x for x in carreras[club] if set(x[1:3])==set(par.split('-'))]
@@ -74,6 +78,8 @@ def auditar(archivo,par,filas,referencias,carreras):
     return meta
 
 def motivo(m):
+    if m.get('primerOficial'):
+        return 'Un cruce oficial al corte. El club confirmó que fue el primero. Amistosos adicionales: no verificado.'
     if m['estado']=='insuficientes':
         return f"Menos de cinco documentados. Se revisó el calendario oficial de {m['club']} desde su debut en {m['desde']}. Amistosos adicionales: no verificado."
     if m['estado']=='sin_datos':
@@ -102,7 +108,9 @@ def informe(registros,corte):
             lista.append('<li>Partido anterior: no verificado.</li>')
         extras=[]
         if meta['ficha']:extras.append(link(meta['ficha'],'Ficha del cruce en SofaScore'))
-        if meta['estado']=='insuficientes':
+        if meta.get('primerOficial'):
+            extras.append(link(meta['primerOficial'],'El club confirma el primer encuentro oficial'))
+        elif meta['estado']=='insuficientes':
             extras.append(link(SAN_DIEGO if meta['clubId']=='22529' else EXPANSION,'Debut del club'))
             extras.extend(link('https://www.espn.com/soccer/team/results/_/id/'+meta['clubId']+'/season/'+str(anio),str(anio)) for anio in range(meta['desde'],int(corte[:4])+1))
         trs.append('<tr><td>'+escape(l)+'</td><td><details><summary>'+escape(a+' – '+b)+'</summary><ul>'+''.join(lista)+'</ul>'+' · '.join(extras)+'</details></td><td>'+str(len(filas))+'</td><td>'+escape(razon)+'</td></tr>')
