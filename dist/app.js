@@ -88,27 +88,56 @@ function pintarRecientes(){
     return '<section><h3>'+clubConEscudo(equipo)+'</h3><ul>'+filas+'</ul></section>';
   }).join('');
 }
+function enlaceFuente(valor) {
+  if (/^\d+$/.test(valor)) return ['ESPN','https://www.espn.com.mx/futbol/partido/_/juegoId/'+valor];
+  const archivos={'www.zerozero.pt':'Zerozero','diadejogo.pt':'Dia de Jogo','es.wikipedia.org':'Wikipedia','github.com':'Archivo de liga y copa','www.sofascore.com':'SofaScore'};
+  if (valor) {
+    const url=new URL(valor);
+    if (url.protocol==='https:' && archivos[url.hostname]) return [archivos[url.hostname],url.href];
+  }
+  return ['Football-Data','https://www.football-data.co.uk/data.php'];
+}
+function linkExterno(url,texto) {
+  return '<a href="'+escapeHTML(url)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(texto)+'</a>';
+}
 async function pintarHistorial(forzar=false){
   if (pane!=='h2h' || vista!=='analisis') return;
   const ficha=idActual();
   if (!forzar && ficha===fichaVisible) return;
   fichaVisible=ficha;
   pintarRecientes();
-  $('pastRows').replaceChildren();$('retryPast').hidden=true;
+  $('pastRows').replaceChildren();$('pastMore').replaceChildren();$('officialFilter').hidden=true;$('retryPast').hidden=true;
   $('pastStatus').textContent='Consultando los enfrentamientos…';
   try{
     const archivo=await consultarHistorial(liga);
     if (ficha!==idActual()) return;
-    const par=claveCruce(liga,local,visita), filas=archivo.pares[par];
+    const par=claveCruce(liga,local,visita), alternativa=archivo.oficiales?.[par];
+    $('officialFilter').hidden=!alternativa;
+    const solo=Boolean(alternativa && $('officialOnly').checked);
+    const filas=solo?alternativa:archivo.pares[par];
     if (!Array.isArray(filas)) throw Error();
     const equipos=new Map(liga.equipos.map(e=>[idClub(liga,e),e]));
     const cuenta=filas.length;
-    $('pastStatus').textContent=(cuenta===5?'Últimos cinco cruces oficiales registrados':cuenta===0?'Sin enfrentamientos confirmados en las fuentes consultadas':
-      cuenta===1?'Solo encontramos un cruce oficial en las fuentes consultadas':'Solo encontramos '+cuenta+' cruces oficiales en las fuentes consultadas')+' hasta el '+fecha(archivo.hasta)+'.';
-    if (archivo.sinCalendario?.[par]?.length && cuenta<5) $('pastStatus').textContent+=' Hay temporadas con cobertura incompleta.';
-    $('pastRows').innerHTML=filas.map(([d,h,v,a,b,torneo,evento,periodo])=>{
-      const fuente=/^\d+$/.test(evento)?'<a href="https://www.espn.com.mx/futbol/partido/_/juegoId/'+evento+'" target="_blank" rel="noopener">ESPN</a>':
-        '<a href="https://www.football-data.co.uk/data.php" target="_blank" rel="noopener">Football-Data</a>';
+    const completa=archivo.revision?.[par] || {};
+    const revision=solo?(completa.soloOficiales || {}):completa;
+    let estado=solo?'Últimos cinco cruces oficiales registrados':'Últimos cinco enfrentamientos documentados';
+    if (revision.estado==='insuficientes') {
+      estado='No hay suficientes enfrentamientos documentados: '+cuenta+' de cinco. Revisamos el calendario oficial de '+nombre(revision.club)+' desde su debut en '+revision.desde;
+    } else if (cuenta===0) {
+      estado='No tenemos datos de este cruce. La existencia de encuentros anteriores queda no verificada';
+    } else if (cuenta<5) {
+      estado='Cobertura parcial: '+cuenta+' de cinco encuentros documentados. No pudimos verificar si hay más';
+    }
+    $('pastStatus').textContent=estado+'. Corte: '+fecha(archivo.hasta)+'.';
+    const enlaces=[];
+    if (revision.ficha) enlaces.push(linkExterno(revision.ficha,'Ver el cruce en SofaScore'));
+    if (cuenta<5) enlaces.push('<a href="cruces-pendientes.html">Ver la revisión de los cruces incompletos</a>');
+    $('pastMore').innerHTML=enlaces.join(' · ');
+    $('pastRows').innerHTML=filas.map(([d,h,v,a,b,torneo,evento,periodo],i)=>{
+      const [proveedor,url]=enlaceFuente(evento);
+      let fuente=linkExterno(url,proveedor);
+      if (revision.sofa?.[i]) fuente+=' · '+linkExterno(revision.sofa[i],'Marcador en SofaScore');
+      else if (cuenta<5) fuente+=' · SofaScore: no verificado';
       return '<div class="fila-h2h"><div class="datos-cruce"><time datetime="'+d+'">'+fecha(d)+'</time><span>'+escapeHTML(torneo)+'</span>'+fuente+'</div><div class="marcador-h2h">'+clubConEscudo(equipos.get(h))+'<strong>'+a+' – '+b+'</strong>'+clubConEscudo(equipos.get(v))+'</div>'+(periodo?'<small class="sub">'+(periodo==='penaltis'?'Se decidió en penaltis · marcador sin tanda':'Marcador tras prórroga')+'</small>':'')+'</div>';
     }).join('');
   }catch{
@@ -118,6 +147,7 @@ async function pintarHistorial(forzar=false){
   }
 }
 $('retryPast').onclick=()=>pintarHistorial(true);
+$('officialOnly').onchange=()=>pintarHistorial(true);
 function formaRow(equipo,datos){return '<div class="formrow"><strong>'+clubConEscudo(equipo)+'</strong><div class="dots">'+([...datos.forma].map(v=>'<b class="'+({V:'w',E:'d',D:'l'}[v])+'" aria-label="'+formNames[v]+'" title="'+formNames[v]+'">'+v+'</b>').join('')||'Sin muestra')+'</div></div>';}
 function filaStat(a,etiqueta,b){return '<div class="statrow"><strong class="localColor">'+escapeHTML(a)+'</strong><span>'+escapeHTML(etiqueta)+'</span><strong class="awayColor">'+escapeHTML(b)+'</strong></div>';}
 function pintar(){
@@ -149,7 +179,7 @@ function pintar(){
   $('sourceTag').innerHTML='<button class="textbutton" id="methodInline">Datos y modelo</button> · '+(esc.manual?'Datos manuales + histórico':'Histórico de Football-Data.co.uk');
   $('methodInline').onclick=metodologia;$('sofaLink').href=urlSofa();pintarTabs();
 }
-function cambiar(l,h,v,estado=inicial()){liga=l;local=h;visita=v;esc=structuredClone(estado);pane='resumen';vista='analisis';pintar();}
+function cambiar(l,h,v,estado=inicial()){fichaVisible='';$('officialOnly').checked=false;liga=l;local=h;visita=v;esc=structuredClone(estado);pane='resumen';vista='analisis';pintar();}
 function elegir(pref=liga){
   abrir('Elegir partido','<form id="matchForm"><div class="controls"><label class="wide">Competición<select id="selLiga"></select></label><label>Equipo local<span class="team-select"><span class="select-crest" id="previewH"></span><select id="selH"></select></span></label><label>Equipo visitante<span class="team-select"><span class="select-crest" id="previewV"></span><select id="selV"></select></span></label></div><p class="sub">Puedes simular cualquier cruce entre equipos de la misma liga.</p><div class="actions"><button class="btn primary" type="submit">Analizar partido</button></div></form>');
   $('selLiga').innerHTML=opciones(ligas.map(l=>[l.id,l.nombre+' · '+l.pais]),pref.id);

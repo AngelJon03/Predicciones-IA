@@ -1,23 +1,23 @@
 ﻿liga,equipo_1,equipo_2,partidos_mostrados,mas_reciente,mas_antiguo_mostrado,corte
 Premier League,Arsenal,Aston Villa,5,2026-08-31,2024-08-24,2026-11-28
-Premier League,Bournemouth,Arsenal,5,2026-04-11,2024-05-04,2026-11-28
+Premier League,Bournemouth,Arsenal,5,2026-04-11,2024-07-24,2026-11-28
 Premier League,Brentford,Arsenal,5,2026-02-12,2024-03-09,2026-11-28
 Premier League,Brighton,Arsenal,5,2026-09-19,2025-01-04,2026-11-28
 Premier League,Arsenal,Chelsea,5,2026-09-06,2025-11-30,2026-11-28
-Premier League,Arsenal,Coventry,5,2026-08-21,1999-12-26,2026-11-28
+Premier League,Arsenal,Coventry,5,2026-08-21,2000-09-16,2026-11-28
 Premier League,Arsenal,Crystal Palace,5,2026-05-24,2024-12-21,2026-11-28
 Premier League,Arsenal,Everton,5,2026-10-24,2024-12-14,2026-11-28
 Premier League,Arsenal,Fulham,5,2026-05-02,2023-12-31,2026-11-28
 Premier League,Hull,Arsenal,5,2026-11-07,2016-02-20,2026-11-28
-Premier League,Arsenal,Ipswich,5,2026-09-15,2001-12-01,2026-11-28
+Premier League,Arsenal,Ipswich,5,2026-09-15,2011-01-12,2026-11-28
 Premier League,Leeds,Arsenal,5,2026-10-10,2022-10-16,2026-11-28
 Premier League,Arsenal,Liverpool,5,2026-11-01,2024-10-27,2026-11-28
 Premier League,Arsenal,Man City,5,2026-08-16,2025-02-02,2026-11-28
 Premier League,Arsenal,Man United,5,2026-01-25,2024-12-04,2026-11-28
-Premier League,Arsenal,Newcastle,5,2026-11-21,2025-02-05,2026-11-28
+Premier League,Arsenal,Newcastle,5,2026-11-21,2025-05-18,2026-11-28
 Premier League,Arsenal,Nott'm Forest,5,2026-10-18,2024-11-23,2026-11-28
 Premier League,Arsenal,Sunderland,5,2026-09-12,2017-05-16,2026-11-28
-Premier League,Arsenal,Tottenham,5,2026-02-22,2024-04-28,2026-11-28
+Premier League,Arsenal,Tottenham,5,2026-02-22,2024-09-15,2026-11-28
 Premier League,Bournemouth,Aston Villa,5,2026-10-28,2024-10-26,2026-11-28
 Premier League,Brentford,Aston Villa,5,2026-10-10,2025-03-08,2026-11-28
 Premier League,Brighton,Aston Villa,5,2026-08-23,2024-12-30,2026-11-28
@@ -28,7 +28,7 @@ Premier League,Aston Villa,Everton,5,2026-01-18,2024-01-14,2026-11-28
 Premier League,Aston Villa,Fulham,5,2026-10-31,2024-10-19,2026-11-28
 Premier League,Hull,Aston Villa,5,2026-09-05,2017-08-05,2026-11-28
 Premier League,Aston Villa,Ipswich,5,2026-11-28,2018-08-18,2026-11-28
-Premier League,Leeds,Aston Villa,5,2026-02-21,2022-03-10,2026-11-28
+Premier League,Leeds,Aston Villa,5,2026-02-21,2022-07-17,2026-11-28
 Premier League,Aston Villa,Liverpool,5,2026-05-15,2024-05-13,2026-11-28
 Premier League,Aston Villa,Man City,5,2026-10-24,2024-12-21,2026-11-28
 Premier League,Man United,Aston Villa,5,2026-11-08,2024-10-06,2026-11-28
@@ -41,14 +41,14 @@ Premier League,Brighton,Bournemouth,5,2026-01-19,2024-04-28,2026-11-28
 Premier League,Bournemouth,Chelsea,5,2026-10-10,2024-09-14,2026-11-28
 Premier League,Bournemouth,Coventry,5,2022-04-18,2013-02-26,2026-11-28
 Premier League,Bournemouth,Crystal Palace,5,2026-05-03,2024-04-02,2026-11-28
-Premier League,Bournemouth,Everton,5,2026-08-29,2025-01-04,2026-11-28
+Premier League,Bournemouth,Everton,5,2026-08-29,2025-02-08,2026-11-28
 Premier League,Bournemouth,Fulham,5,2026-05-09,2024-02-10,2026-11-28
 Premier League,Hull,Bournemouth,5,2022-01-22,2005-03-19,2026-11-28
 Premier League,Bournemouth,Ipswich,5,2026-11-08,2014-11-22,2026-11-28
 Premier League,Bournemouth,Leeds,5,2026-10-31,2022-11-05,2026-11-28
 Premier League,Bournemouth,Liverpool,5,2026-09-20,2024-09-21,2026-11-28
 Premier League,Bournemouth,Man City,5,2026-08-23,2025-03-30,2026-11-28
-Premier League,Bournemouth,Man United,5,2026-10-25,2024-12-22,2026-11-28
+Premier League,Bournemouth,Man United,5,2026-10-25,2025-04-27,2026-11-28
 Premier League,Bournemouth,Newcastle,5,2026-09-05,2025-01-18,2026-11-28
 Premier League,Bournemouth,Nott'm Forest,5,2026-11-21,2024-08-17,2026-11-28
 Premier League,Bournemouth,Sunderland,5,2026-10-18,2016-11-05,2026-11-28
@@ -74,7 +74,7 @@ Premier League,Brighton,Coventry,5,2026-09-13,2006-02-04,2026-11-28
 Premier League,Brighton,Crystal Palace,5,2026-10-18,2024-12-15,2026-11-28
 Premier League,Brighton,Everton,5,2026-01-31,2024-02-24,2026-11-28
 Premier League,Brighton,Fulham,5,2026-01-24,2024-03-02,2026-11-28
-Premier League,Hull,Brighton,5,2026-11-22,2013-02-09,2026-11-28
+Premier League,Hull,Brighton,5,2026-11-22,2014-02-24,2026-11-28
 Premier League,Brighton,Ipswich,5,2025-01-16,2015-12-29,2026-11-28
 Premier League,Brighton,Leeds,5,2026-09-05,2022-08-27,2026-11-28
 Premier League,Brighton,Liverpool,5,2026-10-25,2025-05-19,2026-11-28
@@ -82,14 +82,14 @@ Premier League,Brighton,Man City,5,2026-10-31,2025-03-15,2026-11-28
 Premier League,Brighton,Man United,5,2026-09-16,2025-01-19,2026-11-28
 Premier League,Brighton,Newcastle,5,2026-05-02,2024-10-19,2026-11-28
 Premier League,Brighton,Nott'm Forest,5,2026-03-01,2024-09-22,2026-11-28
-Premier League,Brighton,Sunderland,5,2026-10-10,2004-10-30,2026-11-28
+Premier League,Brighton,Sunderland,5,2026-10-10,2005-02-19,2026-11-28
 Premier League,Brighton,Tottenham,5,2026-04-18,2024-02-10,2026-11-28
-Premier League,Chelsea,Coventry,5,2001-03-03,1999-01-16,2026-11-28
+Premier League,Chelsea,Coventry,5,2009-03-07,2000-04-12,2026-11-28
 Premier League,Chelsea,Crystal Palace,5,2026-01-25,2024-02-12,2026-11-28
 Premier League,Chelsea,Everton,5,2026-10-17,2024-12-22,2026-11-28
 Premier League,Chelsea,Fulham,5,2026-08-24,2024-12-26,2026-11-28
 Premier League,Hull,Chelsea,5,2026-09-12,2017-01-22,2026-11-28
-Premier League,Chelsea,Ipswich,5,2025-04-13,2001-01-20,2026-11-28
+Premier League,Chelsea,Ipswich,5,2025-04-13,2002-04-01,2026-11-28
 Premier League,Leeds,Chelsea,5,2026-11-21,2025-12-03,2026-11-28
 Premier League,Chelsea,Liverpool,5,2026-10-28,2024-10-20,2026-11-28
 Premier League,Chelsea,Man City,5,2026-05-16,2024-08-18,2026-11-28
@@ -98,23 +98,23 @@ Premier League,Newcastle,Chelsea,5,2026-03-14,2024-10-27,2026-11-28
 Premier League,Chelsea,Nott'm Forest,5,2026-11-27,2024-10-06,2026-11-28
 Premier League,Chelsea,Sunderland,5,2026-11-08,2016-12-14,2026-11-28
 Premier League,Chelsea,Tottenham,5,2026-10-24,2024-12-08,2026-11-28
-Premier League,Crystal Palace,Coventry,5,2026-11-21,2010-11-13,2026-11-28
-Premier League,Everton,Coventry,5,2026-11-06,1999-10-02,2026-11-28
-Premier League,Fulham,Coventry,3,2026-10-24,2021-10-02,2026-11-28
+Premier League,Crystal Palace,Coventry,5,2026-11-21,2011-01-08,2026-11-28
+Premier League,Everton,Coventry,5,2026-11-06,2000-03-15,2026-11-28
+Premier League,Fulham,Coventry,5,2026-10-24,1982-10-04,2026-11-28
 Premier League,Hull,Coventry,5,2026-08-29,2024-12-14,2026-11-28
 Premier League,Ipswich,Coventry,5,2025-12-29,2023-12-02,2026-11-28
 Premier League,Leeds,Coventry,5,2026-11-28,2023-12-16,2026-11-28
 Premier League,Liverpool,Coventry,5,2001-04-28,1999-01-30,2026-11-28
 Premier League,Man City,Coventry,5,2026-09-05,2000-08-26,2026-11-28
-Premier League,Man United,Coventry,5,2024-04-21,1999-08-25,2026-11-28
-Premier League,Newcastle,Coventry,5,2026-10-12,2000-09-06,2026-11-28
+Premier League,Man United,Coventry,5,2024-04-21,2000-02-05,2026-11-28
+Premier League,Newcastle,Coventry,5,2026-10-12,2005-01-29,2026-11-28
 Premier League,Coventry,Nott'm Forest,5,2026-09-19,2020-11-04,2026-11-28
 Premier League,Sunderland,Coventry,5,2026-10-31,2024-11-09,2026-11-28
-Premier League,Tottenham,Coventry,5,2026-10-19,2000-02-26,2026-11-28
+Premier League,Tottenham,Coventry,5,2026-10-19,2002-01-16,2026-11-28
 Premier League,Everton,Crystal Palace,5,2026-08-22,2024-09-28,2026-11-28
-Premier League,Fulham,Crystal Palace,5,2026-10-28,2025-03-29,2026-11-28
+Premier League,Fulham,Crystal Palace,5,2026-10-28,2025-12-07,2026-11-28
 Premier League,Hull,Crystal Palace,5,2017-05-14,2014-01-28,2026-11-28
-Premier League,Ipswich,Crystal Palace,5,2026-09-12,2013-04-16,2026-11-28
+Premier League,Ipswich,Crystal Palace,5,2026-09-12,2017-08-22,2026-11-28
 Premier League,Leeds,Crystal Palace,5,2026-09-20,2022-10-09,2026-11-28
 Premier League,Liverpool,Crystal Palace,5,2026-11-08,2025-08-10,2026-11-28
 Premier League,Man City,Crystal Palace,5,2026-08-28,2025-04-12,2026-11-28
@@ -129,8 +129,8 @@ Premier League,Everton,Ipswich,5,2026-09-19,2001-10-13,2026-11-28
 Premier League,Leeds,Everton,5,2026-01-26,2022-02-12,2026-11-28
 Premier League,Liverpool,Everton,5,2026-04-19,2024-04-24,2026-11-28
 Premier League,Everton,Man City,5,2026-05-04,2024-02-10,2026-11-28
-Premier League,Man United,Everton,5,2026-09-06,2024-12-01,2026-11-28
-Premier League,Newcastle,Everton,5,2026-11-02,2025-05-25,2026-11-28
+Premier League,Man United,Everton,5,2026-09-06,2025-02-22,2026-11-28
+Premier League,Newcastle,Everton,5,2026-11-02,2025-11-29,2026-11-28
 Premier League,Everton,Nott'm Forest,5,2025-12-30,2024-04-21,2026-11-28
 Premier League,Sunderland,Everton,5,2026-05-17,2017-02-25,2026-11-28
 Premier League,Tottenham,Everton,5,2026-09-12,2024-08-24,2026-11-28
@@ -149,30 +149,30 @@ Premier League,Hull,Leeds,5,2025-01-04,2020-09-16,2026-11-28
 Premier League,Hull,Liverpool,5,2017-02-04,2014-01-01,2026-11-28
 Premier League,Hull,Man City,5,2017-04-08,2014-09-27,2026-11-28
 Premier League,Hull,Man United,5,2026-08-22,2016-08-27,2026-11-28
-Premier League,Hull,Newcastle,5,2026-09-19,2014-03-01,2026-11-28
+Premier League,Hull,Newcastle,5,2026-09-19,2014-09-20,2026-11-28
 Premier League,Hull,Nott'm Forest,5,2022-05-07,2019-03-09,2026-11-28
 Premier League,Hull,Sunderland,5,2026-09-08,2023-12-26,2026-11-28
 Premier League,Hull,Tottenham,5,2017-05-21,2014-02-01,2026-11-28
 Premier League,Leeds,Ipswich,5,2023-12-23,2018-01-13,2026-11-28
-Premier League,Liverpool,Ipswich,5,2026-09-04,2002-02-09,2026-11-28
-Premier League,Ipswich,Man City,5,2026-10-17,2000-11-25,2026-11-28
+Premier League,Liverpool,Ipswich,5,2026-09-04,2002-05-11,2026-11-28
+Premier League,Ipswich,Man City,5,2026-10-17,2001-05-07,2026-11-28
 Premier League,Man United,Ipswich,5,2026-08-30,2002-04-27,2026-11-28
 Premier League,Newcastle,Ipswich,5,2025-04-26,2010-04-24,2026-11-28
 Premier League,Ipswich,Nott'm Forest,5,2026-10-23,2019-03-16,2026-11-28
 Premier League,Sunderland,Ipswich,5,2026-08-22,2021-11-20,2026-11-28
-Premier League,Tottenham,Ipswich,5,2026-11-21,2001-12-22,2026-11-28
-Premier League,Leeds,Liverpool,5,2026-01-01,2022-02-23,2026-11-28
+Premier League,Tottenham,Ipswich,5,2026-11-21,2002-01-12,2026-11-28
+Premier League,Leeds,Liverpool,5,2026-08-02,2022-10-29,2026-11-28
 Premier League,Leeds,Man City,5,2026-02-28,2022-04-30,2026-11-28
-Premier League,Leeds,Man United,5,2026-10-18,2023-02-08,2026-11-28
+Premier League,Leeds,Man United,5,2026-10-18,2025-07-19,2026-11-28
 Premier League,Leeds,Newcastle,5,2026-09-14,2022-12-31,2026-11-28
 Premier League,Leeds,Nott'm Forest,5,2026-08-25,2023-04-04,2026-11-28
-Premier League,Leeds,Sunderland,5,2026-10-25,2024-10-04,2026-11-28
+Premier League,Leeds,Sunderland,5,2026-10-25,2025-02-17,2026-11-28
 Premier League,Leeds,Tottenham,5,2026-11-07,2022-11-12,2026-11-28
 Premier League,Liverpool,Man City,5,2026-10-11,2025-02-23,2026-11-28
 Premier League,Man United,Liverpool,5,2026-11-22,2024-09-01,2026-11-28
 Premier League,Newcastle,Liverpool,5,2026-08-23,2025-02-26,2026-11-28
 Premier League,Liverpool,Nott'm Forest,5,2026-08-29,2024-09-14,2026-11-28
-Premier League,Liverpool,Sunderland,5,2026-02-11,2016-02-06,2026-11-28
+Premier League,Liverpool,Sunderland,5,2026-07-25,2016-11-26,2026-11-28
 Premier League,Liverpool,Tottenham,5,2026-09-15,2025-02-06,2026-11-28
 Premier League,Man United,Man City,5,2026-09-13,2024-12-15,2026-11-28
 Premier League,Newcastle,Man City,5,2026-03-07,2025-11-22,2026-11-28
@@ -185,8 +185,8 @@ Premier League,Man United,Sunderland,5,2026-05-09,2016-02-13,2026-11-28
 Premier League,Man United,Tottenham,5,2026-10-10,2025-02-16,2026-11-28
 Premier League,Newcastle,Nott'm Forest,5,2026-05-10,2024-08-28,2026-11-28
 Premier League,Newcastle,Sunderland,5,2026-03-22,2015-10-25,2026-11-28
-Premier League,Newcastle,Tottenham,5,2026-08-29,2025-01-04,2026-11-28
-Premier League,Sunderland,Nott'm Forest,5,2026-04-24,2004-12-28,2026-11-28
+Premier League,Newcastle,Tottenham,5,2026-08-29,2025-08-03,2026-11-28
+Premier League,Sunderland,Nott'm Forest,5,2026-04-24,2017-09-12,2026-11-28
 Premier League,Tottenham,Nott'm Forest,5,2026-09-05,2024-12-26,2026-11-28
 Premier League,Sunderland,Tottenham,5,2026-04-12,2016-01-16,2026-11-28
 LaLiga,Ath Bilbao,Alaves,5,2026-09-19,2024-12-15,2026-11-28
@@ -198,11 +198,11 @@ LaLiga,Alaves,Elche,5,2026-05-09,2021-05-11,2026-11-28
 LaLiga,Espanol,Alaves,5,2026-01-30,2022-05-11,2026-11-28
 LaLiga,Alaves,Getafe,5,2026-08-15,2024-09-28,2026-11-28
 LaLiga,La Coruna,Alaves,5,2026-11-21,2017-02-18,2026-11-28
-LaLiga,Alaves,Levante,5,2026-02-27,2023-04-29,2026-11-28
+LaLiga,Alaves,Levante,5,2026-02-27,2023-06-11,2026-11-28
 LaLiga,Alaves,Malaga,5,2026-10-23,2017-12-21,2026-11-28
 LaLiga,Alaves,Osasuna,5,2026-09-06,2024-12-08,2026-11-28
 LaLiga,Real Madrid,Alaves,5,2026-11-28,2024-09-24,2026-11-28
-LaLiga,Santander,Alaves,5,2026-09-12,2014-10-25,2026-11-28
+LaLiga,Santander,Alaves,5,2026-09-12,2015-03-28,2026-11-28
 LaLiga,Alaves,Sevilla,5,2026-11-06,2025-04-20,2026-11-28
 LaLiga,Sociedad,Alaves,5,2026-04-11,2024-08-28,2026-11-28
 LaLiga,Valencia,Alaves,5,2026-09-15,2024-12-22,2026-11-28
@@ -231,13 +231,13 @@ LaLiga,Betis,Ath Madrid,5,2026-02-08,2024-10-27,2026-11-28
 LaLiga,Celta,Ath Madrid,5,2026-05-09,2024-05-12,2026-11-28
 LaLiga,Ath Madrid,Elche,5,2026-11-28,2023-05-14,2026-11-28
 LaLiga,Espanol,Ath Madrid,5,2026-10-17,2024-08-28,2026-11-28
-LaLiga,Ath Madrid,Getafe,5,2026-11-22,2025-02-04,2026-11-28
+LaLiga,Ath Madrid,Getafe,5,2026-11-22,2025-03-09,2026-11-28
 LaLiga,La Coruna,Ath Madrid,5,2026-10-24,2017-03-02,2026-11-28
 LaLiga,Ath Madrid,Levante,5,2026-10-31,2022-02-16,2026-11-28
 LaLiga,Malaga,Ath Madrid,5,2026-08-19,2016-10-29,2026-11-28
 LaLiga,Osasuna,Ath Madrid,5,2026-09-16,2025-01-12,2026-11-28
 LaLiga,Real Madrid,Ath Madrid,5,2026-09-20,2025-03-12,2026-11-28
-LaLiga,Santander,Ath Madrid,5,2012-02-11,2010-02-07,2026-11-28
+LaLiga,Santander,Ath Madrid,5,2012-02-11,2010-02-11,2026-11-28
 LaLiga,Sevilla,Ath Madrid,5,2026-08-29,2024-12-08,2026-11-28
 LaLiga,Sociedad,Ath Madrid,5,2026-09-13,2025-05-10,2026-11-28
 LaLiga,Valencia,Ath Madrid,5,2026-05-02,2024-01-28,2026-11-28
@@ -289,7 +289,7 @@ LaLiga,Celta,Valencia,5,2026-08-22,2024-08-23,2026-11-28
 LaLiga,Celta,Vallecano,5,2026-10-31,2025-01-10,2026-11-28
 LaLiga,Celta,Villarreal,5,2026-04-26,2024-05-05,2026-11-28
 LaLiga,Espanol,Elche,5,2026-09-18,2023-11-18,2026-11-28
-LaLiga,Getafe,Elche,5,2026-05-17,2022-05-22,2026-11-28
+LaLiga,Getafe,Elche,5,2026-05-17,2022-07-27,2026-11-28
 LaLiga,La Coruna,Elche,5,2026-08-17,2019-11-10,2026-11-28
 LaLiga,Levante,Elche,5,2026-11-23,2024-11-16,2026-11-28
 LaLiga,Malaga,Elche,5,2025-05-25,2019-06-08,2026-11-28
@@ -314,7 +314,7 @@ LaLiga,Espanol,Valencia,5,2026-01-24,2023-05-28,2026-11-28
 LaLiga,Espanol,Vallecano,5,2026-09-15,2024-08-31,2026-11-28
 LaLiga,Espanol,Villarreal,5,2026-10-30,2024-09-26,2026-11-28
 LaLiga,La Coruna,Getafe,5,2026-09-13,2015-12-30,2026-11-28
-LaLiga,Levante,Getafe,5,2026-04-13,2021-10-16,2026-11-28
+LaLiga,Levante,Getafe,5,2026-04-13,2022-02-04,2026-11-28
 LaLiga,Malaga,Getafe,5,2026-09-20,2015-09-18,2026-11-28
 LaLiga,Osasuna,Getafe,5,2026-08-31,2024-10-05,2026-11-28
 LaLiga,Real Madrid,Getafe,5,2026-03-02,2024-02-01,2026-11-28
@@ -327,7 +327,7 @@ LaLiga,Villarreal,Getafe,5,2026-11-08,2024-10-20,2026-11-28
 LaLiga,La Coruna,Levante,5,2026-10-16,2017-08-26,2026-11-28
 LaLiga,La Coruna,Malaga,5,2026-08-24,2024-10-06,2026-11-28
 LaLiga,La Coruna,Osasuna,5,2026-11-02,2017-04-30,2026-11-28
-LaLiga,Real Madrid,La Coruna,5,2018-01-21,2016-05-14,2026-11-28
+LaLiga,Real Madrid,La Coruna,5,2026-08-12,2016-12-10,2026-11-28
 LaLiga,Santander,La Coruna,5,2026-01-25,2020-01-16,2026-11-28
 LaLiga,La Coruna,Sevilla,5,2026-09-16,2016-11-19,2026-11-28
 LaLiga,Sociedad,La Coruna,5,2026-10-11,2016-12-05,2026-11-28
@@ -342,7 +342,7 @@ LaLiga,Sevilla,Levante,5,2026-10-12,2021-10-24,2026-11-28
 LaLiga,Sociedad,Levante,5,2026-10-25,2021-08-28,2026-11-28
 LaLiga,Valencia,Levante,5,2026-02-15,2021-03-12,2026-11-28
 LaLiga,Vallecano,Levante,5,2026-03-16,2019-05-04,2026-11-28
-LaLiga,Villarreal,Levante,5,2026-09-20,2022-01-03,2026-11-28
+LaLiga,Villarreal,Levante,5,2026-09-20,2022-04-02,2026-11-28
 LaLiga,Osasuna,Malaga,5,2026-11-22,2016-08-19,2026-11-28
 LaLiga,Real Madrid,Malaga,5,2026-08-30,2017-01-21,2026-11-28
 LaLiga,Santander,Malaga,5,2026-11-07,2024-11-23,2026-11-28
@@ -364,10 +364,10 @@ LaLiga,Real Madrid,Sociedad,5,2026-08-26,2025-04-01,2026-11-28
 LaLiga,Real Madrid,Valencia,5,2026-11-07,2025-01-03,2026-11-28
 LaLiga,Real Madrid,Vallecano,5,2026-09-12,2024-12-14,2026-11-28
 LaLiga,Real Madrid,Villarreal,5,2026-10-10,2024-10-05,2026-11-28
-LaLiga,Santander,Sevilla,5,2012-03-22,2010-05-05,2026-11-28
-LaLiga,Santander,Sociedad,5,2026-11-22,2010-11-06,2026-11-28
+LaLiga,Santander,Sevilla,5,2013-12-18,2011-02-12,2026-11-28
+LaLiga,Santander,Sociedad,5,2026-11-22,2011-03-20,2026-11-28
 LaLiga,Santander,Valencia,5,2026-10-11,2010-09-11,2026-11-28
-LaLiga,Santander,Vallecano,5,2026-09-05,2011-10-01,2026-11-28
+LaLiga,Santander,Vallecano,5,2026-09-05,2011-12-21,2026-11-28
 LaLiga,Santander,Villarreal,5,2026-08-16,2012-04-15,2026-11-28
 LaLiga,Sociedad,Sevilla,5,2026-05-04,2024-03-02,2026-11-28
 LaLiga,Valencia,Sevilla,5,2026-09-11,2025-01-11,2026-11-28
@@ -401,19 +401,19 @@ Bundesliga,Ein Frankfurt,Bayern Munich,5,2026-02-21,2024-04-27,2026-11-28
 Bundesliga,Bayern Munich,Elversberg,1,2026-09-13,2026-09-13,2026-11-28
 Bundesliga,FC Koln,Bayern Munich,5,2026-11-20,2024-04-13,2026-11-28
 Bundesliga,Freiburg,Bayern Munich,5,2026-10-25,2024-09-01,2026-11-28
-Bundesliga,Hamburg,Bayern Munich,5,2026-11-28,2017-10-21,2026-11-28
+Bundesliga,Hamburg,Bayern Munich,5,2026-11-28,2018-03-10,2026-11-28
 Bundesliga,Bayern Munich,Hoffenheim,5,2026-02-08,2024-05-18,2026-11-28
 Bundesliga,Leverkusen,Bayern Munich,5,2026-04-22,2025-03-05,2026-11-28
 Bundesliga,Bayern Munich,M'gladbach,5,2026-03-06,2024-02-03,2026-11-28
 Bundesliga,Bayern Munich,Mainz,5,2026-11-07,2024-12-14,2026-11-28
 Bundesliga,Bayern Munich,Paderborn,5,2020-02-21,2014-09-23,2026-11-28
-Bundesliga,Bayern Munich,RB Leipzig,5,2026-10-17,2025-05-03,2026-11-28
+Bundesliga,Bayern Munich,RB Leipzig,5,2026-10-17,2025-08-22,2026-11-28
 Bundesliga,Bayern Munich,Schalke 04,5,2026-09-05,2020-09-18,2026-11-28
 Bundesliga,Bayern Munich,Stuttgart,5,2026-08-28,2025-08-16,2026-11-28
 Bundesliga,Bayern Munich,Union Berlin,5,2026-09-18,2025-03-15,2026-11-28
 Bundesliga,Bayern Munich,Werder Bremen,5,2026-02-14,2024-01-21,2026-11-28
 Bundesliga,Dortmund,Ein Frankfurt,5,2026-10-24,2025-01-17,2026-11-28
-Bundesliga,Dortmund,Elversberg,1,2026-11-07,2026-11-07,2026-11-28
+Bundesliga,Dortmund,Elversberg,2,2026-11-07,1981-10-10,2026-11-28
 Bundesliga,FC Koln,Dortmund,5,2026-03-07,2023-03-18,2026-11-28
 Bundesliga,Dortmund,Freiburg,5,2026-04-26,2024-02-09,2026-11-28
 Bundesliga,Dortmund,Hamburg,5,2026-08-29,2017-09-20,2026-11-28
@@ -421,7 +421,7 @@ Bundesliga,Dortmund,Hoffenheim,5,2026-09-05,2024-12-15,2026-11-28
 Bundesliga,Dortmund,Leverkusen,5,2026-04-11,2025-01-10,2026-11-28
 Bundesliga,Dortmund,M'gladbach,5,2026-11-21,2024-12-07,2026-11-28
 Bundesliga,Dortmund,Mainz,5,2026-02-13,2024-05-11,2026-11-28
-Bundesliga,Dortmund,Paderborn,5,2026-09-12,2015-10-28,2026-11-28
+Bundesliga,Dortmund,Paderborn,5,2026-09-12,2019-11-22,2026-11-28
 Bundesliga,Dortmund,RB Leipzig,5,2026-02-21,2024-04-27,2026-11-28
 Bundesliga,Dortmund,Schalke 04,5,2023-03-11,2020-05-16,2026-11-28
 Bundesliga,Dortmund,Stuttgart,5,2026-09-19,2024-09-22,2026-11-28
@@ -442,10 +442,10 @@ Bundesliga,Ein Frankfurt,Stuttgart,5,2026-11-28,2024-11-10,2026-11-28
 Bundesliga,Ein Frankfurt,Union Berlin,5,2026-08-29,2024-10-27,2026-11-28
 Bundesliga,Ein Frankfurt,Werder Bremen,5,2026-01-16,2024-04-05,2026-11-28
 Bundesliga,FC Koln,Elversberg,3,2026-11-28,2024-08-10,2026-11-28
-Bundesliga,Freiburg,Elversberg,1,2026-11-21,2026-11-21,2026-11-28
+Bundesliga,Freiburg,Elversberg,2,2026-11-21,2009-08-01,2026-11-28
 Bundesliga,Hamburg,Elversberg,4,2025-03-28,2023-09-16,2026-11-28
-Bundesliga,Hoffenheim,Elversberg,0,,,2026-11-28
-Bundesliga,Leverkusen,Elversberg,3,2026-08-29,2022-07-30,2026-11-28
+Bundesliga,Hoffenheim,Elversberg,5,2026-10-02,2005-09-30,2026-11-28
+Bundesliga,Leverkusen,Elversberg,4,2026-08-29,2022-07-30,2026-11-28
 Bundesliga,M'gladbach,Elversberg,2,2026-09-05,2020-12-22,2026-11-28
 Bundesliga,Mainz,Elversberg,3,2026-10-30,2021-08-08,2026-11-28
 Bundesliga,Paderborn,Elversberg,5,2026-05-03,2024-04-27,2026-11-28
@@ -498,7 +498,7 @@ Bundesliga,Union Berlin,Hoffenheim,5,2026-01-31,2024-02-17,2026-11-28
 Bundesliga,Werder Bremen,Hoffenheim,5,2026-10-31,2024-09-29,2026-11-28
 Bundesliga,Leverkusen,M'gladbach,5,2026-02-07,2024-01-27,2026-11-28
 Bundesliga,Leverkusen,Mainz,5,2026-10-10,2025-01-14,2026-11-28
-Bundesliga,Leverkusen,Paderborn,5,2026-11-21,2019-10-29,2026-11-28
+Bundesliga,Leverkusen,Paderborn,5,2026-11-21,2020-01-19,2026-11-28
 Bundesliga,Leverkusen,RB Leipzig,5,2026-09-20,2024-08-31,2026-11-28
 Bundesliga,Leverkusen,Schalke 04,5,2023-04-01,2020-06-14,2026-11-28
 Bundesliga,Leverkusen,Stuttgart,5,2026-10-31,2024-11-01,2026-11-28
@@ -521,7 +521,7 @@ Bundesliga,Paderborn,RB Leipzig,5,2020-06-06,2014-08-17,2026-11-28
 Bundesliga,Schalke 04,Paderborn,5,2026-11-28,2024-12-06,2026-11-28
 Bundesliga,Stuttgart,Paderborn,5,2026-10-28,2014-12-20,2026-11-28
 Bundesliga,Union Berlin,Paderborn,5,2020-12-22,2018-10-21,2026-11-28
-Bundesliga,Werder Bremen,Paderborn,5,2026-10-17,2021-08-15,2026-11-28
+Bundesliga,Werder Bremen,Paderborn,5,2026-10-17,2022-01-22,2026-11-28
 Bundesliga,Schalke 04,RB Leipzig,5,2026-10-31,2020-10-03,2026-11-28
 Bundesliga,Stuttgart,RB Leipzig,5,2026-03-15,2025-01-15,2026-11-28
 Bundesliga,Union Berlin,RB Leipzig,5,2026-11-21,2024-09-14,2026-11-28
@@ -539,7 +539,7 @@ Serie A,Atalanta,Fiorentina,5,2026-10-29,2024-09-15,2026-11-28
 Serie A,Atalanta,Frosinone,5,2026-10-25,2018-08-20,2026-11-28
 Serie A,Atalanta,Genoa,5,2026-05-02,2024-10-05,2026-11-28
 Serie A,Atalanta,Inter,5,2026-11-22,2025-01-02,2026-11-28
-Serie A,Atalanta,Juventus,5,2026-09-20,2025-03-09,2026-11-28
+Serie A,Atalanta,Juventus,5,2026-09-20,2025-08-16,2026-11-28
 Serie A,Atalanta,Lazio,5,2026-04-22,2025-04-06,2026-11-28
 Serie A,Atalanta,Lecce,5,2026-04-06,2024-05-18,2026-11-28
 Serie A,Milan,Atalanta,5,2026-10-18,2024-12-06,2026-11-28
@@ -620,13 +620,13 @@ Serie A,Fiorentina,Venezia,5,2026-09-11,2021-10-18,2026-11-28
 Serie A,Genoa,Frosinone,5,2026-09-12,2022-12-18,2026-11-28
 Serie A,Inter,Frosinone,5,2024-05-10,2016-04-09,2026-11-28
 Serie A,Juventus,Frosinone,5,2026-08-23,2019-02-15,2026-11-28
-Serie A,Lazio,Frosinone,5,2024-03-16,2016-02-21,2026-11-28
+Serie A,Lazio,Frosinone,5,2026-08-09,2018-09-02,2026-11-28
 Serie A,Lecce,Frosinone,5,2026-10-29,2021-11-20,2026-11-28
 Serie A,Milan,Frosinone,5,2026-11-22,2018-12-26,2026-11-28
 Serie A,Monza,Frosinone,5,2026-01-17,2024-01-06,2026-11-28
 Serie A,Napoli,Frosinone,5,2026-10-10,2019-04-28,2026-11-28
 Serie A,Parma,Frosinone,5,2026-11-28,2021-08-20,2026-11-28
-Serie A,Roma,Frosinone,5,2024-02-18,2016-01-30,2026-11-28
+Serie A,Roma,Frosinone,5,2024-02-18,2018-09-26,2026-11-28
 Serie A,Sassuolo,Frosinone,5,2026-10-16,2024-03-09,2026-11-28
 Serie A,Torino,Frosinone,5,2026-11-01,2019-03-10,2026-11-28
 Serie A,Udinese,Frosinone,5,2024-05-26,2017-08-12,2026-11-28
@@ -644,11 +644,11 @@ Serie A,Genoa,Sassuolo,5,2026-11-22,2023-12-22,2026-11-28
 Serie A,Torino,Genoa,5,2026-02-22,2024-01-13,2026-11-28
 Serie A,Udinese,Genoa,5,2026-03-20,2024-02-24,2026-11-28
 Serie A,Genoa,Venezia,5,2026-10-25,2022-08-14,2026-11-28
-Serie A,Inter,Juventus,5,2026-02-14,2024-02-04,2026-11-28
+Serie A,Inter,Juventus,5,2026-08-08,2024-10-27,2026-11-28
 Serie A,Inter,Lazio,5,2026-05-13,2025-02-25,2026-11-28
 Serie A,Inter,Lecce,5,2026-02-21,2024-02-25,2026-11-28
-Serie A,Milan,Inter,5,2026-10-31,2025-04-02,2026-11-28
-Serie A,Inter,Monza,5,2026-08-22,2023-08-19,2026-11-28
+Serie A,Milan,Inter,5,2026-10-31,2025-04-23,2026-11-28
+Serie A,Inter,Monza,5,2026-08-22,2024-01-13,2026-11-28
 Serie A,Inter,Napoli,5,2026-09-05,2024-11-10,2026-11-28
 Serie A,Inter,Parma,5,2026-10-10,2024-12-06,2026-11-28
 Serie A,Roma,Inter,5,2026-09-19,2024-10-20,2026-11-28
@@ -708,7 +708,7 @@ Serie A,Napoli,Torino,5,2026-11-21,2024-12-01,2026-11-28
 Serie A,Napoli,Udinese,5,2026-05-24,2024-05-06,2026-11-28
 Serie A,Napoli,Venezia,5,2026-10-17,2021-08-22,2026-11-28
 Serie A,Roma,Parma,5,2026-11-21,2024-12-22,2026-11-28
-Serie A,Parma,Sassuolo,5,2026-05-24,2020-02-16,2026-11-28
+Serie A,Parma,Sassuolo,5,2026-05-24,2021-01-17,2026-11-28
 Serie A,Parma,Torino,5,2026-10-19,2025-01-05,2026-11-28
 Serie A,Parma,Udinese,5,2026-10-28,2024-09-16,2026-11-28
 Serie A,Parma,Venezia,5,2025-01-19,2023-05-19,2026-11-28
@@ -728,12 +728,12 @@ Ligue 1,Le Havre,Angers,5,2026-09-12,2024-12-01,2026-11-28
 Ligue 1,Le Mans,Angers,5,2013-03-01,2011-04-01,2026-11-28
 Ligue 1,Lens,Angers,5,2026-11-28,2024-08-18,2026-11-28
 Ligue 1,Lille,Angers,5,2026-08-23,2024-08-24,2026-11-28
-Ligue 1,Lorient,Angers,5,2026-10-25,2023-01-01,2026-11-28
+Ligue 1,Lorient,Angers,5,2026-10-25,2023-02-05,2026-11-28
 Ligue 1,Lyon,Angers,5,2026-11-01,2024-12-07,2026-11-28
 Ligue 1,Marseille,Angers,5,2026-10-18,2024-10-04,2026-11-28
 Ligue 1,Monaco,Angers,5,2026-02-28,2023-05-07,2026-11-28
 Ligue 1,Nice,Angers,5,2026-11-08,2024-09-01,2026-11-28
-Ligue 1,Paris FC,Angers,5,2026-11-22,2023-09-02,2026-11-28
+Ligue 1,Paris FC,Angers,5,2026-11-22,2024-04-27,2026-11-28
 Ligue 1,Paris SG,Angers,5,2026-04-25,2023-04-21,2026-11-28
 Ligue 1,Rennes,Angers,5,2026-09-06,2024-12-15,2026-11-28
 Ligue 1,Strasbourg,Angers,5,2026-05-10,2024-09-15,2026-11-28
@@ -754,7 +754,7 @@ Ligue 1,Paris SG,Auxerre,5,2026-01-23,2023-05-21,2026-11-28
 Ligue 1,Rennes,Auxerre,5,2026-10-11,2024-11-03,2026-11-28
 Ligue 1,Auxerre,Strasbourg,5,2026-11-01,2025-01-05,2026-11-28
 Ligue 1,Auxerre,Toulouse,5,2026-02-01,2023-05-27,2026-11-28
-Ligue 1,Troyes,Auxerre,5,2024-04-08,2021-01-30,2026-11-28
+Ligue 1,Troyes,Auxerre,5,2026-08-08,2022-11-04,2026-11-28
 Ligue 1,Le Havre,Brest,5,2026-09-05,2024-10-06,2026-11-28
 Ligue 1,Le Mans,Brest,3,2026-08-22,2004-09-17,2026-11-28
 Ligue 1,Lens,Brest,5,2026-04-24,2024-03-09,2026-11-28
@@ -770,7 +770,7 @@ Ligue 1,Rennes,Brest,5,2026-04-04,2024-04-28,2026-11-28
 Ligue 1,Strasbourg,Brest,5,2026-11-21,2024-11-30,2026-11-28
 Ligue 1,Toulouse,Brest,5,2026-08-29,2024-09-22,2026-11-28
 Ligue 1,Troyes,Brest,5,2025-02-04,2021-12-22,2026-11-28
-Ligue 1,Le Mans,Le Havre,5,2019-12-03,2011-09-20,2026-11-28
+Ligue 1,Le Mans,Le Havre,5,2026-08-15,2012-02-17,2026-11-28
 Ligue 1,Lens,Le Havre,5,2026-01-30,2024-04-06,2026-11-28
 Ligue 1,Lille,Le Havre,5,2026-10-10,2024-09-28,2026-11-28
 Ligue 1,Lorient,Le Havre,5,2026-11-08,2023-09-03,2026-11-28
@@ -786,14 +786,14 @@ Ligue 1,Toulouse,Le Havre,5,2026-09-19,2024-09-15,2026-11-28
 Ligue 1,Troyes,Le Havre,5,2026-11-20,2019-08-09,2026-11-28
 Ligue 1,Lens,Le Mans,5,2026-09-13,2012-04-06,2026-11-28
 Ligue 1,Lille,Le Mans,5,2026-11-28,2009-02-17,2026-11-28
-Ligue 1,Lorient,Le Mans,5,2026-09-19,2010-01-16,2026-11-28
+Ligue 1,Lorient,Le Mans,5,2026-09-19,2012-01-11,2026-11-28
 Ligue 1,Lyon,Le Mans,5,2010-05-15,2008-02-16,2026-11-28
 Ligue 1,Marseille,Le Mans,5,2026-11-22,2008-09-27,2026-11-28
 Ligue 1,Monaco,Le Mans,5,2026-11-08,2011-11-05,2026-11-28
 Ligue 1,Nice,Le Mans,5,2026-09-05,2009-02-14,2026-11-28
 Ligue 1,Le Mans,Paris FC,1,2019-12-21,2019-12-21,2026-11-28
-Ligue 1,Paris SG,Le Mans,5,2026-10-10,2009-08-15,2026-11-28
-Ligue 1,Rennes,Le Mans,5,2026-08-30,2008-10-25,2026-11-28
+Ligue 1,Paris SG,Le Mans,5,2026-10-10,2011-03-02,2026-11-28
+Ligue 1,Rennes,Le Mans,5,2026-08-30,2009-03-14,2026-11-28
 Ligue 1,Strasbourg,Le Mans,5,2008-03-01,2004-02-07,2026-11-28
 Ligue 1,Toulouse,Le Mans,5,2026-10-16,2008-09-13,2026-11-28
 Ligue 1,Troyes,Le Mans,5,2026-10-31,2012-02-24,2026-11-28
@@ -814,7 +814,7 @@ Ligue 1,Lille,Lyon,5,2026-11-21,2025-04-05,2026-11-28
 Ligue 1,Lille,Marseille,5,2026-03-22,2024-12-14,2026-11-28
 Ligue 1,Lille,Monaco,5,2026-10-25,2024-10-18,2026-11-28
 Ligue 1,Lille,Nice,5,2026-09-20,2024-11-10,2026-11-28
-Ligue 1,Lille,Paris FC,2,2026-04-26,2025-11-23,2026-11-28
+Ligue 1,Lille,Paris FC,5,2026-04-26,1978-05-06,2026-11-28
 Ligue 1,Paris SG,Lille,5,2026-08-28,2024-09-01,2026-11-28
 Ligue 1,Lille,Rennes,5,2026-11-08,2024-11-24,2026-11-28
 Ligue 1,Lille,Strasbourg,5,2026-01-25,2024-04-21,2026-11-28
@@ -833,7 +833,7 @@ Ligue 1,Troyes,Lorient,5,2026-08-29,2022-10-23,2026-11-28
 Ligue 1,Lyon,Marseille,5,2026-03-01,2024-02-04,2026-11-28
 Ligue 1,Lyon,Monaco,5,2026-03-22,2024-04-28,2026-11-28
 Ligue 1,Lyon,Nice,5,2026-10-18,2024-12-01,2026-11-28
-Ligue 1,Lyon,Paris FC,3,2026-09-12,2025-10-29,2026-11-28
+Ligue 1,Lyon,Paris FC,5,2026-09-12,1978-07-28,2026-11-28
 Ligue 1,Paris SG,Lyon,5,2026-10-26,2024-12-15,2026-11-28
 Ligue 1,Lyon,Rennes,5,2026-09-19,2024-08-18,2026-11-28
 Ligue 1,Lyon,Strasbourg,5,2026-02-22,2024-05-19,2026-11-28
@@ -848,7 +848,7 @@ Ligue 1,Marseille,Strasbourg,5,2026-08-21,2024-09-29,2026-11-28
 Ligue 1,Marseille,Toulouse,5,2026-11-01,2025-04-06,2026-11-28
 Ligue 1,Troyes,Marseille,5,2026-10-11,2021-11-28,2026-11-28
 Ligue 1,Monaco,Nice,5,2026-02-08,2024-02-11,2026-11-28
-Ligue 1,Monaco,Paris FC,3,2026-11-01,2025-11-01,2026-11-28
+Ligue 1,Monaco,Paris FC,5,2026-11-01,1978-08-25,2026-11-28
 Ligue 1,Paris SG,Monaco,5,2026-09-04,2025-11-29,2026-11-28
 Ligue 1,Rennes,Monaco,5,2026-01-31,2024-04-07,2026-11-28
 Ligue 1,Monaco,Strasbourg,5,2026-09-12,2025-04-19,2026-11-28
@@ -860,9 +860,9 @@ Ligue 1,Rennes,Nice,5,2026-10-30,2025-01-03,2026-11-28
 Ligue 1,Strasbourg,Nice,5,2026-10-11,2025-04-12,2026-11-28
 Ligue 1,Toulouse,Nice,5,2026-01-17,2024-03-03,2026-11-28
 Ligue 1,Troyes,Nice,5,2026-11-28,2021-10-17,2026-11-28
-Ligue 1,Paris SG,Paris FC,3,2026-05-17,2026-01-04,2026-11-28
-Ligue 1,Rennes,Paris FC,3,2026-10-18,2025-11-07,2026-11-28
-Ligue 1,Strasbourg,Paris FC,3,2026-09-19,2025-09-21,2026-11-28
+Ligue 1,Paris SG,Paris FC,5,2026-05-17,1978-12-17,2026-11-28
+Ligue 1,Rennes,Paris FC,5,2026-10-18,1982-10-23,2026-11-28
+Ligue 1,Strasbourg,Paris FC,5,2026-09-19,1978-09-05,2026-11-28
 Ligue 1,Toulouse,Paris FC,5,2026-02-21,2021-05-01,2026-11-28
 Ligue 1,Troyes,Paris FC,5,2026-08-22,2023-10-28,2026-11-28
 Ligue 1,Paris SG,Rennes,5,2026-08-23,2024-09-27,2026-11-28
@@ -940,12 +940,12 @@ Brasileirão,Botafogo RJ,Gremio,5,2026-09-16,2024-09-28,2026-11-28
 Brasileirão,Internacional,Botafogo RJ,5,2026-10-24,2024-12-04,2026-11-28
 Brasileirão,Botafogo RJ,Mirassol,4,2026-09-19,2025-09-17,2026-11-28
 Brasileirão,Palmeiras,Botafogo RJ,5,2026-09-06,2025-03-30,2026-11-28
-Brasileirão,Remo,Botafogo RJ,4,2026-10-28,2021-06-13,2026-11-28
+Brasileirão,Remo,Botafogo RJ,5,2026-10-28,2003-10-18,2026-11-28
 Brasileirão,Santos,Botafogo RJ,5,2026-07-16,2023-07-23,2026-11-28
 Brasileirão,Sao Paulo,Botafogo RJ,5,2026-11-23,2024-12-08,2026-11-28
 Brasileirão,Vasco,Botafogo RJ,5,2026-10-07,2025-09-11,2026-11-28
 Brasileirão,Vitoria,Botafogo RJ,5,2026-08-16,2024-11-23,2026-11-28
-Brasileirão,Bragantino,Chapecoense-SC,4,2026-10-28,2021-05-30,2026-11-28
+Brasileirão,Bragantino,Chapecoense-SC,5,2026-10-28,2013-11-16,2026-11-28
 Brasileirão,Corinthians,Bragantino,5,2026-08-09,2025-07-13,2026-11-28
 Brasileirão,Coritiba,Bragantino,5,2026-07-26,2022-10-09,2026-11-28
 Brasileirão,Cruzeiro,Bragantino,5,2026-10-12,2024-12-01,2026-11-28
@@ -955,7 +955,7 @@ Brasileirão,Bragantino,Gremio,5,2026-08-23,2024-09-15,2026-11-28
 Brasileirão,Internacional,Bragantino,5,2026-05-31,2024-09-25,2026-11-28
 Brasileirão,Bragantino,Mirassol,5,2026-10-07,2026-01-21,2026-11-28
 Brasileirão,Palmeiras,Bragantino,5,2026-10-24,2025-01-28,2026-11-28
-Brasileirão,Remo,Bragantino,2,2026-10-18,2026-04-19,2026-11-28
+Brasileirão,Remo,Bragantino,5,2026-10-18,1994-11-10,2026-11-28
 Brasileirão,Santos,Bragantino,5,2026-11-02,2025-04-27,2026-11-28
 Brasileirão,Sao Paulo,Bragantino,5,2026-08-29,2025-07-16,2026-11-28
 Brasileirão,Vasco,Bragantino,5,2026-11-22,2024-08-03,2026-11-28
@@ -1015,7 +1015,7 @@ Brasileirão,Flamengo RJ,Gremio,5,2026-11-04,2024-09-22,2026-11-28
 Brasileirão,Flamengo RJ,Internacional,5,2026-07-29,2025-08-13,2026-11-28
 Brasileirão,Flamengo RJ,Mirassol,4,2026-09-02,2025-08-09,2026-11-28
 Brasileirão,Flamengo RJ,Palmeiras,5,2026-11-21,2025-05-25,2026-11-28
-Brasileirão,Flamengo RJ,Remo,2,2026-09-06,2026-03-19,2026-11-28
+Brasileirão,Flamengo RJ,Remo,4,2026-09-06,2013-04-03,2026-11-28
 Brasileirão,Flamengo RJ,Santos,5,2026-10-08,2023-11-01,2026-11-28
 Brasileirão,Flamengo RJ,Sao Paulo,5,2026-07-26,2024-08-03,2026-11-28
 Brasileirão,Flamengo RJ,Vasco,5,2026-10-29,2025-04-19,2026-11-28
@@ -1055,7 +1055,7 @@ Brasileirão,Palmeiras,Santos,5,2026-10-28,2026-01-14,2026-11-28
 Brasileirão,Sao Paulo,Palmeiras,5,2026-09-12,2025-10-05,2026-11-28
 Brasileirão,Palmeiras,Vasco,5,2026-11-08,2025-10-01,2026-11-28
 Brasileirão,Palmeiras,Vitoria,5,2026-07-29,2024-07-27,2026-11-28
-Brasileirão,Santos,Remo,4,2026-09-19,2026-04-02,2026-11-28
+Brasileirão,Santos,Remo,5,2026-09-19,2010-03-19,2026-11-28
 Brasileirão,Sao Paulo,Remo,2,2026-11-26,2026-05-31,2026-11-28
 Brasileirão,Vasco,Remo,5,2026-10-10,2016-04-27,2026-11-28
 Brasileirão,Vitoria,Remo,5,2026-07-26,2021-06-16,2026-11-28
@@ -1081,10 +1081,10 @@ Liga Profesional,Aldosivi,Gimnasia Mendoza,3,2024-09-01,2019-03-19,2026-11-28
 Liga Profesional,Huracan,Aldosivi,5,2026-10-04,2022-08-07,2026-11-28
 Liga Profesional,Aldosivi,Ind. Rivadavia,5,2026-09-12,2025-04-22,2026-11-28
 Liga Profesional,Independiente,Aldosivi,5,2022-09-08,2019-03-10,2026-11-28
-Liga Profesional,Instituto,Aldosivi,3,2017-10-14,2014-09-26,2026-11-28
+Liga Profesional,Instituto,Aldosivi,5,2017-10-14,2013-08-30,2026-11-28
 Liga Profesional,Lanus,Aldosivi,5,2022-07-31,2020-01-24,2026-11-28
 Liga Profesional,Newells Old Boys,Aldosivi,5,2025-07-26,2021-10-21,2026-11-28
-Liga Profesional,Platense,Aldosivi,3,2022-06-21,2021-04-26,2026-11-28
+Liga Profesional,Platense,Aldosivi,5,2022-06-21,2009-11-28,2026-11-28
 Liga Profesional,Racing Club,Aldosivi,5,2026-10-30,2022-06-26,2026-11-28
 Liga Profesional,River Plate,Aldosivi,5,2026-11-05,2021-08-26,2026-11-28
 Liga Profesional,Rosario Central,Aldosivi,5,2026-08-07,2021-08-02,2026-11-28
@@ -1105,7 +1105,7 @@ Liga Profesional,Argentinos Jrs,Dep. Riestra,2,2024-07-23,2024-01-31,2026-11-28
 Liga Profesional,Argentinos Jrs,Estudiantes L.P.,5,2025-11-16,2022-08-18,2026-11-28
 Liga Profesional,Argentinos Jrs,Estudiantes Rio Cuarto,2,2026-07-28,2026-01-29,2026-11-28
 Liga Profesional,Argentinos Jrs,Gimnasia L.P.,5,2026-09-13,2023-10-19,2026-11-28
-Liga Profesional,Argentinos Jrs,Gimnasia Mendoza,0,,,2026-11-28
+Liga Profesional,Argentinos Jrs,Gimnasia Mendoza,3,1981-11-08,1972-10-15,2026-11-28
 Liga Profesional,Argentinos Jrs,Huracan,5,2026-11-07,2025-02-12,2026-11-28
 Liga Profesional,Argentinos Jrs,Ind. Rivadavia,5,2026-10-27,2025-02-24,2026-11-28
 Liga Profesional,Argentinos Jrs,Independiente,5,2026-11-21,2023-05-06,2026-11-28
@@ -1132,7 +1132,7 @@ Liga Profesional,Atl. Tucuman,Dep. Riestra,4,2025-07-28,2024-02-19,2026-11-28
 Liga Profesional,Estudiantes L.P.,Atl. Tucuman,5,2024-08-18,2019-11-30,2026-11-28
 Liga Profesional,Atl. Tucuman,Estudiantes Rio Cuarto,3,2026-08-17,2023-05-16,2026-11-28
 Liga Profesional,Gimnasia L.P.,Atl. Tucuman,5,2026-10-09,2024-11-24,2026-11-28
-Liga Profesional,Atl. Tucuman,Gimnasia Mendoza,2,2015-07-03,2015-02-15,2026-11-28
+Liga Profesional,Atl. Tucuman,Gimnasia Mendoza,4,2015-07-03,1978-11-08,2026-11-28
 Liga Profesional,Huracan,Atl. Tucuman,5,2026-08-03,2023-11-26,2026-11-28
 Liga Profesional,Ind. Rivadavia,Atl. Tucuman,5,2026-09-16,2024-03-16,2026-11-28
 Liga Profesional,Independiente,Atl. Tucuman,5,2026-08-12,2024-03-31,2026-11-28
@@ -1158,11 +1158,11 @@ Liga Profesional,Banfield,Dep. Riestra,3,2026-09-09,2024-03-01,2026-11-28
 Liga Profesional,Estudiantes L.P.,Banfield,5,2025-08-17,2022-07-30,2026-11-28
 Liga Profesional,Banfield,Estudiantes Rio Cuarto,3,2026-08-01,2023-08-03,2026-11-28
 Liga Profesional,Gimnasia L.P.,Banfield,5,2026-09-19,2023-11-25,2026-11-28
-Liga Profesional,Banfield,Gimnasia Mendoza,0,,,2026-11-28
+Liga Profesional,Banfield,Gimnasia Mendoza,1,1972-10-22,1972-10-22,2026-11-28
 Liga Profesional,Huracan,Banfield,5,2026-07-24,2024-05-19,2026-11-28
 Liga Profesional,Banfield,Ind. Rivadavia,5,2026-11-02,2024-09-23,2026-11-28
-Liga Profesional,Independiente,Banfield,5,2025-09-13,2023-11-12,2026-11-28
-Liga Profesional,Banfield,Instituto,4,2024-09-01,2023-04-23,2026-11-28
+Liga Profesional,Independiente,Banfield,5,2025-09-13,2024-04-05,2026-11-28
+Liga Profesional,Banfield,Instituto,5,2024-09-01,2014-03-24,2026-11-28
 Liga Profesional,Lanus,Banfield,5,2026-10-24,2024-11-30,2026-11-28
 Liga Profesional,Newells Old Boys,Banfield,5,2026-08-22,2024-06-04,2026-11-28
 Liga Profesional,Banfield,Platense,5,2024-08-05,2021-08-28,2026-11-28
@@ -1188,13 +1188,13 @@ Liga Profesional,Huracan,Barracas Central,5,2026-10-10,2025-05-03,2026-11-28
 Liga Profesional,Ind. Rivadavia,Barracas Central,5,2026-09-21,2024-10-07,2026-11-28
 Liga Profesional,Independiente,Barracas Central,5,2024-07-23,2022-10-12,2026-11-28
 Liga Profesional,Instituto,Barracas Central,5,2024-09-21,2021-09-26,2026-11-28
-Liga Profesional,Lanus,Barracas Central,4,2024-12-13,2022-02-15,2026-11-28
+Liga Profesional,Lanus,Barracas Central,5,2024-12-13,2012-02-07,2026-11-28
 Liga Profesional,Newells Old Boys,Barracas Central,5,2025-08-29,2022-10-24,2026-11-28
 Liga Profesional,Platense,Barracas Central,5,2026-08-23,2022-07-31,2026-11-28
 Liga Profesional,Racing Club,Barracas Central,5,2026-11-06,2024-11-06,2026-11-28
 Liga Profesional,River Plate,Barracas Central,5,2026-07-25,2024-01-31,2026-11-28
 Liga Profesional,Rosario Central,Barracas Central,5,2026-08-16,2024-03-28,2026-11-28
-Liga Profesional,San Lorenzo,Barracas Central,3,2024-10-20,2022-07-03,2026-11-28
+Liga Profesional,San Lorenzo,Barracas Central,5,2024-10-20,1930-06-15,2026-11-28
 Liga Profesional,Barracas Central,Sarmiento Junin,5,2026-10-19,2024-05-19,2026-11-28
 Liga Profesional,Talleres Cordoba,Barracas Central,5,2024-08-09,2022-07-09,2026-11-28
 Liga Profesional,Tigre,Barracas Central,5,2026-08-31,2024-12-02,2026-11-28
@@ -1207,11 +1207,11 @@ Liga Profesional,Belgrano,Dep. Riestra,5,2024-07-19,2019-05-08,2026-11-28
 Liga Profesional,Belgrano,Estudiantes L.P.,5,2025-10-11,2023-08-17,2026-11-28
 Liga Profesional,Belgrano,Estudiantes Rio Cuarto,5,2026-09-20,2021-06-22,2026-11-28
 Liga Profesional,Belgrano,Gimnasia L.P.,5,2026-11-05,2018-11-02,2026-11-28
-Liga Profesional,Belgrano,Gimnasia Mendoza,3,2022-03-27,2021-06-17,2026-11-28
+Liga Profesional,Belgrano,Gimnasia Mendoza,5,2022-03-27,1981-10-04,2026-11-28
 Liga Profesional,Belgrano,Huracan,5,2026-09-04,2024-08-18,2026-11-28
 Liga Profesional,Belgrano,Ind. Rivadavia,5,2026-08-15,2024-11-25,2026-11-28
 Liga Profesional,Belgrano,Independiente,5,2025-08-01,2017-11-05,2026-11-28
-Liga Profesional,Belgrano,Instituto,4,2024-11-11,2015-04-08,2026-11-28
+Liga Profesional,Belgrano,Instituto,5,2024-11-11,2011-04-23,2026-11-28
 Liga Profesional,Belgrano,Lanus,5,2024-07-25,2019-04-20,2026-11-28
 Liga Profesional,Belgrano,Newells Old Boys,5,2025-09-22,2024-02-04,2026-11-28
 Liga Profesional,Belgrano,Platense,5,2024-10-19,2022-05-25,2026-11-28
@@ -1228,13 +1228,13 @@ Liga Profesional,Boca Juniors,Central Cordoba,5,2026-09-11,2024-05-19,2026-11-28
 Liga Profesional,Boca Juniors,Defensa y Justicia,5,2026-11-07,2024-07-21,2026-11-28
 Liga Profesional,Boca Juniors,Dep. Riestra,3,2026-07-26,2024-10-27,2026-11-28
 Liga Profesional,Boca Juniors,Estudiantes L.P.,5,2026-08-05,2024-08-26,2026-11-28
-Liga Profesional,Boca Juniors,Estudiantes Rio Cuarto,1,2019-04-19,2019-04-19,2026-11-28
-Liga Profesional,Boca Juniors,Gimnasia L.P.,5,2024-12-01,2021-10-30,2026-11-28
-Liga Profesional,Boca Juniors,Gimnasia Mendoza,2,2026-09-05,2026-02-28,2026-11-28
+Liga Profesional,Boca Juniors,Estudiantes Rio Cuarto,3,2019-04-19,1985-02-24,2026-11-28
+Liga Profesional,Boca Juniors,Gimnasia L.P.,5,2024-12-01,2022-10-06,2026-11-28
+Liga Profesional,Boca Juniors,Gimnasia Mendoza,5,2026-09-05,1982-05-16,2026-11-28
 Liga Profesional,Boca Juniors,Huracan,5,2026-05-09,2023-07-10,2026-11-28
-Liga Profesional,Boca Juniors,Ind. Rivadavia,4,2026-11-25,2024-08-10,2026-11-28
+Liga Profesional,Boca Juniors,Ind. Rivadavia,5,2026-11-25,1973-10-28,2026-11-28
 Liga Profesional,Boca Juniors,Independiente,5,2026-10-25,2023-07-29,2026-11-28
-Liga Profesional,Boca Juniors,Instituto,4,2026-10-09,2023-03-19,2026-11-28
+Liga Profesional,Boca Juniors,Instituto,5,2026-10-09,2006-02-12,2026-11-28
 Liga Profesional,Boca Juniors,Lanus,5,2026-08-28,2024-02-18,2026-11-28
 Liga Profesional,Boca Juniors,Newells Old Boys,5,2026-08-02,2024-12-08,2026-11-28
 Liga Profesional,Boca Juniors,Platense,5,2026-08-15,2023-08-18,2026-11-28
@@ -1250,9 +1250,9 @@ Liga Profesional,Boca Juniors,Velez Sarsfield,5,2026-09-02,2024-06-14,2026-11-28
 Liga Profesional,Defensa y Justicia,Central Cordoba,5,2026-09-18,2024-08-11,2026-11-28
 Liga Profesional,Central Cordoba,Dep. Riestra,5,2026-10-05,2024-08-05,2026-11-28
 Liga Profesional,Estudiantes L.P.,Central Cordoba,5,2026-10-10,2025-02-21,2026-11-28
-Liga Profesional,Central Cordoba,Estudiantes Rio Cuarto,0,,,2026-11-28
+Liga Profesional,Central Cordoba,Estudiantes Rio Cuarto,1,2018-04-07,2018-04-07,2026-11-28
 Liga Profesional,Gimnasia L.P.,Central Cordoba,5,2024-11-05,2019-12-08,2026-11-28
-Liga Profesional,Gimnasia Mendoza,Central Cordoba,5,2026-07-24,2015-06-12,2026-11-28
+Liga Profesional,Gimnasia Mendoza,Central Cordoba,5,2026-07-24,2015-11-01,2026-11-28
 Liga Profesional,Huracan,Central Cordoba,5,2025-10-22,2023-06-03,2026-11-28
 Liga Profesional,Ind. Rivadavia,Central Cordoba,5,2025-11-10,2017-04-19,2026-11-28
 Liga Profesional,Independiente,Central Cordoba,5,2026-09-06,2023-07-16,2026-11-28
@@ -1275,14 +1275,14 @@ Liga Profesional,Defensa y Justicia,Estudiantes Rio Cuarto,1,2023-09-06,2023-09-
 Liga Profesional,Gimnasia L.P.,Defensa y Justicia,5,2024-05-18,2021-08-01,2026-11-28
 Liga Profesional,Defensa y Justicia,Gimnasia Mendoza,2,2026-09-11,2026-05-04,2026-11-28
 Liga Profesional,Huracan,Defensa y Justicia,5,2025-11-03,2022-06-14,2026-11-28
-Liga Profesional,Defensa y Justicia,Ind. Rivadavia,3,2025-11-17,2024-09-16,2026-11-28
+Liga Profesional,Defensa y Justicia,Ind. Rivadavia,5,2025-11-17,2013-09-09,2026-11-28
 Liga Profesional,Independiente,Defensa y Justicia,5,2026-11-02,2022-07-20,2026-11-28
-Liga Profesional,Instituto,Defensa y Justicia,4,2026-10-16,2023-04-15,2026-11-28
+Liga Profesional,Instituto,Defensa y Justicia,5,2026-10-16,2014-06-06,2026-11-28
 Liga Profesional,Lanus,Defensa y Justicia,5,2026-09-06,2023-10-07,2026-11-28
 Liga Profesional,Newells Old Boys,Defensa y Justicia,5,2026-08-09,2025-02-12,2026-11-28
-Liga Profesional,Platense,Defensa y Justicia,5,2026-08-31,2024-07-29,2026-11-28
+Liga Profesional,Platense,Defensa y Justicia,5,2026-08-31,2025-03-02,2026-11-28
 Liga Profesional,Racing Club,Defensa y Justicia,5,2026-07-16,2024-03-16,2026-11-28
-Liga Profesional,River Plate,Defensa y Justicia,5,2024-10-25,2022-04-02,2026-11-28
+Liga Profesional,River Plate,Defensa y Justicia,5,2024-10-25,2022-06-05,2026-11-28
 Liga Profesional,Rosario Central,Defensa y Justicia,5,2024-10-07,2021-01-02,2026-11-28
 Liga Profesional,San Lorenzo,Defensa y Justicia,5,2026-10-03,2023-11-23,2026-11-28
 Liga Profesional,Defensa y Justicia,Sarmiento Junin,5,2024-12-06,2022-07-15,2026-11-28
@@ -1312,11 +1312,11 @@ Liga Profesional,Union de Santa Fe,Dep. Riestra,3,2026-10-19,2024-08-30,2026-11-
 Liga Profesional,Velez Sarsfield,Dep. Riestra,5,2026-08-29,2024-11-11,2026-11-28
 Liga Profesional,Estudiantes L.P.,Estudiantes Rio Cuarto,0,,,2026-11-28
 Liga Profesional,Estudiantes L.P.,Gimnasia L.P.,5,2026-08-15,2025-04-13,2026-11-28
-Liga Profesional,Estudiantes L.P.,Gimnasia Mendoza,2,2026-10-05,2026-03-17,2026-11-28
+Liga Profesional,Estudiantes L.P.,Gimnasia Mendoza,5,2026-10-05,1975-11-23,2026-11-28
 Liga Profesional,Estudiantes L.P.,Huracan,5,2025-07-21,2023-03-12,2026-11-28
-Liga Profesional,Estudiantes L.P.,Ind. Rivadavia,4,2026-11-12,2024-10-31,2026-11-28
+Liga Profesional,Estudiantes L.P.,Ind. Rivadavia,5,2026-11-12,2025-02-07,2026-11-28
 Liga Profesional,Estudiantes L.P.,Independiente,5,2026-07-26,2023-04-09,2026-11-28
-Liga Profesional,Estudiantes L.P.,Instituto,4,2026-10-31,2023-05-29,2026-11-28
+Liga Profesional,Estudiantes L.P.,Instituto,5,2026-10-31,2006-01-27,2026-11-28
 Liga Profesional,Estudiantes L.P.,Lanus,5,2026-09-21,2023-11-27,2026-11-28
 Liga Profesional,Estudiantes L.P.,Newells Old Boys,5,2026-08-31,2024-08-02,2026-11-28
 Liga Profesional,Estudiantes L.P.,Platense,5,2026-10-01,2024-09-15,2026-11-28
@@ -1331,32 +1331,32 @@ Liga Profesional,Estudiantes L.P.,Union de Santa Fe,5,2026-10-26,2024-07-21,2026
 Liga Profesional,Estudiantes L.P.,Velez Sarsfield,5,2026-09-05,2024-09-23,2026-11-28
 Liga Profesional,Gimnasia L.P.,Estudiantes Rio Cuarto,2,2026-10-30,2026-04-18,2026-11-28
 Liga Profesional,Gimnasia Mendoza,Estudiantes Rio Cuarto,5,2025-06-14,2023-08-21,2026-11-28
-Liga Profesional,Huracan,Estudiantes Rio Cuarto,2,2026-08-29,2026-02-26,2026-11-28
+Liga Profesional,Huracan,Estudiantes Rio Cuarto,4,2026-08-29,1984-02-26,2026-11-28
 Liga Profesional,Ind. Rivadavia,Estudiantes Rio Cuarto,5,2026-08-07,2019-09-01,2026-11-28
 Liga Profesional,Independiente,Estudiantes Rio Cuarto,0,,,2026-11-28
-Liga Profesional,Instituto,Estudiantes Rio Cuarto,3,2026-09-14,2022-02-13,2026-11-28
-Liga Profesional,Lanus,Estudiantes Rio Cuarto,0,,,2026-11-28
+Liga Profesional,Instituto,Estudiantes Rio Cuarto,5,2026-09-14,2022-02-13,2026-11-28
+Liga Profesional,Lanus,Estudiantes Rio Cuarto,5,2024-09-17,2022-02-21,2026-11-28
 Liga Profesional,Newells Old Boys,Estudiantes Rio Cuarto,0,,,2026-11-28
-Liga Profesional,Platense,Estudiantes Rio Cuarto,4,2021-01-31,2019-08-25,2026-11-28
+Liga Profesional,Platense,Estudiantes Rio Cuarto,5,2021-01-31,2019-08-25,2026-11-28
 Liga Profesional,Racing Club,Estudiantes Rio Cuarto,2,2026-10-04,2026-03-16,2026-11-28
-Liga Profesional,River Plate,Estudiantes Rio Cuarto,2,2026-10-10,2026-03-22,2026-11-28
-Liga Profesional,Rosario Central,Estudiantes Rio Cuarto,2,2026-11-07,2026-04-24,2026-11-28
+Liga Profesional,River Plate,Estudiantes Rio Cuarto,4,2026-10-10,1984-03-04,2026-11-28
+Liga Profesional,Rosario Central,Estudiantes Rio Cuarto,5,2026-11-07,2023-07-05,2026-11-28
 Liga Profesional,San Lorenzo,Estudiantes Rio Cuarto,2,2026-08-21,2026-02-22,2026-11-28
 Liga Profesional,Sarmiento Junin,Estudiantes Rio Cuarto,3,2026-09-04,2021-01-16,2026-11-28
-Liga Profesional,Talleres Cordoba,Estudiantes Rio Cuarto,1,2021-08-11,2021-08-11,2026-11-28
+Liga Profesional,Talleres Cordoba,Estudiantes Rio Cuarto,5,2021-08-11,2010-10-03,2026-11-28
 Liga Profesional,Tigre,Estudiantes Rio Cuarto,4,2026-07-25,2021-04-03,2026-11-28
 Liga Profesional,Union de Santa Fe,Estudiantes Rio Cuarto,0,,,2026-11-28
 Liga Profesional,Velez Sarsfield,Estudiantes Rio Cuarto,0,,,2026-11-28
-Liga Profesional,Gimnasia L.P.,Gimnasia Mendoza,2,2026-08-22,2026-02-20,2026-11-28
+Liga Profesional,Gimnasia L.P.,Gimnasia Mendoza,4,2026-08-22,1970-10-04,2026-11-28
 Liga Profesional,Gimnasia L.P.,Huracan,5,2026-10-15,2023-09-19,2026-11-28
-Liga Profesional,Gimnasia L.P.,Ind. Rivadavia,4,2026-10-02,2024-01-30,2026-11-28
+Liga Profesional,Gimnasia L.P.,Ind. Rivadavia,5,2026-10-02,2013-03-29,2026-11-28
 Liga Profesional,Gimnasia L.P.,Independiente,5,2025-07-27,2023-09-02,2026-11-28
 Liga Profesional,Gimnasia L.P.,Instituto,5,2025-07-12,2023-10-08,2026-11-28
 Liga Profesional,Gimnasia L.P.,Lanus,5,2025-08-17,2022-07-24,2026-11-28
 Liga Profesional,Gimnasia L.P.,Newells Old Boys,5,2026-11-23,2022-05-08,2026-11-28
 Liga Profesional,Gimnasia L.P.,Platense,5,2025-11-17,2022-06-16,2026-11-28
 Liga Profesional,Gimnasia L.P.,Racing Club,5,2026-07-24,2022-06-20,2026-11-28
-Liga Profesional,Gimnasia L.P.,River Plate,5,2026-07-29,2025-04-18,2026-11-28
+Liga Profesional,Gimnasia L.P.,River Plate,5,2026-11-14,2025-11-02,2026-11-28
 Liga Profesional,Gimnasia L.P.,Rosario Central,5,2026-08-29,2024-08-05,2026-11-28
 Liga Profesional,Gimnasia L.P.,San Lorenzo,5,2025-07-19,2022-10-12,2026-11-28
 Liga Profesional,Gimnasia L.P.,Sarmiento Junin,5,2026-10-23,2024-10-18,2026-11-28
@@ -1364,22 +1364,22 @@ Liga Profesional,Gimnasia L.P.,Talleres Cordoba,5,2025-10-11,2023-08-19,2026-11-
 Liga Profesional,Gimnasia L.P.,Tigre,5,2026-09-05,2022-09-25,2026-11-28
 Liga Profesional,Gimnasia L.P.,Union de Santa Fe,5,2025-11-24,2023-06-04,2026-11-28
 Liga Profesional,Gimnasia L.P.,Velez Sarsfield,5,2026-05-10,2024-02-09,2026-11-28
-Liga Profesional,Huracan,Gimnasia Mendoza,0,,,2026-11-28
+Liga Profesional,Huracan,Gimnasia Mendoza,5,1982-05-02,1978-12-10,2026-11-28
 Liga Profesional,Ind. Rivadavia,Gimnasia Mendoza,5,2026-11-07,2022-02-23,2026-11-28
 Liga Profesional,Independiente,Gimnasia Mendoza,3,2026-08-30,2025-06-29,2026-11-28
 Liga Profesional,Instituto,Gimnasia Mendoza,5,2026-08-08,2019-04-20,2026-11-28
 Liga Profesional,Lanus,Gimnasia Mendoza,2,2026-11-01,2026-04-20,2026-11-28
-Liga Profesional,Newells Old Boys,Gimnasia Mendoza,2,2026-10-12,2026-03-21,2026-11-28
-Liga Profesional,Platense,Gimnasia Mendoza,3,2026-10-23,2019-02-24,2026-11-28
-Liga Profesional,Racing Club,Gimnasia Mendoza,0,,,2026-11-28
-Liga Profesional,River Plate,Gimnasia Mendoza,1,2019-07-16,2019-07-16,2026-11-28
-Liga Profesional,Rosario Central,Gimnasia Mendoza,1,2026-11-22,2026-11-22,2026-11-28
-Liga Profesional,San Lorenzo,Gimnasia Mendoza,2,2026-07-28,2026-01-27,2026-11-28
+Liga Profesional,Newells Old Boys,Gimnasia Mendoza,5,2026-10-12,1970-10-25,2026-11-28
+Liga Profesional,Platense,Gimnasia Mendoza,5,2026-10-23,1983-03-20,2026-11-28
+Liga Profesional,Racing Club,Gimnasia Mendoza,5,1981-10-25,1970-12-05,2026-11-28
+Liga Profesional,River Plate,Gimnasia Mendoza,5,2019-07-16,1970-10-28,2026-11-28
+Liga Profesional,Rosario Central,Gimnasia Mendoza,5,2026-11-22,1981-10-14,2026-11-28
+Liga Profesional,San Lorenzo,Gimnasia Mendoza,5,2026-07-28,1971-10-24,2026-11-28
 Liga Profesional,Sarmiento Junin,Gimnasia Mendoza,3,2020-12-05,2018-10-21,2026-11-28
-Liga Profesional,Talleres Cordoba,Gimnasia Mendoza,3,2026-08-17,2017-09-01,2026-11-28
+Liga Profesional,Talleres Cordoba,Gimnasia Mendoza,5,2026-08-17,2014-12-03,2026-11-28
 Liga Profesional,Tigre,Gimnasia Mendoza,4,2021-08-09,2019-11-25,2026-11-28
-Liga Profesional,Union de Santa Fe,Gimnasia Mendoza,3,2026-08-01,2024-04-17,2026-11-28
-Liga Profesional,Velez Sarsfield,Gimnasia Mendoza,2,2026-10-17,2026-04-03,2026-11-28
+Liga Profesional,Union de Santa Fe,Gimnasia Mendoza,5,2026-08-01,1978-11-19,2026-11-28
+Liga Profesional,Velez Sarsfield,Gimnasia Mendoza,5,2026-10-17,1975-10-05,2026-11-28
 Liga Profesional,Huracan,Ind. Rivadavia,5,2026-07-30,2024-06-15,2026-11-28
 Liga Profesional,Huracan,Independiente,5,2025-05-24,2023-07-02,2026-11-28
 Liga Profesional,Huracan,Instituto,5,2026-11-22,2023-10-20,2026-11-28
@@ -1397,18 +1397,18 @@ Liga Profesional,Huracan,Union de Santa Fe,5,2025-08-24,2022-07-17,2026-11-28
 Liga Profesional,Huracan,Velez Sarsfield,5,2025-09-12,2023-09-23,2026-11-28
 Liga Profesional,Independiente,Ind. Rivadavia,5,2026-08-22,2024-01-26,2026-11-28
 Liga Profesional,Instituto,Ind. Rivadavia,5,2024-09-27,2021-06-09,2026-11-28
-Liga Profesional,Lanus,Ind. Rivadavia,4,2025-09-12,2019-07-20,2026-11-28
-Liga Profesional,Newells Old Boys,Ind. Rivadavia,3,2025-07-13,2024-07-23,2026-11-28
-Liga Profesional,Platense,Ind. Rivadavia,4,2025-07-02,2018-09-23,2026-11-28
+Liga Profesional,Lanus,Ind. Rivadavia,5,2025-09-12,1968-12-15,2026-11-28
+Liga Profesional,Newells Old Boys,Ind. Rivadavia,5,2025-07-13,1982-02-12,2026-11-28
+Liga Profesional,Platense,Ind. Rivadavia,5,2025-07-02,2010-03-27,2026-11-28
 Liga Profesional,Racing Club,Ind. Rivadavia,5,2026-08-30,2024-11-10,2026-11-28
-Liga Profesional,River Plate,Ind. Rivadavia,5,2026-09-06,2024-03-06,2026-11-28
-Liga Profesional,Rosario Central,Ind. Rivadavia,4,2026-10-11,2024-02-08,2026-11-28
-Liga Profesional,San Lorenzo,Ind. Rivadavia,1,2024-10-26,2024-10-26,2026-11-28
+Liga Profesional,River Plate,Ind. Rivadavia,5,2026-09-06,2024-03-22,2026-11-28
+Liga Profesional,Rosario Central,Ind. Rivadavia,5,2026-10-11,2013-04-08,2026-11-28
+Liga Profesional,San Lorenzo,Ind. Rivadavia,5,2024-10-26,1977-12-08,2026-11-28
 Liga Profesional,Ind. Rivadavia,Sarmiento Junin,5,2026-08-03,2019-05-18,2026-11-28
-Liga Profesional,Talleres Cordoba,Ind. Rivadavia,3,2024-08-17,2016-05-15,2026-11-28
+Liga Profesional,Talleres Cordoba,Ind. Rivadavia,5,2024-08-17,2013-11-17,2026-11-28
 Liga Profesional,Tigre,Ind. Rivadavia,5,2026-10-17,2025-08-22,2026-11-28
 Liga Profesional,Union de Santa Fe,Ind. Rivadavia,5,2026-05-09,2024-02-24,2026-11-28
-Liga Profesional,Velez Sarsfield,Ind. Rivadavia,3,2024-08-31,2022-06-08,2026-11-28
+Liga Profesional,Velez Sarsfield,Ind. Rivadavia,4,2024-08-31,1968-12-08,2026-11-28
 Liga Profesional,Independiente,Instituto,5,2026-10-02,2024-07-18,2026-11-28
 Liga Profesional,Independiente,Lanus,5,2026-08-17,2024-10-18,2026-11-28
 Liga Profesional,Independiente,Newells Old Boys,5,2026-07-30,2022-09-24,2026-11-28
@@ -1423,9 +1423,9 @@ Liga Profesional,Independiente,Tigre,5,2024-10-01,2021-08-04,2026-11-28
 Liga Profesional,Independiente,Union de Santa Fe,5,2026-09-19,2023-06-24,2026-11-28
 Liga Profesional,Independiente,Velez Sarsfield,5,2026-11-28,2025-02-12,2026-11-28
 Liga Profesional,Lanus,Instituto,5,2026-08-02,2025-03-16,2026-11-28
-Liga Profesional,Newells Old Boys,Instituto,4,2026-11-07,2023-02-26,2026-11-28
+Liga Profesional,Newells Old Boys,Instituto,5,2026-11-07,2006-04-14,2026-11-28
 Liga Profesional,Instituto,Platense,5,2026-08-27,2025-02-09,2026-11-28
-Liga Profesional,Racing Club,Instituto,2,2024-11-03,2023-06-12,2026-11-28
+Liga Profesional,Racing Club,Instituto,5,2026-11-12,2024-04-09,2026-11-28
 Liga Profesional,River Plate,Instituto,5,2026-11-28,2024-04-15,2026-11-28
 Liga Profesional,Rosario Central,Instituto,5,2025-10-31,2023-10-24,2026-11-28
 Liga Profesional,San Lorenzo,Instituto,5,2026-08-31,2024-10-05,2026-11-28
@@ -1480,7 +1480,7 @@ Liga Profesional,River Plate,Tigre,5,2026-08-08,2022-08-27,2026-11-28
 Liga Profesional,River Plate,Union de Santa Fe,5,2025-08-28,2022-02-12,2026-11-28
 Liga Profesional,River Plate,Velez Sarsfield,5,2026-08-23,2024-10-18,2026-11-28
 Liga Profesional,Rosario Central,San Lorenzo,5,2025-11-07,2022-08-27,2026-11-28
-Liga Profesional,Rosario Central,Sarmiento Junin,5,2026-10-30,2024-07-19,2026-11-28
+Liga Profesional,Rosario Central,Sarmiento Junin,5,2026-10-30,2025-02-22,2026-11-28
 Liga Profesional,Rosario Central,Talleres Cordoba,5,2026-08-24,2024-09-15,2026-11-28
 Liga Profesional,Rosario Central,Tigre,5,2026-09-13,2022-08-08,2026-11-28
 Liga Profesional,Rosario Central,Union de Santa Fe,5,2025-06-28,2021-10-31,2026-11-28
@@ -1535,7 +1535,7 @@ Eredivisie,Ajax,Willem II,5,2026-09-15,2021-12-02,2026-11-28
 Eredivisie,Ajax,Zwolle,5,2026-08-09,2024-11-24,2026-11-28
 Eredivisie,Den Haag,Cambuur,5,2026-09-19,2024-12-07,2026-11-28
 Eredivisie,Excelsior,Cambuur,5,2026-08-07,2022-08-06,2026-11-28
-Eredivisie,Feyenoord,Cambuur,5,2026-08-23,2021-10-24,2026-11-28
+Eredivisie,Feyenoord,Cambuur,5,2026-08-23,2022-02-20,2026-11-28
 Eredivisie,For Sittard,Cambuur,5,2026-08-15,2021-10-16,2026-11-28
 Eredivisie,Go Ahead Eagles,Cambuur,5,2026-10-31,2021-09-11,2026-11-28
 Eredivisie,Groningen,Cambuur,5,2024-04-20,2022-05-15,2026-11-28
@@ -1549,7 +1549,7 @@ Eredivisie,Utrecht,Cambuur,5,2026-11-21,2021-11-21,2026-11-28
 Eredivisie,Willem II,Cambuur,5,2026-10-24,2023-09-17,2026-11-28
 Eredivisie,Zwolle,Cambuur,5,2026-10-11,2015-08-12,2026-11-28
 Eredivisie,Excelsior,Den Haag,5,2025-01-26,2022-05-29,2026-11-28
-Eredivisie,Feyenoord,Den Haag,5,2026-08-30,2019-05-12,2026-11-28
+Eredivisie,Feyenoord,Den Haag,5,2026-08-30,2019-09-15,2026-11-28
 Eredivisie,For Sittard,Den Haag,5,2026-09-06,2019-10-31,2026-11-28
 Eredivisie,Den Haag,Go Ahead Eagles,5,2026-08-23,2015-01-25,2026-11-28
 Eredivisie,Groningen,Den Haag,5,2026-08-16,2020-09-20,2026-11-28
@@ -1562,7 +1562,7 @@ Eredivisie,Twente,Den Haag,5,2026-09-12,2018-04-14,2026-11-28
 Eredivisie,Utrecht,Den Haag,5,2021-04-04,2019-04-06,2026-11-28
 Eredivisie,Willem II,Den Haag,5,2026-02-24,2023-03-17,2026-11-28
 Eredivisie,Zwolle,Den Haag,5,2026-11-01,2020-12-23,2026-11-28
-Eredivisie,Feyenoord,Excelsior,5,2026-11-21,2023-11-25,2026-11-28
+Eredivisie,Feyenoord,Excelsior,5,2026-11-21,2024-05-19,2026-11-28
 Eredivisie,For Sittard,Excelsior,5,2026-10-25,2023-08-26,2026-11-28
 Eredivisie,Excelsior,Go Ahead Eagles,5,2026-11-07,2023-12-16,2026-11-28
 Eredivisie,Groningen,Excelsior,5,2026-10-11,2023-02-25,2026-11-28
@@ -1582,7 +1582,7 @@ Eredivisie,Feyenoord,Heerenveen,5,2026-11-08,2025-05-18,2026-11-28
 Eredivisie,Feyenoord,Nijmegen,5,2026-09-05,2024-09-28,2026-11-28
 Eredivisie,Feyenoord,PSV Eindhoven,5,2026-10-25,2025-02-05,2026-11-28
 Eredivisie,Feyenoord,Sparta Rotterdam,5,2026-08-09,2024-08-25,2026-11-28
-Eredivisie,Feyenoord,Telstar,3,2026-10-17,2025-11-30,2026-11-28
+Eredivisie,Feyenoord,Telstar,5,2026-10-17,1977-11-06,2026-11-28
 Eredivisie,Feyenoord,Twente,5,2026-03-01,2024-01-28,2026-11-28
 Eredivisie,Feyenoord,Utrecht,5,2026-09-20,2024-10-27,2026-11-28
 Eredivisie,Feyenoord,Willem II,5,2025-01-18,2021-02-14,2026-11-28
@@ -1612,7 +1612,7 @@ Eredivisie,Groningen,Heerenveen,5,2026-11-21,2024-09-22,2026-11-28
 Eredivisie,Groningen,Nijmegen,5,2026-10-25,2024-11-03,2026-11-28
 Eredivisie,Groningen,PSV Eindhoven,5,2026-08-23,2024-11-23,2026-11-28
 Eredivisie,Groningen,Sparta Rotterdam,5,2026-11-01,2025-02-02,2026-11-28
-Eredivisie,Groningen,Telstar,4,2026-04-04,2023-12-08,2026-11-28
+Eredivisie,Groningen,Telstar,5,2026-04-04,1974-02-10,2026-11-28
 Eredivisie,Groningen,Twente,5,2026-09-06,2024-12-15,2026-11-28
 Eredivisie,Groningen,Utrecht,5,2026-08-09,2024-10-20,2026-11-28
 Eredivisie,Groningen,Willem II,5,2026-11-27,2023-12-19,2026-11-28
@@ -1633,7 +1633,7 @@ Eredivisie,Nijmegen,Utrecht,5,2026-11-08,2024-11-24,2026-11-28
 Eredivisie,Nijmegen,Willem II,5,2026-08-15,2021-09-12,2026-11-28
 Eredivisie,Nijmegen,Zwolle,5,2026-08-29,2024-10-29,2026-11-28
 Eredivisie,PSV Eindhoven,Sparta Rotterdam,5,2026-09-13,2024-10-05,2026-11-28
-Eredivisie,PSV Eindhoven,Telstar,3,2026-03-22,2022-01-20,2026-11-28
+Eredivisie,PSV Eindhoven,Telstar,5,2026-03-22,1978-03-08,2026-11-28
 Eredivisie,PSV Eindhoven,Twente,5,2026-09-20,2024-12-06,2026-11-28
 Eredivisie,PSV Eindhoven,Utrecht,5,2026-08-30,2024-12-01,2026-11-28
 Eredivisie,PSV Eindhoven,Willem II,5,2026-10-31,2021-09-25,2026-11-28
@@ -1644,7 +1644,7 @@ Eredivisie,Sparta Rotterdam,Utrecht,5,2026-08-22,2024-11-03,2026-11-28
 Eredivisie,Sparta Rotterdam,Willem II,5,2026-10-17,2022-02-13,2026-11-28
 Eredivisie,Sparta Rotterdam,Zwolle,5,2026-09-04,2024-11-30,2026-11-28
 Eredivisie,Twente,Telstar,5,2026-09-09,2019-04-12,2026-11-28
-Eredivisie,Utrecht,Telstar,3,2026-11-01,2025-11-23,2026-11-28
+Eredivisie,Utrecht,Telstar,5,2026-11-01,1977-10-02,2026-11-28
 Eredivisie,Willem II,Telstar,5,2025-06-01,2023-05-05,2026-11-28
 Eredivisie,Zwolle,Telstar,5,2026-11-21,2022-08-12,2026-11-28
 Eredivisie,Twente,Utrecht,5,2026-10-18,2025-05-11,2026-11-28
@@ -1653,23 +1653,23 @@ Eredivisie,Twente,Zwolle,5,2026-08-16,2024-09-14,2026-11-28
 Eredivisie,Utrecht,Willem II,5,2026-10-11,2021-10-31,2026-11-28
 Eredivisie,Utrecht,Zwolle,5,2026-10-24,2024-08-11,2026-11-28
 Eredivisie,Willem II,Zwolle,5,2026-11-06,2022-09-09,2026-11-28
-Primeira Liga,Academico Viseu,Alverca,1,2026-11-28,2026-11-28,2026-11-28
-Primeira Liga,Arouca,Academico Viseu,0,,,2026-11-28
-Primeira Liga,Benfica,Academico Viseu,1,2026-08-09,2026-08-09,2026-11-28
-Primeira Liga,Casa Pia,Academico Viseu,0,,,2026-11-28
+Primeira Liga,Academico Viseu,Alverca,4,2026-11-28,2018-09-30,2026-11-28
+Primeira Liga,Arouca,Academico Viseu,5,2021-02-21,2018-02-04,2026-11-28
+Primeira Liga,Benfica,Academico Viseu,5,2026-08-09,1981-11-28,2026-11-28
+Primeira Liga,Casa Pia,Academico Viseu,5,2022-01-15,2021-01-05,2026-11-28
 Primeira Liga,Estoril,Academico Viseu,1,2026-10-10,2026-10-10,2026-11-28
-Primeira Liga,Academico Viseu,Estrela,1,2026-09-20,2026-09-20,2026-11-28
-Primeira Liga,Famalicao,Academico Viseu,0,,,2026-11-28
-Primeira Liga,Gil Vicente,Academico Viseu,2,2026-09-06,2025-10-18,2026-11-28
+Primeira Liga,Academico Viseu,Estrela,5,2026-09-20,2021-10-10,2026-11-28
+Primeira Liga,Famalicao,Academico Viseu,5,2025-12-16,2023-12-12,2026-11-28
+Primeira Liga,Gil Vicente,Academico Viseu,5,2026-09-06,2025-08-20,2026-11-28
 Primeira Liga,Guimaraes,Academico Viseu,1,2026-09-12,2026-09-12,2026-11-28
-Primeira Liga,Maritimo,Academico Viseu,1,2026-08-22,2026-08-22,2026-11-28
-Primeira Liga,Moreirense,Academico Viseu,0,,,2026-11-28
-Primeira Liga,Nacional,Academico Viseu,1,2026-11-08,2026-11-08,2026-11-28
-Primeira Liga,Porto,Academico Viseu,2,2026-08-29,2023-02-08,2026-11-28
-Primeira Liga,Rio Ave,Academico Viseu,1,2026-11-01,2026-11-01,2026-11-28
-Primeira Liga,Santa Clara,Academico Viseu,1,2026-08-15,2026-08-15,2026-11-28
-Primeira Liga,Sp Braga,Academico Viseu,0,,,2026-11-28
-Primeira Liga,Sp Lisbon,Academico Viseu,1,2026-10-25,2026-10-25,2026-11-28
+Primeira Liga,Maritimo,Academico Viseu,5,2026-08-22,2024-10-13,2026-11-28
+Primeira Liga,Moreirense,Academico Viseu,4,2023-02-04,2013-08-10,2026-11-28
+Primeira Liga,Nacional,Academico Viseu,5,2026-11-08,2023-01-21,2026-11-28
+Primeira Liga,Porto,Academico Viseu,5,2026-10-28,2020-02-12,2026-11-28
+Primeira Liga,Rio Ave,Academico Viseu,5,2026-11-01,1982-01-24,2026-11-28
+Primeira Liga,Santa Clara,Academico Viseu,5,2026-08-15,2018-01-06,2026-11-28
+Primeira Liga,Sp Braga,Academico Viseu,5,2015-10-17,1981-09-20,2026-11-28
+Primeira Liga,Sp Lisbon,Academico Viseu,5,2026-10-25,1981-08-30,2026-11-28
 Primeira Liga,Arouca,Alverca,3,2026-10-24,2025-12-14,2026-11-28
 Primeira Liga,Benfica,Alverca,5,2026-11-02,2003-11-09,2026-11-28
 Primeira Liga,Casa Pia,Alverca,3,2026-11-07,2025-11-29,2026-11-28
@@ -1678,14 +1678,14 @@ Primeira Liga,Estrela,Alverca,3,2026-08-15,2025-08-25,2026-11-28
 Primeira Liga,Famalicao,Alverca,4,2026-10-12,2021-11-20,2026-11-28
 Primeira Liga,Gil Vicente,Alverca,5,2026-03-14,2002-04-14,2026-11-28
 Primeira Liga,Guimaraes,Alverca,5,2026-02-28,2002-04-29,2026-11-28
-Primeira Liga,Maritimo,Alverca,5,2004-01-23,2001-01-22,2026-11-28
+Primeira Liga,Maritimo,Alverca,5,2025-02-16,2002-02-09,2026-11-28
 Primeira Liga,Moreirense,Alverca,4,2026-01-17,2004-01-11,2026-11-28
 Primeira Liga,Nacional,Alverca,5,2026-09-12,2004-01-04,2026-11-28
 Primeira Liga,Porto,Alverca,5,2026-08-09,2003-12-22,2026-11-28
-Primeira Liga,Rio Ave,Alverca,5,2026-09-19,2004-02-16,2026-11-28
-Primeira Liga,Santa Clara,Alverca,5,2026-08-29,2001-09-02,2026-11-28
+Primeira Liga,Rio Ave,Alverca,5,2026-09-19,2019-11-24,2026-11-28
+Primeira Liga,Santa Clara,Alverca,5,2026-08-29,2004-11-06,2026-11-28
 Primeira Liga,Sp Braga,Alverca,5,2026-09-05,2003-10-06,2026-11-28
-Primeira Liga,Sp Lisbon,Alverca,5,2026-08-22,2003-10-26,2026-11-28
+Primeira Liga,Sp Lisbon,Alverca,5,2026-08-22,2019-10-17,2026-11-28
 Primeira Liga,Benfica,Arouca,5,2026-03-14,2024-05-12,2026-11-28
 Primeira Liga,Arouca,Casa Pia,5,2026-02-14,2024-02-18,2026-11-28
 Primeira Liga,Estoril,Arouca,5,2026-09-07,2024-10-26,2026-11-28
@@ -1712,15 +1712,15 @@ Primeira Liga,Benfica,Moreirense,5,2026-09-09,2024-08-30,2026-11-28
 Primeira Liga,Benfica,Nacional,5,2026-04-12,2021-05-11,2026-11-28
 Primeira Liga,Porto,Benfica,5,2026-09-20,2025-04-06,2026-11-28
 Primeira Liga,Benfica,Rio Ave,5,2026-01-17,2024-05-17,2026-11-28
-Primeira Liga,Benfica,Santa Clara,5,2026-10-26,2024-09-14,2026-11-28
-Primeira Liga,Benfica,Sp Braga,5,2026-05-11,2025-01-04,2026-11-28
-Primeira Liga,Benfica,Sp Lisbon,5,2026-04-19,2024-12-29,2026-11-28
+Primeira Liga,Benfica,Santa Clara,5,2026-10-26,2024-10-30,2026-11-28
+Primeira Liga,Benfica,Sp Braga,5,2026-05-11,2025-02-26,2026-11-28
+Primeira Liga,Benfica,Sp Lisbon,5,2026-04-19,2025-05-10,2026-11-28
 Primeira Liga,Estoril,Casa Pia,5,2026-09-20,2024-12-15,2026-11-28
 Primeira Liga,Casa Pia,Estrela,5,2026-10-24,2024-08-31,2026-11-28
 Primeira Liga,Famalicao,Casa Pia,5,2026-02-23,2024-05-17,2026-11-28
 Primeira Liga,Gil Vicente,Casa Pia,5,2026-08-24,2024-09-22,2026-11-28
 Primeira Liga,Guimaraes,Casa Pia,5,2026-09-06,2024-09-28,2026-11-28
-Primeira Liga,Maritimo,Casa Pia,3,2026-08-08,2022-10-03,2026-11-28
+Primeira Liga,Maritimo,Casa Pia,4,2026-08-08,2000-11-25,2026-11-28
 Primeira Liga,Moreirense,Casa Pia,5,2026-08-30,2024-09-14,2026-11-28
 Primeira Liga,Nacional,Casa Pia,5,2026-02-08,2023-11-25,2026-11-28
 Primeira Liga,Porto,Casa Pia,5,2026-09-12,2024-12-02,2026-11-28
@@ -1759,12 +1759,12 @@ Primeira Liga,Nacional,Famalicao,5,2026-09-19,2024-09-29,2026-11-28
 Primeira Liga,Porto,Famalicao,5,2026-04-04,2024-12-07,2026-11-28
 Primeira Liga,Rio Ave,Famalicao,5,2026-10-25,2024-10-04,2026-11-28
 Primeira Liga,Santa Clara,Famalicao,5,2026-08-23,2024-12-30,2026-11-28
-Primeira Liga,Sp Braga,Famalicao,5,2026-11-01,2024-12-16,2026-11-28
+Primeira Liga,Sp Braga,Famalicao,5,2026-11-01,2025-04-25,2026-11-28
 Primeira Liga,Sp Lisbon,Famalicao,5,2026-09-13,2024-10-26,2026-11-28
 Primeira Liga,Gil Vicente,Guimaraes,5,2026-11-02,2024-12-02,2026-11-28
 Primeira Liga,Maritimo,Gil Vicente,5,2026-09-19,2021-10-31,2026-11-28
 Primeira Liga,Moreirense,Gil Vicente,5,2026-10-09,2025-01-12,2026-11-28
-Primeira Liga,Nacional,Gil Vicente,5,2026-01-17,2021-03-19,2026-11-28
+Primeira Liga,Nacional,Gil Vicente,5,2026-01-17,2022-11-27,2026-11-28
 Primeira Liga,Porto,Gil Vicente,5,2026-10-24,2024-08-10,2026-11-28
 Primeira Liga,Gil Vicente,Rio Ave,5,2026-08-09,2025-01-06,2026-11-28
 Primeira Liga,Gil Vicente,Santa Clara,5,2026-11-08,2024-10-25,2026-11-28
@@ -1779,13 +1779,13 @@ Primeira Liga,Guimaraes,Santa Clara,5,2026-03-08,2023-03-05,2026-11-28
 Primeira Liga,Sp Braga,Guimaraes,5,2026-11-21,2025-02-16,2026-11-28
 Primeira Liga,Sp Lisbon,Guimaraes,5,2026-08-14,2025-01-03,2026-11-28
 Primeira Liga,Maritimo,Moreirense,5,2026-09-14,2020-10-25,2026-11-28
-Primeira Liga,Maritimo,Nacional,5,2026-11-27,2018-11-10,2026-11-28
+Primeira Liga,Maritimo,Nacional,5,2026-11-27,2020-10-31,2026-11-28
 Primeira Liga,Porto,Maritimo,5,2026-10-10,2021-08-22,2026-11-28
-Primeira Liga,Maritimo,Rio Ave,5,2023-05-07,2020-07-13,2026-11-28
-Primeira Liga,Maritimo,Santa Clara,5,2026-11-01,2021-12-11,2026-11-28
+Primeira Liga,Maritimo,Rio Ave,5,2023-05-07,2020-12-28,2026-11-28
+Primeira Liga,Maritimo,Santa Clara,5,2026-11-01,2022-09-04,2026-11-28
 Primeira Liga,Maritimo,Sp Braga,5,2023-02-12,2021-04-29,2026-11-28
-Primeira Liga,Maritimo,Sp Lisbon,5,2023-05-13,2021-05-19,2026-11-28
-Primeira Liga,Nacional,Moreirense,5,2026-03-07,2021-05-06,2026-11-28
+Primeira Liga,Maritimo,Sp Lisbon,5,2026-10-27,2022-02-26,2026-11-28
+Primeira Liga,Nacional,Moreirense,5,2026-03-07,2023-03-18,2026-11-28
 Primeira Liga,Porto,Moreirense,5,2026-09-04,2024-12-21,2026-11-28
 Primeira Liga,Moreirense,Rio Ave,5,2026-02-16,2024-03-02,2026-11-28
 Primeira Liga,Moreirense,Santa Clara,5,2026-11-28,2024-10-05,2026-11-28
@@ -1795,7 +1795,7 @@ Primeira Liga,Porto,Nacional,5,2026-02-15,2021-04-18,2026-11-28
 Primeira Liga,Nacional,Rio Ave,5,2026-10-11,2024-12-29,2026-11-28
 Primeira Liga,Nacional,Santa Clara,5,2026-08-10,2024-11-04,2026-11-28
 Primeira Liga,Sp Braga,Nacional,5,2026-10-25,2025-02-21,2026-11-28
-Primeira Liga,Sp Lisbon,Nacional,5,2026-09-05,2024-08-17,2026-11-28
+Primeira Liga,Sp Lisbon,Nacional,5,2026-09-05,2024-10-29,2026-11-28
 Primeira Liga,Porto,Rio Ave,5,2026-08-15,2024-08-24,2026-11-28
 Primeira Liga,Porto,Santa Clara,5,2026-05-16,2024-02-29,2026-11-28
 Primeira Liga,Porto,Sp Braga,5,2026-03-22,2024-05-18,2026-11-28
@@ -1803,7 +1803,7 @@ Primeira Liga,Porto,Sp Lisbon,5,2026-04-22,2025-02-07,2026-11-28
 Primeira Liga,Rio Ave,Santa Clara,5,2026-09-06,2024-12-07,2026-11-28
 Primeira Liga,Sp Braga,Rio Ave,5,2026-11-08,2024-09-29,2026-11-28
 Primeira Liga,Sp Lisbon,Rio Ave,5,2026-08-28,2025-04-03,2026-11-28
-Primeira Liga,Sp Braga,Santa Clara,5,2026-09-20,2024-12-22,2026-11-28
+Primeira Liga,Sp Braga,Santa Clara,5,2026-09-20,2025-05-03,2026-11-28
 Primeira Liga,Sp Lisbon,Santa Clara,5,2026-04-03,2024-12-18,2026-11-28
 Primeira Liga,Sp Lisbon,Sp Braga,5,2026-10-09,2024-11-10,2026-11-28
 Liga MX · Apertura,Atlante,Atl. San Luis,5,2026-10-23,2018-10-05,2026-11-28
@@ -1823,20 +1823,20 @@ Liga MX · Apertura,Santos Laguna,Atl. San Luis,5,2026-10-11,2024-09-28,2026-11-
 Liga MX · Apertura,Tigres UANL,Atl. San Luis,5,2026-07-25,2024-12-01,2026-11-28
 Liga MX · Apertura,Toluca,Atl. San Luis,5,2026-10-17,2024-08-25,2026-11-28
 Liga MX · Apertura,UNAM Pumas,Atl. San Luis,5,2026-09-27,2024-10-20,2026-11-28
-Liga MX · Apertura,Atlas,Atlante,5,2026-09-05,2012-08-27,2026-11-28
-Liga MX · Apertura,Atlante,Club America,5,2026-07-24,2012-08-06,2026-11-28
-Liga MX · Apertura,Atlante,Club Leon,5,2026-08-28,2013-07-21,2026-11-28
+Liga MX · Apertura,Atlas,Atlante,5,2026-09-05,2013-02-09,2026-11-28
+Liga MX · Apertura,Atlante,Club America,5,2026-07-24,2012-08-05,2026-11-28
+Liga MX · Apertura,Atlante,Club Leon,5,2026-08-28,2013-07-20,2026-11-28
 Liga MX · Apertura,Atlante,Club Tijuana,5,2026-11-20,2017-08-08,2026-11-28
 Liga MX · Apertura,Cruz Azul,Atlante,5,2026-08-01,2015-08-18,2026-11-28
 Liga MX · Apertura,Guadalajara Chivas,Atlante,5,2026-10-31,2014-01-26,2026-11-28
 Liga MX · Apertura,Atlante,Juarez,5,2026-10-20,2018-11-03,2026-11-28
-Liga MX · Apertura,Monterrey,Atlante,5,2026-09-25,2012-08-19,2026-11-28
+Liga MX · Apertura,Monterrey,Atlante,5,2026-09-25,2012-08-18,2026-11-28
 Liga MX · Apertura,Atlante,Necaxa,5,2026-07-16,2015-07-24,2026-11-28
 Liga MX · Apertura,Atlante,Pachuca,5,2026-09-11,2015-08-04,2026-11-28
 Liga MX · Apertura,Atlante,Puebla,5,2026-09-18,2015-01-20,2026-11-28
 Liga MX · Apertura,Queretaro,Atlante,5,2026-10-10,2012-09-01,2026-11-28
-Liga MX · Apertura,Santos Laguna,Atlante,5,2026-11-06,2012-10-01,2026-11-28
-Liga MX · Apertura,Atlante,Tigres UANL,5,2026-08-21,2013-01-14,2026-11-28
+Liga MX · Apertura,Santos Laguna,Atlante,5,2026-11-06,2012-09-30,2026-11-28
+Liga MX · Apertura,Atlante,Tigres UANL,5,2026-08-21,2013-01-13,2026-11-28
 Liga MX · Apertura,Toluca,Atlante,5,2026-08-15,2014-08-26,2026-11-28
 Liga MX · Apertura,Atlante,UNAM Pumas,5,2026-10-16,2014-03-13,2026-11-28
 Liga MX · Apertura,Atlas,Club America,5,2026-10-21,2024-09-17,2026-11-28
@@ -1857,7 +1857,7 @@ Liga MX · Apertura,Atlas,UNAM Pumas,5,2026-09-19,2024-08-24,2026-11-28
 Liga MX · Apertura,Club America,Club Leon,5,2026-10-17,2025-02-19,2026-11-28
 Liga MX · Apertura,Club America,Club Tijuana,5,2026-10-28,2024-11-21,2026-11-28
 Liga MX · Apertura,Cruz Azul,Club America,5,2026-09-12,2025-05-15,2026-11-28
-Liga MX · Apertura,Guadalajara Chivas,Club America,5,2026-09-19,2025-03-08,2026-11-28
+Liga MX · Apertura,Guadalajara Chivas,Club America,5,2026-10-04,2025-03-12,2026-11-28
 Liga MX · Apertura,Club America,Juarez,5,2026-08-21,2024-07-20,2026-11-28
 Liga MX · Apertura,Monterrey,Club America,5,2026-11-28,2026-02-07,2026-11-28
 Liga MX · Apertura,Club America,Necaxa,5,2026-09-27,2024-09-21,2026-11-28
@@ -1968,7 +1968,7 @@ MLS,Columbus Crew,Atlanta Utd,5,2026-05-24,2024-07-20,2026-11-28
 MLS,DC United,Atlanta Utd,5,2026-09-12,2024-07-27,2026-11-28
 MLS,FC Cincinnati,Atlanta Utd,5,2026-10-10,2024-05-15,2026-11-28
 MLS,FC Dallas,Atlanta Utd,5,2025-04-05,2018-07-04,2026-11-28
-MLS,Houston Dynamo,Atlanta Utd,4,2024-06-15,2017-05-20,2026-11-28
+MLS,Houston Dynamo,Atlanta Utd,5,2026-02-08,2017-05-20,2026-11-28
 MLS,Atlanta Utd,Inter Miami,5,2026-10-17,2024-11-09,2026-11-28
 MLS,Atlanta Utd,Los Angeles FC,5,2025-10-05,2019-07-26,2026-11-28
 MLS,Los Angeles Galaxy,Atlanta Utd,5,2026-05-09,2018-04-21,2026-11-28
@@ -1990,7 +1990,7 @@ MLS,Toronto FC,Atlanta Utd,5,2026-11-01,2024-06-29,2026-11-28
 MLS,Vancouver Whitecaps,Atlanta Utd,3,2019-05-15,2017-06-03,2026-11-28
 MLS,CF Montreal,Austin FC,3,2025-08-23,2022-06-18,2026-11-28
 MLS,Austin FC,Charlotte,3,2026-03-07,2022-06-30,2026-11-28
-MLS,Chicago Fire,Austin FC,1,2023-05-24,2023-05-24,2026-11-28
+MLS,Chicago Fire,Austin FC,2,2026-02-11,2023-05-24,2026-11-28
 MLS,Colorado Rapids,Austin FC,5,2026-09-09,2024-10-19,2026-11-28
 MLS,Columbus Crew,Austin FC,1,2021-06-27,2021-06-27,2026-11-28
 MLS,DC United,Austin FC,4,2026-03-01,2022-04-16,2026-11-28
@@ -2003,7 +2003,7 @@ MLS,Los Angeles Galaxy,Austin FC,5,2026-10-31,2024-10-05,2026-11-28
 MLS,Minnesota United,Austin FC,5,2026-05-10,2025-05-03,2026-11-28
 MLS,Nashville SC,Austin FC,5,2026-10-10,2022-09-03,2026-11-28
 MLS,New England Revolution,Austin FC,2,2025-07-12,2023-09-02,2026-11-28
-MLS,New York City,Austin FC,1,2024-07-06,2024-07-06,2026-11-28
+MLS,New York City,Austin FC,2,2026-02-01,2024-07-06,2026-11-28
 MLS,New York Red Bulls,Austin FC,3,2025-06-14,2022-07-24,2026-11-28
 MLS,Orlando City,Austin FC,2,2024-03-23,2022-05-22,2026-11-28
 MLS,Philadelphia Union,Austin FC,2,2026-08-22,2024-03-16,2026-11-28
@@ -2063,9 +2063,9 @@ MLS,Philadelphia Union,Charlotte,5,2026-10-17,2024-07-28,2026-11-28
 MLS,Portland Timbers,Charlotte,2,2026-10-24,2024-05-04,2026-11-28
 MLS,Real Salt Lake,Charlotte,2,2025-08-16,2023-04-08,2026-11-28
 MLS,Charlotte,San Diego FC,1,2025-04-19,2025-04-19,2026-11-28
-MLS,San Jose Earthquakes,Charlotte,1,2025-03-22,2025-03-22,2026-11-28
+MLS,San Jose Earthquakes,Charlotte,2,2026-02-07,2025-03-22,2026-11-28
 MLS,Seattle Sounders,Charlotte,3,2025-02-22,2022-05-29,2026-11-28
-MLS,Sporting Kansas City,Charlotte,1,2025-06-25,2025-06-25,2026-11-28
+MLS,Sporting Kansas City,Charlotte,2,2026-01-31,2025-06-25,2026-11-28
 MLS,Charlotte,St. Louis City,2,2026-02-21,2023-03-04,2026-11-28
 MLS,Toronto FC,Charlotte,5,2026-08-19,2024-04-13,2026-11-28
 MLS,Vancouver Whitecaps,Charlotte,2,2024-03-02,2022-05-22,2026-11-28
@@ -2096,7 +2096,7 @@ MLS,Chicago Fire,Toronto FC,5,2026-09-05,2024-09-28,2026-11-28
 MLS,Chicago Fire,Vancouver Whitecaps,5,2026-10-06,2020-07-23,2026-11-28
 MLS,Columbus Crew,Colorado Rapids,5,2026-09-05,2018-09-22,2026-11-28
 MLS,Colorado Rapids,DC United,5,2025-05-03,2018-07-28,2026-11-28
-MLS,Colorado Rapids,FC Cincinnati,4,2024-04-27,2019-06-01,2026-11-28
+MLS,Colorado Rapids,FC Cincinnati,5,2024-04-27,2019-02-02,2026-11-28
 MLS,Colorado Rapids,FC Dallas,5,2026-11-07,2024-08-31,2026-11-28
 MLS,Colorado Rapids,Houston Dynamo,5,2026-05-02,2024-05-29,2026-11-28
 MLS,Colorado Rapids,Inter Miami,2,2026-04-18,2024-04-06,2026-11-28
@@ -2107,7 +2107,7 @@ MLS,Colorado Rapids,Nashville SC,5,2024-03-02,2018-06-06,2026-11-28
 MLS,Colorado Rapids,New England Revolution,5,2025-06-28,2018-03-10,2026-11-28
 MLS,Colorado Rapids,New York City,5,2026-03-14,2018-05-19,2026-11-28
 MLS,Colorado Rapids,New York Red Bulls,5,2024-07-13,2017-03-11,2026-11-28
-MLS,Colorado Rapids,Orlando City,5,2025-06-14,2019-04-06,2026-11-28
+MLS,Colorado Rapids,Orlando City,5,2025-06-14,2020-03-07,2026-11-28
 MLS,Colorado Rapids,Philadelphia Union,5,2025-07-26,2019-05-29,2026-11-28
 MLS,Colorado Rapids,Portland Timbers,5,2026-10-17,2024-09-14,2026-11-28
 MLS,Colorado Rapids,Real Salt Lake,5,2026-08-29,2024-07-20,2026-11-28
@@ -2116,7 +2116,7 @@ MLS,Colorado Rapids,San Jose Earthquakes,5,2026-10-28,2025-03-15,2026-11-28
 MLS,Colorado Rapids,Seattle Sounders,5,2026-09-19,2024-10-05,2026-11-28
 MLS,Colorado Rapids,Sporting Kansas City,5,2026-08-15,2024-09-18,2026-11-28
 MLS,Colorado Rapids,St. Louis City,5,2026-09-16,2025-02-22,2026-11-28
-MLS,Colorado Rapids,Toronto FC,5,2026-04-04,2018-04-14,2026-11-28
+MLS,Colorado Rapids,Toronto FC,5,2026-04-04,2019-02-12,2026-11-28
 MLS,Colorado Rapids,Vancouver Whitecaps,5,2026-10-24,2024-06-01,2026-11-28
 MLS,Columbus Crew,DC United,5,2026-10-31,2024-09-28,2026-11-28
 MLS,Columbus Crew,FC Cincinnati,5,2026-10-18,2025-10-27,2026-11-28
@@ -2185,7 +2185,7 @@ MLS,FC Cincinnati,St. Louis City,2,2024-05-18,2023-04-15,2026-11-28
 MLS,Toronto FC,FC Cincinnati,5,2026-04-11,2024-05-25,2026-11-28
 MLS,Vancouver Whitecaps,FC Cincinnati,4,2026-07-22,2019-08-03,2026-11-28
 MLS,FC Dallas,Houston Dynamo,5,2026-10-17,2024-05-18,2026-11-28
-MLS,FC Dallas,Inter Miami,5,2025-04-27,2020-10-28,2026-11-28
+MLS,FC Dallas,Inter Miami,5,2025-04-27,2022-07-04,2026-11-28
 MLS,FC Dallas,Los Angeles FC,5,2026-09-26,2024-09-21,2026-11-28
 MLS,FC Dallas,Los Angeles Galaxy,5,2026-08-01,2024-07-13,2026-11-28
 MLS,FC Dallas,Minnesota United,5,2026-09-09,2024-06-19,2026-11-28
@@ -2256,12 +2256,12 @@ MLS,San Jose Earthquakes,Los Angeles FC,5,2026-09-19,2024-10-19,2026-11-28
 MLS,Seattle Sounders,Los Angeles FC,5,2026-11-07,2024-11-23,2026-11-28
 MLS,Sporting Kansas City,Los Angeles FC,5,2026-09-12,2024-10-05,2026-11-28
 MLS,Los Angeles FC,St. Louis City,5,2026-11-28,2025-09-27,2026-11-28
-MLS,Toronto FC,Los Angeles FC,3,2025-10-08,2018-09-01,2026-11-28
+MLS,Toronto FC,Los Angeles FC,4,2025-10-08,2018-09-01,2026-11-28
 MLS,Vancouver Whitecaps,Los Angeles FC,5,2026-10-10,2025-05-11,2026-11-28
 MLS,Los Angeles Galaxy,Minnesota United,5,2026-09-19,2024-11-24,2026-11-28
 MLS,Los Angeles Galaxy,Nashville SC,4,2024-03-10,2022-04-23,2026-11-28
 MLS,Los Angeles Galaxy,New England Revolution,5,2026-09-05,2017-07-22,2026-11-28
-MLS,Los Angeles Galaxy,New York City,5,2026-02-22,2018-03-11,2026-11-28
+MLS,Los Angeles Galaxy,New York City,5,2026-02-22,2019-05-11,2026-11-28
 MLS,Los Angeles Galaxy,New York Red Bulls,5,2025-05-10,2018-04-28,2026-11-28
 MLS,Los Angeles Galaxy,Orlando City,5,2025-08-31,2019-05-24,2026-11-28
 MLS,Los Angeles Galaxy,Philadelphia Union,5,2025-05-14,2017-04-29,2026-11-28
@@ -2272,11 +2272,11 @@ MLS,Los Angeles Galaxy,San Jose Earthquakes,5,2026-08-19,2024-08-01,2026-11-28
 MLS,Los Angeles Galaxy,Seattle Sounders,5,2026-09-12,2025-08-10,2026-11-28
 MLS,Sporting Kansas City,Los Angeles Galaxy,5,2026-05-13,2024-06-15,2026-11-28
 MLS,Los Angeles Galaxy,St. Louis City,5,2026-10-11,2024-09-01,2026-11-28
-MLS,Los Angeles Galaxy,Toronto FC,5,2022-08-31,2016-06-18,2026-11-28
+MLS,Los Angeles Galaxy,Toronto FC,5,2023-02-19,2018-09-15,2026-11-28
 MLS,Los Angeles Galaxy,Vancouver Whitecaps,5,2026-09-09,2024-09-21,2026-11-28
 MLS,Minnesota United,Nashville SC,5,2026-03-07,2020-10-06,2026-11-28
-MLS,New England Revolution,Minnesota United,5,2026-05-16,2018-07-18,2026-11-28
-MLS,Minnesota United,New York City,5,2025-04-06,2018-09-29,2026-11-28
+MLS,New England Revolution,Minnesota United,5,2026-05-16,2019-02-16,2026-11-28
+MLS,Minnesota United,New York City,5,2025-04-06,2019-02-20,2026-11-28
 MLS,New York Red Bulls,Minnesota United,5,2025-06-28,2018-03-24,2026-11-28
 MLS,Orlando City,Minnesota United,5,2026-08-29,2019-08-17,2026-11-28
 MLS,Philadelphia Union,Minnesota United,5,2024-03-30,2019-06-02,2026-11-28
@@ -2330,7 +2330,7 @@ MLS,Toronto FC,New York City,5,2026-08-29,2024-05-11,2026-11-28
 MLS,Vancouver Whitecaps,New York City,5,2026-04-11,2018-08-04,2026-11-28
 MLS,New York Red Bulls,Orlando City,5,2026-08-01,2024-11-30,2026-11-28
 MLS,New York Red Bulls,Philadelphia Union,5,2026-08-29,2025-07-12,2026-11-28
-MLS,New York Red Bulls,Portland Timbers,5,2025-09-13,2017-08-18,2026-11-28
+MLS,New York Red Bulls,Portland Timbers,5,2025-09-13,2018-03-10,2026-11-28
 MLS,New York Red Bulls,Real Salt Lake,5,2025-08-10,2018-03-17,2026-11-28
 MLS,New York Red Bulls,San Diego FC,1,2026-10-10,2026-10-10,2026-11-28
 MLS,New York Red Bulls,San Jose Earthquakes,5,2025-07-05,2018-10-06,2026-11-28

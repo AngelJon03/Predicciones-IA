@@ -16,6 +16,8 @@ from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 from actualizar_datos import BASE
+from amistosos import cargar_amistosos
+from cobertura import FUENTES, cargar_referencias, verificar_carreras, auditar, informe as informe_pendientes
 
 DATA = Path(__file__).resolve().parent / 'dist/data'
 DIVISIONES = {
@@ -124,13 +126,11 @@ class Archivo:
         filas = self.pares[id_par(h,v)]
         fecha = date.fromisoformat(dia)
         for i,otra in enumerate(filas):
-            if otra[1:3] != [h,v]:
-                continue
-            if evento and evento == otra[6]:
+            if evento.isdigit() and evento == otra[6]:
                 return
             # Football-Data usa el día británico y ESPN la fecha de sede.
-            if abs((fecha-date.fromisoformat(otra[0])).days) <= 1 and not (evento and otra[6]):
-                if evento:
+            if abs((fecha-date.fromisoformat(otra[0])).days) <= 1 and not (evento.isdigit() and otra[6].isdigit()):
+                if evento.isdigit():
                     filas[i] = fila
                 return
         filas.append(fila)
@@ -224,24 +224,35 @@ def completar_espn(archivos,cache,corte):
                     raise RuntimeError('ESPN no entregó ningún calendario reciente.')
             print(f'{temporada}: {len(trabajos)} calendarios',flush=True)
 
-def exportar(archivos):
+def exportar(archivos,carreras):
+    referencias=json.loads((FUENTES/"sofascore.json").read_bytes())
+    pendientes=[]
     informe = io.StringIO()
     csv_out = csv.writer(informe)
     csv_out.writerow(['liga','equipo_1','equipo_2','partidos_mostrados','mas_reciente','mas_antiguo_mostrado','corte'])
     salidas = {}
     for clave,archivo in archivos.items():
         cruce = {}
+        metadata = {}
+        oficiales = {}
         cuentas = [0]*6
         for par,historico in archivo.pares.items():
             ultimos = sorted(historico,key=lambda x:x[0],reverse=True)[:5]
             cruce[par] = ultimos
+            solo=sorted((r for r in historico if r[5]!='Amistoso'),key=lambda x:x[0],reverse=True)[:5]
+            if solo!=ultimos:oficiales[par]=solo
+            m=auditar(archivo,par,ultimos,referencias,carreras if clave=="mls" else {})
+            if solo!=ultimos:m["soloOficiales"]=auditar(archivo,par,solo,referencias,carreras if clave=="mls" else {})
+            if solo!=ultimos or m["estado"]!="cinco" or m["ficha"] or any(m["sofa"]):metadata[par]=m
+            if len(ultimos)<5:pendientes.append((archivo,par,ultimos,m))
             a,b = par.split('-')
             csv_out.writerow([archivo.liga['nombre'],archivo.nombres[a],archivo.nombres[b],len(ultimos),
                               ultimos[0][0] if ultimos else '',ultimos[-1][0] if ultimos else '',archivo.corte])
             cuentas[len(ultimos)]+=1
         print(clave,cuentas,flush=True)
-        salidas[DATA/'h2h'/f'{clave}.json'] = json.dumps({'hasta':archivo.corte,'pares':cruce,'sinCalendario':archivo.incompletos},ensure_ascii=False,separators=(',',':')).encode()
+        salidas[DATA/'h2h'/f'{clave}.json'] = json.dumps({'hasta':archivo.corte,'pares':cruce,'sinCalendario':archivo.incompletos,'revision':metadata,'oficiales':oficiales},ensure_ascii=False,separators=(',',':')).encode()
     salidas[DATA/'h2h'/'cobertura.csv'] = informe.getvalue().encode('utf-8-sig')
+    salidas.update({DATA.parent/k:v for k,v in informe_pendientes(pendientes,next(iter(archivos.values())).corte).items()})
     for ruta,contenido in salidas.items():
         escribir(ruta,contenido)
 
@@ -250,7 +261,10 @@ def actualizar_h2h(cache,corte):
     archivos = {l['id']:Archivo(l,corte) for l in catalogo}
     datos_fd(archivos,cache,corte)
     completar_espn(archivos,cache,corte)
-    exportar(archivos)
+    cargar_amistosos(archivos,cache,corte,descargar,escribir)
+    cargar_referencias(archivos)
+    carreras=verificar_carreras(archivos["mls"],lambda club,anio:calendario(cache,club,anio,corte))
+    exportar(archivos,carreras)
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
