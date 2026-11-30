@@ -10,6 +10,7 @@ from pathlib import Path
 from urllib.request import urlopen
 
 from escudos import actualizar_escudos
+from ocasiones import clave as clave_partido, football_data
 
 BASE = 'https://www.football-data.co.uk'
 LIGAS = [
@@ -38,7 +39,7 @@ def leer_liga(config, hasta):
     inicio = hasta.year if hasta.month >= 8 else hasta.year - 1
     urls = [f'{BASE}/new/{codigo}.csv'] if americano else [
         f'{BASE}/mmz4281/{a % 100:02}{(a + 1) % 100:02}/{codigo}.csv' for a in range(inicio - 2, inicio + 1)]
-    resultados, planteles = set(), {}
+    resultados, planteles, ocasiones = set(), {}, {}
     for url in urls:
         for fila in descargar(url):
             local, visita = (fila.get(k, '').strip() for k in (('Home', 'Away') if americano else ('HomeTeam', 'AwayTeam')))
@@ -53,13 +54,15 @@ def leer_liga(config, hasta):
             if codigo == 'MEX' and fecha.year != int(temporada.split('/')[0]):
                 continue
             planteles.setdefault(temporada, set()).update((local, visita))
+            if (medidas := football_data(fila)) is not None:
+                ocasiones[clave_partido(fecha.isoformat(), local, visita)] = medidas
             resultados.add((fecha.isoformat(), local, visita, int(gf), int(gc)))
     if not resultados:
         raise ValueError(f'Sin resultados para {nombre}. Se conserva el catálogo anterior.')
     partidos = sorted(resultados)
     equipos = sorted(planteles[max(planteles)])
     return dict(id=clave, nombre=nombre, pais=pais, bandera=bandera, sofa='https://www.sofascore.com/es/football/tournament/'+sofa,
-                hasta=partidos[-1][0], equipos=equipos, partidos=partidos)
+                hasta=partidos[-1][0], equipos=equipos, partidos=partidos, ocasiones=ocasiones)
 
 
 def actualizar(hasta):

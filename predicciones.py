@@ -31,6 +31,11 @@ def analizar(local, visita, cara_a_cara, neutral=False):
                     1 if neutral else 1.05, local[4], local[5], 1 + sesgo)
     gv = tasa_goles(promedio(visita, 1), promedio(local, 2), visita[3],
                     1 if neutral else 0.95, visita[4], visita[5], 1 - sesgo)
+    return desde_tasas(gl, gv)
+
+
+def desde_tasas(gl, gv):
+    """Convierte las dos medias de goles en probabilidades a 90 minutos."""
     pl, pv = reparto(gl), reparto(gv)
     resultados = [0.0, 0.0, 0.0]
     maxima, mejor_l, mejor_v = -1, 0, 0

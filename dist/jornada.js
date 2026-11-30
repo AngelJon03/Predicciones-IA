@@ -1,4 +1,4 @@
-const codigos={premier:'eng.1',laliga:'esp.1',bundesliga:'ger.1',seriea:'ita.1',ligue1:'fra.1',brasil:'bra.1',argentina:'arg.1',eredivisie:'ned.1',primeira:'por.1','liga-mx':'mex.1',mls:'usa.1'};
+export const codigos={premier:'eng.1',laliga:'esp.1',bundesliga:'ger.1',seriea:'ita.1',ligue1:'fra.1',brasil:'bra.1',argentina:'arg.1',eredivisie:'ned.1',primeira:'por.1','liga-mx':'mex.1',mls:'usa.1'};
 const base='https://site.api.espn.com/apis/site/v2/sports/soccer/';
 const formatoDia=new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'America/New_York'});
 export const hora=new Intl.DateTimeFormat('es-MX',{hour:'2-digit',minute:'2-digit'});

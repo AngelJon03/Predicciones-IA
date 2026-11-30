@@ -1,6 +1,6 @@
 # Predicciones IA · Cancha Lab
 
-Un panel de fútbol en español para estudiar un cruce antes del partido. Elige dos equipos de una de tus once ligas, compara su rendimiento en casa y fuera y prueba qué cambiaría con otra alineación. Usa resultados históricos de liga y funciona sin claves de API.
+Un panel de fútbol en español para estudiar un cruce antes del partido. Elige dos equipos de una de las dieciséis competiciones, compara su rendimiento en casa y fuera y prueba qué cambiaría con otra alineación. Usa resultados históricos de liga y funciona sin claves de API.
 
 ## Abrir el panel
 
@@ -26,15 +26,34 @@ El catálogo incluye Premier League, LaLiga, Bundesliga, Serie A de Italia, Ligu
 
 Para México se incluyen los torneos de Apertura dentro de la ventana histórica y sus partidos de fase final. La fuente reúne Apertura y Clausura en una temporada; se seleccionan los resultados del primer año de esa temporada. [Consultar el Apertura en SofaScore](https://www.sofascore.com/es/football/tournament/mexico/liga-mx-apertura/11621#id:96191).
 
-Se incluyen únicamente fechas, equipos y marcadores finalizados de [Football-Data.co.uk](https://www.football-data.co.uk/data.php) y de sus [ligas adicionales](https://www.football-data.co.uk/all_new_data.php). El histórico prepartido se actualiza por separado de los marcadores en vivo. Los enlaces de SofaScore son referencias de consulta manual. Las alineaciones y la motivación son supuestos del escenario. Esta versión no utiliza Gemini.
+Los marcadores del catálogo original y las estadísticas de ocasiones disponibles proceden de [Football-Data.co.uk](https://www.football-data.co.uk/data.php) y de sus [ligas adicionales](https://www.football-data.co.uk/all_new_data.php). El histórico prepartido se actualiza por separado de los marcadores en vivo. Los enlaces de SofaScore son referencias de consulta manual. Las alineaciones y la motivación son supuestos del escenario. Esta versión no utiliza Gemini.
 
 Para actualizar el catálogo, ejecuta `python actualizar_datos.py`. El programa consulta las once ligas y reemplaza el archivo de datos cuando todas han terminado. Por defecto toma los resultados hasta ayer. También acepta un corte explícito, por ejemplo `python actualizar_datos.py --hasta 2026-11-27`. Publica el archivo actualizado para reflejar los cambios en otra instalación.
 
-## Modelo en Python
+## Cómo calcula el pronóstico
 
-`predicciones.py` estima las tasas de gol con los últimos ocho resultados locales en casa y visitantes fuera. En sede neutral toma los últimos ocho en cualquier sede. Combina los goles anotados de un equipo y recibidos por el rival y suaviza la tasa con tres partidos equivalentes a 1.35 goles. Aplica un ajuste fijo de localía, el balance de los últimos cinco resultados y un ajuste menor por hasta cinco enfrentamientos directos. Los escenarios permiten variar el ataque de cada equipo. Todas las muestras son de liga.
+El modo automático mantiene un valor de ataque y otro de defensa para cada equipo en su competición. Usa el promedio observado de goles en casa y fuera. Después de cada encuentro compara lo que se generó con lo esperado ante ese rival. Las actuaciones recientes pesan más y el efecto de una goleada individual tiene un límite. Un equipo sin historial parte del promedio. En sede neutral se utiliza una media común para ambos lados.
 
-Con dos distribuciones de Poisson independientes calcula probabilidades de local, empate y visita, goles y marcador modal. Los porcentajes mostrados de resultado suman 100 %. Los factores son heurísticos y no se ha medido su calibración predictiva. No se modelan prórrogas, penales ni eventos en vivo.
+Cuando el proveedor publica los goles esperados (xG), el indicador de ataque combina 55 % de xG y 45 % de goles. Si solo hay tiros a puerta, combina 35 % de tiros a puerta convertidos a goles y 65 % de goles. Esa conversión se aprende con los encuentros previos de la competición. Con ambas estadísticas ausentes se usan los goles observados. La versión de noviembre incorpora tiros a puerta o xG en 7.667 partidos de doce competiciones, incluidos 763 con xG. Los huecos no se cuentan como ceros. Las dos tasas resultantes alimentan el mismo cálculo de Poisson para el ganador a 90 minutos, los goles por equipo y el marcador probable.
+
+**Qué se juega cada equipo** consulta el calendario de los próximos 21 días y la tabla actual de ESPN. Muestra posición, puntos, partidos jugados y, si la tabla identifica zonas, la distancia al equipo más cercano en una zona superior. En una vuelta busca la ida finalizada entre los mismos primeros equipos, en la misma fase y edición. El panel calcula la probabilidad de igualar el global o terminar por delante tras 90 minutos. La clasificación posterior puede depender del reglamento. La posición en la tabla y la necesidad de ganar se muestran como contexto. El usuario puede simular un cambio de planteamiento o de alineación. Los ajustes manuales no se incluyeron en la prueba del modelo automático.
+
+Para el cruce seleccionado, los finales recientes de ESPN pueden complementar el archivo en el navegador. Deben aparecer ambos equipos del catálogo, tener marcador de tiempo reglamentario y ser posteriores al corte del archivo. Se excluyen la fecha del encuentro pronosticado, duplicados, prórrogas y penales. Las peticiones se comparten entre cruces de la misma competición durante cinco minutos. Si ESPN falla, el pronóstico sigue disponible con los datos del archivo. La pestaña histórica conserva su propio corte.
+
+### Comparación histórica
+
+Se simularon los pronósticos de 4.306 partidos de 2026 con los resultados entonces disponibles en la muestra, antes de incorporar los de cada jornada. Se utilizó el catálogo archivado con corte de noviembre de 2026. Los archivos de las cinco competiciones adicionales priorizan los participantes del catálogo actual. Esto puede favorecer a los equipos que siguen presentes y limita la representatividad en temporadas anteriores. Se excluyeron los escenarios manuales y las tablas actuales; esta comparación evalúa las probabilidades previas. La pérdida logarítmica penaliza especialmente una predicción muy segura y equivocada. En las dos métricas de Brier un valor menor es mejor.
+
+| Medida | Anterior | Nuevo |
+| --- | ---: | ---: |
+| Aciertos del resultado más probable | 49,51 % | 51,18 % |
+| Pérdida logarítmica de local/empate/visita | 1,02151 | 1,00325 |
+| Brier de local/empate/visita | 0,61228 | 0,59913 |
+| Brier de más de 2,5 goles | 0,24183 | 0,23878 |
+
+La pérdida logarítmica mejoró en 15 de las 16 competiciones. En los 157 partidos de Liga MX varonil subió de 1,08739 a 1,09888. Para reproducir las cifras y ver cada liga, ejecuta `node evaluar_modelo.mjs` sobre esta versión del catálogo. Las cifras describen ese periodo; la precisión futura puede variar.
+
+El modo **Editar estadísticas de la muestra** mantiene el cálculo anterior con los totales introducidos, forma e historial directo, para poder reproducir los escenarios guardados. Los córners y las tarjetas conservan su estimador de frecuencias.
 
 La web incluye una copia compilada del mismo modelo con Transcrypt 3.9.5. Para **modificar** el modelo, edita el Python y regenera la versión web:
 
@@ -43,7 +62,7 @@ python -m pip install transcrypt==3.9.5
 python -m transcrypt -b -n -od dist/modelo predicciones.py
 ```
 
-La interfaz está en `dist/index.html`, `dist/estilos.css` y `dist/app.js`. La preparación de las muestras y la selección de equipos están en `dist/partidos.js`.
+La interfaz está en `dist/index.html`, `dist/estilos.css` y `dist/app.js`. El cálculo cronológico de ataque y defensa está en `dist/fuerzas.js`, la integración de escenarios en `dist/partidos.js` y la lectura de calendarios y tablas en `dist/contexto.js`.
 
 Los escudos se sirven desde el propio sitio. Cada escudo del catálogo cuenta con una versión de 500 px o un original vectorial. Para los escudos WebP, el navegador elige entre el original y una versión de 192 px según el tamaño y la densidad de la pantalla. Si falla un archivo se muestra el aviso **Sin escudo**. El catálogo asocia cada nombre de equipo con su archivo en `dist/assets/escudos/`. Al actualizar, los equipos que conservan su escudo no requieren descargas. Para un alta ambigua, identifica el club, guarda su imagen y añade la relación en `escudos` de su liga antes de repetir la actualización.
 
@@ -53,7 +72,7 @@ Los escudos se sirven desde el propio sitio. Cada escudo del catálogo cuenta co
 
 ## Cantidades y partidos en vivo
 
-En **Resumen**, elige un mínimo de goles (totales, local o visitante), córners, amarillas o rojas. Se muestra la media y la probabilidad de igualar o superar el mínimo. Verde indica 70 % o más; rojo, menos de 70 %. Las probabilidades prepartido son estimaciones sin calibración histórica.
+En **Resumen**, elige un mínimo de goles (totales, local o visitante), córners, amarillas o rojas. Se muestra la media y la probabilidad de igualar o superar el mínimo. Verde indica 70 % o más; rojo, menos de 70 %. Las probabilidades de goles se evaluaron en la comparación histórica anterior. Para córners y tarjetas se publican frecuencias suavizadas, sin una prueba de calibración equivalente.
 
 Los goles usan las distribuciones del mismo modelo de Poisson que el ganador. Para córners y tarjetas se usan los últimos ocho partidos con datos del local en casa y del visitante fuera (cualquier sede en campo neutral), sin duplicar cruces. Se necesitan tres partidos por equipo y seis partidos distintos como mínimo. La estimación es (aciertos + 1) / (partidos + 2). Una estadística ausente no cuenta como cero. Para actualizar la muestra después del catálogo ejecuta `python actualizar_estadisticas.py`. Las siete ligas europeas usan Football-Data.co.uk. Para las cuatro americanas se reúnen fichas de ESPN de hasta los últimos seis partidos por sede y equipo, con solo finales de tiempo reglamentario y Apertura para México.
 

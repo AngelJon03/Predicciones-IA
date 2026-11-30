@@ -1,4 +1,5 @@
-import {analizar} from './modelo/predicciones.js';
+import {analizar, desde_tasas} from './modelo/predicciones.js';
+import {fuerzasLiga} from './fuerzas.js';
 
 export const plantillas = {habitual:['Sin ajuste',1], titulares:['Titulares habituales',1], mixta:['Rotación parcial',0.93], suplentes:['Mayoría suplente',0.83]};
 export const tacticas = {normal:['Equilibrado',1], ataque:['Necesita proponer',1.09], defensa:['Proteger el resultado',0.92]};
@@ -33,8 +34,16 @@ export function calcular(liga, local, visita, esc) {
     const forma=[...info.forma].reduce((n,v)=>n+(v==='V'?1:v==='D'?-1:0),0)/Math.max(1,info.forma.length);
     return [info.pj,info.gf,info.gc,forma,plantillas[l][1],tacticas[t][1]];
   };
-  const pred = analizar(entradas(hogar,esc.lh,esc.th),entradas(fuera,esc.lv,esc.tv),record,esc.neutral);
-  return {hogar,fuera,h2h,record,pred};
+  if (esc.manual) {
+    const pred = analizar(entradas(hogar,esc.lh,esc.th),entradas(fuera,esc.lv,esc.tv),record,esc.neutral);
+    return {hogar,fuera,h2h,record,pred,muestras:null};
+  }
+  const estimacion = fuerzasLiga(liga).estimar(local,visita,liga.fechaPronostico||liga.hasta,esc.neutral);
+  const [gl,gv] = estimacion.goles;
+  const limitar = x => Math.min(8,Math.max(0.08,x));
+  const pred = desde_tasas(limitar(gl*plantillas[esc.lh][1]*tacticas[esc.th][1]),
+                           limitar(gv*plantillas[esc.lv][1]*tacticas[esc.tv][1]));
+  return {hogar,fuera,h2h,record,pred,muestras:estimacion.muestras};
 }
 export function porcentajes(probs) {
   const total=probs.reduce((a,b)=>a+b,0);

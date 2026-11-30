@@ -37,8 +37,11 @@
     <div class="tabs" aria-label="Secciones del análisis"><button class="tab active" data-pane="resumen"><i data-icon="grid"></i>Resumen</button><button class="tab" data-pane="stats"><i data-icon="bars"></i>Estadísticas</button><button class="tab" data-pane="h2h"><i data-icon="cross"></i>Cara a cara</button></div>
     <section id="resumen" class="pane">
       <div class="cards"><article class="panel prediction"><div class="panel-title"><span class="ico accent"><i data-icon="pulse"></i></span><h2>Probabilidad de resultado</h2></div>
-        <p class="sub">Estimación a 90 minutos</p><div id="probabilities" class="probabilities"></div><div class="probbar" id="probbar" aria-hidden="true"></div><div class="scoreline"><i data-icon="target"></i><span>Marcador más probable</span><strong id="score"></strong></div><button class="textbutton model-action" id="explainBtn">¿Cómo se calcula?</button></article>
+        <p class="sub" id="alcanceModelo">Estimación a 90 minutos</p><div id="probabilities" class="probabilities"></div><div class="probbar" id="probbar" aria-hidden="true"></div><div class="scoreline"><i data-icon="target"></i><span>Marcador más probable</span><strong id="score"></strong></div><button class="textbutton model-action" id="explainBtn">¿Cómo se calcula?</button></article>
       <article class="panel form"><div class="panel-title"><span class="ico rose"><i data-icon="trend"></i></span><h2>Forma reciente</h2></div><p class="sub">Últimos 5 partidos · más reciente a la derecha</p><div id="formRows"></div><div class="legend"><span><b class="win"></b>Victoria</span><span><b class="draw"></b>Empate</span><span><b class="loss"></b>Derrota</span></div></article></div>
+      <article class="panel mercados"><div class="panel-title"><span class="ico rose"><i data-icon="field"></i></span><h2>Qué se juega cada equipo</h2></div>
+        <p id="contextoObjetivo" class="sub" aria-live="polite"></p><div id="posiciones"></div><p id="contextoFuente" class="sub"></p>
+      </article>
       <article class="panel mercados"><div class="panel-title"><span class="ico accent"><i data-icon="bars"></i></span><h2>Goles, córners y tarjetas</h2></div>
         <p class="sub">Pronóstico a 90 minutos. Elige un mínimo para ver la probabilidad de alcanzarlo.</p>
         <table class="tabla-mercados"><thead><tr><th scope="col">Medida</th><th scope="col">Media</th><th scope="col">Mínimo</th><th scope="col">Prob.</th></tr></thead><tbody id="marketRows"></tbody></table>

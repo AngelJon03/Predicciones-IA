@@ -61,7 +61,7 @@ export function crearEstimaciones(root){
     fila.chance.textContent=porcentaje(p);fila.chance.className='chance '+(alto?'alta':'menor');
     fila.chance.setAttribute('aria-label',porcentaje(p)+(alto?', probabilidad alta':', menor de 70 %'));
   }
-  return function mostrar({liga,local,visita,nombre,neutral,pred,extra,estado}){
+  return function mostrar({liga,local,visita,nombre,neutral,pred,extra,estado,antesDe}){
     actual={};
     for(const [i,[id,titulo]] of definiciones.entries()){
       if(i<3){
@@ -69,7 +69,8 @@ export function crearEstimaciones(root){
         actual[id]={nombre:etiqueta,nota:'Modelo de goles',media:[pred[3]+pred[4],pred[3],pred[4]][i],prob:n=>probabilidadGoles(pred[3],pred[4],id,n)};
       }else{
         const dato=extra?.[liga.id];
-        const s=muestra(dato?.partidos||[],local,visita,neutral,i);
+        const filas=dato?.partidos||[];
+        const s=muestra(antesDe?filas.filter(f=>f[0]<antesDe):filas,local,visita,neutral,i);
         const media=s.suficiente?s.valores.reduce((a,b)=>a+b,0)/s.n:null;
         const nota=s.suficiente?s.n+' partidos · '+dato.fuente:estado==='pendiente'?'Cargando histórico…':estado==='error'?'Histórico no disponible':'Muestra insuficiente ('+s.n+' partidos)';
         actual[id]={nombre:titulo,nota,media,prob:n=>(s.valores.filter(v=>v>=n).length+1)/(s.n+2)};

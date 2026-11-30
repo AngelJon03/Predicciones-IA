@@ -1,4 +1,6 @@
 import {crearHistorial, claveCruce, idClub, ultimosDelEquipo} from './historial.js';
+import {crearConsultaContexto, margenVuelta} from './contexto.js';
+import {clavePartido} from './fuerzas.js';
 import {crearEstimaciones} from './estimaciones.js';
 import {crearDirecto} from './directo.js';
 import {calcular, porcentajes, plantillas, tacticas, inicial, nombre, formNames, resumenEquipo, sofaValida} from './partidos.js';
@@ -170,6 +172,61 @@ $('retryPast').onclick=()=>pintarHistorial(true);
 $('officialOnly').onchange=()=>pintarHistorial(true);
 function formaRow(equipo,datos){return '<div class="formrow"><strong>'+clubConEscudo(equipo)+'</strong><div class="dots">'+([...datos.forma].map(v=>'<b class="'+({V:'w',E:'d',D:'l'}[v])+'" aria-label="'+formNames[v]+'" title="'+formNames[v]+'">'+v+'</b>').join('')||'Sin muestra')+'</div></div>';}
 function filaStat(a,etiqueta,b){return '<div class="statrow"><strong class="localColor">'+escapeHTML(a)+'</strong><span>'+escapeHTML(etiqueta)+'</span><strong class="awayColor">'+escapeHTML(b)+'</strong></div>';}
+const consultarContexto=crearConsultaContexto();
+let claveContexto='', contexto=null, ligaPronostico=null, intentoContexto=0;
+function prepararContexto(){
+  const clave=idActual();
+  if(claveContexto===clave && Date.now()-intentoContexto<300000)return;
+  claveContexto=clave;intentoContexto=Date.now();contexto=null;ligaPronostico=liga;
+  const origen=liga, ids=[idClub(liga,local),idClub(liga,visita)], intento=intentoContexto;
+  consultarContexto(origen,ids).then(dato=>{
+    if(claveContexto!==clave || intento!==intentoContexto)return;
+    contexto=dato;ligaPronostico=dato.base;
+    if(vista==='analisis')pintar();
+  }).catch(()=>{
+    if(claveContexto!==clave || intento!==intentoContexto)return;
+    contexto={tabla:[],encuentro:null,completo:false,hora:null};
+    if(vista==='analisis')pintar();
+  });
+}
+function pintarContexto(pred){
+  const bloque=$('posiciones'),titulo=$('contextoObjetivo');
+  bloque.replaceChildren();$('contextoFuente').textContent='';
+  if(!contexto){titulo.textContent='Consultando el calendario y la tabla de ESPN…';return;}
+  const e=contexto.encuentro,ids=[idClub(liga,local),idClub(liga,visita)];
+  const equipos=[nombre(local),nombre(visita)];
+  if(e?.ida){
+    const ida=e.ida, i=ida.equipos.indexOf(ids[0]),diferencia=ida.goles[i]-ida.goles[1-i];
+    const lado=diferencia>0?1:0, margen=Math.abs(diferencia);
+    const [gl,gv]=lado?[pred[4],pred[3]]:[pred[3],pred[4]];
+    const p=margenVuelta(gl,gv,margen);
+    titulo.textContent='Ida: '+equipos[0]+' '+ida.goles[i]+'–'+ida.goles[1-i]+' '+equipos[1]+'. '+
+      (margen?equipos[lado]+' necesita ganar por '+margen+' para igualar el global. ':'El global está empatado. ')+
+      'A 90 minutos, '+equipos[lado]+' tiene un '+Math.round(100*p.igualar)+' % de dejar igualado el global y un '+Math.round(100*p.superar)+' % de terminar por delante, según este escenario.'+
+      (e.local!==ids[0]?' La sede del escenario está invertida.':'');
+    const a=document.createElement('a');a.href='https://www.espn.com/soccer/match/_/gameId/'+encodeURIComponent(ida.id);a.target='_blank';a.rel='noopener';a.textContent='Ver el partido de ida';bloque.append(a);
+  }else if(e?.vuelta) titulo.textContent='Vuelta confirmada. Marcador de ida: no verificado.';
+  else if(e) titulo.textContent='Partido del '+fecha(e.fecha)+'. El calendario no indica una vuelta de eliminatoria.';
+  else titulo.textContent=contexto.completo?'Sin partido confirmado para este cruce en los próximos 21 días.':'Calendario no verificado.';
+  contexto.tabla.forEach((t,i)=>{
+    if(!t)return;
+    const linea=document.createElement('p');
+    linea.textContent=equipos[i]+' · '+t.pos+'.º, '+t.pts+' puntos en '+t.pj+' partidos'+
+      (t.objetivo?' · '+(t.objetivo.diferencia?'a '+t.objetivo.diferencia+' puntos del ':'igualado en puntos con el ')+t.objetivo.pos+'.º, en otra zona de la tabla':'')+' · '+t.grupo;
+    bloque.append(linea);
+  });
+  const hayTabla=contexto.tabla.some(Boolean);
+  $('contextoFuente').textContent=(hayTabla?'Tabla actual de ESPN. La posición y los puntos aportan contexto.':'Tabla actual: no verificado.')+
+    (contexto.hora?' Consulta: '+contexto.hora.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'})+'.':'');
+}
+function mediasOcasiones(base,equipo){
+  const recientes=base.partidos.filter(p=>p[1]===equipo||p[2]===equipo).slice(-8);
+  const valores=recientes.map(p=>[base.ocasiones?.[clavePartido(p)],p[1]===equipo?0:1]);
+  return [0,2].map(k=>{
+    const serie=valores.map(([v,lado])=>v?.[lado+k]).filter(Number.isFinite);
+    return serie.length?num(serie.reduce((a,b)=>a+b,0)/serie.length)+' ('+serie.length+' PJ)':'Sin dato';
+  });
+}
 function pintar(){
   const activo=vista==='analisis',directo=vista==='directo',guardado=vista==='guardados';
   $('analysis').hidden=!activo;$('savedView').hidden=!guardado;$('liveView').hidden=!directo;
@@ -180,18 +237,25 @@ function pintar(){
   directoUI?.mostrar(vista,liga,local,visita);
   $('leagueNav').querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',String(activo&&b.dataset.liga===liga.id)));
   if(!activo){if(guardado)pintarGuardados();return;}
-  const {hogar,fuera,pred}=calcular(liga,local,visita,esc);
-  estimaciones({liga,local,visita,nombre,neutral:esc.neutral,pred,extra:extras,estado:estadoExtras});
+  prepararContexto();
+  const base=ligaPronostico;
+  const {hogar,fuera,pred,muestras}=calcular(base,local,visita,esc);
+  pintarContexto(pred);
+  estimaciones({liga,local,visita,nombre,neutral:esc.neutral,pred,extra:extras,estado:estadoExtras,antesDe:base.fechaPronostico});
   $('heroLeague').textContent=liga.nombre;$('homeName').textContent=nombre(local);$('awayName').textContent=nombre(visita);
-  $('crestHome').innerHTML=crest(local,liga,true);$('crestAway').innerHTML=crest(visita,liga,true);$('venueText').textContent=esc.neutral?'Escenario · sede neutral':'Escenario · local vs. visitante';$('cutoff').textContent='Datos al '+fecha(liga.hasta);
+  $('crestHome').innerHTML=crest(local,liga,true);$('crestAway').innerHTML=crest(visita,liga,true);$('venueText').textContent=esc.neutral?'Escenario · sede neutral':'Escenario · local vs. visitante';$('cutoff').textContent=base.hasta?'Datos al '+fecha(base.hasta)+(base.incorporados?' · incluye finales de ESPN':''):'Sin partidos anteriores';
   const item=guardados.find(x=>x.id===idActual()),igual=item && JSON.stringify(item.esc)===JSON.stringify(esc);
   $('saveBtn').setAttribute('aria-pressed',String(Boolean(igual)));$('saveBtn').querySelector('span').textContent=igual?'Guardado':item?'Actualizar':'Guardar';$('saveBtn').setAttribute('aria-label',igual?'Análisis guardado':item?'Actualizar análisis guardado':'Guardar análisis');
   const porcent=porcentajes(pred.slice(0,3));
   $('probabilities').innerHTML=porcent.map((n,i)=>'<div><small>'+['Local','Empate','Visita'][i]+'</small><strong class="'+['localColor','drawColor','awayColor'][i]+'">'+n+'<span class="pct">%</span></strong></div>').join('');
+  $('alcanceModelo').textContent=esc.manual?'Estimación a 90 minutos · estadísticas manuales':muestras.some(n=>n<5)?'Estimación a 90 minutos · menos de cinco partidos para al menos un equipo':'Estimación a 90 minutos';
   $('probbar').innerHTML=porcent.map(n=>'<b style="flex:'+n+'"></b>').join('');$('score').textContent=pred[5]+' – '+pred[6];
   $('formRows').innerHTML=formaRow(local,hogar)+formaRow(visita,fuera);
   $('sampleNote').textContent=(esc.manual?'Estadísticas introducidas a mano.':esc.neutral?'Últimos ocho partidos en cualquier sede.':'Últimos ocho del local en casa y del visitante fuera.')+' '+nombre(local)+' / '+nombre(visita)+'.';
+  const ocasionesH=mediasOcasiones(base,local),ocasionesV=mediasOcasiones(base,visita);
   $('statRows').innerHTML=filaStat(hogar.pj,'Partidos en la muestra',fuera.pj)+filaStat(hogar.gf,'Goles a favor',fuera.gf)+filaStat(hogar.gc,'Goles en contra',fuera.gc)+filaStat(num(pred[3]),'Goles estimados por el modelo',num(pred[4]))+
+    (muestras?filaStat(muestras[0],'Partidos previos usados por el modelo',muestras[1]):'')+
+    filaStat(ocasionesH[0],'Tiros a puerta por partido · últimos 8',ocasionesV[0])+filaStat(ocasionesH[1],'xG a favor por partido · últimos 8',ocasionesV[1])+
     '<div class="scoreline">Más de 2.5 goles<strong>'+Math.round(pred[7]*100)+'%</strong></div><div class="scoreline">Ambos equipos marcan<strong>'+Math.round(pred[8]*100)+'%</strong></div>';
   pintarHistorial();
   const cambios=[esc.neutral?'Sede neutral':'',esc.lh!=='habitual'?nombre(local)+' · '+plantillas[esc.lh][0]:'',esc.lv!=='habitual'?nombre(visita)+' · '+plantillas[esc.lv][0]:'',esc.th!=='normal'?nombre(local)+' · '+tacticas[esc.th][0]:'',esc.tv!=='normal'?nombre(visita)+' · '+tacticas[esc.tv][0]:'',esc.manual?'Estadísticas manuales':''].filter(Boolean);
@@ -232,15 +296,16 @@ function pintarGuardados(){
   $('savedList').querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.remove);if(persistir(guardados.filter((_,n)=>n!==i))){pintar();mensaje('Análisis eliminado de este navegador.');}});
 }
 function metodologia(){
-  const {pred}=calcular(liga,local,visita,esc);
+  const {pred}=calcular(ligaPronostico||liga,local,visita,esc);
   const [gana,empata,pierde]=porcentajes(pred.slice(0,3));
   const casa=escapeHTML(nombre(local)), fuera=escapeHTML(nombre(visita));
   abrir('Cómo se calcula el pronóstico','<div class="modeltext">'+
-    '<h3>1. Estimar los goles de cada equipo</h3><p>Usamos hasta ocho partidos del local en casa y del visitante fuera. Combinamos lo que anota cada equipo con lo que concede el rival. Para suavizar muestras pequeñas añadimos el equivalente a tres partidos de 1.35 goles. En sede neutral usamos partidos de cualquier sede.</p>'+
-    '<h3>2. Ajustar al contexto</h3><p>Pesan la localía, la forma en los últimos cinco partidos y, en menor medida, hasta cinco cruces directos del archivo reciente de esa liga. En la pestaña Cara a cara puedes consultar un archivo más amplio. Puedes ajustar las alineaciones y el planteamiento en el simulador. Las rotaciones que elijas son hipótesis.</p>'+
+    (esc.manual?'<h3>1. Muestra manual</h3><p>Este escenario combina tus totales, el rendimiento reciente y hasta cinco cruces directos. Se añaden tres partidos de referencia para moderar muestras pequeñas.</p>':
+    '<h3>1. Ataque y defensa frente al rival</h3><p>Partimos de los goles habituales de esta competición en casa y fuera. Después de cada partido comparamos lo que generó cada equipo con lo esperado frente a ese rival. Usamos goles esperados (xG) cuando existen, tiros a puerta como segunda opción y goles en todos los casos. Los partidos antiguos pierden peso. Un recién ascendido empieza cerca del promedio.</p>')+
+    '<h3>2. Leer el contexto</h3><p>La tabla muestra los puntos en juego y una ida confirmada permite calcular qué margen necesita el equipo en la vuelta. Una rotación o un cambio táctico solo modifican el escenario si los eliges en el simulador.</p>'+
     '<h3>3. Sumar marcadores</h3><p>Con una distribución de Poisson para cada equipo estimamos la probabilidad de cada marcador a 90 minutos. Sumamos el 1–0, 2–0, 2–1 y los demás triunfos locales para calcular la victoria local. Hacemos lo mismo con los empates y las victorias visitantes.</p>'+
     '<div class="model-example"><strong>En tu escenario actual</strong><p>'+casa+' tiene una media estimada de '+num(pred[3])+' goles y '+fuera+' de '+num(pred[4])+'. El reparto es '+gana+' % para '+casa+', '+empata+' % de empate y '+pierde+' % para '+fuera+'. El marcador individual más probable es '+pred[5]+'–'+pred[6]+'.</p></div>'+
-    '<h3>Datos y alcance</h3><p>'+(liga.grupo?escapeHTML(liga.alcance)+' Fuente: '+escapeHTML(liga.fuente):'Los marcadores de liga provienen de <a href="https://www.football-data.co.uk/data.php" target="_blank" rel="noopener">Football-Data.co.uk</a>')+'. El modelo supone que los goles de ambos equipos son independientes. Sus porcentajes aún no se han calibrado con una prueba histórica. Puedes consultar convocatorias en SofaScore y ajustar el escenario a mano.</p></div>');
+    '<h3>Datos y alcance</h3><p>'+(liga.grupo?escapeHTML(liga.alcance)+' Fuente: '+escapeHTML(liga.fuente):'Los marcadores de liga provienen de <a href="https://www.football-data.co.uk/data.php" target="_blank" rel="noopener">Football-Data.co.uk</a>')+'. El modelo supone que los goles de ambos equipos son independientes. En una prueba cronológica de 4.306 encuentros, el resultado de mayor probabilidad acertó el 51,2 % frente al 49,5 % anterior. Son cifras conjuntas de las 16 competiciones, con variación por liga. La prueba cubre el modo automático, sin ajustes manuales. Puedes consultar convocatorias en SofaScore y ajustar el escenario a mano.</p></div>');
 }
 function editarEscenario(){
  const etiqueta=(text,id,html)=>'<label>'+escapeHTML(text)+'<select id="'+id+'">'+html+'</select></label>';
@@ -249,7 +314,8 @@ function editarEscenario(){
  abrir('Ajustar escenario','<form id="sceneForm"><div class="controls">'+etiqueta('Plantilla · '+nombre(local),'lh',grupo(plantillas,esc.lh))+etiqueta('Plantilla · '+nombre(visita),'lv',grupo(plantillas,esc.lv))+etiqueta('Planteamiento local','th',grupo(tacticas,esc.th))+etiqueta('Planteamiento visitante','tv',grupo(tacticas,esc.tv))+'<label class="wide checkline"><input type="checkbox" id="neutral" '+(esc.neutral?'checked':'')+'>Sede neutral</label><label class="wide">Enlace al partido en SofaScore (opcional)<input type="url" id="sourceURL" placeholder="https://www.sofascore.com/…"></label></div><details id="manualDetails"><summary>Editar estadísticas de la muestra</summary><p class="sub">Introduce los totales por equipo. Escribe hasta cinco resultados del más antiguo al más reciente, por ejemplo VEDVV.</p><div class="controls" id="manualFields"></div></details><div class="actions"><button class="btn secondary" id="resetScene" type="button">Restablecer</button><button class="btn primary" type="submit">Aplicar escenario</button></div></form>');
  $('sourceURL').value=esc.enlace;$('manualDetails').open=cambiosManual;
  const fillManual=(neutral,override)=>{
-  const datos=override||{hogar:resumenEquipo(liga.partidos,local,1,neutral),fuera:resumenEquipo(liga.partidos,visita,2,neutral)};
+  const partidos=(ligaPronostico||liga).partidos;
+  const datos=override||{hogar:resumenEquipo(partidos,local,1,neutral),fuera:resumenEquipo(partidos,visita,2,neutral)};
   $('manualFields').innerHTML=Object.keys(campos).map(k=>['hogar','fuera'].map(side=>'<label>'+campos[k]+' · '+(side==='hogar'?'local':'visita')+'<input data-manual id="'+side+k+'" '+(k==='forma'?'type="text" pattern="[VEDved]{0,5}" maxlength="5"':'type="number" min="'+(k==='pj'?1:0)+'" max="'+(k==='pj'?100:999)+'" step="1" required')+' value="'+escapeHTML(datos[side][k])+'"></label>').join('')).join('');
   $('manualFields').oninput=()=>{cambiosManual=true;};
  };

@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 from PIL import Image
+from ocasiones import clave as clave_partido, espn as ocasiones_espn
 from actualizar_enfrentamientos import DATA, descargar, escribir, id_par
 from fuentes_competiciones import (API, FINALES, INTERNACIONALES, anual, calendario_club,
                                    json_cache, mexico_femenil, periodo_final, seleccionados)
@@ -97,7 +98,7 @@ def construir(config,cache,corte,solo_cache=False):
     if len(set(nombres.values()))!=len(nombres):raise ValueError('Nombre duplicado en '+clave)
     with ThreadPoolExecutor(5) as pool:imagenes=dict(zip(nombres,pool.map(lambda t:escudo(t,solo_cache),equipos.values())))
     pares={id_par(a,b):[] for a,b in itertools.combinations(nombres,2)}
-    forma=collections.defaultdict(dict);partidos={};candidatos=[]
+    forma=collections.defaultdict(dict);partidos={};candidatos=[];ocasiones={}
     def agregar(row,del_torneo=False,modelar=True):
         d,h,v,gh,gv,torneo,ref,fase,nh,nv=row
         if d>str(corte) or (h not in nombres and v not in nombres):return
@@ -121,6 +122,8 @@ def construir(config,cache,corte,solo_cache=False):
         d=dia_partido(e,codigo)
         row=[d,h['id'],v['id'],int(h['score']),int(v['score']),nombre,e['id'],periodo_final(st['name']),h['name'],v['name']]
         agregar(row,True,not row[7])
+        if not row[7] and (medidas := ocasiones_espn(h,v)) is not None:
+            ocasiones[clave_partido(d,nombres.get(h['id'],h['name']),nombres.get(v['id'],v['name']))]=medidas
         if d<=str(corte) and not row[7] and h['id'] in nombres and v['id'] in nombres:candidatos.append(e)
     if clave in ('champions','champions-femenil'):
         trabajos=list(itertools.product(nombres,range(2010,corte.year+1)))
@@ -166,7 +169,7 @@ def construir(config,cache,corte,solo_cache=False):
     liga=dict(id=clave,nombre=nombre,codigo=codigo,grupo=grupo,pais=pais,bandera={'México':'mx','España':'es'}.get(pais),referencia=fuente,
         hasta=str(corte),equipos=sorted(nombres.values()),ids={n:i for i,n in nombres.items()},escudos={n:imagenes[i] for i,n in nombres.items() if imagenes[i]},
         logosRemotos={n:t['logo'] for i,t in equipos.items() if (n:=nombres[i]) and not imagenes[i] and urlsplit(t.get('logo') or '').hostname=='a.espncdn.com'},
-        partidos=lista,formaReciente=recientes,alcance=ALCANCE[clave],fuente='ESPN'+(' y RSSSF' if clave=='liga-mx-femenil' else ' y Mart Jürisoo' if clave=='nations' else ''))
+        partidos=lista,ocasiones={k:ocasiones[k] for r in lista if (k:=clave_partido(*r[:3])) in ocasiones},formaReciente=recientes,alcance=ALCANCE[clave],fuente='ESPN'+(' y RSSSF' if clave=='liga-mx-femenil' else ' y Mart Jürisoo' if clave=='nations' else ''))
     if not lista or any(len(recientes.get(n,[]))<1 for n in nombres.values()):raise ValueError('Datos incompletos en '+clave)
     return liga,hist,{'fuente':'ESPN','partidos':sorted(estad)}
 
