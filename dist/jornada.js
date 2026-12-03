@@ -1,3 +1,4 @@
+import {normalizarSede,horaDeInicio} from './sede.js';
 export const codigos={premier:'eng.1',laliga:'esp.1',bundesliga:'ger.1',seriea:'ita.1',ligue1:'fra.1',brasil:'bra.1',argentina:'arg.1',eredivisie:'ned.1',primeira:'por.1','liga-mx':'mex.1',mls:'usa.1'};
 const base='https://site.api.espn.com/apis/site/v2/sports/soccer/';
 const formatoDia=new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'America/New_York'});
@@ -5,6 +6,9 @@ export const hora=new Intl.DateTimeFormat('es-MX',{hour:'2-digit',minute:'2-digi
 const incidencias={STATUS_POSTPONED:'Aplazado',STATUS_CANCELED:'Cancelado',STATUS_CANCELLED:'Cancelado',STATUS_SUSPENDED:'Suspendido',STATUS_DELAYED:'Demorado',STATUS_ABANDONED:'Abandonado'};
 export const esDirecto=p=>p.fase==='juego'||p.fase==='descanso';
 
+function finVentana(ahora,dias){
+  const fin=new Date(ahora);fin.setHours(0,0,0,0);fin.setDate(fin.getDate()+dias+1);return fin;
+}
 function diaProveedor(d){
   const p=Object.fromEntries(formatoDia.formatToParts(d).map(x=>[x.type,x.value]));
   return p.year+p.month+p.day;
@@ -30,26 +34,28 @@ function lado(t,liga){
   const marcador=typeof t.score==='object'?t.score?.displayValue??t.score?.value:t.score;
   return {id,nombre:t.team.displayName||t.team.name||catalogo||'Equipo',catalogo,marcador:marcador==null||marcador===''?null:String(marcador),penales:t.shootoutScore==null?null:String(t.shootoutScore)};
 }
-export function normalizarPartido(e,liga,ahora,conservarId=null){
+export function normalizarPartido(e,liga,ahora,conservarId=null,diasFuturos=0){
   const c=e?.competitions?.[0],st=c?.status||e?.status;
   if(!c||!st?.type||!e.id)return null;
   if(liga.id==='liga-mx'&&!/apertura/i.test([e.season?.slug,e.seasonType?.name,e.season?.name].join(' ')))return null;
   const fecha=new Date(e.date),estado=st.type.state,id=String(e.id);
   if(!Number.isFinite(fecha.getTime()))return null;
   const enCurso=estado==='in' && ahora>=fecha && ahora-fecha<8*3600000;
-  if(fecha.toDateString()!==ahora.toDateString() && !enCurso && id!==conservarId)return null;
+  if(diasFuturos>0){
+    if(estado!=='pre'||incidencias[st.type.name]||fecha<ahora||fecha>=finVentana(ahora,diasFuturos))return null;
+  }else if(fecha.toDateString()!==ahora.toDateString() && !enCurso && id!==conservarId)return null;
   const h=lado(c.competitors?.find(t=>t.homeAway==='home'),liga);
   const a=lado(c.competitors?.find(t=>t.homeAway==='away'),liga);
   if(!h||!a)return null;
-  const tipo=st.type.name;
+  const tipo=st.type.name, horario=horaDeInicio(c,e);
   let fase='sin-confirmar',etiqueta='Estado por confirmar';
   if(incidencias[tipo]){fase='incidencia';etiqueta=incidencias[tipo];}
   else if(estado==='in'){
     fase=tipo==='STATUS_HALFTIME'?'descanso':'juego';
     etiqueta=fase==='descanso'?'Descanso':('En juego'+(st.displayClock?' · '+st.displayClock:''));
   }else if(estado==='post'&&st.type.completed!==false){fase='final';etiqueta='Finalizado';}
-  else if(estado==='pre'){fase='previo';etiqueta='Programado · '+hora.format(fecha);}
-  return {id,liga,fecha,estado,fase,etiqueta,h,a};
+  else if(estado==='pre'){fase='previo';etiqueta=horario.horaConfirmada?'Programado · '+hora.format(fecha):'Programado · horario por confirmar';}
+  return {id,liga,fecha,estado,fase,etiqueta,h,a,sede:normalizarSede(c.venue),...horario};
 }
 
 export function buscarCruce(datos,liga,local,visita,idPreferido=null){
@@ -63,17 +69,17 @@ export function buscarCruce(datos,liga,local,visita,idPreferido=null){
 
 export function crearFuenteJornada(){
   const cache=new Map();
-  return async function leer(grupos,ahora,signal,{forzar=false,partido=null}={}){
-    const hoy=fechasConsulta(ahora);
+  return async function leer(grupos,ahora,signal,{forzar=false,partido=null,diasFuturos=0}={}){
+    const hoy=diasFuturos>0?[diaProveedor(ahora).slice(0,6),diaProveedor(new Date(finVentana(ahora,diasFuturos)-1)).slice(0,6)]:fechasConsulta(ahora);
     const tareas=grupos.flatMap(liga=>{
       const dias=new Set(hoy);
-      if(partido?.liga.id===liga.id)dias.add(diaProveedor(partido.fecha));
+      if(!diasFuturos && partido?.liga.id===liga.id)dias.add(diaProveedor(partido.fecha));
       return [...dias].map(async dia=>{
         const clave=liga.id+':'+dia,prev=cache.get(clave);
-        if(!forzar && prev && !prev.revalidar && ahora-prev.instante<35000)return {...prev,liga,ok:true};
+        if(!forzar && prev && !prev.revalidar && ahora-prev.instante<(diasFuturos?300000:35000))return {...prev,liga,ok:true};
         try{
-          const j=await solicitar(base+(liga.codigo||codigos[liga.id])+'/scoreboard?dates='+dia,signal);
-          if(!Array.isArray(j.events))throw Error('Jornada inválida');
+          const j=await solicitar(base+(liga.codigo||codigos[liga.id])+'/scoreboard?dates='+dia+(diasFuturos?'&limit=1000':''),signal);
+          if(!Array.isArray(j.events) || (diasFuturos && j.events.length>=1000))throw Error('Jornada inválida');
           const valor={eventos:j.events,instante:new Date()};
           if(!signal.aborted)cache.set(clave,valor);
           return {...valor,liga,ok:true};
@@ -88,7 +94,7 @@ export function crearFuenteJornada(){
     for(const r of respuestas){
       if(r.instante&&(!ultima||ultima<r.instante))ultima=r.instante;
       for(const e of r.eventos){
-        const p=normalizarPartido(e,r.liga,ahora,partido?.liga.id===r.liga.id?partido.id:null);
+        const p=normalizarPartido(e,r.liga,ahora,partido?.liga.id===r.liga.id?partido.id:null,diasFuturos);
         if(!p)continue;
         const previo=unicos.get(p.id);
         if(!previo || (r.ok&&!previo.vigente) || (r.ok===previo.vigente && r.instante>=previo.consultado)){

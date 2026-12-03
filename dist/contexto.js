@@ -1,3 +1,4 @@
+import {normalizarSede,horaDeInicio} from './sede.js';
 import {codigos} from './jornada.js';
 import {reparto} from './modelo/predicciones.js';
 import {idClub} from './historial.js';
@@ -72,7 +73,7 @@ export function tablaEquipos(datos, ids, liga, ahora) {
   });
 }
 
-export function emparejar(eventos, ids, liga, ahora) {
+export function emparejar(eventos, ids, liga, ahora, idPreferido=null) {
   const validos=[];
   for(const e of new Map(eventos.map(e=>[e.id,e])).values()){
     const c=e.competitions?.[0], st=c?.status?.type;
@@ -82,16 +83,16 @@ export function emparejar(eventos, ids, liga, ahora) {
     const equipos=lados.map(t=>String(t.team.id));
     if(!ids.every(i=>equipos.includes(i)))continue;
     validos.push({id:String(e.id),fecha:new Date(e.date),equipos,estado:st,marcadores:lados.map(t=>t.score),
-      pierna:c.leg?.value,fase:e.season.slug,temporada:e.season.year});
+      sede:normalizarSede(c.venue),...horaDeInicio(c,e),pierna:c.leg?.value,fase:e.season.slug,temporada:e.season.year});
   }
   const inicio=new Date(ahora);inicio.setHours(0,0,0,0);
   const orden=e=>e.estado.state==='in'?0:e.fecha.toDateString()===ahora.toDateString()?1:2;
   const cruce=validos.filter(e=>e.fecha>=inicio && e.fecha<=+ahora+21*dia &&
     (e.estado.name==='STATUS_SCHEDULED'||e.estado.state==='in'||(e.estado.completed && e.fecha.toDateString()===ahora.toDateString())))
-    .sort((a,b)=>orden(a)-orden(b)||a.fecha-b.fecha)[0];
+    .sort((a,b)=>Number(b.id===idPreferido)-Number(a.id===idPreferido)||orden(a)-orden(b)||a.fecha-b.fecha)[0];
   if(!cruce)return null;
   const fechaModelo=fechaLiga(cruce.fecha,liga);
-  const info={id:cruce.id, fecha:fechaModelo, local:cruce.equipos[0], vuelta:cruce.pierna===2, ida:null};
+  const info={id:cruce.id, inicio:cruce.inicio, horaConfirmada:cruce.horaConfirmada, sede:cruce.sede, estado:cruce.estado.state, fecha:fechaModelo, local:cruce.equipos[0], vuelta:cruce.pierna===2, ida:null};
   if(!info.vuelta||!cruce.fase||!cruce.temporada)return info;
   const idas=validos.filter(e=>e.pierna===1&&e.temporada===cruce.temporada&&e.fase===cruce.fase&&
     e.fecha<cruce.fecha&&cruce.fecha-e.fecha<=42*dia&&e.estado.completed&&estadosFinales.has(e.estado.name)&&
@@ -129,7 +130,7 @@ export function crearConsultaContexto(solicitar=fetch) {
     cache.set(url,{hora:+ahora,promesa});
     return promesa;
   }
-  return async function consultar(liga,ids,ahora=new Date()){
+  return async function consultar(liga,ids,ahora=new Date(),idPreferido=null){
     const codigo=liga.codigo||codigos[liga.id];
     const desde=new Date(+ahora-42*dia),hasta=new Date(+ahora+21*dia),meses=[];
     for(let d=new Date(Date.UTC(desde.getUTCFullYear(),desde.getUTCMonth(),1));d<=hasta;d.setUTCMonth(d.getUTCMonth()+1))meses.push(mes(d));
@@ -139,7 +140,7 @@ export function crearConsultaContexto(solicitar=fetch) {
     ]);
     const validos=calendarios.filter(r=>r.status==='fulfilled'&&r.value.leagues?.some(l=>l.slug===codigo)&&Array.isArray(r.value.events)&&r.value.events.length<1000);
     const eventos=validos.flatMap(r=>r.value.events);
-    const encuentro=emparejar(eventos,ids,liga.id,ahora);
+    const encuentro=emparejar(eventos,ids,liga.id,ahora,idPreferido);
     return {tabla:tabla.status==='fulfilled'?tablaEquipos(tabla.value,ids,liga.id,ahora):[],
       encuentro,base:datosPrevios(liga,encuentro?.fecha,eventos,ahora),completo:validos.length===meses.length,hora:ahora};
   };

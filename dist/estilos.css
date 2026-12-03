@@ -80,3 +80,13 @@ dialog::backdrop { overflow:hidden; overscroll-behavior:contain }
   .tab { border-bottom-color:Canvas }
   .tab[aria-selected="true"] { border-bottom-color:Highlight }
 }
+
+.datos-partido {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.8rem 1rem;margin:.7rem 0 .3rem}
+.datos-partido dt {font-size:.83rem;color:var(--muted);margin-bottom:.2rem}
+.datos-partido dd {margin:0;line-height:1.4;overflow-wrap:anywhere}
+.fuentes-previa,.previa-equipos small {color:var(--muted);font-size:.83rem}
+.ficha-compacta {padding:0 1rem .7rem}
+.previa-equipos {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem;margin:1rem 0}
+.previa-equipos>div {padding-inline-start:.75rem;border-inline-start:2px solid var(--line)}
+.previa-equipos p {margin:.3rem 0;line-height:1.45}
+.fixture-banner {flex-wrap:wrap}

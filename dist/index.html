@@ -35,6 +35,7 @@
     <section id="fixtureBanner" class="fixture-banner" aria-label="Estado real del partido">
       <div class="fixture-copy"><span id="fixtureLabel" class="fixture-label">Jornada de hoy</span>
         <strong id="fixtureTitle">Consultando el cruce…</strong><small id="fixtureInfo"></small></div>
+      <button id="proximosBtn" class="btn secondary">Próximos 4 días</button>
       <button id="fixtureAction" class="btn primary" hidden>Ver en vivo</button>
       <button id="fixtureRetry" class="btn secondary" hidden>Reintentar consulta</button>
     </section>
@@ -43,7 +44,8 @@
       <div class="cards"><article class="panel prediction"><div class="panel-title"><span class="ico accent"><i data-icon="pulse"></i></span><h2>Probabilidad de resultado</h2></div>
         <p class="sub" id="alcanceModelo">Estimación a 90 minutos</p><div id="probabilities" class="probabilities"></div><div class="probbar" id="probbar" aria-hidden="true"></div><div class="scoreline"><i data-icon="target"></i><span>Marcador más probable</span><strong id="score"></strong></div><button class="textbutton model-action" id="explainBtn">¿Cómo se calcula?</button></article>
       <article class="panel form"><div class="panel-title"><span class="ico rose"><i data-icon="trend"></i></span><h2>Forma reciente</h2></div><p class="sub">Últimos 5 partidos · más reciente a la derecha</p><div id="formRows"></div><div class="legend"><span><b class="win"></b>Victoria</span><span><b class="draw"></b>Empate</span><span><b class="loss"></b>Derrota</span></div></article></div>
-      <article class="panel mercados"><div class="panel-title"><span class="ico rose"><i data-icon="field"></i></span><h2>Qué se juega cada equipo</h2></div>
+      <article class="panel mercados"><div class="panel-title"><span class="ico rose"><i data-icon="field"></i></span><h2>Previa del partido</h2></div>
+        <p id="fechaPrevia" class="sub"></p><div id="fichaPrevia"></div><div class="previa-equipos" id="resumenEquipos"></div>
         <p id="contextoObjetivo" class="sub" aria-live="polite"></p><div id="posiciones"></div><p id="contextoFuente" class="sub"></p>
       </article>
       <article class="panel mercados"><div class="panel-title"><span class="ico accent"><i data-icon="bars"></i></span><h2>Goles, córners y tarjetas</h2></div>
@@ -76,7 +78,7 @@
     <div id="liveFocus" class="live-focus" hidden><div><span class="fixture-label">Partido seleccionado</span><h2 id="liveFocusTitle" tabindex="-1"></h2></div><button id="liveBack" class="btn secondary">Volver a la jornada</button></div>
     <div class="live-controls" id="liveFilters"><label>Competición<select id="liveLeague"><option value="">Todas mis ligas</option></select></label>
     <label>Buscar equipo<input id="liveSearch" type="search" placeholder="Manchester United" autocomplete="off"></label>
-    <label>Mostrar<select id="liveFilter"><option value="in">En juego</option><option value="all">Toda la jornada</option></select></label></div>
+    <label>Mostrar<select id="liveFilter"><option value="in">En juego</option><option value="all">Toda la jornada de hoy</option><option value="proximos">Próximos 4 días</option></select></label></div>
     <div class="live-check"><p class="sub" id="liveStatus" role="status"></p><button class="btn secondary" id="liveRefresh">Actualizar</button></div>
     <p class="sub" id="liveError"></p></article>
     <div id="liveList"></div><p class="sub">Fuente: ESPN. Consulta cada 60 segundos mientras esta vista esté abierta. Los horarios se muestran en tu hora local.</p>

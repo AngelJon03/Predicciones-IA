@@ -50,3 +50,19 @@ test('la misma jornada reutiliza la respuesta, y un fallo conserva su hora y mar
   const regreso=await leer([liga],ahora,sig);assert.equal(regreso.datos[0].vigente,false);
   fallo=false;assert.equal((await leer([liga],ahora,sig)).datos[0].vigente,true);
 });
+
+test('próximos incluye el cuarto día local y respeta sede y hora pendiente',async t=>{
+  const hoy=new Date(2026,10,29,10);
+  const partido=(id,dias)=>{
+    const e=evento(id,'pre','STATUS_SCHEDULED');
+    e.date=new Date(2026,10,29+dias,15).toISOString();
+    Object.assign(e.competitions[0],{timeValid:id==='31',venue:{fullName:'Mendizorrotza',address:{city:'Vitoria-Gasteiz',country:'Spain'}}});
+    return e;
+  };
+  const eventos=[partido('31',3),partido('32',4),partido('33',5)];
+  assert.equal(normalizarPartido(eventos[0],liga,hoy),null);
+  t.mock.method(globalThis,'fetch',async()=>Response.json({events:eventos}));
+  const r=await crearFuenteJornada()([liga],hoy,new AbortController().signal,{diasFuturos:4});
+  assert.deepEqual(r.datos.map(e=>[e.id,e.sede.estadio,e.sede.codigoPais,e.horaConfirmada]),[
+    ['31','Mendizorrotza','ES',true],['32','Mendizorrotza','ES',false]]);
+});

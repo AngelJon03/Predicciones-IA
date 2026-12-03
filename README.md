@@ -99,3 +99,9 @@ El detalle de los cruces pendientes de las once ligas iniciales se consulta en `
 La portada sirve imágenes de 480, 800 o 1440 píxeles según la pantalla y usa fuentes WOFF2 locales. En el análisis, las flechas recorren las pestañas y Enter o espacio abren la seleccionada. **Cara a cara** consulta el historial al abrirse y **Resumen** solicita el archivo de estadísticas de la competición elegida. El selector de partido admite Escape, el botón de cierre y un toque fuera del cuadro.
 
 Estas decisiones siguen las guías de Modern Web Guidance sobre imágenes de portada, pestañas y diálogos. [Imágenes adaptables](https://github.com/GoogleChrome/modern-web-guidance-src/blob/cee1948ec7b01c87573c095703278ee80074563e/guides/performance/deliver-optimized-decorative-images/guide.md) · [Pestañas](https://github.com/GoogleChrome/modern-web-guidance-src/blob/cee1948ec7b01c87573c095703278ee80074563e/guides/ui-components/tabs/guide.md) · [Diálogos](https://github.com/GoogleChrome/modern-web-guidance-src/blob/cee1948ec7b01c87573c095703278ee80074563e/guides/ui-components/dialog/guide.md).
+
+### Próximos partidos y previa
+
+**Próximos 4 días** muestra los partidos pendientes de hoy y de los cuatro días siguientes en el horario del dispositivo. ESPN aporta el estadio, el país, el horario, la alineación y las bajas que publica para cada cruce. Las ausencias sin reporte quedan como «no verificado». En la previa se muestran los últimos resultados y, cuando hay evidencia, qué se juega cada equipo según la tabla o el marcador de ida.
+
+Si hay hora y ubicación verificables, Open-Meteo muestra temperatura, probabilidad de lluvia y viento previstos para la hora de inicio. Cuando solo se conoce la ciudad, la ficha indica que el pronóstico corresponde a esa zona. [ESPN](https://www.espn.com/soccer/) · [Open-Meteo](https://open-meteo.com/).

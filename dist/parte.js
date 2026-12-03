@@ -1,0 +1,108 @@
+import {consultarFicha} from './jornada.js';
+
+const sinParte = 'Bajas: no verificado.';
+const sinFicha = () => ({alineaciones:'Alineaciones: no verificado.', bajas:[sinParte,sinParte]});
+
+export function resumenEquipoPrevia(base,equipo,tabla,ida,id) {
+  const partidos=(base?.partidos||[]).filter(p=>
+    (!base.fechaPronostico||p[0]<base.fechaPronostico) && (p[1]===equipo||p[2]===equipo) &&
+    Number.isInteger(p[3])&&p[3]>=0&&Number.isInteger(p[4])&&p[4]>=0).slice(-5);
+  let victorias=0, empates=0, favor=0, contra=0;
+  for(const [,local,,a,b] of partidos){
+    const [gf,gc]=local===equipo?[a,b]:[b,a];
+    victorias+=Number(gf>gc);empates+=Number(gf===gc);favor+=gf;contra+=gc;
+  }
+  const n=partidos.length;
+  const forma=n?'Últimos '+n+' en esta competición: '+victorias+' V, '+empates+' E, '+
+    (n-victorias-empates)+' D; '+favor+' goles a favor y '+contra+' en contra.':
+    'Forma reciente en esta competición: no verificado.';
+  const lado=ida?.equipos?.findIndex(x=>String(x)===String(id))??-1;
+  if(lado>=0 && ida.goles?.length===2 && ida.goles.every(x=>Number.isInteger(x)&&x>=0)){
+    const saldo=ida.goles[lado]-ida.goles[1-lado];
+    if(saldo>0)return forma+' Un empate en la vuelta conservaría su ventaja en el global.';
+    if(saldo<0)return forma+' Necesita ganar por '+(-saldo)+ ' para igualar el global.';
+    return forma+' El global está igualado tras la ida.';
+  }
+  const fila=Array.isArray(tabla)?tabla.find(f=>String(f?.id)===String(id)):tabla;
+  if(fila && String(fila.id)===String(id)){
+    const objetivo=fila.objetivo;
+    if(Number.isInteger(objetivo?.diferencia) && objetivo.diferencia>0)
+      return forma+' Está a '+objetivo.diferencia+' puntos del '+objetivo.pos+'.º, en la zona superior.';
+    if(objetivo?.diferencia===0)return forma+' Está igualado en puntos con el '+objetivo.pos+'.º, en la zona superior.';
+    if(fila.pos===1)return forma+' Llega como líder de su grupo o competición.';
+  }
+  return forma;
+}
+
+function equipoTitular(grupo){
+  const titulares=(grupo?.roster||[]).filter(j=>j.starter===true);
+  const unicos=new Set(titulares.map(j=>j.athlete?.id).filter(Boolean).map(String));
+  const estimado=grupo?.projected===true || grupo?.isProjected===true ||
+    /projected|predicted|probable|expected/i.test(grupo?.lineupStatus||'');
+  if(estimado || titulares.length!==11 || unicos.size!==11)return 'pendiente';
+  if(grupo.confirmed===false || grupo.lineupConfirmed===false)return 'publicado';
+  return grupo.confirmed===true || grupo.lineupConfirmed===true?'confirmado':'publicado';
+}
+
+function leerBajas(ficha,id,titulares){
+  const fuera=new Set(), dudas=new Set();
+  for(const grupo of ficha.injuries||[]){
+    if(String(grupo.team?.id)!==id)continue;
+    const entradas=Array.isArray(grupo.injuries)?grupo.injuries:[grupo];
+    for(const j of entradas){
+      const jugador=j.athlete;
+      if(!jugador?.displayName || titulares.has(String(jugador.id)))continue;
+      const estado=String(j.status?.name||j.status?.description||j.status||'').trim().toLowerCase();
+      if(['out','ruled out','suspended','suspension'].includes(estado))fuera.add(jugador.displayName);
+      else if(['doubtful','questionable','day-to-day','day to day','game time decision'].includes(estado))dudas.add(jugador.displayName);
+    }
+  }
+  for(const confirmado of fuera)dudas.delete(confirmado);
+  const etiquetas=[];
+  if(fuera.size)etiquetas.push('Bajas reportadas: '+[...fuera].join(', ')+'.');
+  if(dudas.size)etiquetas.push('En duda: '+[...dudas].join(', ')+'.');
+  return etiquetas.join(' ')||sinParte;
+}
+
+function extraerParte(ficha,id){
+  const competicion=ficha?.header?.competitions?.find(c=>String(c.id)===id);
+  if(String(ficha?.header?.id)!==id || competicion?.competitors?.length!==2)return null;
+  const porEquipo=new Map();
+  for(const rival of competicion.competitors){
+    const equipo=String(rival.team?.id??rival.id??'');
+    if(!equipo||porEquipo.has(equipo))return null;
+    const grupo=ficha.rosters?.find(r=>String(r.team?.id)===equipo);
+    const titulares=new Set((grupo?.roster||[]).filter(j=>j.starter===true).map(j=>String(j.athlete?.id)));
+    porEquipo.set(equipo,{nombre:rival.team?.displayName||grupo?.team?.displayName,
+      once:equipoTitular(grupo),bajas:leerBajas(ficha,equipo,titulares)});
+  }
+  return porEquipo;
+}
+
+export function crearConsultaParte(pedir=consultarFicha,reloj=Date.now){
+  const cache=new Map();
+  return async function consultar(liga,eventId,ids){
+    const id=String(eventId??'');
+    if(!/^\d+$/.test(id)||ids?.length!==2||String(ids[0])===String(ids[1]))return sinFicha();
+    const clave=liga.id+':'+id, ahora=reloj();
+    for(const [k,p] of cache)if(p.hasta<=ahora)cache.delete(k);
+    if(!cache.has(clave)){
+      const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),8000);
+      const entrada={hasta:ahora+60000};
+      entrada.promesa=Promise.resolve().then(()=>pedir({liga,id},ctl.signal))
+        .then(ficha=>extraerParte(ficha,id)).catch(()=>null).finally(()=>clearTimeout(timer));
+      cache.set(clave,entrada);
+    }
+    const datos=await cache.get(clave).promesa;
+    const equipos=ids.map(i=>datos?.get(String(i)));
+    if(!equipos.every(Boolean))return sinFicha();
+    const publicados=equipos.filter(t=>t.once!=='pendiente');
+    let alineaciones='Alineaciones pendientes de publicación.';
+    if(publicados.length===2){
+      alineaciones=publicados.every(t=>t.once==='confirmado')?'Ambas alineaciones confirmadas por ESPN.':'Ambos onces publicados por ESPN.';
+    }else if(publicados.length===1){
+      alineaciones='Once publicado'+(publicados[0].nombre?' de '+publicados[0].nombre:' de un equipo')+'. Falta el rival.';
+    }
+    return {alineaciones,bajas:equipos.map(t=>t.bajas)};
+  };
+}

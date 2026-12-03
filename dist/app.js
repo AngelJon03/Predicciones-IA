@@ -1,3 +1,5 @@
+import {fechaEncuentro,mostrarFichaPartido} from './ficha-partido.js';
+import {resumenEquipoPrevia} from './parte.js';
 import {crearHistorial, claveCruce, idClub, ultimosDelEquipo} from './historial.js';
 import {crearConsultaContexto, margenVuelta} from './contexto.js';
 import {clavePartido} from './fuerzas.js';
@@ -204,13 +206,14 @@ $('officialOnly').onchange=()=>pintarHistorial(true);
 function formaRow(equipo,datos){return '<div class="formrow"><strong>'+clubConEscudo(equipo)+'</strong><div class="dots">'+([...datos.forma].map(v=>'<b class="'+({V:'w',E:'d',D:'l'}[v])+'" aria-label="'+formNames[v]+'" title="'+formNames[v]+'">'+v+'</b>').join('')||'Sin muestra')+'</div></div>';}
 function filaStat(a,etiqueta,b){return '<div class="statrow"><strong class="localColor">'+escapeHTML(a)+'</strong><span>'+escapeHTML(etiqueta)+'</span><strong class="awayColor">'+escapeHTML(b)+'</strong></div>';}
 const consultarContexto=crearConsultaContexto();
+let partidoAgenda=null, selloFicha='', bajasPrevias=null;
 let claveContexto='', contexto=null, ligaPronostico=null, intentoContexto=0;
 function prepararContexto(){
-  const clave=idActual();
+  const clave=idActual()+'#'+(partidoAgenda?.id||'');
   if(claveContexto===clave && Date.now()-intentoContexto<300000)return;
   claveContexto=clave;intentoContexto=Date.now();contexto=null;ligaPronostico=liga;
   const origen=liga, ids=[idClub(liga,local),idClub(liga,visita)], intento=intentoContexto;
-  consultarContexto(origen,ids).then(dato=>{
+  consultarContexto(origen,ids,new Date(),partidoAgenda?.id).then(dato=>{
     if(claveContexto!==clave || intento!==intentoContexto)return;
     contexto=dato;ligaPronostico=dato.base;
     if(vista==='analisis')pintar();
@@ -219,6 +222,35 @@ function prepararContexto(){
     contexto={tabla:[],encuentro:null,completo:false,hora:null};
     if(vista==='analisis')pintar();
   });
+}
+function pintarPrevia(){
+  if(!liga || vista!=='analisis' || pane!=='resumen')return;
+  const ids=[idClub(liga,local),idClub(liga,visita)], e=contexto?.encuentro;
+  const p=partidoAgenda && (!e || partidoAgenda.id!==e.id || partidoAgenda.consultado>contexto.hora) ? partidoAgenda : e;
+  const sello=JSON.stringify([idActual(),p?.id,p?.inicio,p?.horaConfirmada,p?.sede,Math.floor(Date.now()/60000)]);
+  if(sello!==selloFicha){
+    selloFicha=sello;bajasPrevias=null;
+    const root=$('fichaPrevia');root.replaceChildren();
+    if(p){
+      $('fechaPrevia').textContent=fechaEncuentro(p.inicio,p.horaConfirmada)+' · tu hora local';
+      mostrarFichaPartido(root,{...p,liga,ids},parte=>{
+        if(selloFicha!==sello || vista!=='analisis')return;
+        bajasPrevias=parte.bajas;pintarTextoPrevia();
+      });
+    }else $('fechaPrevia').textContent=contexto?'Escenario sin partido verificado. Sede y clima pendientes.':'Buscando la ficha del encuentro…';
+  }else if(!p && contexto)$('fechaPrevia').textContent='Escenario sin partido verificado. Sede y clima pendientes.';
+  pintarTextoPrevia();
+}
+function pintarTextoPrevia(){
+  const base=ligaPronostico||liga, bloque=$('resumenEquipos');
+  const paneles=[local,visita].map((equipo,i)=>{
+    const caja=document.createElement('div'),h=document.createElement('h3'),forma=document.createElement('p'),baja=document.createElement('small');
+    h.textContent=nombre(equipo);
+    forma.textContent=resumenEquipoPrevia(base,equipo,contexto?.tabla?.[i],contexto?.encuentro?.ida,idClub(liga,equipo));
+    baja.textContent=bajasPrevias?.[i]||'Bajas: no verificado.';
+    caja.append(h,forma,baja);return caja;
+  });
+  bloque.replaceChildren(...paneles);
 }
 function pintarContexto(pred){
   const bloque=$('posiciones'),titulo=$('contextoObjetivo');
@@ -262,7 +294,7 @@ function pintar(){
   const activo=vista==='analisis',directo=vista==='directo',guardado=vista==='guardados';
   $('analysis').hidden=!activo;$('savedView').hidden=!guardado;$('liveView').hidden=!directo;
   $('navSaved').classList.toggle('active',guardado);$('navAnalysis').classList.toggle('active',activo);$('navLive').classList.toggle('active',directo);
-  $('title').textContent=activo?'Análisis de partido':directo?'Partidos en vivo':'Mis análisis';
+  $('title').textContent=activo?'Análisis de partido':directo?'Jornada de partidos':'Mis análisis';
   $('pageKicker').textContent=directo?'JORNADA':'PREPARTIDO';
   $('crumbPage').textContent=$('title').textContent;$('savedCount').textContent=guardados.length;
   directoUI?.mostrar(vista,liga,local,visita);
@@ -271,7 +303,7 @@ function pintar(){
   prepararContexto();
   const base=ligaPronostico;
   const {hogar,fuera,pred,muestras}=calcular(base,local,visita,esc);
-  pintarContexto(pred);
+  pintarContexto(pred);pintarPrevia();
   if(pane==='resumen'){
     cargarExtras();
     const estado=estadosExtras.get(archivoExtras());
@@ -302,7 +334,7 @@ function pintar(){
   $('sourcesBase').hidden=Boolean(liga.grupo);
   pintarTabs();
 }
-function cambiar(l,h,v,estado=inicial()){fichaVisible='';$('officialOnly').checked=false;liga=l;local=h;visita=v;esc=structuredClone(estado);pane='resumen';vista='analisis';pintar();}
+function cambiar(l,h,v,estado=inicial(),evento=null){partidoAgenda=evento;fichaVisible='';$('officialOnly').checked=false;liga=l;local=h;visita=v;esc=structuredClone(estado);pane='resumen';vista='analisis';pintar();}
 function elegir(pref=liga){
   abrir('Elegir partido','<form id="matchForm"><div class="controls"><label class="wide">Competición<select id="selLiga" autofocus></select></label><label>Equipo local<span class="team-select"><span class="select-crest" id="previewH"></span><select id="selH"></select></span></label><label>Equipo visitante<span class="team-select"><span class="select-crest" id="previewV"></span><select id="selV"></select></span></label></div><p class="sub">Puedes simular cualquier cruce entre equipos de la misma liga.</p><div class="actions"><button class="btn primary" type="submit">Analizar partido</button></div></form>');
   $('selLiga').innerHTML=[...gruposCatalogo()].map(([titulo,lista])=>'<optgroup label="'+escapeHTML(titulo)+'">'+opciones(lista.map(l=>[l.id,l.nombre+' · '+l.pais]),pref.id)+'</optgroup>').join('');
@@ -375,14 +407,19 @@ async function iniciar(){
   $('leagueNav').querySelectorAll('button').forEach(b=>b.onclick=()=>elegir(ligas.find(l=>l.id===b.dataset.liga)));
   const irAlDirecto=()=>{vista='directo';pintar();};
   directoUI=crearDirecto(ligas,{
-    crest, irAlDirecto,
+    crest, irAlDirecto, alActualizarAnalisis:p=>{
+      if(vista!=='analisis'||pane!=='resumen')return;
+      if(p && (!partidoAgenda || p.id===partidoAgenda.id))partidoAgenda=p;
+      if(Date.now()-intentoContexto>=300000)pintar();else pintarPrevia();
+    },
     abrirAnalisis(p){
-      if(liga.id===p.liga.id&&local===p.h.catalogo&&visita===p.a.catalogo){vista='analisis';pintar();}
-      else cambiar(p.liga,p.h.catalogo,p.a.catalogo);
+      if(liga.id===p.liga.id&&local===p.h.catalogo&&visita===p.a.catalogo){partidoAgenda=p;vista='analisis';pane='resumen';pintar();}
+      else cambiar(p.liga,p.h.catalogo,p.a.catalogo,inicial(),p);
       $('title').focus();
     }
   });
-  $('navLive').onclick=()=>{directoUI.verJornada();irAlDirecto();};
+  $('navLive').onclick=()=>{directoUI.verJornada('in');irAlDirecto();};
+  $('proximosBtn').onclick=()=>{directoUI.verJornada('proximos');irAlDirecto();};
   $('retryMarkets').onclick=()=>cargarExtras(true);
   $('selectBtn').onclick=()=>elegir();$('navSaved').onclick=()=>{vista='guardados';pintar();};$('navAnalysis').onclick=()=>{vista='analisis';pintar();};document.querySelector('.brand').onclick=e=>{e.preventDefault();vista='analisis';pintar();};$('methodBtn').onclick=metodologia;$('methodInline').onclick=metodologia;$('explainBtn').onclick=metodologia;
   tabs.forEach(tab=>tab.onclick=()=>{pane=tab.dataset.pane;pintar();});
@@ -395,7 +432,8 @@ async function iniciar(){
   const h=porId(parametros.get('local')) || sugeridos[0] || first.equipos[0];
   const candidato=porId(parametros.get('visita')) || sugeridos[1];
   const v=first.equipos.includes(candidato) && h!==candidato?candidato:first.equipos.find(equipo=>equipo!==h);
-  if(new URL(document.URL).searchParams.get('vista')==='directo'){
+  if(['directo','proximos'].includes(parametros.get('vista'))){
+    if(parametros.get('vista')==='proximos')directoUI.verJornada('proximos');
     liga=first;local=h;visita=v;vista='directo';pintar();
   }else {
     liga=first;local=h;visita=v;
