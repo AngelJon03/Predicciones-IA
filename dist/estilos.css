@@ -25,13 +25,13 @@ main{margin-left:230px;padding:0 clamp(22px,3.2vw,55px) 38px;max-width:1970px}.t
 .fixture-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid var(--line);border-left:3px solid #6b626b;border-radius:8px;background:var(--panel);padding:12px 16px;margin-top:12px}
 .fixture-banner.is-playing{border-color:#75404a;border-left-color:var(--accent);background:linear-gradient(105deg,#351b23,#20191f 68%)}
 .fixture-copy{display:grid;gap:2px;min-width:0}.fixture-copy strong{font:700 1.38rem/1.15 var(--display);overflow-wrap:anywhere}.fixture-copy small{color:var(--muted);font-size:.84rem}
-.fixture-label,.side-name small{font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--muted)}.is-playing .fixture-label{color:#ff9da7}
+.fixture-label,.side-name small{font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--muted)}
 .live-toolbar .live-controls{grid-template-columns:1fr 1.4fr 1fr}.live-check,.live-focus,.live-league{display:flex;align-items:center;gap:10px}
 .live-check,.live-focus{justify-content:space-between}.live-check{margin-top:12px}.live-check .sub{margin:0}.live-check .btn{padding:5px 12px;min-height:34px}
 .live-focus h2{margin-top:3px}.live-focus>div{min-width:0;overflow-wrap:anywhere}.live-card{background:linear-gradient(100deg,#221b22 0%,var(--panel) 46%);padding:0;overflow:hidden}
 .live-card.focused{border-color:#6e414b}.live-card .live-meta{padding:10px 17px;border-bottom:1px solid var(--line);background:#ffffff03}.live-league{font-weight:600;color:var(--text)}
 .match-status{border:1px solid #514750;border-radius:20px;font-size:.82rem;line-height:1.35;padding:4px 9px;color:#d5cfd6}
-.match-status.playing{background:#43212a;color:#ffb5bd;border-color:#7e3d49}.playing:before,.is-playing .fixture-label:before{content:'';display:inline-block;width:7px;height:7px;background:#ff596e;border-radius:50%;margin-right:7px;vertical-align:.07em}
+
 .live-card .live-match{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);margin:0;padding:20px clamp(12px,2.2vw,30px);gap:clamp(8px,1.8vw,24px)}
 .side-club{display:flex;align-items:center;gap:clamp(6px,1.2vw,14px);min-width:0}.away-side{flex-direction:row-reverse;text-align:right}
 .side-name{display:grid;gap:4px;min-width:0}.side-name small{font-family:Barlow,Arial,sans-serif}.side-name strong{font:700 clamp(1.25rem,2.1vw,1.9rem)/1.05 var(--display);overflow-wrap:anywhere}
@@ -90,3 +90,20 @@ dialog::backdrop { overflow:hidden; overscroll-behavior:contain }
 .previa-equipos>div {padding-inline-start:.75rem;border-inline-start:2px solid var(--line)}
 .previa-equipos p {margin:.3rem 0;line-height:1.45}
 .fixture-banner {flex-wrap:wrap}
+
+.match-status, #fixtureLabel {font-variant-numeric:tabular-nums}
+.estado-juego {background:#112f22;color:#9df5bf;border-color:#397655}
+.estado-descanso {background:#3a2714;color:#ffbd77;border-color:#b17338}
+.estado-previo {background:#3a2029;color:#ff9da7;border-color:#8f4655}
+#fixtureLabel:is(.estado-juego,.estado-descanso,.estado-previo) {display:inline-flex;align-items:center;gap:.25rem;width:fit-content;border:1px solid;border-radius:1em;padding:.2rem .55rem}
+.match-status {max-inline-size:100%;overflow-wrap:anywhere}
+.reloj-minuto,.reloj-palpitante {font-weight:700;font-variant-numeric:tabular-nums}
+.reloj-palpitante {display:inline-block;animation:latido-reloj 1s ease-in-out infinite}
+@keyframes latido-reloj {
+  0%,100% {text-shadow:none;transform:scale(1)}
+  38% {text-shadow:0 0 .55rem #36ef83;transform:scale(1.10)}
+}
+@media(prefers-reduced-motion:reduce) {.reloj-palpitante {animation:none}}
+.once-partido {margin:.6rem 0;overflow-wrap:anywhere}
+.once-partido summary {cursor:pointer}
+.once-partido ul {margin:.25rem 0 .75rem;padding-inline-start:1.3rem}

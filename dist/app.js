@@ -230,14 +230,14 @@ function pintarPrevia(){
   const sello=JSON.stringify([idActual(),p?.id,p?.inicio,p?.horaConfirmada,p?.sede,Math.floor(Date.now()/60000)]);
   if(sello!==selloFicha){
     selloFicha=sello;bajasPrevias=null;
-    const root=$('fichaPrevia');root.replaceChildren();
+    const root=$('fichaPrevia');
     if(p){
       $('fechaPrevia').textContent=fechaEncuentro(p.inicio,p.horaConfirmada)+' · tu hora local';
       mostrarFichaPartido(root,{...p,liga,ids},parte=>{
         if(selloFicha!==sello || vista!=='analisis')return;
         bajasPrevias=parte.bajas;pintarTextoPrevia();
       });
-    }else $('fechaPrevia').textContent=contexto?'Escenario sin partido verificado. Sede y clima pendientes.':'Buscando la ficha del encuentro…';
+    }else {root.replaceChildren();$('fechaPrevia').textContent=contexto?'Escenario sin partido verificado. Sede y clima pendientes.':'Buscando la ficha del encuentro…';}
   }else if(!p && contexto)$('fechaPrevia').textContent='Escenario sin partido verificado. Sede y clima pendientes.';
   pintarTextoPrevia();
 }

@@ -66,3 +66,23 @@ test('próximos incluye el cuarto día local y respeta sede y hora pendiente',as
   assert.deepEqual(r.datos.map(e=>[e.id,e.sede.estadio,e.sede.codigoPais,e.horaConfirmada]),[
     ['31','Mendizorrotza','ES',true],['32','Mendizorrotza','ES',false]]);
 });
+
+test('el reloj palpita en juego con un minuto verificable, se queda fijo al descanso y en tandas',()=>{
+  assert.equal(crear(evento()).reloj,"53'");
+  assert.equal(crear(evento()).corre,true);
+  assert.equal(crear(evento('5','in','STATUS_HALFTIME')).corre,false);
+  assert.equal(crear(evento('7','in','STATUS_PENALTIES')).corre,false);
+  assert.equal(crear(evento('8','pre','STATUS_SCHEDULED')).corre,false);
+  const e=evento();e.competitions[0].status.displayClock='Pendiente';
+  assert.equal(crear(e).corre,false);
+});
+
+test('Francia conserva su ISO actual y Mónaco usa el país real de la sede',()=>{
+  const e=evento();
+  e.competitions[0].venue={address:{country:'France',city:'Toulouse'}};
+  assert.equal(crear(e).sede.codigoPais,'FR');
+  e.competitions[0].venue.address.country='Germany';
+  assert.equal(crear(e).sede.codigoPais,'DE');
+  e.competitions[0].venue={id:'339',address:{country:'France',city:'Monaco'}};
+  assert.equal(crear(e).sede.codigoPais,'MC');
+});

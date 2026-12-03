@@ -41,7 +41,14 @@ function localizar(sede, resultados, pais) {
   const lugares = candidatos.length > 1 && region
     ? candidatos.filter(r => [r.admin1,r.admin2].some(a => normalizar(a) === region))
     : candidatos;
-  return lugares.length === 1 ? punto(lugares[0].latitude,lugares[0].longitude) : null;
+  if(lugares.length===1)return punto(lugares[0].latitude,lugares[0].longitude);
+  // La ciudad principal puede compartir nombre con un barrio o un poblado pequeño.
+  const ciudades=lugares.filter(r=>r.feature_code!=='PPLX').sort((a,b)=>(b.population||0)-(a.population||0));
+  const [principal,segunda]=ciudades;
+  if(principal?.population>=20000 && principal.population>=8*(segunda?.population||1)){
+    return punto(principal.latitude,principal.longitude);
+  }
+  return null;
 }
 
 function leerHora(respuesta, inicio, ubicacion) {

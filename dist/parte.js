@@ -1,4 +1,5 @@
 import {consultarFicha} from './jornada.js';
+import {normalizarSede} from './sede.js';
 
 const sinParte = 'Bajas: no verificado.';
 const sinFicha = () => ({alineaciones:'Alineaciones: no verificado.', bajas:[sinParte,sinParte]});
@@ -34,14 +35,14 @@ export function resumenEquipoPrevia(base,equipo,tabla,ida,id) {
   return forma;
 }
 
-function equipoTitular(grupo){
+function equipoTitular(grupo,estado){
   const titulares=(grupo?.roster||[]).filter(j=>j.starter===true);
   const unicos=new Set(titulares.map(j=>j.athlete?.id).filter(Boolean).map(String));
   const estimado=grupo?.projected===true || grupo?.isProjected===true ||
     /projected|predicted|probable|expected/i.test(grupo?.lineupStatus||'');
   if(estimado || titulares.length!==11 || unicos.size!==11)return 'pendiente';
   if(grupo.confirmed===false || grupo.lineupConfirmed===false)return 'publicado';
-  return grupo.confirmed===true || grupo.lineupConfirmed===true?'confirmado':'publicado';
+  return grupo.confirmed===true || grupo.lineupConfirmed===true || ['in','post'].includes(estado)?'confirmado':'publicado';
 }
 
 function leerBajas(ficha,id,titulares){
@@ -74,9 +75,10 @@ function extraerParte(ficha,id){
     const grupo=ficha.rosters?.find(r=>String(r.team?.id)===equipo);
     const titulares=new Set((grupo?.roster||[]).filter(j=>j.starter===true).map(j=>String(j.athlete?.id)));
     porEquipo.set(equipo,{nombre:rival.team?.displayName||grupo?.team?.displayName,
-      once:equipoTitular(grupo),bajas:leerBajas(ficha,equipo,titulares)});
+      once:equipoTitular(grupo,competicion.status?.type?.state),bajas:leerBajas(ficha,equipo,titulares),
+      jugadores:(grupo?.roster||[]).filter(j=>j.starter===true).map(j=>j.athlete?.displayName||j.athlete?.shortName).filter(Boolean)});
   }
-  return porEquipo;
+  return {porEquipo,sede:normalizarSede(ficha.gameInfo?.venue||competicion.venue)};
 }
 
 export function crearConsultaParte(pedir=consultarFicha,reloj=Date.now){
@@ -94,7 +96,7 @@ export function crearConsultaParte(pedir=consultarFicha,reloj=Date.now){
       cache.set(clave,entrada);
     }
     const datos=await cache.get(clave).promesa;
-    const equipos=ids.map(i=>datos?.get(String(i)));
+    const equipos=ids.map(i=>datos?.porEquipo.get(String(i)));
     if(!equipos.every(Boolean))return sinFicha();
     const publicados=equipos.filter(t=>t.once!=='pendiente');
     let alineaciones='Alineaciones pendientes de publicación.';
@@ -103,6 +105,7 @@ export function crearConsultaParte(pedir=consultarFicha,reloj=Date.now){
     }else if(publicados.length===1){
       alineaciones='Once publicado'+(publicados[0].nombre?' de '+publicados[0].nombre:' de un equipo')+'. Falta el rival.';
     }
-    return {alineaciones,bajas:equipos.map(t=>t.bajas)};
+    const onces=publicados.filter(t=>t.jugadores.length===11).map(t=>({nombre:t.nombre,estado:t.once,jugadores:t.jugadores}));
+    return {alineaciones,onces,sede:datos.sede,bajas:equipos.map(t=>t.bajas)};
   };
 }

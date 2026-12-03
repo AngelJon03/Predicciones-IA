@@ -66,3 +66,9 @@ test('limita la concurrencia y reintenta tras un fallo temporal', async () => {
   assert.ok(respuestas.every(r=>r.estado==='disponible'));
   assert.equal(maximo,4);
 });
+
+test('distingue una ciudad principal de un barrio del mismo nombre',async()=>{
+  const cons=crearConsultaClima(async u=>ok(u.includes('geocoding')?
+    {results:[{...lugar('MX'),population:400000},{...lugar('MX',23),feature_code:'PPLX'}]}:tiempo),()=>ahora);
+  assert.equal((await cons({...sede,lat:null,lon:null},inicio)).estado,'disponible');
+});

@@ -39,3 +39,14 @@ test('una lista proyectada, incompleta o duplicada no cuenta como once publicado
   assert.match((await crearConsultaParte(async()=>f)(liga,10,[1,2])).alineaciones,/Casa.*Falta/);
   assert.match((await crearConsultaParte(async()=>f)(liga,11,[1,2])).alineaciones,/no verificado/);
 });
+
+test('los titulares completos pueden consultarse y el once disputado queda confirmado',async()=>{
+  const f=ficha();
+  f.header.competitions[0].status={type:{state:'in'}};
+  f.gameInfo={venue:{id:'6351',fullName:'Estadio BBVA',address:{city:'Guadalupe',country:'Mexico'}}};
+  for(const r of f.rosters)for(const [i,j] of r.roster.entries())j.athlete.displayName='Jugador '+(i+1);
+  const r=await crearConsultaParte(async()=>f)(liga,'10',['2','1']);
+  assert.match(r.alineaciones,/confirmadas/);
+  assert.ok(r.onces.every(o=>o.estado==='confirmado'&&o.jugadores.length===11));
+  assert.equal(r.sede.ciudad,'Guadalupe');
+});

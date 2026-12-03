@@ -55,7 +55,9 @@ export function normalizarPartido(e,liga,ahora,conservarId=null,diasFuturos=0){
     etiqueta=fase==='descanso'?'Descanso':('En juego'+(st.displayClock?' · '+st.displayClock:''));
   }else if(estado==='post'&&st.type.completed!==false){fase='final';etiqueta='Finalizado';}
   else if(estado==='pre'){fase='previo';etiqueta=horario.horaConfirmada?'Programado · '+hora.format(fecha):'Programado · horario por confirmar';}
-  return {id,liga,fecha,estado,fase,etiqueta,h,a,sede:normalizarSede(c.venue),...horario};
+  const reloj=fase==='juego' && /^\d{1,3}(?:[+:]\d{1,2})?['’′]?$/.test(st.displayClock||'')?st.displayClock:null;
+  const corre=Boolean(reloj && tipo!=='STATUS_PENALTIES' && !/SHOOTOUT|BREAK|PENALTIES/.test(tipo));
+  return {id,liga,fecha,estado,fase,etiqueta,h,a,reloj,corre,sede:normalizarSede(c.venue),...horario};
 }
 
 export function buscarCruce(datos,liga,local,visita,idPreferido=null){
