@@ -27,10 +27,21 @@
         <img src="assets/estadio.webp" srcset="assets/estadio-480.webp 480w, assets/estadio-800.webp 800w, assets/estadio.webp 1440w" sizes="(max-width:900px) 100vw, 80vw" width="1440" height="960" alt="" fetchpriority="high">
       </picture>
       <div class="inicio-texto">
-        <h1 id="inicioTitulo" tabindex="-1">Cancha Lab</h1>
-        <p>Analiza un cruce, sigue el marcador o consulta los próximos partidos de tus ligas.</p>
+        <h1 id="inicioTitulo" tabindex="-1">Cancha <em>Lab</em></h1>
+        <p>Encuentra tu partido, compara los equipos y sigue cada jugada en vivo.</p>
         <button type="button" id="inicioElegir" class="btn primary" disabled><i data-icon="sliders"></i>Elegir partido</button>
       </div>
+      <section class="archivo-marcador" id="archivoMarcador" aria-labelledby="archivoTitulo" hidden>
+        <div class="archivo-cab"><h2 id="archivoTitulo">Resultados recientes</h2>
+          <select id="archivoLiga" aria-label="Competición de los resultados recientes"></select>
+        </div>
+        <div id="archivoResultado" aria-live="polite" aria-atomic="true"></div>
+        <div class="archivo-pie">
+          <button type="button" id="archivoAnterior" aria-label="Ver resultado anterior">‹</button>
+          <button type="button" id="archivoAnalizar">Analizar cruce</button>
+          <button type="button" id="archivoSiguiente" aria-label="Ver resultado más reciente">›</button>
+        </div>
+      </section>
     </section>
     <nav class="inicio-grid" aria-label="Secciones de Cancha Lab">
       <button type="button" id="inicioPronosticos" class="inicio-tarjeta" disabled><span class="ico accent"><i data-icon="trend"></i></span><strong>Pronósticos</strong><span>Probabilidades, goles y escenarios por partido.</span></button>

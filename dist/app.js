@@ -502,6 +502,45 @@ function editarEscenario(){
   esc=nuevo;modal.close();pintar();mensaje('Escenario aplicado. Probabilidades recalculadas.');
  };
 }
+function iniciarResultados(){
+  const selector=$('archivoLiga'),panel=$('archivoMarcador');
+  const disponibles=new Map();
+  for(const torneo of ligas){
+    const recientes=torneo.partidos.filter(([,local,visita,golesLocal,golesVisita])=>
+      local&&visita&&Number.isInteger(golesLocal)&&golesLocal>=0&&Number.isInteger(golesVisita)&&golesVisita>=0
+    ).slice().sort((a,b)=>b[0].localeCompare(a[0])).slice(0,5);
+    if(!recientes.length)continue;
+    disponibles.set(torneo.id,{torneo,recientes});
+    const opcion=document.createElement('option');opcion.value=torneo.id;opcion.textContent=torneo.nombre;
+    selector.append(opcion);
+  }
+  if(!disponibles.size)return;
+  if(disponibles.has('liga-mx'))selector.value='liga-mx';
+  let indice=0;
+  function equipoArchivo(equipo,torneo){
+    const club=document.createElement('div');club.className='archivo-equipo';
+    club.innerHTML=crest(equipo,torneo);
+    const etiqueta=document.createElement('strong');etiqueta.textContent=nombre(equipo);club.append(etiqueta);
+    return club;
+  }
+  function pintarResultado(){
+    const {torneo,recientes}=disponibles.get(selector.value);
+    const [dia,local,visita,a,b]=recientes[indice];
+    const marcador=document.createElement('div');marcador.className='archivo-tanteo';
+    const fechaPartido=document.createElement('time');fechaPartido.dateTime=dia;fechaPartido.textContent=fecha(dia);
+    const goles=document.createElement('b');goles.textContent=a+' – '+b;
+    marcador.append(goles,fechaPartido);
+    $('archivoResultado').replaceChildren(equipoArchivo(local,torneo),marcador,equipoArchivo(visita,torneo));
+    $('archivoAnterior').disabled=indice>=recientes.length-1;
+    $('archivoSiguiente').disabled=indice===0;
+    const accion=$('archivoAnalizar');accion.hidden=!(torneo.equipos.includes(local)&&torneo.equipos.includes(visita));
+    accion.onclick=()=>cambiar(torneo,local,visita);
+  }
+  selector.onchange=()=>{indice=0;pintarResultado();};
+  $('archivoAnterior').onclick=()=>{indice++;pintarResultado();};
+  $('archivoSiguiente').onclick=()=>{indice--;pintarResultado();};
+  pintarResultado();panel.hidden=false;
+}
 function pintarRecomendaciones(){
   const lista=recomendacionesLigas(ligas);
   $('ligasSugeridas').hidden=!lista.length;
@@ -554,6 +593,7 @@ async function iniciar(){
   for(const id of ['liveFilter','liveLeague'])$(id).addEventListener('change',()=>{pintar();actualizarRuta();});
   tabs.forEach(tab=>tab.onclick=()=>{pane=tab.dataset.pane;pintar();actualizarRuta();});
   $('scenarioBtn').onclick=editarEscenario;$('saveBtn').onclick=()=>{const x={id:idActual(),liga:liga.id,local,visita,esc:structuredClone(esc)};if(persistir([x,...guardados.filter(y=>y.id!==x.id)])){pintar();mensaje('Análisis guardado en este navegador.');}};
+  iniciarResultados();
   pintarRecomendaciones();
   restaurarRuta();
   document.defaultView.addEventListener('popstate',restaurarRuta);
