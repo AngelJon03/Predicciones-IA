@@ -1,6 +1,7 @@
 """Abre Cancha Lab en el puerto 8080. Usa Ctrl+C para salir."""
 import argparse
 import json
+import sys
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -48,13 +49,40 @@ class CanchaHandler(SimpleHTTPRequestHandler):
         self.responder(*self.gemini.analizar(datos))
 
 
+def probar_gemini(gemini):
+    if not gemini.disponible:
+        print('Configura GEMINI_API_KEY y revisa GEMINI_MODEL.', file=sys.stderr)
+        return 1
+    ejemplo = {
+        'liga': 'premier',
+        'local': 'Arsenal',
+        'visita': 'Chelsea',
+        'golesLocal': 1.7,
+        'golesVisita': 1.1,
+    }
+    codigo, resultado = gemini.analizar(ejemplo)
+    if codigo != 200:
+        print(f"Prueba de Gemini fallida. Estado {codigo}. {resultado['mensaje']}", file=sys.stderr)
+        return 1
+    print(f"Gemini respondió con {resultado['modelo']}.")
+    print('Escenario de prueba Arsenal–Chelsea con tasas de gol de ejemplo.')
+    print(f"Marcador sugerido {resultado['marcador']} ({resultado['probabilidad']} % según Poisson).")
+    print(resultado['comentario'])
+    return 0
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--host', default='127.0.0.1')
     parser.add_argument('--puerto', type=int, default=8080)
+    parser.add_argument('--probar-gemini', action='store_true',
+                        help='Hace una consulta de prueba y sale sin arrancar el servidor.')
     args = parser.parse_args()
     raiz = Path(__file__).resolve().parent / 'dist'
-    handler = partial(CanchaHandler, directory=str(raiz), gemini=AnalisisGemini(raiz))
+    gemini = AnalisisGemini(raiz)
+    if args.probar_gemini:
+        raise SystemExit(probar_gemini(gemini))
+    handler = partial(CanchaHandler, directory=str(raiz), gemini=gemini)
     with ThreadingHTTPServer((args.host, args.puerto), handler) as servidor:
         print(f'Cancha Lab en http://{args.host}:{args.puerto}', flush=True)
         try:

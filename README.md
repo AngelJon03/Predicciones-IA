@@ -140,6 +140,14 @@ El cronómetro de los partidos programados se actualiza en el navegador a partir
 
 La vista pública de Sites sirve el sitio estático. La consulta de Gemini se habilita al ejecutar el servidor Python con `GEMINI_API_KEY` en el entorno. En GitHub Codespaces, añade una clave nueva en **Settings → Secrets and variables → Codespaces** para este repositorio y reinicia el Codespace. Para cambiar de modelo, define `GEMINI_MODEL`. El valor inicial es `gemini-3.5-flash-lite`, sujeto a disponibilidad y cuota en el proyecto de Google.
 
+Para comprobar la conexión desde la raíz del repositorio, ejecuta:
+
+```sh
+python app.py --probar-gemini
+```
+
+El comando hace una sola consulta a Google con un escenario de ejemplo Arsenal–Chelsea y muestra el modelo y el marcador devueltos. Si falta la clave, hay un problema de acceso o se agotó la cuota, informa el error y termina con código 1. Cuando la prueba pasa, puedes iniciar la app con `python app.py`.
+
 **Consultar a Gemini** envía las tasas de gol y los tres marcadores más probables del modelo, a petición del visitante. Gemini devuelve una explicación breve y elige un escenario entre esos tres. Los porcentajes proceden de Poisson. El servidor local guarda en caché las respuestas del día y limita las peticiones a 20 por día UTC en cada proceso. La disponibilidad del servicio y del nivel gratuito depende de la cuenta de Google. [Gemini Developer API](https://ai.google.dev/gemini-api/docs/pricing).
 
 ### Retratos de la alineación
