@@ -1,4 +1,4 @@
-import {fichaJugador,pintarCancha,retrato} from './alineaciones.js';
+import {fichaJugador,pintarCancha,retrato,onceEnJuego} from './alineaciones.js';
 import {montarCuentaRegresiva} from './cuenta-regresiva.js';
 import {mostrarFotoEstadio} from './fotos-estadios.js';
 import {crearConsultaClima} from './clima.js';
@@ -27,16 +27,19 @@ function datoConFuente(nodo,oficial,dato){
 function subtitulo(texto){
   const h=document.createElement('h4');h.textContent=texto;return h;
 }
-function pintarCambios(contenedor,cambios){
-  const titulo=subtitulo('Cambios registrados');
-  if(!cambios?.length){
-    contenedor.replaceChildren(titulo,document.createTextNode('Aún no hay cambios publicados.'));
+function pintarJugadas(contenedor,jugadas){
+  const titulo=subtitulo('Cambios y tarjetas');
+  if(!jugadas?.length){
+    contenedor.replaceChildren(titulo,document.createTextNode('Aún no hay cambios ni tarjetas publicados.'));
     return;
   }
+  const etiquetas={amarilla:'Tarjeta amarilla',roja:'Tarjeta roja','doble-amarilla':'Expulsión por doble amarilla'};
   const lista=document.createElement('ul');lista.className='cambios-partido';
-  for(const cambio of cambios){
+  for(const jugada of [...jugadas].reverse()){
     const li=document.createElement('li');
-    li.textContent=[cambio.minuto,cambio.equipo,'Entra '+cambio.entra+' · sale '+cambio.sale+(cambio.lesion?' por lesión reportada':'')].filter(Boolean).join(' · ');
+    const accion=jugada.tipo==='cambio'?'Entra '+jugada.entra+' · sale '+jugada.sale+(jugada.lesion?' por lesión reportada':''):
+      etiquetas[jugada.tipo]+' a '+jugada.jugador;
+    li.textContent=[jugada.minuto,jugada.equipo,accion].filter(Boolean).join(' · ');
     lista.append(li);
   }
   contenedor.replaceChildren(titulo,lista);
@@ -76,6 +79,7 @@ export function fechaEncuentro(inicio,confirmada){
 // Cada tarjeta conserva sus nodos mientras llegan las fuentes independientes.
 export function mostrarFichaPartido(root,partido,alParte){
   const {sede,inicio,horaConfirmada,liga,id,ids}=partido;
+  const enJuego=partido.fase?['juego','descanso'].includes(partido.fase):partido.estado==='in';
   const lista=document.createElement('dl');lista.className='datos-partido';
   function fila(etiqueta,valor){
     const grupo=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');
@@ -83,7 +87,7 @@ export function mostrarFichaPartido(root,partido,alParte){
   }
   const textoSede=s=>[s?.estadio||'Estadio por confirmar',s?.ciudad,[s?.bandera,s?.pais].filter(Boolean).join(' ')].filter(Boolean).join(' · ');
   const lugar=fila('Sede',textoSede(sede));
-  const clima=fila('Clima al inicio',horaConfirmada?'Consultando el pronóstico…':'Hora pendiente');
+  const clima=fila(enJuego?'Clima actual':'Clima al inicio',enJuego||horaConfirmada?'Consultando el clima…':'Hora pendiente');
   clima.closest('div').classList.add('ficha-clima');
   const alineacion=fila('Alineaciones','Consultando la ficha…');
   const arbitro=fila('Árbitro central','Consultando la ficha…');
@@ -100,8 +104,8 @@ export function mostrarFichaPartido(root,partido,alParte){
   const compacta=root.classList.contains('ficha-compacta');
   if(sede?.id)mostrarFotoEstadio(foto,sede,compacta);
   function cargarClima(ubicacion){
-    if(!horaConfirmada)return;
-    consultarClima(ubicacion||{},inicio).then(r=>{
+    if(!enJuego&&!horaConfirmada)return;
+    consultarClima(ubicacion||{},inicio,{enVivo:enJuego}).then(r=>{
       if(root.firstChild!==lista)return;
       clima.replaceChildren();
       const simbolo=iconoClima(r.codigoTiempo,r.esDeDia);
@@ -115,7 +119,7 @@ export function mostrarFichaPartido(root,partido,alParte){
         principal.textContent=temp||r.condicion||'Clima al inicio';clima.append(principal);
         if(temp&&r.condicion){const condicion=document.createElement('span');condicion.className='condicion-clima';condicion.textContent=r.condicion;clima.append(condicion);}
         const detalles=document.createElement('details'), resumen=document.createElement('summary'), valores=document.createElement('p');
-        resumen.textContent='Ver detalle';valores.textContent=[Number.isFinite(r.lluvia)?'🌧️ '+r.lluvia+' %':null,
+        resumen.textContent='Ver detalle';valores.textContent=[Number.isFinite(r.precipitacion)?'🌧️ '+r.precipitacion+' mm':Number.isFinite(r.lluvia)?'🌧️ '+r.lluvia+' %':null,
           Number.isFinite(r.viento)?'💨 '+r.viento+' km/h':null,r.detalle].filter(Boolean).join(' · ');
         detalles.append(resumen,valores);clima.append(detalles);
       }else clima.append(r.texto);
@@ -124,7 +128,6 @@ export function mostrarFichaPartido(root,partido,alParte){
   }
   const sedeCompleta=Boolean(sede?.estadio && ((sede.lat!=null&&sede.lon!=null)||(sede.ciudad&&sede.codigoPais)));
   if(sedeCompleta)cargarClima(sede);
-  const enJuego=['juego','descanso'].includes(partido.fase)||partido.estado==='in';
   Promise.all([consultarParte(liga,id,ids,enJuego&&(estabaAbierto||partido.onceAbierto)),fuentesOficiales(liga,id)]).then(([r,oficial])=>{
     if(root.firstChild!==lista)return;
     if(!sede?.id && r.sede?.id)mostrarFotoEstadio(foto,r.sede,compacta);
@@ -155,18 +158,28 @@ export function mostrarFichaPartido(root,partido,alParte){
       const detalle=document.createElement('details'), resumen=document.createElement('summary');
       detalle.className='once-partido';resumen.textContent=r.onces?.length?'Ver alineación y banca':'Ver banca y bajas';
       detalle.append(resumen);
-      if(r.onces?.length)detalle.append(pintarCancha(r.onces));
-      const banco=plantillaSuplente(r.equipos);detalle.append(banco);
+      const bloqueCancha=document.createElement('div'),pintarOnce=datos=>{
+        if(!datos.onces?.length)return;
+        const actuales=datos.onces.map(once=>onceEnJuego(once,datos.jugadas||[],
+          datos.equipos?.find(t=>t.id===once.id)?.suplentes));
+        bloqueCancha.replaceChildren(pintarCancha(actuales));
+        if(datos.jugadas?.some(j=>j.tipo==='cambio')){
+          const nota=document.createElement('p');nota.className='sub';
+          nota.textContent='Cada suplente ocupa el lugar del jugador al que reemplazó en el esquema inicial.';
+          bloqueCancha.append(nota);
+        }
+      };
+      pintarOnce(r);detalle.append(bloqueCancha,plantillaSuplente(r.equipos));
       const jugadas=document.createElement('section');jugadas.className='parte-cambios';
       if(enJuego||partido.estado==='post')detalle.append(jugadas);
       detalle.open=estabaAbierto||Boolean(partido.onceAbierto);
-      if(detalle.open && (enJuego||partido.estado==='post'))pintarCambios(jugadas,r.cambios);
+      if(enJuego||partido.estado==='post')pintarJugadas(jugadas,r.jugadas);
       detalle.addEventListener('toggle',()=>{
         partido.alAlternarOnce?.(detalle.open);
-        if(!detalle.open||(!enJuego&&partido.estado!=='post'))return;
-        pintarCambios(jugadas,r.cambios);
-        if(enJuego)consultarParte(liga,id,ids,true).then(actual=>{
-          if(detalle.isConnected&&detalle.open)pintarCambios(jugadas,actual.cambios||r.cambios);
+        if(!detalle.open||!enJuego)return;
+        consultarParte(liga,id,ids,true).then(actual=>{
+          if(!detalle.isConnected||!detalle.open||!actual.jugadas)return;
+          pintarOnce(actual);pintarJugadas(jugadas,actual.jugadas);
         });
       });
       root.insertBefore(detalle,fuentes);

@@ -35,19 +35,60 @@ export function lineasTitulares(formacion,jugadores){
   return {ubicacion:'posiciones',lineas:porLinea.flatMap((grupo,i)=>grupo.length?[{rol:etiquetas[i]||'Posición sin verificar',jugadores:grupo}]:[])};
 }
 
-export function cambiosESPN(ficha,competicion){
+const tiposESPN = new Map([
+  ['substitution','cambio'],['yellow-card','amarilla'],['red-card','roja'],
+  ['yellow-red-card','doble-amarilla'],['second-yellow-card','doble-amarilla'],
+  ['second yellow card','doble-amarilla'],['yellow card','amarilla'],['red card','roja']
+]);
+
+export function jugadasESPN(ficha,competicion){
   const equipos=new Map(competicion.competitors.map(t=>[String(t.team?.id??t.id),t.team?.displayName]));
-  const unicos=new Set(), cambios=[];
-  for(const e of (ficha.keyEvents||[])){
-    if(e.type?.type!=='substitution' && e.type?.text!=='Substitution')continue;
-    const idEquipo=String(e.team?.id), [entra,sale]=(e.participants||[]).map(p=>p.athlete?.displayName);
-    const llave=e.id||JSON.stringify([idEquipo,e.clock?.value,entra,sale]);
-    if(!equipos.has(idEquipo)||!entra||!sale||unicos.has(llave))continue;
+  const unicos=new Set();
+  const jugadas=[];
+  for(const e of ficha.keyEvents||[]){
+    const tipo=tiposESPN.get(e.type?.type?.toLowerCase())||tiposESPN.get(e.type?.text?.toLowerCase());
+    const idEquipo=String(e.team?.id);
+    const [primero,segundo]=(e.participants||[]).map(p=>p.athlete);
+    if(!tipo||!equipos.has(idEquipo)||!primero?.displayName||(tipo==='cambio'&&!segundo?.displayName))continue;
+    const llave=e.id||JSON.stringify([idEquipo,tipo,e.clock?.value,primero.id||primero.displayName,segundo?.id||segundo?.displayName]);
+    if(unicos.has(llave))continue;
     unicos.add(llave);
-    cambios.push({equipo:e.team?.displayName||equipos.get(idEquipo),entra,sale,minuto:e.clock?.displayValue,
-      lesion:/because of (?:an? |his |her )?injury|due to (?:an? |his |her )?injury/i.test(e.text||''),segundos:e.clock?.value??0});
+    const datos={tipo,idEquipo,equipo:e.team?.displayName||equipos.get(idEquipo),
+      minuto:e.clock?.displayValue,segundos:e.clock?.value??0};
+    if(tipo==='cambio'){
+      const lesion=/because of (?:an? |his |her )?injury|due to (?:an? |his |her )?injury/i.test(e.text||'');
+      jugadas.push({...datos,entra:primero.displayName,sale:segundo.displayName,idEntra:String(primero.id??''),idSale:String(segundo.id??''),lesion});
+    }else{
+      jugadas.push({...datos,jugador:primero.displayName,idJugador:String(primero.id??'')});
+    }
   }
-  return cambios.sort((a,b)=>b.segundos-a.segundos);
+  return jugadas.sort((a,b)=>a.segundos-b.segundos);
+}
+
+export function cambiosESPN(ficha,competicion){
+  return jugadasESPN(ficha,competicion).filter(j=>j.tipo==='cambio').reverse().map(j=>({
+    equipo:j.equipo,entra:j.entra,sale:j.sale,minuto:j.minuto,lesion:j.lesion,segundos:j.segundos
+  }));
+}
+
+export function onceEnJuego(once,jugadas,suplentes=[]){
+  const jugadores=once.jugadores.map(j=>({...j}));
+  const tarjetas=new Map(),banca=new Map(suplentes.map(j=>[j.id,j]));
+  for(const j of jugadas){
+    if(j.idEquipo!==once.id)continue;
+    if(j.tipo==='cambio'){
+      if(!j.idEntra||!j.idSale||jugadores.some(p=>p.id===j.idEntra))continue;
+      const i=jugadores.findIndex(p=>p.id===j.idSale);
+      if(i<0)continue;
+      const suplente=banca.get(j.idEntra), {puesto,rol}=jugadores[i];
+      jugadores[i]={...suplente,id:j.idEntra,nombre:suplente?.nombre||j.entra,puesto,rol,entrada:j.minuto||'Ingresó'};
+    }else if(j.idJugador){
+      const lista=tarjetas.get(j.idJugador)||[];
+      lista.push({tipo:j.tipo,minuto:j.minuto});
+      tarjetas.set(j.idJugador,lista);
+    }
+  }
+  return {...once,jugadores:jugadores.map(j=>({...j,tarjetas:tarjetas.get(j.id)||[]}))};
 }
 
 function nodo(tag,texto,clase){
@@ -77,6 +118,20 @@ export function fichaJugador(j){
   }else celda.append(dorsal);
   const nombre=nodo('span',j.nombreCorto||j.nombre,'nombre-jugador');
   nombre.setAttribute('aria-label',j.nombre);celda.append(nombre);
+  const distintivos=nodo('div',null,'distintivos-jugador');
+  for(const tarjeta of j.tarjetas||[]){
+    const expulsado=tarjeta.tipo!=='amarilla';
+    const titulo=(tarjeta.tipo==='doble-amarilla'?'Expulsión por doble amarilla':expulsado?'Tarjeta roja':'Tarjeta amarilla')+(tarjeta.minuto?' · '+tarjeta.minuto:'');
+    const marca=nodo('span',expulsado?'🟥':'🟨','tarjeta-jugador');
+    marca.title=titulo;marca.setAttribute('aria-label',titulo);distintivos.append(marca);
+    if(expulsado)celda.classList.add('jugador-expulsado');
+  }
+  if(j.entrada){
+    const marca=nodo('span','↗'+(j.entrada==='Ingresó'?'':' '+j.entrada),'entrada-jugador');
+    marca.title='Entró como suplente';marca.setAttribute('aria-label',marca.title+' '+j.entrada);
+    distintivos.append(marca);
+  }
+  if(distintivos.childNodes.length)celda.append(distintivos);
   return celda;
 }
 

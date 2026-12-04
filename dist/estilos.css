@@ -235,3 +235,9 @@ dialog::backdrop { overflow:hidden; overscroll-behavior:contain }
 }
 .marcadores-probables {display:flex;flex-wrap:wrap;gap:.4rem;padding:0;list-style:none;margin:.55rem 0}
 .marcadores-probables li {font-variant-numeric:tabular-nums;background:#ffffff0b;border:1px solid var(--line);border-radius:.4rem;padding:.22rem .45rem;color:var(--muted)}
+
+.distintivos-jugador {display:flex;flex-wrap:wrap;justify-content:center;gap:.18rem;line-height:1}
+.tarjeta-jugador,.entrada-jugador {font-size:.76rem}
+.entrada-jugador {background:#143127;color:#b3f5ca;border-radius:.25rem;padding:.12rem .22rem;font-weight:600}
+.jugador-expulsado :is(img,.dorsal-jugador) {opacity:.5}
+.cambios-partido li {padding-block:.22rem}

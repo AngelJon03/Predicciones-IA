@@ -1,4 +1,4 @@
-import {jugadorFicha,cambiosESPN} from './alineaciones.js';
+import {jugadorFicha,jugadasESPN} from './alineaciones.js';
 import {consultarFicha} from './jornada.js';
 import {normalizarSede} from './sede.js';
 
@@ -85,7 +85,7 @@ function extraerParte(ficha,id){
   const oficiales=ficha.gameInfo?.officials||competicion.officials||[];
   const principal=oficiales.find(o=>/^(head referee|referee|main referee|referee central)$/i.test(o.position?.name||o.role?.name||o.position||o.role||''));
   const arbitro=principal?.fullName||principal?.displayName||ficha.gameInfo?.referee?.displayName;
-  return {porEquipo,arbitro,cambios:cambiosESPN(ficha,competicion),sede:normalizarSede(ficha.gameInfo?.venue||competicion.venue)};
+  return {porEquipo,arbitro,jugadas:jugadasESPN(ficha,competicion),sede:normalizarSede(ficha.gameInfo?.venue||competicion.venue)};
 }
 
 export function crearConsultaParte(pedir=consultarFicha,reloj=Date.now){
@@ -114,6 +114,6 @@ export function crearConsultaParte(pedir=consultarFicha,reloj=Date.now){
       alineaciones='Once publicado'+(publicados[0].nombre?' de '+publicados[0].nombre:' de un equipo')+'. Falta el rival.';
     }
     const onces=publicados.filter(t=>t.jugadores.length===11).map(t=>({id:t.id,nombre:t.nombre,estado:t.once,formacion:t.formacion,jugadores:t.jugadores}));
-    return {alineaciones,onces,arbitro:datos.arbitro,cambios:datos.cambios,equipos,sede:datos.sede,bajas:equipos.map(t=>t.bajas)};
+    return {alineaciones,onces,arbitro:datos.arbitro,jugadas:datos.jugadas,equipos,sede:datos.sede,bajas:equipos.map(t=>t.bajas)};
   };
 }

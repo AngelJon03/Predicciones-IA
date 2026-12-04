@@ -72,3 +72,25 @@ test('distingue una ciudad principal de un barrio del mismo nombre',async()=>{
     {results:[{...lugar('MX'),population:400000},{...lugar('MX',23),feature_code:'PPLX'}]}:tiempo),()=>ahora);
   assert.equal((await cons({...sede,lat:null,lon:null},inicio)).estado,'disponible');
 });
+
+test('durante el partido consulta condiciones actuales por estadio y actualiza al vencer la caché',async()=>{
+  let momento=ahora, llamadas=0, fallar=false;
+  const consulta=crearConsultaClima(async raw=>{
+    llamadas++;
+    const u=new URL(raw);
+    assert.ok(u.searchParams.get('current').includes('temperature_2m'));
+    assert.equal(u.searchParams.has('hourly'),false);
+    if(fallar)throw Error('offline');
+    return ok({utc_offset_seconds:0,current:{time:momento/1000,temperature_2m:20+llamadas,precipitation:.5,weather_code:61}});
+  },()=>momento);
+  const partidoYaIniciado='2026-12-02T07:30Z';
+  const pedir=()=>consulta(sede,partidoYaIniciado,{enVivo:true});
+  assert.equal((await pedir()).temperatura,21);
+  assert.equal((await pedir()).temperatura,21);
+  momento+=5*60000+1000;
+  assert.equal((await pedir()).temperatura,22);
+  momento+=5*60000+1000;fallar=true;
+  const anterior=await pedir();
+  assert.equal(anterior.temperatura,22);
+  assert.match(anterior.detalle,/último dato disponible/);
+});
