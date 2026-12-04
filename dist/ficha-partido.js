@@ -1,3 +1,4 @@
+import {mostrarFotoEstadio} from './fotos-estadios.js';
 import {crearConsultaClima} from './clima.js';
 import {crearConsultaParte} from './parte.js';
 
@@ -10,6 +11,17 @@ function enlace(url,nombre){
   a.href=url;a.textContent=nombre;a.target='_blank';a.rel='noopener noreferrer';
   return a;
 }
+
+const iconoClima = (codigo,esDeDia) => {
+  if(codigo==null)return '';
+  if(codigo===0)return esDeDia?'☀️':'🌙';
+  if(codigo===1||codigo===2)return esDeDia?'🌤️':'☁️';
+  if(codigo===3)return '☁️';
+  if(codigo<50)return '🌫️';
+  if(codigo>=95)return '⛈️';
+  if(codigo===85||codigo===86||(codigo>=71&&codigo<=77))return '❄️';
+  return '🌧️';
+};
 
 export function fechaEncuentro(inicio,confirmada){
   const d=new Date(inicio??NaN);
@@ -32,12 +44,21 @@ export function mostrarFichaPartido(root,partido,alParte){
   const fuentes=document.createElement('small');fuentes.className='fuentes-previa';
   fuentes.append(enlace('https://www.espn.com/soccer/match/_/gameId/'+encodeURIComponent(id),'Ficha de ESPN'));
   const estabaAbierto=Boolean(root.querySelector('.once-partido[open]'));
-  root.replaceChildren(lista,fuentes);
+  const foto=document.createElement('div');foto.className='foto-sede sub';foto.hidden=true;
+  root.replaceChildren(lista,foto,fuentes);
+  const compacta=root.classList.contains('ficha-compacta');
+  if(sede?.id)mostrarFotoEstadio(foto,sede,compacta);
   function cargarClima(ubicacion){
     if(!horaConfirmada)return;
     consultarClima(ubicacion||{},inicio).then(r=>{
       if(root.firstChild!==lista)return;
-      clima.textContent=[r.texto,r.detalle].filter(Boolean).join(' · ');
+      clima.replaceChildren();
+      const simbolo=iconoClima(r.codigoTiempo,r.esDeDia);
+      if(simbolo){
+        const icono=document.createElement('span');icono.className='icono-clima';
+        icono.setAttribute('aria-hidden','true');icono.textContent=simbolo;clima.append(icono);
+      }
+      clima.append([r.texto,r.detalle].filter(Boolean).join(' · '));
       if(r.estado==='disponible')fuentes.append(' · ',enlace('https://open-meteo.com/','Open-Meteo'));
     }).catch(()=>{clima.textContent='Pronóstico no disponible.';});
   }
@@ -45,6 +66,7 @@ export function mostrarFichaPartido(root,partido,alParte){
   if(sedeCompleta)cargarClima(sede);
   consultarParte(liga,id,ids).then(r=>{
     if(root.firstChild!==lista)return;
+    if(!sede?.id && r.sede?.id)mostrarFotoEstadio(foto,r.sede,compacta);
     if(!sedeCompleta){
       const ubicada={...sede};
       for(const [campo,valor] of Object.entries(r.sede||{}))if(ubicada[campo]==null||ubicada[campo]==='')ubicada[campo]=valor;

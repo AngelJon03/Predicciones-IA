@@ -64,7 +64,7 @@ function leerHora(respuesta, inicio, ubicacion) {
   if (Number.isFinite(viento) && viento >= 0) datos.push('Viento de '+numero.format(viento)+' km/h');
   if (!datos.length) return sinDatos();
   const horaUTC = ms => new Date(ms).toISOString().slice(11,16);
-  return {estado:'disponible', texto:datos.join(' · '),
+  return {estado:'disponible', codigoTiempo:condicion?h.weather_code[i]:null, esDeDia:h.is_day?.[i]!==0, texto:datos.join(' · '),
     detalle:ubicacion+' · '+horaUTC(inicio)+'–'+horaUTC(inicio+HORA)+' UTC · Open-Meteo'};
 }
 
@@ -127,7 +127,7 @@ export function crearConsultaClima(solicitar = fetch, reloj = Date.now) {
       }
       const diaUTC = new Date(inicio).toISOString().slice(0,10);
       const q = new URLSearchParams({latitude:lugar.lat,longitude:lugar.lon,
-        hourly:'temperature_2m,precipitation_probability,weather_code,wind_speed_10m',
+        hourly:'temperature_2m,precipitation_probability,weather_code,wind_speed_10m,is_day',
         timezone:'GMT',timeformat:'unixtime',temperature_unit:'celsius',wind_speed_unit:'kmh',
         start_date:diaUTC,end_date:diaUTC});
       return leerHora(await pedir('https://api.open-meteo.com/v1/forecast?'+q,30*60000),inicio,ubicacion);

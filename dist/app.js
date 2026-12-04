@@ -1,3 +1,5 @@
+import {iniciarPronosticoPersonal} from './pronostico-personal.js';
+import {recomendacionesLigas} from './recomendaciones.js';
 import {fechaEncuentro,mostrarFichaPartido} from './ficha-partido.js';
 import {resumenEquipoPrevia} from './parte.js';
 import {crearHistorial, claveCruce, idClub, ultimosDelEquipo} from './historial.js';
@@ -206,6 +208,7 @@ $('officialOnly').onchange=()=>pintarHistorial(true);
 function formaRow(equipo,datos){return '<div class="formrow"><strong>'+clubConEscudo(equipo)+'</strong><div class="dots">'+([...datos.forma].map(v=>'<b class="'+({V:'w',E:'d',D:'l'}[v])+'" aria-label="'+formNames[v]+'" title="'+formNames[v]+'">'+v+'</b>').join('')||'Sin muestra')+'</div></div>';}
 function filaStat(a,etiqueta,b){return '<div class="statrow"><strong class="localColor">'+escapeHTML(a)+'</strong><span>'+escapeHTML(etiqueta)+'</span><strong class="awayColor">'+escapeHTML(b)+'</strong></div>';}
 const consultarContexto=crearConsultaContexto();
+const pronosticoPersonal=iniciarPronosticoPersonal($('personalForm'));
 let partidoAgenda=null, selloFicha='', bajasPrevias=null;
 let claveContexto='', contexto=null, ligaPronostico=null, intentoContexto=0;
 function prepararContexto(){
@@ -227,6 +230,8 @@ function pintarPrevia(){
   if(!liga || vista!=='analisis' || pane!=='resumen')return;
   const ids=[idClub(liga,local),idClub(liga,visita)], e=contexto?.encuentro;
   const p=partidoAgenda && (!e || partidoAgenda.id!==e.id || partidoAgenda.consultado>contexto.hora) ? partidoAgenda : e;
+  pronosticoPersonal.elegir({liga:liga.id,local,visita,nombreLocal:nombre(local),nombreVisita:nombre(visita),
+    evento:p?.id,fecha:p?fechaEncuentro(p.inicio,p.horaConfirmada):null});
   const sello=JSON.stringify([idActual(),p?.id,p?.inicio,p?.horaConfirmada,p?.sede,Math.floor(Date.now()/60000)]);
   if(sello!==selloFicha){
     selloFicha=sello;bajasPrevias=null;
@@ -364,7 +369,7 @@ function pintar(){
   $('crumbPage').textContent=$('title').textContent;$('savedCount').textContent=guardados.length;
   directoUI?.mostrar(vista,liga,local,visita);
   $('leagueNav').querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',String(activo&&b.dataset.liga===liga.id)));
-  if(!activo){if(guardado)pintarGuardados();return;}
+  if(!activo){if(guardado){pintarGuardados();pronosticoPersonal.mostrarGuardados();}return;}
   prepararContexto();
   const base=ligaPronostico;
   const {hogar,fuera,pred,muestras}=calcular(base,local,visita,esc);
@@ -469,6 +474,18 @@ function editarEscenario(){
   esc=nuevo;modal.close();pintar();mensaje('Escenario aplicado. Probabilidades recalculadas.');
  };
 }
+function pintarRecomendaciones(){
+  const lista=recomendacionesLigas(ligas);
+  $('ligasSugeridas').hidden=!lista.length;
+  $('inicioSugeridas').replaceChildren(...lista.map(item=>{
+    const tarjeta=document.createElement('button');tarjeta.type='button';tarjeta.className='inicio-tarjeta';
+    const criterio=document.createElement('small'),nombreLiga=document.createElement('strong'),dato=document.createElement('span');
+    criterio.textContent=item.criterio;nombreLiga.textContent=item.nombre;dato.textContent=item.dato;
+    tarjeta.append(criterio,nombreLiga,dato);
+    tarjeta.onclick=()=>elegir(ligas.find(l=>l.id===item.id));
+    return tarjeta;
+  }));
+}
 async function iniciar(){
  pintarIconos();
  try{
@@ -505,6 +522,7 @@ async function iniciar(){
   for(const id of ['liveFilter','liveLeague'])$(id).addEventListener('change',()=>{pintar();actualizarRuta();});
   tabs.forEach(tab=>tab.onclick=()=>{pane=tab.dataset.pane;pintar();actualizarRuta();});
   $('scenarioBtn').onclick=editarEscenario;$('saveBtn').onclick=()=>{const x={id:idActual(),liga:liga.id,local,visita,esc:structuredClone(esc)};if(persistir([x,...guardados.filter(y=>y.id!==x.id)])){pintar();mensaje('Análisis guardado en este navegador.');}};
+  pintarRecomendaciones();
   restaurarRuta();
   document.defaultView.addEventListener('popstate',restaurarRuta);
   $('inicioCompeticiones').textContent=ligas.length+' competiciones disponibles';

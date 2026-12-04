@@ -113,3 +113,17 @@ En la jornada, el minuto en juego tiene un pulso verde de un segundo. El reloj c
 El menú principal reúne **Pronósticos**, **En vivo**, **Próximos 4 días** y **Mis análisis**. Pulsa la marca **Cancha Lab** para volver al inicio. En la agenda los próximos cruces se agrupan por fecha. **Compartir cruce** copia un enlace a la competición, los equipos y la pestaña activa. Las alineaciones simuladas y los datos introducidos a mano se conservan en **Mis análisis** del navegador. Cuando ajustas un escenario, el panel indica cuánto cambió la estimación 1X2 en puntos porcentuales frente al escenario base.
 
 La portada carga el catálogo desde el sitio. ESPN se consulta al abrir el análisis o la jornada. Las consultas de calendario se procesan en grupos de hasta seis solicitudes simultáneas y conservan el último resultado disponible ante un fallo temporal.
+
+## Mantener Cancha Lab desde GitHub
+
+| Tecnología | Dónde se usa |
+| --- | --- |
+| HTML | La estructura de las vistas en `dist/index.html`. |
+| CSS | El diseño, las animaciones y la adaptación a pantallas en `dist/estilos.css`. |
+| JavaScript | Los pronósticos en el navegador, los filtros, las consultas y el almacenamiento local. |
+| Python | El modelo base de goles, los programas que actualizan los datos y el servidor local `app.py`. Transcrypt genera el módulo web del modelo base. |
+| JSON | Catálogos y resultados, con fotos y créditos en `dist/data/fotos-estadios.json`. |
+
+El código de la web está listo para servir desde `dist/` en cualquier alojamiento estático, incluso GitHub Pages si publicas esa carpeta como artefacto. En Codespaces basta con ejecutar `python app.py --host 0.0.0.0`. Cada visitante puede guardar su marcador, línea de goles (total o por equipo) y notas en **Mi pronóstico**. Se recuperan en **Mis análisis** del mismo navegador. La portada sugiere competiciones según goles y empates observados en los últimos resultados disponibles.
+
+Las consultas actuales de marcadores, sede y alineaciones usan ESPN sin clave. Open-Meteo usa su servicio gratuito para proyectos no comerciales, sujeto a sus condiciones y límites. Las fotos WebP de estadios se sirven desde el sitio. Su autoría, licencia y ficha de Wikimedia Commons aparecen junto a cada imagen. Para añadir una foto, verifica la sede por su ID de ESPN, añade el WebP a `dist/assets/estadios/` y registra el archivo y sus créditos en `dist/data/fotos-estadios.json`. Los estadios sin imagen verificada conservan el nombre y los demás datos de la ficha. [ESPN](https://www.espn.com/soccer/) · [Open-Meteo](https://open-meteo.com/en/pricing) · [Wikimedia Commons](https://commons.wikimedia.org/wiki/Commons:Licensing).

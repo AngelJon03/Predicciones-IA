@@ -127,3 +127,21 @@ dialog::backdrop { overflow:hidden; overscroll-behavior:contain }
 .jornada-dia {margin:1.1rem 0 .6rem;font:700 1.55rem/1.15 var(--display);text-transform:capitalize}
 @media(max-width:1000px){.inicio-grid {grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:370px){.inicio-tarjeta {padding:.75rem;gap:.45rem}}
+
+.inicio-sugeridas h2 {margin-top:1.75rem;font:700 1.7rem/1.2 var(--display)}
+.inicio-sugeridas .inicio-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}
+.inicio-sugeridas small {color:var(--accent)}
+.foto-sede {margin:.65rem 0 .4rem}
+.foto-estadio {margin:.45rem 0 0;max-inline-size:36rem}
+.foto-estadio img {width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;border:1px solid var(--line);border-radius:.65rem;background:#18151a}
+.foto-estadio figcaption {padding-top:.35rem;overflow-wrap:anywhere;font-size:.78rem}
+.foto-sede summary {cursor:pointer;color:var(--text);padding:.2rem 0}
+.icono-clima {display:inline-block;font-size:1.3rem;line-height:1;margin-inline-end:.4rem;vertical-align:-.12em}
+.personal-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.75rem;margin-top:1rem}
+.personal-grid label {display:grid;align-content:start;gap:.28rem;color:var(--muted);font-size:.9rem}
+.personal-nota {grid-column:1/-1}
+.personal-form textarea {width:100%;min-block-size:4.25rem;resize:vertical;color:var(--text);background:#1c181d;border:1px solid #51434a;border-radius:.4rem;padding:.65rem;font:inherit}
+.personal-form .actions {margin:.65rem 0}
+.personal-form p:empty {display:none}
+#personalesGuardados .savedcard {margin-top:.55rem}
+#personalesGuardados p {overflow-wrap:anywhere;white-space:pre-wrap}

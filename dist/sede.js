@@ -46,7 +46,7 @@ export function normalizarSede(v){
     codigoPais?String.fromCodePoint(...[...codigoPais].map(c=>0x1f1e6+c.charCodeAt(0)-65)):'';
   const lat=coordenada(conocida?.lat??v?.latitude??v?.coordinates?.latitude,90);
   const lon=coordenada(conocida?.lon??v?.longitude??v?.coordinates?.longitude,180);
-  return {estadio:texto(v?.fullName)||texto(v?.shortName),ciudad:conocida?.ciudad||texto(dir.city).split(',')[0],region:texto(dir.state)||texto(dir.city).split(',')[1]?.trim()||'',
+  return {id:/^\d+$/.test(String(v?.id??''))?String(v.id):null,estadio:texto(v?.fullName)||texto(v?.shortName),ciudad:conocida?.ciudad||texto(dir.city).split(',')[0],region:texto(dir.state)||texto(dir.city).split(',')[1]?.trim()||'',
     pais:brit?.[0]||(codigoPais?nombres.of(codigoPais):raw),codigoPais,bandera,
     lat:lon===null?null:lat,lon:lat===null?null:lon};
 }

@@ -38,6 +38,9 @@
       <button type="button" id="inicioProximos" class="inicio-tarjeta" disabled><span class="ico accent"><i data-icon="calendar"></i></span><strong>Próximos 4 días</strong><span>Horarios, estadio, clima y previa.</span></button>
       <button type="button" id="inicioGuardados" class="inicio-tarjeta" disabled><span class="ico accent"><i data-icon="bookmark"></i></span><strong>Mis análisis</strong><span id="inicioGuardadosTexto">Recupera tus cruces guardados.</span></button>
     </nav>
+    <section id="ligasSugeridas" class="inicio-sugeridas" aria-labelledby="inicioSugeridasTitulo" hidden>
+      <h2 id="inicioSugeridasTitulo">Ligas para explorar</h2><div id="inicioSugeridas" class="inicio-grid"></div>
+    </section>
     <div class="inicio-meta"><span id="inicioCompeticiones"></span><button type="button" id="inicioModelo" class="textbutton" disabled>Cómo se calcula el pronóstico</button></div>
   </section>
   <section id="analysis" hidden>
@@ -67,6 +70,24 @@
       <article class="panel mercados"><div class="panel-title"><span class="ico rose"><i data-icon="field"></i></span><h2>Previa del partido</h2></div>
         <p id="fechaPrevia" class="sub"></p><div id="fichaPrevia"></div><div class="previa-equipos" id="resumenEquipos"></div>
         <p id="contextoObjetivo" class="sub" aria-live="polite"></p><div id="posiciones"></div><p id="contextoFuente" class="sub"></p>
+      </article>
+      <article class="panel mercados">
+        <div class="panel-title"><span class="ico rose"><i data-icon="target"></i></span><h2>Mi pronóstico</h2></div>
+        <p id="personalPartido" class="sub"></p>
+        <form id="personalForm" class="personal-form">
+          <div class="personal-grid">
+            <label><span id="personalLocal">Goles del local</span><input name="local" type="number" inputmode="numeric" min="0" max="30" step="1" placeholder="Ej. 2"></label>
+            <label><span id="personalVisita">Goles del visitante</span><input name="visita" type="number" inputmode="numeric" min="0" max="30" step="1" placeholder="Ej. 1"></label>
+            <label>Equipo o total<select name="alcance"><option value="total">Goles totales</option><option value="local">Local</option><option value="visita">Visita</option></select></label>
+            <label>Pronóstico de goles<select name="sentido"><option value="mas">Más de</option><option value="menos">Menos de</option></select></label>
+            <label>Línea de goles<input name="linea" type="number" inputmode="decimal" min="0" max="30" step="0.5" placeholder="Ej. 1.5"></label>
+            <label class="personal-nota">Tu nota<textarea name="nota" maxlength="500" rows="2" placeholder="¿Cómo esperas que se desarrolle el partido?"></textarea></label>
+          </div>
+          <p class="sub" id="personalTotal"></p>
+          <div class="actions"><button type="button" id="personalBorrar" class="btn secondary" hidden>Borrar mi pronóstico</button><button type="submit" class="btn primary">Guardar mi pronóstico</button></div>
+          <p class="sub" id="personalEstado" role="status"></p>
+          <small class="sub">Se guarda en este navegador.</small>
+        </form>
       </article>
       <article class="panel mercados"><div class="panel-title"><span class="ico accent"><i data-icon="bars"></i></span><h2>Goles, córners y tarjetas</h2></div>
         <p class="sub">Pronóstico a 90 minutos. Elige un mínimo para ver la probabilidad de alcanzarlo.</p>
@@ -103,7 +124,13 @@
     <p class="sub" id="liveError"></p></article>
     <div id="liveList"></div><p class="sub">Fuente: ESPN. Los marcadores se consultan cada 20 segundos con partidos en juego y cada minuto en el resto de la jornada. Los horarios se muestran en tu hora local.</p>
   </section>
-  <section id="savedView" hidden><div id="savedList"></div></section>
+  <section id="savedView" hidden>
+    <div id="savedList"></div>
+    <section class="panel mercados" aria-labelledby="personalesTitulo">
+      <div class="panel-title"><span class="ico rose"><i data-icon="target"></i></span><h2 id="personalesTitulo">Mis pronósticos</h2></div>
+      <div id="personalesGuardados" tabindex="-1"></div><p class="sub" id="personalesEstado" role="status"></p>
+    </section>
+  </section>
 </main>
 <dialog id="modal" closedby="any" aria-labelledby="modalTitle"><div class="modalhead"><h2 id="modalTitle"></h2><button class="iconbtn" id="closeModal" aria-label="Cerrar"><i data-icon="close"></i></button></div><div id="modalBody"></div></dialog>
 <p class="toast" id="message" role="status"></p>
