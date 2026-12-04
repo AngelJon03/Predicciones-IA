@@ -14,7 +14,7 @@ const roles=[
 
 export function jugadorFicha(p){
   const a=p.athlete||{};
-  return {nombre:a.displayName||a.fullName||a.shortName,nombreCorto:a.shortName,numero:p.jersey||a.jersey,
+  return {id:String(a.id??''),nombre:a.displayName||a.fullName||a.shortName,nombreCorto:a.shortName,numero:p.jersey||a.jersey,
     puesto:Number(p.formationPlace),rol:p.position?.abbreviation==='SUB'?a.position?.name:p.position?.name||a.position?.name,
     foto:a.headshot?.href};
 }
@@ -57,11 +57,21 @@ function nodo(tag,texto,clase){
   return el;
 }
 
-function balonJugador(j){
+export function retrato(nombreId,foto){
+  const archivo=/^(?:\d+|dt-(?:almeyda|milito))$/.test(nombreId||'')?retratos[nombreId]:null;
+  if(archivo)return 'assets/retratos/'+archivo;
+  return typeof foto==='string' && /^https:\/\/a\.espncdn\.com\//.test(foto)?foto:null;
+}
+
+// IDs comprobados con los planteles oficiales y los dorsales del cruce.
+import {retratos} from './retratos.js';
+
+export function fichaJugador(j){
   const celda=nodo('div',null,'ficha-jugador');
   const dorsal=nodo('span',j.numero||'·','dorsal-jugador');
-  if(typeof j.foto==='string' && /^https:\/\/a\.espncdn\.com\//.test(j.foto)){
-    const imagen=nodo('img');imagen.src=j.foto;imagen.alt='';imagen.width=34;imagen.height=34;
+  const url=retrato(j.id,j.foto);
+  if(url){
+    const imagen=nodo('img');imagen.src=url;imagen.alt='';imagen.width=34;imagen.height=34;
     imagen.loading='lazy';imagen.decoding='async';
     imagen.addEventListener('error',()=>imagen.replaceWith(dorsal),{once:true});celda.append(imagen);
   }else celda.append(dorsal);
@@ -70,27 +80,39 @@ function balonJugador(j){
   return celda;
 }
 
-export function pintarCancha(once){
-  const equipo=nodo('section',null,'tactica-equipo');
-  const nombre=once.nombre||'Equipo';
-  equipo.append(nodo('h4',nombre),nodo('p',[
-    once.formacion||'Formación no publicada',once.estado==='confirmado'?'Confirmada':'Publicada'
-  ].join(' · '),'detalle-formacion'));
+function pintarEquipo(once,visita){
+  const equipo=nodo('section',null,'mitad-tactica'+(visita?' mitad-visita':' mitad-local'));
   const {ubicacion,lineas}=lineasTitulares(once.formacion,once.jugadores);
   if(ubicacion==='sin-posiciones'){
-    equipo.append(nodo('p','ESPN publicó los nombres. Las posiciones siguen pendientes.','sub'));
     const plantilla=nodo('div',null,'plantilla-sin-posiciones');
-    plantilla.append(...once.jugadores.map(balonJugador));equipo.append(plantilla);
-    return equipo;
+    plantilla.append(...once.jugadores.map(fichaJugador));equipo.append(plantilla);
+    return {equipo,ubicacion};
   }
-  const campo=nodo('div',null,'campo-tactico');
-  campo.setAttribute('aria-label','Once inicial de '+nombre);
+  equipo.setAttribute('aria-label','Once inicial de '+(once.nombre||'Equipo'));
   for(const linea of lineas){
     const grupo=nodo('div',null,'linea-tactica');
     grupo.setAttribute('role','group');grupo.setAttribute('aria-label',linea.rol);
-    grupo.append(...linea.jugadores.map(balonJugador));campo.append(grupo);
+    grupo.append(...linea.jugadores.map(fichaJugador));equipo.append(grupo);
   }
-  equipo.append(campo);
-  if(ubicacion==='posiciones')equipo.append(nodo('p','Jugadores agrupados por posición publicada.','sub'));
-  return equipo;
+  return {equipo,ubicacion};
+}
+
+export function pintarCancha(onces){
+  const panel=nodo('div',null,'tablero-alineacion');
+  const cabezas=nodo('div',null,'cabecera-tactica');
+  const campo=nodo('div',null,'campo-compartido');
+  const ubicaciones=[];
+  onces.forEach((once,i)=>{
+    const nombre=once.nombre||'Equipo';
+    const cabecera=nodo('div');
+    cabecera.append(nodo('strong',nombre),nodo('span',once.formacion||'Formación pendiente','formacion-tactica'),
+      nodo('small',once.estado==='confirmado'?'Confirmada':'Publicada'));
+    cabezas.append(cabecera);
+    const {equipo,ubicacion}=pintarEquipo(once,i===1);
+    ubicaciones.push(ubicacion);campo.append(equipo);
+  });
+  if(onces.length===1)campo.classList.add('una-alineacion');
+  panel.append(cabezas,campo);
+  if(ubicaciones.some(u=>u!=='esquema'))panel.append(nodo('p','Ubicación por línea según las posiciones disponibles.','sub'));
+  return panel;
 }

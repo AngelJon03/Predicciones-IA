@@ -2,8 +2,8 @@
   "liga-mx:401931999": {
     "arbitro":{"nombre":"César Arturo Ramos Palazuelos","fuente":"https://arbitraje.fmf.mx/designacion-arbitral_2026-2027_liga-mx_apertura_semifinal-ida_159741"},
     "tecnicos":{
-      "220":{"nombre":"Matías Almeyda","fuente":"https://www.rayados.com/es/noticias/21711/apoya-a-rayados-en-la-semifinal"},
-      "219":{"nombre":"Gabriel Milito","fuente":"https://www.chivasdecorazon.com.mx/es/noticias/41887/As-trabajarn-las-Chivas-para-enfrentar-a-Rayados-en-las-Semifinales-del-AP26"}
+      "220":{"nombre":"Matías Almeyda","retrato":"dt-almeyda","fuente":"https://www.rayados.com/es/noticias/21711/apoya-a-rayados-en-la-semifinal"},
+      "219":{"nombre":"Gabriel Milito","retrato":"dt-milito","fuente":"https://www.chivasdecorazon.com.mx/es/noticias/41887/As-trabajarn-las-Chivas-para-enfrentar-a-Rayados-en-las-Semifinales-del-AP26"}
     }
   },
   "liga-mx:401931984": {

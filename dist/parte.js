@@ -113,7 +113,7 @@ export function crearConsultaParte(pedir=consultarFicha,reloj=Date.now){
     }else if(publicados.length===1){
       alineaciones='Once publicado'+(publicados[0].nombre?' de '+publicados[0].nombre:' de un equipo')+'. Falta el rival.';
     }
-    const onces=publicados.filter(t=>t.jugadores.length===11).map(t=>({nombre:t.nombre,estado:t.once,formacion:t.formacion,jugadores:t.jugadores}));
+    const onces=publicados.filter(t=>t.jugadores.length===11).map(t=>({id:t.id,nombre:t.nombre,estado:t.once,formacion:t.formacion,jugadores:t.jugadores}));
     return {alineaciones,onces,arbitro:datos.arbitro,cambios:datos.cambios,equipos,sede:datos.sede,bajas:equipos.map(t=>t.bajas)};
   };
 }

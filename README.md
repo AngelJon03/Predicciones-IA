@@ -135,3 +135,13 @@ Los logotipos de las competiciones se sirven desde `dist/assets/ligas/`. Las mar
 La previa muestra el once en una cancha. Usa la formación publicada por ESPN y sus posiciones para ubicar a los jugadores. Si el proveedor no informa la posición exacta, el once se agrupa en portería, defensa, medio campo y ataque según los datos disponibles. La banca contiene los suplentes publicados. Las bajas y los motivos de un cambio aparecen cuando la fuente los informa. En la jornada, deja abierta la alineación de un partido en juego para ver sus sustituciones conforme ESPN las publica.
 
 El cronómetro de los partidos programados se actualiza en el navegador a partir de la hora de inicio confirmada. Las fichas muestran el árbitro y los técnicos cuando ESPN o una fuente oficial permiten verificarlos. `dist/data/autoridades-partidos.json` contiene las designaciones complementarias por ID de partido. Conserva el enlace de la fuente al actualizar ese archivo.
+
+### Gemini en Python
+
+La vista pública de Sites sirve el sitio estático. La consulta de Gemini se habilita al ejecutar el servidor Python con `GEMINI_API_KEY` en el entorno. En GitHub Codespaces, añade una clave nueva en **Settings → Secrets and variables → Codespaces** para este repositorio y reinicia el Codespace. Para cambiar de modelo, define `GEMINI_MODEL`. El valor inicial es `gemini-3.5-flash-lite`, sujeto a disponibilidad y cuota en el proyecto de Google.
+
+**Consultar a Gemini** envía las tasas de gol y los tres marcadores más probables del modelo, a petición del visitante. Gemini devuelve una explicación breve y elige un escenario entre esos tres. Los porcentajes proceden de Poisson. El servidor local guarda en caché las respuestas del día y limita las peticiones a 20 por día UTC en cada proceso. La disponibilidad del servicio y del nivel gratuito depende de la cuenta de Google. [Gemini Developer API](https://ai.google.dev/gemini-api/docs/pricing).
+
+### Retratos de la alineación
+
+Cancha Lab usa la foto publicada por ESPN cuando está disponible y cuenta con retratos locales verificados para los titulares y varios suplentes del Monterrey–Guadalajara de semifinales del Apertura 2026. Los técnicos de ese cruce llevan retratos de los clubes. El dorsal aparece cuando falta una imagen para identificar al jugador. [Plantel de Rayados](https://www.rayados.com/es/plantel/lista) · [Plantel de Chivas](https://www.chivasdecorazon.com.mx/es/jugadores/lista) · [Cuerpo técnico de Chivas](https://www.chivasdecorazon.com.mx/es/noticias/39344/Cmo-estar-conformado-el-cuerpo-tcnico-de-Gabriel-Milito).

@@ -1,3 +1,4 @@
+import {marcadoresProbables} from './marcadores.js';
 import {logoLiga} from './logos-ligas.js';
 import {iniciarPronosticoPersonal} from './pronostico-personal.js';
 import {recomendacionesLigas} from './recomendaciones.js';
@@ -356,6 +357,32 @@ function restaurarRuta(){
   else vista='inicio';
   pintar();
 }
+let entradaGemini=null, claveGemini='';
+function pintarMarcadores(pred){
+  const formatear=new Intl.NumberFormat('es-MX',{style:'percent',maximumFractionDigits:1});
+  $('marcadoresProbables').replaceChildren(...marcadoresProbables(pred[3],pred[4]).map(m=>{
+    const fila=document.createElement('li');
+    fila.textContent=m.a+'–'+m.b+' · '+formatear.format(m.prob);
+    return fila;
+  }));
+  entradaGemini={liga:liga.id,local,visita,golesLocal:pred[3],golesVisita:pred[4]};
+  const siguiente=JSON.stringify(entradaGemini);
+  if(claveGemini!==siguiente){
+    claveGemini=siguiente;$('geminiResultado').textContent='';$('geminiBtn').disabled=false;
+  }
+}
+async function pedirGemini(){
+  const clave=claveGemini, boton=$('geminiBtn'), salida=$('geminiResultado');
+  boton.disabled=true;salida.textContent='Consultando a Gemini…';
+  try{
+    const r=await fetch('./api/gemini/analisis',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(entradaGemini)});
+    const d=await r.json();
+    if(clave!==claveGemini)return;
+    salida.textContent=r.ok?'Escenario sugerido '+d.marcador+' ('+d.probabilidad+' % según el modelo). '+d.comentario:d.mensaje;
+  }catch{
+    if(clave===claveGemini)salida.textContent='Gemini no está disponible en este momento.';
+  }finally{if(clave===claveGemini)boton.disabled=false;}
+}
 function pintar(){
   const activo=vista==='analisis',directo=vista==='directo',guardado=vista==='guardados',inicio=vista==='inicio';
   $('homeView').hidden=!inicio;$('viewHeading').hidden=inicio;
@@ -397,7 +424,7 @@ function pintar(){
     const cambio=p=>p===0?'sin cambio':(p>0?'+':'−')+Math.abs(p)+' pp';
     diferencia.textContent='Frente al escenario base: local '+cambio(porcent[0]-baseP[0])+', empate '+cambio(porcent[1]-baseP[1])+', visita '+cambio(porcent[2]-baseP[2])+'.';
   }
-  $('probbar').innerHTML=porcent.map(n=>'<b style="flex:'+n+'"></b>').join('');$('score').textContent=pred[5]+' – '+pred[6];
+  $('probbar').innerHTML=porcent.map(n=>'<b style="flex:'+n+'"></b>').join('');$('score').textContent=pred[5]+' – '+pred[6];pintarMarcadores(pred);
   $('formRows').innerHTML=formaRow(local,hogar)+formaRow(visita,fuera);
   $('sampleNote').textContent=(esc.manual?'Estadísticas introducidas a mano.':esc.neutral?'Últimos ocho partidos en cualquier sede.':'Últimos ocho del local en casa y del visitante fuera.')+' '+nombre(local)+' / '+nombre(visita)+'.';
   const ocasionesH=mediasOcasiones(base,local),ocasionesV=mediasOcasiones(base,visita);
@@ -522,6 +549,8 @@ async function iniciar(){
   $('navHome').onclick=e=>{if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();irA('inicio');};
   $('methodBtn').onclick=$('methodInline').onclick=$('explainBtn').onclick=$('inicioModelo').onclick=metodologia;
   $('compartirCruce').onclick=compartirCruce;
+  $('geminiBtn').onclick=pedirGemini;
+  fetch('./api/gemini/estado').then(r=>r.ok?r.json():null).then(d=>{if(d?.disponible)$('geminiPanel').hidden=false;}).catch(()=>{});
   for(const id of ['liveFilter','liveLeague'])$(id).addEventListener('change',()=>{pintar();actualizarRuta();});
   tabs.forEach(tab=>tab.onclick=()=>{pane=tab.dataset.pane;pintar();actualizarRuta();});
   $('scenarioBtn').onclick=editarEscenario;$('saveBtn').onclick=()=>{const x={id:idActual(),liga:liga.id,local,visita,esc:structuredClone(esc)};if(persistir([x,...guardados.filter(y=>y.id!==x.id)])){pintar();mensaje('Análisis guardado en este navegador.');}};

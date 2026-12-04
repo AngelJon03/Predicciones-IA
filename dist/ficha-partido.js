@@ -1,4 +1,4 @@
-import {pintarCancha} from './alineaciones.js';
+import {fichaJugador,pintarCancha,retrato} from './alineaciones.js';
 import {montarCuentaRegresiva} from './cuenta-regresiva.js';
 import {mostrarFotoEstadio} from './fotos-estadios.js';
 import {crearConsultaClima} from './clima.js';
@@ -48,9 +48,8 @@ function plantillaSuplente(equipos){
     grupo.append(subtitulo(equipo.nombre||'Equipo'));
     const bajas=document.createElement('p');bajas.className='sub';bajas.textContent=equipo.bajas;grupo.append(bajas);
     if(equipo.suplentes.length){
-      const banca=document.createElement('p');
-      banca.textContent='Suplentes publicados: '+equipo.suplentes.map(j=>[j.numero,j.nombreCorto||j.nombre].filter(Boolean).join(' ')).join(', ')+'.';
-      grupo.append(banca);
+      const banca=document.createElement('div');banca.className='suplentes-retratos';
+      banca.append(...equipo.suplentes.map(fichaJugador));grupo.append(banca);
     }else grupo.append(document.createTextNode('Suplentes por confirmar.'));
     bloque.append(grupo);
   }
@@ -84,12 +83,13 @@ export function mostrarFichaPartido(root,partido,alParte){
   }
   const textoSede=s=>[s?.estadio||'Estadio por confirmar',s?.ciudad,[s?.bandera,s?.pais].filter(Boolean).join(' ')].filter(Boolean).join(' · ');
   const lugar=fila('Sede',textoSede(sede));
-  const clima=fila('Clima al inicio',horaConfirmada?'Consultando el pronóstico…':'Pendiente de la hora oficial.');
+  const clima=fila('Clima al inicio',horaConfirmada?'Consultando el pronóstico…':'Hora pendiente');
+  clima.closest('div').classList.add('ficha-clima');
   const alineacion=fila('Alineaciones','Consultando la ficha…');
   const arbitro=fila('Árbitro central','Consultando la ficha…');
   const tecnicos=fila('Directores técnicos','Consultando la ficha…');
   if(horaConfirmada && partido.estado==='pre'&&!partido.cuentaEnTarjeta){
-    const cuenta=fila('Inicio del partido','');cuenta.className='cuenta-regresiva';
+    const cuenta=fila('Inicio del partido','');cuenta.className='cuenta-regresiva';cuenta.closest('div').classList.add('inicio-partido');
     montarCuentaRegresiva(cuenta,inicio);
   }
   const fuentes=document.createElement('small');fuentes.className='fuentes-previa';
@@ -109,7 +109,16 @@ export function mostrarFichaPartido(root,partido,alParte){
         const icono=document.createElement('span');icono.className='icono-clima';
         icono.setAttribute('aria-hidden','true');icono.textContent=simbolo;clima.append(icono);
       }
-      clima.append([r.texto,r.detalle].filter(Boolean).join(' · '));
+      if(r.estado==='disponible'){
+        const principal=document.createElement('strong');
+        const temp=Number.isFinite(r.temperatura)?new Intl.NumberFormat('es-MX',{maximumFractionDigits:1}).format(r.temperatura)+' °C':null;
+        principal.textContent=temp||r.condicion||'Clima al inicio';clima.append(principal);
+        if(temp&&r.condicion){const condicion=document.createElement('span');condicion.className='condicion-clima';condicion.textContent=r.condicion;clima.append(condicion);}
+        const detalles=document.createElement('details'), resumen=document.createElement('summary'), valores=document.createElement('p');
+        resumen.textContent='Ver detalle';valores.textContent=[Number.isFinite(r.lluvia)?'🌧️ '+r.lluvia+' %':null,
+          Number.isFinite(r.viento)?'💨 '+r.viento+' km/h':null,r.detalle].filter(Boolean).join(' · ');
+        detalles.append(resumen,valores);clima.append(detalles);
+      }else clima.append(r.texto);
       if(r.estado==='disponible')fuentes.append(' · ',enlace('https://open-meteo.com/','Open-Meteo'));
     }).catch(()=>{clima.textContent='Pronóstico no disponible.';});
   }
@@ -132,15 +141,21 @@ export function mostrarFichaPartido(root,partido,alParte){
     for(const [i,equipo] of equipos.entries()){
       const linea=document.createElement('span');linea.className='tecnico-equipo';
       const valor=document.createElement('span');
-      datoConFuente(valor,oficial?.tecnicos?.[equipo.id],equipo.tecnico);
-      linea.append((equipo.nombre||(i===0?'Local':'Visitante'))+' · ',valor);tecnicos.append(linea);
+      const dt=oficial?.tecnicos?.[equipo.id];
+      datoConFuente(valor,dt,equipo.tecnico);
+      const ruta=retrato(dt?.retrato);
+      if(ruta){
+        const img=document.createElement('img');img.src=ruta;img.alt='';img.className='retrato-tecnico';img.width=32;img.height=32;img.loading='lazy';linea.append(img);
+      }
+      const rotulo=document.createElement('span'),club=document.createElement('small');
+      club.textContent=equipo.nombre||(i===0?'Local':'Visitante');rotulo.append(club,valor);
+      linea.append(rotulo);tecnicos.append(linea);
     }
     if(r.onces?.length||r.equipos?.length){
       const detalle=document.createElement('details'), resumen=document.createElement('summary');
       detalle.className='once-partido';resumen.textContent=r.onces?.length?'Ver alineación y banca':'Ver banca y bajas';
       detalle.append(resumen);
-      const cancha=document.createElement('div');cancha.className='tablero-alineacion';
-      if(r.onces?.length){cancha.append(...r.onces.map(pintarCancha));detalle.append(cancha);}
+      if(r.onces?.length)detalle.append(pintarCancha(r.onces));
       const banco=plantillaSuplente(r.equipos);detalle.append(banco);
       const jugadas=document.createElement('section');jugadas.className='parte-cambios';
       if(enJuego||partido.estado==='post')detalle.append(jugadas);

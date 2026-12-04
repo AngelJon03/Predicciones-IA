@@ -64,7 +64,7 @@ function leerHora(respuesta, inicio, ubicacion) {
   if (Number.isFinite(viento) && viento >= 0) datos.push('Viento de '+numero.format(viento)+' km/h');
   if (!datos.length) return sinDatos();
   const horaUTC = ms => new Date(ms).toISOString().slice(11,16);
-  return {estado:'disponible', codigoTiempo:condicion?h.weather_code[i]:null, esDeDia:h.is_day?.[i]!==0, texto:datos.join(' · '),
+  return {estado:'disponible', condicion, temperatura, lluvia, viento, codigoTiempo:condicion?h.weather_code[i]:null, esDeDia:h.is_day?.[i]!==0, texto:datos.join(' · '),
     detalle:ubicacion+' · '+horaUTC(inicio)+'–'+horaUTC(inicio+HORA)+' UTC · Open-Meteo'};
 }
 

@@ -180,3 +180,58 @@ dialog::backdrop { overflow:hidden; overscroll-behavior:contain }
 .banca-equipos p {margin:.35rem 0;font-size:.9rem}
 .cambios-partido {line-height:1.5}
 @media(max-width:660px){.tablero-alineacion,.banca-equipos {grid-template-columns:1fr}.ficha-jugador {flex-basis:3.65rem}}
+
+.franja-inicio .cuenta-regresiva,.inicio-partido .cuenta-regresiva {
+  font:700 clamp(1.12rem,2.5vw,1.65rem)/1.2 var(--display);
+  white-space:nowrap;max-inline-size:none;letter-spacing:.02em;padding:.3rem .55rem
+}
+.franja-inicio {display:flex;justify-content:center;margin:0 1rem .8rem;padding:.4rem;border:1px solid #73454e;border-radius:.55rem;background:#f9748a0b;text-align:center}
+.franja-inicio .cuenta-regresiva {white-space:normal}
+.datos-partido {grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:1rem .85rem;margin-block:.9rem}
+.datos-partido>div {min-inline-size:0;padding:.7rem;border:1px solid var(--line);border-radius:.6rem;background:#f4daec06}
+.ficha-clima dd>strong {font-size:1.23rem}
+.ficha-clima dd .icono-clima {font-size:1.55rem}
+.condicion-clima {display:block;font-size:.88rem;margin-top:.12rem}
+.ficha-clima details {margin-top:.3rem;font-size:.82rem;color:var(--muted)}
+.ficha-clima summary {cursor:pointer}
+.tecnico-equipo {display:flex;align-items:center;gap:.35rem;margin-block:.25rem;overflow-wrap:anywhere}
+.tecnico-equipo small {display:block;color:var(--muted)}
+.retrato-tecnico {width:2rem;height:2rem;object-fit:cover;border-radius:50%;flex:none}
+.tablero-alineacion {display:block;margin-top:.8rem}
+.cabecera-tactica {display:flex;justify-content:space-between;gap:.5rem;margin-bottom:.5rem}
+.cabecera-tactica>div {display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .6rem}
+.cabecera-tactica small {color:var(--muted)}
+.formacion-tactica {font-variant-numeric:tabular-nums;background:#ffffff12;padding:.12rem .35rem;border-radius:.3rem}
+.campo-compartido {
+  position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  background:radial-gradient(circle at center,transparent 2.25rem,#72a98c 2.28rem,#72a98c 2.34rem,transparent 2.38rem),
+    linear-gradient(90deg,transparent 49.85%,#72a98c 49.9% 50.1%,transparent 50.15%),
+    repeating-linear-gradient(90deg,#13392d 0 9%,#184535 9% 18%);
+  border:1px solid #72a98c;border-radius:.75rem;color:#f3fff7;min-block-size:19rem
+}
+.mitad-tactica {min-width:0;display:flex;align-items:stretch;justify-content:space-around;gap:.15rem;padding:.65rem .3rem}
+.mitad-visita {flex-direction:row-reverse}
+.mitad-tactica .linea-tactica {flex:1 1 0;min-width:0;flex-direction:column;align-items:center;justify-content:space-around}
+.mitad-tactica .ficha-jugador {flex:0 1 auto;width:100%;align-content:center}
+.ficha-jugador img {object-fit:cover;background:#e2eee6}
+.mitad-tactica .nombre-jugador {font-size:clamp(.65rem,1.12vw,.86rem);line-height:1.15}
+.mitad-tactica .dorsal-jugador,.mitad-tactica img {width:clamp(1.6rem,3.1vw,2.35rem);height:clamp(1.6rem,3.1vw,2.35rem)}
+.suplentes-retratos {display:flex;flex-wrap:wrap;gap:.55rem .2rem}
+.suplentes-retratos .ficha-jugador {flex:0 1 4.2rem}
+.una-alineacion {grid-template-columns:minmax(0,1fr)}
+@media(max-width:660px){
+  .datos-partido {grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:.62rem}
+  .datos-partido>div {padding:.6rem}
+  .ficha-clima {grid-column:span 1}
+  .campo-compartido {grid-template-columns:minmax(0,1fr);min-block-size:27rem;
+    background:radial-gradient(circle at center,transparent 1.6rem,#72a98c 1.63rem,#72a98c 1.68rem,transparent 1.7rem),
+      linear-gradient(180deg,transparent 49.85%,#72a98c 49.9% 50.1%,transparent 50.15%),
+      repeating-linear-gradient(180deg,#13392d 0 10%,#184535 10% 20%)}
+  .mitad-tactica {flex-direction:column;min-block-size:14rem;padding:.5rem .25rem;gap:.35rem}
+  .mitad-visita {flex-direction:column-reverse}
+  .mitad-tactica .linea-tactica {flex:auto;flex-direction:row;justify-content:space-evenly;flex-wrap:nowrap}
+  .mitad-tactica .ficha-jugador {flex:0 1 4.1rem}
+  .franja-inicio .cuenta-regresiva {padding:.2rem .15rem}
+}
+.marcadores-probables {display:flex;flex-wrap:wrap;gap:.4rem;padding:0;list-style:none;margin:.55rem 0}
+.marcadores-probables li {font-variant-numeric:tabular-nums;background:#ffffff0b;border:1px solid var(--line);border-radius:.4rem;padding:.22rem .45rem;color:var(--muted)}
