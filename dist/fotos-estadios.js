@@ -10,13 +10,13 @@ function enlace(url,titulo){
   const a=document.createElement('a');
   a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=titulo;return a;
 }
-export async function mostrarFotoEstadio(root,sede,compacta){
+export async function mostrarFotoEstadio(root,sede,compacta,conservar=cambio=>cambio()){
   const id=sede?.id;
   if(!/^\d+$/.test(id||''))return;
   const foto=(await fotos())[id];
   if(!root.parentNode)return;
   if(!foto||foto.imagen!==id+'.webp'||!foto.fuente?.startsWith('https://commons.wikimedia.org/')){
-    if(!compacta){root.hidden=false;root.textContent='Foto de este estadio no disponible.';}
+    if(!compacta)conservar(()=>{root.hidden=false;root.textContent='Foto de este estadio no disponible.';});
     return;
   }
   const figura=document.createElement('figure'),imagen=document.createElement('img'),autor=document.createElement('figcaption');
@@ -32,11 +32,13 @@ export async function mostrarFotoEstadio(root,sede,compacta){
   }
   autor.append(' · imagen redimensionada');
   imagen.addEventListener('error',()=>{
-    root.replaceChildren();
-    root.hidden=compacta;
-    if(!compacta)root.textContent='No se pudo cargar la foto de este estadio.';
+    if(!root.contains(imagen))return;
+    conservar(()=>{
+      root.replaceChildren();
+      root.hidden=compacta;
+      if(!compacta)root.textContent='No se pudo cargar la foto de este estadio.';
+    });
   },{once:true});
   figura.append(imagen,autor);
-  root.replaceChildren(figura);
-  root.hidden=false;
+  conservar(()=>{root.replaceChildren(figura);root.hidden=false;});
 }
