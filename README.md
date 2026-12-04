@@ -22,7 +22,7 @@ En la pestaña **Ports / Puertos**, abre el **8080** con el icono del navegador.
 
 ## Procedencia y vigencia
 
-El catálogo incluye Premier League, LaLiga, Bundesliga, Serie A de Italia, Ligue 1, Brasileirão, Liga Profesional argentina, Eredivisie, Primeira Liga, Liga MX (Apertura) y MLS. Cada competición muestra la fecha del último resultado incluido. Los equipos seleccionables son los de la temporada más reciente disponible.
+El catálogo incluye Premier League, LaLiga, Bundesliga, Serie A de Italia, Ligue 1, Brasileirão, Liga Profesional de Fútbol de Argentina, Eredivisie, Primeira Liga, Liga MX (Apertura) y MLS. Cada competición muestra la fecha del último resultado incluido. Los equipos seleccionables son los de la temporada más reciente disponible.
 
 Para México se incluyen los torneos de Apertura dentro de la ventana histórica y sus partidos de fase final. La fuente reúne Apertura y Clausura en una temporada; se seleccionan los resultados del primer año de esa temporada. [Consultar el Apertura en SofaScore](https://www.sofascore.com/es/football/tournament/mexico/liga-mx-apertura/11621#id:96191).
 
@@ -127,3 +127,5 @@ La portada carga el catálogo desde el sitio. ESPN se consulta al abrir el anál
 El código de la web está listo para servir desde `dist/` en cualquier alojamiento estático, incluso GitHub Pages si publicas esa carpeta como artefacto. En Codespaces basta con ejecutar `python app.py --host 0.0.0.0`. Cada visitante puede guardar su marcador, línea de goles (total o por equipo) y notas en **Mi pronóstico**. Se recuperan en **Mis análisis** del mismo navegador. La portada sugiere competiciones según goles y empates observados en los últimos resultados disponibles.
 
 Las consultas actuales de marcadores, sede y alineaciones usan ESPN sin clave. Open-Meteo usa su servicio gratuito para proyectos no comerciales, sujeto a sus condiciones y límites. Las fotos WebP de estadios se sirven desde el sitio. Su autoría, licencia y ficha de Wikimedia Commons aparecen junto a cada imagen. Para añadir una foto, verifica la sede por su ID de ESPN, añade el WebP a `dist/assets/estadios/` y registra el archivo y sus créditos en `dist/data/fotos-estadios.json`. Los estadios sin imagen verificada conservan el nombre y los demás datos de la ficha. [ESPN](https://www.espn.com/soccer/) · [Open-Meteo](https://open-meteo.com/en/pricing) · [Wikimedia Commons](https://commons.wikimedia.org/wiki/Commons:Licensing).
+
+Los logotipos de las competiciones se sirven desde `dist/assets/ligas/`. Las marcas de las ligas proceden de ESPN, Wikimedia y el sitio oficial de Liga F. [ESPN](https://www.espn.com/soccer/) · [Liga F](https://ligaf.es/) · [Liga MX Femenil en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Liga_MX_Femenil_-_Logo(2026).png).

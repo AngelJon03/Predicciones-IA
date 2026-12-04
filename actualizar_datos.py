@@ -20,7 +20,7 @@ LIGAS = [
     ('seriea', 'Serie A', 'Italia', 'it', 'I1', 'italy/serie-a/23'),
     ('ligue1', 'Ligue 1', 'Francia', 'fr', 'F1', 'france/ligue-1/34'),
     ('brasil', 'Brasileirão', 'Brasil', 'br', 'BRA', 'brazil/brasileirao-serie-a/325'),
-    ('argentina', 'Liga Profesional', 'Argentina', 'ar', 'ARG', 'argentina/liga-profesional-de-futbol/155'),
+    ('argentina', 'Liga Profesional de Fútbol', 'Argentina', 'ar', 'ARG', 'argentina/liga-profesional-de-futbol/155'),
     ('eredivisie', 'Eredivisie', 'Países Bajos', 'nl', 'N1', 'netherlands/eredivisie/37'),
     ('primeira', 'Primeira Liga', 'Portugal', 'pt', 'P1', 'portugal/liga-portugal-betclic/238'),
     ('liga-mx', 'Liga MX · Apertura', 'México', 'mx', 'MEX', 'mexico/liga-mx-apertura/11621#id:96191'),

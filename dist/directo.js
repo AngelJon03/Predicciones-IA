@@ -1,3 +1,4 @@
+import {logoLiga} from './logos-ligas.js';
 import {buscarCruce,consultarFicha,crearFuenteJornada,esDirecto,hora} from './jornada.js';
 import {nombre} from './partidos.js';
 import {fechaEncuentro,mostrarFichaPartido} from './ficha-partido.js';
@@ -172,7 +173,7 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
       const card=elemento('article','panel live-card'+(enfocado?' focused':''));
       card.setAttribute('aria-label',nombreEquipo(p.h)+' contra '+nombreEquipo(p.a));
       const cabeza=elemento('div','live-meta'),torneo=elemento('span','live-league',p.liga.nombre);
-      if(p.liga.bandera){const bandera=elemento('img','flag');bandera.src='assets/flags/'+encodeURIComponent(p.liga.bandera)+'.png';bandera.alt='';torneo.prepend(bandera);}
+      torneo.insertAdjacentHTML('afterbegin',logoLiga(p.liga.id));
       cabeza.append(torneo,pintarEstado(elemento('strong','match-status'),p));card.append(cabeza);
       const match=elemento('div','live-match');
       const tanteo=elemento('div','score-box');tanteo.append(elemento('b','live-score',marcador(p)));

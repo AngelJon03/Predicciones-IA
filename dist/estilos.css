@@ -145,3 +145,14 @@ dialog::backdrop { overflow:hidden; overscroll-behavior:contain }
 .personal-form p:empty {display:none}
 #personalesGuardados .savedcard {margin-top:.55rem}
 #personalesGuardados p {overflow-wrap:anywhere;white-space:pre-wrap}
+
+.logo-liga {display:block;flex:none;width:1.8rem;height:1.8rem;object-fit:contain}
+.leaguebtn .logo-liga {width:2rem;height:2rem}
+.leaguebtn {line-height:1.25;min-height:2.5rem}
+.liga-sugerida {display:flex;align-items:center;gap:.65rem;min-inline-size:0}
+.liga-sugerida .logo-liga {width:2.55rem;height:2.55rem}
+#heroLeagueLogo {display:inline-flex;flex:none}
+#heroLeagueLogo:empty {display:none}
+.tournament .logo-liga {width:1.65rem;height:1.65rem}
+.live-league .logo-liga {width:1.65rem;height:1.65rem}
+.logo-liga-claro {background:#f3eff5;border-radius:.32rem;padding:.16rem}

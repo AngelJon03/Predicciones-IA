@@ -1,3 +1,4 @@
+import {logoLiga} from './logos-ligas.js';
 import {iniciarPronosticoPersonal} from './pronostico-personal.js';
 import {recomendacionesLigas} from './recomendaciones.js';
 import {fechaEncuentro,mostrarFichaPartido} from './ficha-partido.js';
@@ -380,7 +381,7 @@ function pintar(){
     $('retryMarkets').hidden=estado!=='error';
     estimaciones({liga,local,visita,nombre,neutral:esc.neutral,pred,extra:extras,estado,antesDe:base.fechaPronostico});
   }
-  $('heroLeague').textContent=liga.nombre;$('homeName').textContent=nombre(local);$('awayName').textContent=nombre(visita);
+  $('heroLeague').textContent=liga.nombre;$('heroLeagueLogo').innerHTML=logoLiga(liga.id);$('homeName').textContent=nombre(local);$('awayName').textContent=nombre(visita);
   $('crestHome').innerHTML=crest(local,liga,true);$('crestAway').innerHTML=crest(visita,liga,true);$('venueText').textContent=esc.neutral?'Escenario · sede neutral':'Escenario · local vs. visitante';$('cutoff').textContent=base.hasta?'Datos al '+fecha(base.hasta)+(base.incorporados?' · incluye finales de ESPN':''):'Sin partidos anteriores';
   const item=guardados.find(x=>x.id===idActual()),igual=item && JSON.stringify(item.esc)===JSON.stringify(esc);
   $('saveBtn').setAttribute('aria-pressed',String(Boolean(igual)));$('saveBtn').querySelector('span').textContent=igual?'Guardado':item?'Actualizar':'Guardar';$('saveBtn').setAttribute('aria-label',igual?'Análisis guardado':item?'Actualizar análisis guardado':'Guardar análisis');
@@ -481,7 +482,9 @@ function pintarRecomendaciones(){
     const tarjeta=document.createElement('button');tarjeta.type='button';tarjeta.className='inicio-tarjeta';
     const criterio=document.createElement('small'),nombreLiga=document.createElement('strong'),dato=document.createElement('span');
     criterio.textContent=item.criterio;nombreLiga.textContent=item.nombre;dato.textContent=item.dato;
-    tarjeta.append(criterio,nombreLiga,dato);
+    const encabezado=document.createElement('span');encabezado.className='liga-sugerida';
+    encabezado.innerHTML=logoLiga(item.id);encabezado.append(nombreLiga);
+    tarjeta.append(criterio,encabezado,dato);
     tarjeta.onclick=()=>elegir(ligas.find(l=>l.id===item.id));
     return tarjeta;
   }));
@@ -493,7 +496,7 @@ async function iniciar(){
   ligas=[base,adicional].filter(r=>r.status==='fulfilled').flatMap(r=>r.value);
   if(!ligas.length)throw Error('Catálogo no disponible');
   if(base.status==='rejected'||adicional.status==='rejected')mensaje('Parte del catálogo no se pudo cargar. Recarga para volver a intentarlo.');
-  $('leagueNav').innerHTML=[...gruposCatalogo()].map(([titulo,lista])=>'<section><h3 class="catalog-group">'+escapeHTML(titulo)+'</h3>'+lista.map(l=>'<button class="leaguebtn" data-liga="'+escapeHTML(l.id)+'">'+(l.bandera?'<img class="flag" alt="" src="assets/flags/'+escapeHTML(l.bandera)+'.png">':'<i data-icon="trophy"></i>')+escapeHTML(l.nombre)+'</button>').join('')+'</section>').join('');
+  $('leagueNav').innerHTML=[...gruposCatalogo()].map(([titulo,lista])=>'<section><h3 class="catalog-group">'+escapeHTML(titulo)+'</h3>'+lista.map(l=>'<button class="leaguebtn" data-liga="'+escapeHTML(l.id)+'">'+(logoLiga(l.id)||'<i data-icon="trophy"></i>')+escapeHTML(l.nombre)+'</button>').join('')+'</section>').join('');
   pintarIconos($('leagueNav'));
   $('leagueNav').querySelectorAll('button').forEach(b=>b.onclick=()=>elegir(ligas.find(l=>l.id===b.dataset.liga)));
   const irAlDirecto=()=>irA('directo');
