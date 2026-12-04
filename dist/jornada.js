@@ -76,7 +76,7 @@ export function crearFuenteJornada(){
     const tareas=grupos.flatMap(liga=>{
       const dias=new Set(hoy);
       if(!diasFuturos && partido?.liga.id===liga.id)dias.add(diaProveedor(partido.fecha));
-      return [...dias].map(async dia=>{
+      return [...dias].map(dia=>async()=>{
         const clave=liga.id+':'+dia,prev=cache.get(clave);
         if(!forzar && prev && !prev.revalidar && ahora-prev.instante<(diasFuturos?300000:35000))return {...prev,liga,ok:true};
         try{
@@ -91,9 +91,18 @@ export function crearFuenteJornada(){
         }
       });
     });
-    const respuestas=await Promise.all(tareas),unicos=new Map();
+    const respuestas=new Array(tareas.length);
+    let siguiente=0;
+    await Promise.all(Array.from({length:Math.min(6,tareas.length)},async()=>{
+      while(siguiente<tareas.length && !signal.aborted){
+        const i=siguiente++;
+        respuestas[i]=await tareas[i]();
+      }
+    }));
+    const unicos=new Map();
     let ultima=null;
     for(const r of respuestas){
+      if(!r)continue;
       if(r.instante&&(!ultima||ultima<r.instante))ultima=r.instante;
       for(const e of r.eventos){
         const p=normalizarPartido(e,r.liga,ahora,partido?.liga.id===r.liga.id?partido.id:null,diasFuturos);
@@ -105,6 +114,6 @@ export function crearFuenteJornada(){
       }
     }
     for(const [k,v] of cache)if(ahora-v.instante>36*3600000)cache.delete(k);
-    return {datos:[...unicos.values()],ultima,fallos:[...new Set(respuestas.filter(r=>!r.ok).map(r=>r.liga.nombre))]};
+    return {datos:[...unicos.values()],ultima,fallos:[...new Set(respuestas.filter(r=>r&&!r.ok).map(r=>r.liga.nombre))]};
   };
 }

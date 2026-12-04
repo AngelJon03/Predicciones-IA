@@ -107,3 +107,9 @@ Estas decisiones siguen las guías de Modern Web Guidance sobre imágenes de por
 Si hay hora y ubicación verificables, Open-Meteo muestra temperatura, probabilidad de lluvia y viento previstos para la hora de inicio. Cuando solo se conoce la ciudad, la ficha indica que el pronóstico corresponde a esa zona. [ESPN](https://www.espn.com/soccer/) · [Open-Meteo](https://open-meteo.com/).
 
 En la jornada, el minuto en juego tiene un pulso verde de un segundo. El reloj conserva el último minuto reportado por ESPN, con consultas de 20 segundos cuando hay juegos en curso. El medio tiempo muestra **MT** en naranja y un partido programado aparece en rojo. Si ESPN publica los nombres de los titulares, **Ver titulares** abre el once. La ficha distingue un once publicado de uno confirmado.
+
+### Inicio y navegación
+
+El menú principal reúne **Pronósticos**, **En vivo**, **Próximos 4 días** y **Mis análisis**. Pulsa la marca **Cancha Lab** para volver al inicio. En la agenda los próximos cruces se agrupan por fecha. **Compartir cruce** copia un enlace a la competición, los equipos y la pestaña activa. Las alineaciones simuladas y los datos introducidos a mano se conservan en **Mis análisis** del navegador. Cuando ajustas un escenario, el panel indica cuánto cambió la estimación 1X2 en puntos porcentuales frente al escenario base.
+
+La portada carga el catálogo desde el sitio. ESPN se consulta al abrir el análisis o la jornada. Las consultas de calendario se procesan en grupos de hasta seis solicitudes simultáneas y conservan el último resultado disponible ante un fallo temporal.

@@ -86,3 +86,18 @@ test('Francia conserva su ISO actual y Mónaco usa el país real de la sede',()=
   e.competitions[0].venue={id:'339',address:{country:'France',city:'Monaco'}};
   assert.equal(crear(e).sede.codigoPais,'MC');
 });
+
+test('consultar todas las ligas limita las solicitudes simultáneas',async t=>{
+  let activas=0,maximo=0;
+  t.mock.method(globalThis,'fetch',async()=>{
+    activas++;
+    maximo=Math.max(maximo,activas);
+    await new Promise(r=>setTimeout(r,1));
+    activas--;
+    return Response.json({events:[]});
+  });
+  const ligas=Array.from({length:16},(_,i)=>({...liga,id:'torneo-'+i,codigo:'eng.1'}));
+  const datos=await crearFuenteJornada()(ligas,ahora,new AbortController().signal);
+  assert.equal(maximo,6);
+  assert.deepEqual(datos.fallos,[]);
+});

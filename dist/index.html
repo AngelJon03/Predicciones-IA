@@ -6,11 +6,11 @@
 <title>Cancha Lab · Análisis de partido</title><link rel="stylesheet" href="./estilos.css">
 </head>
 <body>
-<a class="skip" href="#principal">Ir al análisis</a>
+<a class="skip" href="#principal">Ir al contenido</a>
 <aside class="sidebar" aria-label="Navegación">
-  <a href="#analisis" class="brand" aria-label="Cancha Lab, inicio"><span class="brand-icon" aria-hidden="true"><b></b><b></b><b></b></span>CANCHA<span>LAB</span></a>
+  <a href="./" class="brand" id="navHome" aria-current="page" aria-label="Cancha Lab, inicio"><span class="brand-icon" aria-hidden="true"><b></b><b></b><b></b></span>CANCHA<span>LAB</span></a>
   <div class="navsection"><p class="eyebrow">ESPACIO DE TRABAJO</p>
-  <button id="navAnalysis" class="navitem active"><i data-icon="pulse"></i>Análisis de partido</button>
+  <button id="navAnalysis" class="navitem"><i data-icon="pulse"></i>Pronósticos</button>
   <button id="navLive" class="navitem"><i data-icon="pulse"></i>En vivo</button>
   <button id="navSaved" class="navitem"><i data-icon="bookmark"></i>Mis análisis<span id="savedCount" class="count">0</span></button></div>
   <div class="navsection leagues"><p class="eyebrow">COMPETICIONES</p><nav id="leagueNav" aria-label="Competiciones"></nav></div>
@@ -18,8 +18,28 @@
 </aside>
 <main id="principal" tabindex="-1">
   <div class="topline"><span class="crumb"><i data-icon="field"></i> Fútbol <b>/</b> <span id="crumbPage">Análisis de partido</span></span><span class="topmark"><span></span> CANCHA LAB</span></div>
-  <header class="heading"><div><div class="kicker"><b></b><span id="pageKicker">PREPARTIDO</span></div><h1 id="title" tabindex="-1">Análisis de partido</h1></div><button id="selectBtn" class="btn primary"><i data-icon="sliders"></i>Cambiar partido</button></header>
+  <header class="heading" id="viewHeading" hidden><div><div class="kicker"><b></b><span id="pageKicker">PREPARTIDO</span></div><h1 id="title" tabindex="-1">Análisis de partido</h1></div><button id="selectBtn" class="btn primary"><i data-icon="sliders"></i>Cambiar partido</button></header>
   <p id="loading" role="status">Cargando resultados históricos…</p>
+  <section id="homeView" class="inicio" aria-labelledby="inicioTitulo">
+    <section class="inicio-portada">
+      <picture class="inicio-foto" aria-hidden="true">
+        <source type="image/avif" srcset="assets/estadio-480.avif 480w, assets/estadio-800.avif 800w, assets/estadio-1440.avif 1440w" sizes="(max-width:900px) 100vw, 80vw">
+        <img src="assets/estadio.webp" srcset="assets/estadio-480.webp 480w, assets/estadio-800.webp 800w, assets/estadio.webp 1440w" sizes="(max-width:900px) 100vw, 80vw" width="1440" height="960" alt="" fetchpriority="high">
+      </picture>
+      <div class="inicio-texto">
+        <h1 id="inicioTitulo" tabindex="-1">Cancha Lab</h1>
+        <p>Analiza un cruce, sigue el marcador o consulta los próximos partidos de tus ligas.</p>
+        <button type="button" id="inicioElegir" class="btn primary" disabled><i data-icon="sliders"></i>Elegir partido</button>
+      </div>
+    </section>
+    <nav class="inicio-grid" aria-label="Secciones de Cancha Lab">
+      <button type="button" id="inicioPronosticos" class="inicio-tarjeta" disabled><span class="ico accent"><i data-icon="trend"></i></span><strong>Pronósticos</strong><span>Probabilidades, goles y escenarios por partido.</span></button>
+      <button type="button" id="inicioVivo" class="inicio-tarjeta" disabled><span class="ico accent"><i data-icon="pulse"></i></span><strong>En vivo</strong><span>Marcadores, minuto de juego y titulares.</span></button>
+      <button type="button" id="inicioProximos" class="inicio-tarjeta" disabled><span class="ico accent"><i data-icon="calendar"></i></span><strong>Próximos 4 días</strong><span>Horarios, estadio, clima y previa.</span></button>
+      <button type="button" id="inicioGuardados" class="inicio-tarjeta" disabled><span class="ico accent"><i data-icon="bookmark"></i></span><strong>Mis análisis</strong><span id="inicioGuardadosTexto">Recupera tus cruces guardados.</span></button>
+    </nav>
+    <div class="inicio-meta"><span id="inicioCompeticiones"></span><button type="button" id="inicioModelo" class="textbutton" disabled>Cómo se calcula el pronóstico</button></div>
+  </section>
   <section id="analysis" hidden>
     <article class="hero">
       <picture class="estadio" aria-hidden="true">
@@ -42,7 +62,7 @@
     <div class="tabs" id="tabsAnalisis" role="tablist" focusgroup="tablist wrap nomemory" aria-label="Secciones del análisis"><button class="tab active" type="button" role="tab" id="tab-resumen" aria-selected="true" focusgroupstart data-pane="resumen"><i data-icon="grid"></i>Resumen</button><button class="tab" type="button" role="tab" id="tab-stats" aria-selected="false" tabindex="-1" data-pane="stats"><i data-icon="bars"></i>Estadísticas</button><button class="tab" type="button" role="tab" id="tab-h2h" aria-selected="false" tabindex="-1" data-pane="h2h"><i data-icon="cross"></i>Cara a cara</button></div>
     <section id="resumen" class="pane" role="tabpanel" aria-labelledby="tab-resumen">
       <div class="cards"><article class="panel prediction"><div class="panel-title"><span class="ico accent"><i data-icon="pulse"></i></span><h2>Probabilidad de resultado</h2></div>
-        <p class="sub" id="alcanceModelo">Estimación a 90 minutos</p><div id="probabilities" class="probabilities"></div><div class="probbar" id="probbar" aria-hidden="true"></div><div class="scoreline"><i data-icon="target"></i><span>Marcador más probable</span><strong id="score"></strong></div><button class="textbutton model-action" id="explainBtn">¿Cómo se calcula?</button></article>
+        <p class="sub" id="alcanceModelo">Estimación a 90 minutos</p><div id="probabilities" class="probabilities"></div><div class="probbar" id="probbar" aria-hidden="true"></div><div class="scoreline"><i data-icon="target"></i><span>Marcador más probable</span><strong id="score"></strong></div><p class="sub" id="diferenciaEscenario" hidden></p><div class="acciones-pronostico"><button class="textbutton model-action" id="explainBtn">¿Cómo se calcula?</button><button type="button" class="textbutton model-action" id="compartirCruce">Compartir cruce</button></div></article>
       <article class="panel form"><div class="panel-title"><span class="ico rose"><i data-icon="trend"></i></span><h2>Forma reciente</h2></div><p class="sub">Últimos 5 partidos · más reciente a la derecha</p><div id="formRows"></div><div class="legend"><span><b class="win"></b>Victoria</span><span><b class="draw"></b>Empate</span><span><b class="loss"></b>Derrota</span></div></article></div>
       <article class="panel mercados"><div class="panel-title"><span class="ico rose"><i data-icon="field"></i></span><h2>Previa del partido</h2></div>
         <p id="fechaPrevia" class="sub"></p><div id="fichaPrevia"></div><div class="previa-equipos" id="resumenEquipos"></div>

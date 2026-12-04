@@ -35,7 +35,7 @@ function gruposCatalogo(){
   return grupos;
 }
 const KEY='cancha-lab-analisis-v1';
-let ligas=[], liga, local, visita, esc=inicial(), pane='resumen', vista='analisis', guardados=[], aviso;
+let ligas=[], liga, local, visita, esc=inicial(), pane='resumen', vista='inicio', guardados=[], aviso;
 const estimaciones=crearEstimaciones($('marketRows'));
 let directoUI;
 const extras={}, estadosExtras=new Map();
@@ -290,11 +290,76 @@ function mediasOcasiones(base,equipo){
     return serie.length?num(serie.reduce((a,b)=>a+b,0)/serie.length)+' ('+serie.length+' PJ)':'Sin dato';
   });
 }
+function enlaceVista(destino=vista){
+  const url=new URL(document.URL);
+  for(const clave of ['vista','liga','local','visita','seccion'])url.searchParams.delete(clave);
+  if(destino==='directo'){
+    const opcion=$('liveFilter').value;
+    url.searchParams.set('vista',opcion==='proximos'?'proximos':opcion==='all'?'jornada':'directo');
+  }else if(destino!=='inicio')url.searchParams.set('vista',destino);
+  if(destino==='directo'&&$('liveLeague').value)url.searchParams.set('liga',$('liveLeague').value);
+  if(destino==='analisis'){
+    url.searchParams.set('liga',liga.id);
+    for(const [clave,equipo] of [['local',local],['visita',visita]]){
+      const id=idClub(liga,equipo);
+      if(id)url.searchParams.set(clave,id);
+    }
+    if(pane!=='resumen')url.searchParams.set('seccion',pane);
+  }
+  url.hash='';
+  return url;
+}
+function actualizarRuta(){
+  const url=enlaceVista();
+  if(url.href!==document.URL)document.defaultView.history.pushState(null,'',url);
+}
+function irA(destino){
+  vista=destino;pintar();actualizarRuta();
+  $(destino==='inicio'?'inicioTitulo':'title').focus();
+}
+async function compartirCruce(){
+  const url=enlaceVista('analisis').href;
+  try{
+    await navigator.clipboard.writeText(url);
+    mensaje('Enlace al cruce copiado.');
+  }catch{
+    abrir('Compartir cruce','<label>Enlace al cruce <input id="urlCompartir" readonly autofocus></label>');
+    const campo=$('urlCompartir');campo.value=url;campo.select();
+  }
+}
+function restaurarRuta(){
+  const q=new URL(document.URL).searchParams, destino=q.get('vista');
+  if(liga && (destino==='inicio'||(!destino&&!q.has('liga')))){vista='inicio';pintar();return;}
+  const primera=ligas.find(l=>l.id===q.get('liga'))||ligas[0];
+  const sugeridos={premier:['Arsenal','Chelsea'],'liga-mx':['Club America','Guadalajara Chivas']}[primera.id]||[];
+  const equipo=id=>primera.equipos.find(n=>id && idClub(primera,n)===id);
+  const h=equipo(q.get('local'))||primera.equipos.find(n=>n===sugeridos[0])||primera.equipos[0];
+  const v=equipo(q.get('visita'))||sugeridos[1];
+  const visitaNueva=primera.equipos.includes(v)&&v!==h?v:primera.equipos.find(n=>n!==h);
+  if(liga!==primera||local!==h||visita!==visitaNueva){
+    liga=primera;local=h;visita=visitaNueva;esc=inicial();partidoAgenda=null;
+    fichaVisible='';$('officialOnly').checked=false;
+  }
+  pane=tabs.some(t=>t.dataset.pane===q.get('seccion'))?q.get('seccion'):'resumen';
+  if(['directo','proximos','jornada'].includes(destino)){
+    $('liveLeague').value=q.get('liga')||'';
+    directoUI.verJornada(destino==='proximos'?'proximos':destino==='jornada'?'all':'in');
+    vista='directo';
+  }else if(destino==='guardados')vista='guardados';
+  else if(destino==='analisis'||q.has('liga'))vista='analisis';
+  else vista='inicio';
+  pintar();
+}
 function pintar(){
-  const activo=vista==='analisis',directo=vista==='directo',guardado=vista==='guardados';
+  const activo=vista==='analisis',directo=vista==='directo',guardado=vista==='guardados',inicio=vista==='inicio';
+  $('homeView').hidden=!inicio;$('viewHeading').hidden=inicio;
+  $('selectBtn').hidden=!activo;
+  $('navHome').setAttribute('aria-current',inicio?'page':'false');
+  for(const [id,seleccionado] of [['navAnalysis',activo],['navLive',directo],['navSaved',guardado]])$(id).setAttribute('aria-current',seleccionado?'page':'false');
+  $('inicioGuardadosTexto').textContent=guardados.length?guardados.length+' '+(guardados.length===1?'cruce guardado':'cruces guardados'):'Recupera tus cruces guardados.';
   $('analysis').hidden=!activo;$('savedView').hidden=!guardado;$('liveView').hidden=!directo;
   $('navSaved').classList.toggle('active',guardado);$('navAnalysis').classList.toggle('active',activo);$('navLive').classList.toggle('active',directo);
-  $('title').textContent=activo?'Análisis de partido':directo?'Jornada de partidos':'Mis análisis';
+  $('title').textContent=activo?'Análisis de partido':directo?($('liveFilter').value==='proximos'?'Próximos partidos':'Jornada de partidos'):inicio?'Inicio':'Mis análisis';
   $('pageKicker').textContent=directo?'JORNADA':'PREPARTIDO';
   $('crumbPage').textContent=$('title').textContent;$('savedCount').textContent=guardados.length;
   directoUI?.mostrar(vista,liga,local,visita);
@@ -317,6 +382,15 @@ function pintar(){
   const porcent=porcentajes(pred.slice(0,3));
   $('probabilities').innerHTML=porcent.map((n,i)=>'<div><small>'+['Local','Empate','Visita'][i]+'</small><strong class="'+['localColor','drawColor','awayColor'][i]+'">'+n+'<span class="pct">%</span></strong></div>').join('');
   $('alcanceModelo').textContent=esc.manual?'Estimación a 90 minutos · estadísticas manuales':muestras.some(n=>n<5)?'Estimación a 90 minutos · menos de cinco partidos para al menos un equipo':'Estimación a 90 minutos';
+  const diferencia=$('diferenciaEscenario');
+  const escenarioBase=inicial();
+  const ajustado=esc.manual||esc.neutral||['lh','lv','th','tv'].some(k=>esc[k]!==escenarioBase[k]);
+  diferencia.hidden=!ajustado;
+  if(ajustado){
+    const baseP=porcentajes(calcular(base,local,visita,escenarioBase).pred.slice(0,3));
+    const cambio=p=>p===0?'sin cambio':(p>0?'+':'−')+Math.abs(p)+' pp';
+    diferencia.textContent='Frente al escenario base: local '+cambio(porcent[0]-baseP[0])+', empate '+cambio(porcent[1]-baseP[1])+', visita '+cambio(porcent[2]-baseP[2])+'.';
+  }
   $('probbar').innerHTML=porcent.map(n=>'<b style="flex:'+n+'"></b>').join('');$('score').textContent=pred[5]+' – '+pred[6];
   $('formRows').innerHTML=formaRow(local,hogar)+formaRow(visita,fuera);
   $('sampleNote').textContent=(esc.manual?'Estadísticas introducidas a mano.':esc.neutral?'Últimos ocho partidos en cualquier sede.':'Últimos ocho del local en casa y del visitante fuera.')+' '+nombre(local)+' / '+nombre(visita)+'.';
@@ -334,7 +408,7 @@ function pintar(){
   $('sourcesBase').hidden=Boolean(liga.grupo);
   pintarTabs();
 }
-function cambiar(l,h,v,estado=inicial(),evento=null){partidoAgenda=evento;fichaVisible='';$('officialOnly').checked=false;liga=l;local=h;visita=v;esc=structuredClone(estado);pane='resumen';vista='analisis';pintar();}
+function cambiar(l,h,v,estado=inicial(),evento=null){partidoAgenda=evento;fichaVisible='';$('officialOnly').checked=false;liga=l;local=h;visita=v;esc=structuredClone(estado);pane='resumen';irA('analisis');}
 function elegir(pref=liga){
   abrir('Elegir partido','<form id="matchForm"><div class="controls"><label class="wide">Competición<select id="selLiga" autofocus></select></label><label>Equipo local<span class="team-select"><span class="select-crest" id="previewH"></span><select id="selH"></select></span></label><label>Equipo visitante<span class="team-select"><span class="select-crest" id="previewV"></span><select id="selV"></select></span></label></div><p class="sub">Puedes simular cualquier cruce entre equipos de la misma liga.</p><div class="actions"><button class="btn primary" type="submit">Analizar partido</button></div></form>');
   $('selLiga').innerHTML=[...gruposCatalogo()].map(([titulo,lista])=>'<optgroup label="'+escapeHTML(titulo)+'">'+opciones(lista.map(l=>[l.id,l.nombre+' · '+l.pais]),pref.id)+'</optgroup>').join('');
@@ -346,7 +420,7 @@ function elegir(pref=liga){
   function actualizarVisita(anterior){const t=elegida().equipos.filter(x=>x!==$('selH').value);$('selV').innerHTML=opciones(t.map(x=>[x,nombre(x)]),t.includes(anterior)?anterior:t[0]);actualizarEscudos();}
   function equipos(){const l=elegida();$('selH').innerHTML=opciones(l.equipos.map(x=>[x,nombre(x)]),l.id===liga.id?local:l.equipos[0]);actualizarVisita(l.id===liga.id?visita:l.equipos[1]);}
   equipos();$('selLiga').onchange=equipos;$('selV').onchange=actualizarEscudos;$('selH').onchange=()=>actualizarVisita($('selV').value);
-  $('matchForm').onsubmit=e=>{e.preventDefault();const l=elegida(),h=$('selH').value,v=$('selV').value;if(l.id===liga.id&&h===local&&v===visita){vista='analisis';pintar();}else cambiar(l,h,v);modal.close();};
+  $('matchForm').onsubmit=e=>{e.preventDefault();const l=elegida(),h=$('selH').value,v=$('selV').value;if(l.id===liga.id&&h===local&&v===visita){irA('analisis');}else cambiar(l,h,v);modal.close();$('title').focus();};
 }
 function pintarGuardados(){
   const tarjetas=guardados.map((item,i)=>{
@@ -363,7 +437,7 @@ function pintarGuardados(){
   $('savedList').querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.remove);if(persistir(guardados.filter((_,n)=>n!==i))){pintar();mensaje('Análisis eliminado de este navegador.');}});
 }
 function metodologia(){
-  const {pred}=calcular(ligaPronostico||liga,local,visita,esc);
+  const {pred}=calcular(claveContexto.startsWith(idActual()+'#')?ligaPronostico||liga:liga,local,visita,esc);
   const [gana,empata,pierde]=porcentajes(pred.slice(0,3));
   const casa=escapeHTML(nombre(local)), fuera=escapeHTML(nombre(visita));
   abrir('Cómo se calcula el pronóstico','<div class="modeltext">'+
@@ -405,7 +479,7 @@ async function iniciar(){
   $('leagueNav').innerHTML=[...gruposCatalogo()].map(([titulo,lista])=>'<section><h3 class="catalog-group">'+escapeHTML(titulo)+'</h3>'+lista.map(l=>'<button class="leaguebtn" data-liga="'+escapeHTML(l.id)+'">'+(l.bandera?'<img class="flag" alt="" src="assets/flags/'+escapeHTML(l.bandera)+'.png">':'<i data-icon="trophy"></i>')+escapeHTML(l.nombre)+'</button>').join('')+'</section>').join('');
   pintarIconos($('leagueNav'));
   $('leagueNav').querySelectorAll('button').forEach(b=>b.onclick=()=>elegir(ligas.find(l=>l.id===b.dataset.liga)));
-  const irAlDirecto=()=>{vista='directo';pintar();};
+  const irAlDirecto=()=>irA('directo');
   directoUI=crearDirecto(ligas,{
     crest, irAlDirecto, alActualizarAnalisis:p=>{
       if(vista!=='analisis'||pane!=='resumen')return;
@@ -413,33 +487,28 @@ async function iniciar(){
       if(Date.now()-intentoContexto>=300000)pintar();else pintarPrevia();
     },
     abrirAnalisis(p){
-      if(liga.id===p.liga.id&&local===p.h.catalogo&&visita===p.a.catalogo){partidoAgenda=p;vista='analisis';pane='resumen';pintar();}
+      if(liga.id===p.liga.id&&local===p.h.catalogo&&visita===p.a.catalogo){partidoAgenda=p;pane='resumen';irA('analisis');}
       else cambiar(p.liga,p.h.catalogo,p.a.catalogo,inicial(),p);
       $('title').focus();
     }
   });
-  $('navLive').onclick=()=>{directoUI.verJornada('in');irAlDirecto();};
-  $('proximosBtn').onclick=()=>{directoUI.verJornada('proximos');irAlDirecto();};
+  const abrirJornada=filtro=>{directoUI.verJornada(filtro);irAlDirecto();};
+  $('navLive').onclick=$('inicioVivo').onclick=()=>abrirJornada('in');
+  $('proximosBtn').onclick=$('inicioProximos').onclick=()=>abrirJornada('proximos');
   $('retryMarkets').onclick=()=>cargarExtras(true);
-  $('selectBtn').onclick=()=>elegir();$('navSaved').onclick=()=>{vista='guardados';pintar();};$('navAnalysis').onclick=()=>{vista='analisis';pintar();};document.querySelector('.brand').onclick=e=>{e.preventDefault();vista='analisis';pintar();};$('methodBtn').onclick=metodologia;$('methodInline').onclick=metodologia;$('explainBtn').onclick=metodologia;
-  tabs.forEach(tab=>tab.onclick=()=>{pane=tab.dataset.pane;pintar();});
+  $('selectBtn').onclick=$('inicioElegir').onclick=()=>elegir();
+  $('navSaved').onclick=$('inicioGuardados').onclick=()=>irA('guardados');
+  $('navAnalysis').onclick=$('inicioPronosticos').onclick=()=>irA('analisis');
+  $('navHome').onclick=e=>{if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();irA('inicio');};
+  $('methodBtn').onclick=$('methodInline').onclick=$('explainBtn').onclick=$('inicioModelo').onclick=metodologia;
+  $('compartirCruce').onclick=compartirCruce;
+  for(const id of ['liveFilter','liveLeague'])$(id).addEventListener('change',()=>{pintar();actualizarRuta();});
+  tabs.forEach(tab=>tab.onclick=()=>{pane=tab.dataset.pane;pintar();actualizarRuta();});
   $('scenarioBtn').onclick=editarEscenario;$('saveBtn').onclick=()=>{const x={id:idActual(),liga:liga.id,local,visita,esc:structuredClone(esc)};if(persistir([x,...guardados.filter(y=>y.id!==x.id)])){pintar();mensaje('Análisis guardado en este navegador.');}};
-  const parametros=new URL(document.URL).searchParams;
-  const solicitada=parametros.get('liga');
-  const first=ligas.find(l=>l.id===solicitada)||ligas[0];
-  const sugeridos={premier:['Arsenal','Chelsea'],'liga-mx':['Club America','Guadalajara Chivas']}[first.id]||[];
-  const porId=id=>first.equipos.find(equipo=>idClub(first,equipo)===id);
-  const h=porId(parametros.get('local')) || sugeridos[0] || first.equipos[0];
-  const candidato=porId(parametros.get('visita')) || sugeridos[1];
-  const v=first.equipos.includes(candidato) && h!==candidato?candidato:first.equipos.find(equipo=>equipo!==h);
-  if(['directo','proximos'].includes(parametros.get('vista'))){
-    if(parametros.get('vista')==='proximos')directoUI.verJornada('proximos');
-    liga=first;local=h;visita=v;vista='directo';pintar();
-  }else {
-    liga=first;local=h;visita=v;
-    pane=tabs.some(t=>t.dataset.pane===parametros.get('seccion'))?parametros.get('seccion'):'resumen';
-    pintar();
-  }
+  restaurarRuta();
+  document.defaultView.addEventListener('popstate',restaurarRuta);
+  $('inicioCompeticiones').textContent=ligas.length+' competiciones disponibles';
+  for(const id of ['inicioElegir','inicioPronosticos','inicioVivo','inicioProximos','inicioGuardados','inicioModelo'])$(id).disabled=false;
   $('loading').hidden=true;
  }catch(err){console.error(err);$('loading').textContent='No se pudo abrir el catálogo. Recarga la página para volver a intentarlo.';}
 }

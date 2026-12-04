@@ -14,6 +14,7 @@ function elemento(tag,clase,texto){
 function boton(texto,accion,clase='btn secondary'){
   const btn=elemento('button',clase,texto);btn.type='button';btn.onclick=accion;return btn;
 }
+const fechaAgenda=new Intl.DateTimeFormat('es-MX',{weekday:'long',day:'numeric',month:'long'});
 const nombreEquipo=t=>t.catalogo?nombre(t.catalogo):t.nombre;
 function marcador(p){
   if(p.estado==='pre'||(p.h.marcador==null&&p.a.marcador==null))return 'vs.';
@@ -161,7 +162,13 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
       if(!enfocado&&filtro.value!=='all')vacio.append(boton('Ver toda la jornada',()=>{filtro.value='all';reiniciar();}));
       lista.append(vacio);return;
     }
+    let diaAnterior;
     for(const p of visibles){
+      const dia=p.fecha.toDateString();
+      if(proximos()&&!enfocado&&dia!==diaAnterior){
+        lista.append(elemento('h2','jornada-dia',fechaAgenda.format(p.fecha)));
+        diaAnterior=dia;
+      }
       const card=elemento('article','panel live-card'+(enfocado?' focused':''));
       card.setAttribute('aria-label',nombreEquipo(p.h)+' contra '+nombreEquipo(p.a));
       const cabeza=elemento('div','live-meta'),torneo=elemento('span','live-league',p.liga.nombre);
