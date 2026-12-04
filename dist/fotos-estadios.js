@@ -37,11 +37,6 @@ export async function mostrarFotoEstadio(root,sede,compacta){
     if(!compacta)root.textContent='No se pudo cargar la foto de este estadio.';
   },{once:true});
   figura.append(imagen,autor);
-  if(compacta){
-    const detalles=document.createElement('details'),titulo=document.createElement('summary');
-    titulo.textContent='Ver foto del estadio';
-    detalles.append(titulo,figura);
-    root.replaceChildren(detalles);
-  }else root.replaceChildren(figura);
+  root.replaceChildren(figura);
   root.hidden=false;
 }

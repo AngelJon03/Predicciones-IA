@@ -1,3 +1,5 @@
+import {pintarCancha} from './alineaciones.js';
+import {montarCuentaRegresiva} from './cuenta-regresiva.js';
 import {mostrarFotoEstadio} from './fotos-estadios.js';
 import {crearConsultaClima} from './clima.js';
 import {crearConsultaParte} from './parte.js';
@@ -10,6 +12,49 @@ function enlace(url,nombre){
   const a=document.createElement('a');
   a.href=url;a.textContent=nombre;a.target='_blank';a.rel='noopener noreferrer';
   return a;
+}
+
+let autoridades;
+function fuentesOficiales(liga,id){
+  if(liga.id!=='liga-mx')return Promise.resolve(null);
+  autoridades??=fetch('./data/autoridades-partidos.json').then(r=>r.ok?r.json():{}).catch(()=>{autoridades=null;return {};});
+  return autoridades.then(data=>data[liga.id+':'+id]||null);
+}
+function datoConFuente(nodo,oficial,dato){
+  nodo.textContent=oficial?.nombre||dato||'No verificado';
+  if(oficial?.fuente)nodo.append(' · ',enlace(oficial.fuente,'Fuente oficial'));
+}
+function subtitulo(texto){
+  const h=document.createElement('h4');h.textContent=texto;return h;
+}
+function pintarCambios(contenedor,cambios){
+  const titulo=subtitulo('Cambios registrados');
+  if(!cambios?.length){
+    contenedor.replaceChildren(titulo,document.createTextNode('Aún no hay cambios publicados.'));
+    return;
+  }
+  const lista=document.createElement('ul');lista.className='cambios-partido';
+  for(const cambio of cambios){
+    const li=document.createElement('li');
+    li.textContent=[cambio.minuto,cambio.equipo,'Entra '+cambio.entra+' · sale '+cambio.sale+(cambio.lesion?' por lesión reportada':'')].filter(Boolean).join(' · ');
+    lista.append(li);
+  }
+  contenedor.replaceChildren(titulo,lista);
+}
+function plantillaSuplente(equipos){
+  const bloque=document.createElement('div');bloque.className='banca-equipos';
+  for(const equipo of equipos||[]){
+    const grupo=document.createElement('section');
+    grupo.append(subtitulo(equipo.nombre||'Equipo'));
+    const bajas=document.createElement('p');bajas.className='sub';bajas.textContent=equipo.bajas;grupo.append(bajas);
+    if(equipo.suplentes.length){
+      const banca=document.createElement('p');
+      banca.textContent='Suplentes publicados: '+equipo.suplentes.map(j=>[j.numero,j.nombreCorto||j.nombre].filter(Boolean).join(' ')).join(', ')+'.';
+      grupo.append(banca);
+    }else grupo.append(document.createTextNode('Suplentes por confirmar.'));
+    bloque.append(grupo);
+  }
+  return bloque;
 }
 
 const iconoClima = (codigo,esDeDia) => {
@@ -41,6 +86,12 @@ export function mostrarFichaPartido(root,partido,alParte){
   const lugar=fila('Sede',textoSede(sede));
   const clima=fila('Clima al inicio',horaConfirmada?'Consultando el pronóstico…':'Pendiente de la hora oficial.');
   const alineacion=fila('Alineaciones','Consultando la ficha…');
+  const arbitro=fila('Árbitro central','Consultando la ficha…');
+  const tecnicos=fila('Directores técnicos','Consultando la ficha…');
+  if(horaConfirmada && partido.estado==='pre'&&!partido.cuentaEnTarjeta){
+    const cuenta=fila('Inicio del partido','');cuenta.className='cuenta-regresiva';
+    montarCuentaRegresiva(cuenta,inicio);
+  }
   const fuentes=document.createElement('small');fuentes.className='fuentes-previa';
   fuentes.append(enlace('https://www.espn.com/soccer/match/_/gameId/'+encodeURIComponent(id),'Ficha de ESPN'));
   const estabaAbierto=Boolean(root.querySelector('.once-partido[open]'));
@@ -64,7 +115,8 @@ export function mostrarFichaPartido(root,partido,alParte){
   }
   const sedeCompleta=Boolean(sede?.estadio && ((sede.lat!=null&&sede.lon!=null)||(sede.ciudad&&sede.codigoPais)));
   if(sedeCompleta)cargarClima(sede);
-  consultarParte(liga,id,ids).then(r=>{
+  const enJuego=['juego','descanso'].includes(partido.fase)||partido.estado==='in';
+  Promise.all([consultarParte(liga,id,ids,enJuego&&(estabaAbierto||partido.onceAbierto)),fuentesOficiales(liga,id)]).then(([r,oficial])=>{
     if(root.firstChild!==lista)return;
     if(!sede?.id && r.sede?.id)mostrarFotoEstadio(foto,r.sede,compacta);
     if(!sedeCompleta){
@@ -74,24 +126,39 @@ export function mostrarFichaPartido(root,partido,alParte){
       cargarClima(ubicada);
     }
     alineacion.textContent=r.alineaciones;
-    if(r.onces?.length){
+    datoConFuente(arbitro,oficial?.arbitro,r.arbitro);
+    tecnicos.replaceChildren();
+    const equipos=r.equipos||ids.map(idEquipo=>({id:String(idEquipo)}));
+    for(const [i,equipo] of equipos.entries()){
+      const linea=document.createElement('span');linea.className='tecnico-equipo';
+      const valor=document.createElement('span');
+      datoConFuente(valor,oficial?.tecnicos?.[equipo.id],equipo.tecnico);
+      linea.append((equipo.nombre||(i===0?'Local':'Visitante'))+' · ',valor);tecnicos.append(linea);
+    }
+    if(r.onces?.length||r.equipos?.length){
       const detalle=document.createElement('details'), resumen=document.createElement('summary');
-      detalle.className='once-partido';resumen.textContent='Ver titulares';detalle.append(resumen);
+      detalle.className='once-partido';resumen.textContent=r.onces?.length?'Ver alineación y banca':'Ver banca y bajas';
+      detalle.append(resumen);
+      const cancha=document.createElement('div');cancha.className='tablero-alineacion';
+      if(r.onces?.length){cancha.append(...r.onces.map(pintarCancha));detalle.append(cancha);}
+      const banco=plantillaSuplente(r.equipos);detalle.append(banco);
+      const jugadas=document.createElement('section');jugadas.className='parte-cambios';
+      if(enJuego||partido.estado==='post')detalle.append(jugadas);
       detalle.open=estabaAbierto||Boolean(partido.onceAbierto);
-      detalle.addEventListener('toggle',()=>partido.alAlternarOnce?.(detalle.open));
-      for(const once of r.onces){
-        const titulo=document.createElement('strong'), jugadores=document.createElement('ul');
-        titulo.textContent=(once.nombre||'Equipo')+' · '+(once.estado==='confirmado'?'Confirmado':'Publicado');
-        for(const nombre of once.jugadores){
-          const jugador=document.createElement('li');jugador.textContent=nombre;jugadores.append(jugador);
-        }
-        detalle.append(titulo,jugadores);
-      }
+      if(detalle.open && (enJuego||partido.estado==='post'))pintarCambios(jugadas,r.cambios);
+      detalle.addEventListener('toggle',()=>{
+        partido.alAlternarOnce?.(detalle.open);
+        if(!detalle.open||(!enJuego&&partido.estado!=='post'))return;
+        pintarCambios(jugadas,r.cambios);
+        if(enJuego)consultarParte(liga,id,ids,true).then(actual=>{
+          if(detalle.isConnected&&detalle.open)pintarCambios(jugadas,actual.cambios||r.cambios);
+        });
+      });
       root.insertBefore(detalle,fuentes);
     }
     alParte?.(r);
   }).catch(()=>{
-    alineacion.textContent='No verificadas.';
+    alineacion.textContent='No verificadas.';arbitro.textContent='No verificado';tecnicos.textContent='No verificados';
     if(root.firstChild===lista)alParte?.({bajas:ids.map(()=>'Bajas: no verificado.')});
   });
 }

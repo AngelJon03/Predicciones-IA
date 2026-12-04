@@ -1,3 +1,4 @@
+import {montarCuentaRegresiva} from './cuenta-regresiva.js';
 import {logoLiga} from './logos-ligas.js';
 import {buscarCruce,consultarFicha,crearFuenteJornada,esDirecto,hora} from './jornada.js';
 import {nombre} from './partidos.js';
@@ -177,11 +178,15 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
       cabeza.append(torneo,pintarEstado(elemento('strong','match-status'),p));card.append(cabeza);
       const match=elemento('div','live-match');
       const tanteo=elemento('div','score-box');tanteo.append(elemento('b','live-score',marcador(p)));
+      if(p.fase==='previo'&&p.horaConfirmada){
+        const cuenta=elemento('small','cuenta-regresiva');
+        tanteo.append(cuenta);montarCuentaRegresiva(cuenta,p.inicio);
+      }
       if(p.h.penales!=null&&p.a.penales!=null)tanteo.append(elemento('small','shootout','Penales '+p.h.penales+' – '+p.a.penales));
       match.append(equipoVisual(p.h,p.liga,true),tanteo,equipoVisual(p.a,p.liga,false));card.append(match);
       const ubicacion=elemento('section','ficha-compacta');
       const claveOnce=p.liga.id+':'+p.id;
-      const ficha={...p,inicio:p.fecha,ids:[p.h.id,p.a.id],onceAbierto:oncesAbiertos.has(claveOnce),
+      const ficha={...p,inicio:p.fecha,cuentaEnTarjeta:true,ids:[p.h.id,p.a.id],onceAbierto:oncesAbiertos.has(claveOnce),
         alAlternarOnce:abierto=>abierto?oncesAbiertos.add(claveOnce):oncesAbiertos.delete(claveOnce)};
       ubicacion.setAttribute('aria-label','Sede, clima y alineaciones');
       card.append(ubicacion);

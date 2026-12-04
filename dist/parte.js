@@ -1,3 +1,4 @@
+import {jugadorFicha,cambiosESPN} from './alineaciones.js';
 import {consultarFicha} from './jornada.js';
 import {normalizarSede} from './sede.js';
 
@@ -76,23 +77,30 @@ function extraerParte(ficha,id){
     const titulares=new Set((grupo?.roster||[]).filter(j=>j.starter===true).map(j=>String(j.athlete?.id)));
     porEquipo.set(equipo,{nombre:rival.team?.displayName||grupo?.team?.displayName,
       once:equipoTitular(grupo,competicion.status?.type?.state),bajas:leerBajas(ficha,equipo,titulares),
-      jugadores:(grupo?.roster||[]).filter(j=>j.starter===true).map(j=>j.athlete?.displayName||j.athlete?.shortName).filter(Boolean)});
+      id:equipo,formacion:/^[2-6](?:-[1-6]){2,4}$/.test(grupo?.formation||'')?grupo.formation:null,
+      tecnico:grupo?.coach?.displayName||rival.coach?.displayName,
+      suplentes:(grupo?.roster||[]).filter(j=>j.starter===false).map(jugadorFicha).filter(j=>j.nombre),
+      jugadores:(grupo?.roster||[]).filter(j=>j.starter===true).map(jugadorFicha).filter(j=>j.nombre)});
   }
-  return {porEquipo,sede:normalizarSede(ficha.gameInfo?.venue||competicion.venue)};
+  const oficiales=ficha.gameInfo?.officials||competicion.officials||[];
+  const principal=oficiales.find(o=>/^(head referee|referee|main referee|referee central)$/i.test(o.position?.name||o.role?.name||o.position||o.role||''));
+  const arbitro=principal?.fullName||principal?.displayName||ficha.gameInfo?.referee?.displayName;
+  return {porEquipo,arbitro,cambios:cambiosESPN(ficha,competicion),sede:normalizarSede(ficha.gameInfo?.venue||competicion.venue)};
 }
 
 export function crearConsultaParte(pedir=consultarFicha,reloj=Date.now){
   const cache=new Map();
-  return async function consultar(liga,eventId,ids){
+  return async function consultar(liga,eventId,ids,reciente=false){
     const id=String(eventId??'');
     if(!/^\d+$/.test(id)||ids?.length!==2||String(ids[0])===String(ids[1]))return sinFicha();
     const clave=liga.id+':'+id, ahora=reloj();
     for(const [k,p] of cache)if(p.hasta<=ahora)cache.delete(k);
-    if(!cache.has(clave)){
+    const anterior=cache.get(clave);
+    if(!anterior || (reciente && anterior.completa && ahora-anterior.inicio>=18000)){
       const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),8000);
-      const entrada={hasta:ahora+60000};
+      const entrada={hasta:ahora+60000,inicio:ahora};
       entrada.promesa=Promise.resolve().then(()=>pedir({liga,id},ctl.signal))
-        .then(ficha=>extraerParte(ficha,id)).catch(()=>null).finally(()=>clearTimeout(timer));
+        .then(ficha=>extraerParte(ficha,id)).catch(()=>null).finally(()=>{clearTimeout(timer);entrada.completa=true;});
       cache.set(clave,entrada);
     }
     const datos=await cache.get(clave).promesa;
@@ -105,7 +113,7 @@ export function crearConsultaParte(pedir=consultarFicha,reloj=Date.now){
     }else if(publicados.length===1){
       alineaciones='Once publicado'+(publicados[0].nombre?' de '+publicados[0].nombre:' de un equipo')+'. Falta el rival.';
     }
-    const onces=publicados.filter(t=>t.jugadores.length===11).map(t=>({nombre:t.nombre,estado:t.once,jugadores:t.jugadores}));
-    return {alineaciones,onces,sede:datos.sede,bajas:equipos.map(t=>t.bajas)};
+    const onces=publicados.filter(t=>t.jugadores.length===11).map(t=>({nombre:t.nombre,estado:t.once,formacion:t.formacion,jugadores:t.jugadores}));
+    return {alineaciones,onces,arbitro:datos.arbitro,cambios:datos.cambios,equipos,sede:datos.sede,bajas:equipos.map(t=>t.bajas)};
   };
 }

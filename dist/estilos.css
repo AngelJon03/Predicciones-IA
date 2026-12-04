@@ -156,3 +156,27 @@ dialog::backdrop { overflow:hidden; overscroll-behavior:contain }
 .tournament .logo-liga {width:1.65rem;height:1.65rem}
 .live-league .logo-liga {width:1.65rem;height:1.65rem}
 .logo-liga-claro {background:#f3eff5;border-radius:.32rem;padding:.16rem}
+
+.cuenta-regresiva {font-variant-numeric:tabular-nums;color:#ffb2ba;font-weight:600}
+.score-box .cuenta-regresiva {text-align:center;font-size:.78rem;max-inline-size:12rem}
+.foto-estadio {max-inline-size:18rem}
+.foto-estadio img {aspect-ratio:2.25/1;max-block-size:8rem}
+.ficha-compacta .foto-estadio {max-inline-size:12rem}
+.ficha-compacta .foto-estadio img {max-block-size:5.5rem}
+.tecnico-equipo {display:block}
+.tablero-alineacion,.banca-equipos {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:.75rem 0}
+.tactica-equipo h4,.banca-equipos h4,.parte-cambios h4 {margin:0}
+.tactica-equipo .detalle-formacion {font-variant-numeric:tabular-nums;margin:.15rem 0 .5rem;color:var(--muted)}
+.campo-tactico {padding:.65rem .35rem;min-block-size:15rem;display:grid;align-content:space-around;gap:.45rem;
+  border:1px solid #609a7b;border-radius:.55rem;color:#f2fff6;
+  background:radial-gradient(circle at 50% 50%,transparent 2.7rem,#75af8f70 2.72rem,#75af8f70 2.8rem,transparent 2.82rem),
+    linear-gradient(180deg,transparent 49.8%,#75af8f70 49.9% 50.1%,transparent 50.2%),repeating-linear-gradient(180deg,#15372c 0 17%,#1a4234 17% 34%)}
+.linea-tactica,.plantilla-sin-posiciones {display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem}
+.ficha-jugador {display:grid;justify-items:center;align-content:start;gap:.15rem;min-width:0;flex:0 1 4.4rem;text-align:center}
+.dorsal-jugador,.ficha-jugador img {display:grid;place-items:center;border-radius:50%;width:1.95rem;height:1.95rem;font-weight:700;background:#20262c;border:1px solid #9eceae;color:#f2fff6}
+.tactica-equipo:nth-child(2) .dorsal-jugador {border-color:#ffd9de}
+.nombre-jugador {max-inline-size:100%;font-size:.79rem;line-height:1.15;overflow-wrap:anywhere}
+.banca-equipos section {min-width:0;border-top:1px solid var(--line);padding-top:.55rem;overflow-wrap:anywhere}
+.banca-equipos p {margin:.35rem 0;font-size:.9rem}
+.cambios-partido {line-height:1.5}
+@media(max-width:660px){.tablero-alineacion,.banca-equipos {grid-template-columns:1fr}.ficha-jugador {flex-basis:3.65rem}}
