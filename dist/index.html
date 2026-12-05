@@ -49,6 +49,13 @@
       <button type="button" id="inicioProximos" class="inicio-tarjeta" disabled><span class="ico accent"><i data-icon="calendar"></i></span><strong>Próximos 4 días</strong><span>Horarios, estadio, clima y previa.</span></button>
       <button type="button" id="inicioGuardados" class="inicio-tarjeta" disabled><span class="ico accent"><i data-icon="bookmark"></i></span><strong>Mis análisis</strong><span id="inicioGuardadosTexto">Recupera tus cruces guardados.</span></button>
     </nav>
+    <section class="panel tendencias" aria-labelledby="tituloTendencias">
+      <header><h2 id="tituloTendencias">Tendencias por liga</h2><label>Comparar por <select id="indicadorLiga"></select></label></header>
+      <p class="sub" id="estadoTendencias" role="status"></p>
+      <div id="rankingLigas"></div>
+      <button class="btn secondary" id="expandirTendencias" aria-controls="rankingLigas" aria-expanded="false" hidden>Ver todas las competiciones</button>
+      <button class="btn secondary" id="reintentarTendencias" hidden>Reintentar</button>
+    </section>
     <section id="ligasSugeridas" class="inicio-sugeridas" aria-labelledby="inicioSugeridasTitulo" hidden>
       <h2 id="inicioSugeridasTitulo">Ligas para explorar</h2><div id="inicioSugeridas" class="inicio-grid"></div>
     </section>

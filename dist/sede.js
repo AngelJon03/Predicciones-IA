@@ -10,9 +10,15 @@ for(let a=65;a<=90;a++)for(let b=65;b<=90;b++){
     if(!regiones.has(n))regiones.set(n,id);
   }
 }
-for(const [n,id] of Object.entries({england:'GB',scotland:'GB',wales:'GB','northern ireland':'GB',uk:'GB',usa:'US','united states of america':'US',turkey:'TR','czech republic':'CZ','republic of ireland':'IE'}))regiones.set(n,id);
+for(const [n,id] of Object.entries({england:'GB',scotland:'GB',wales:'GB','northern ireland':'GB',uk:'GB',usa:'US','united states of america':'US',turkey:'TR',turkiye:'TR','czech republic':'CZ','republic of ireland':'IE'}))regiones.set(n,id);
 // Correcciones por ID de sede: la ciudad de ESPN a veces es la región o el país de la liga.
 const sedesConocidas={
+  '10675':{ciudad:'Riad',pais:'Saudi Arabia',lat:24.729167,lon:46.623889},
+  '6756':{ciudad:'Riad',pais:'Saudi Arabia',lat:24.6626,lon:46.7397},
+  '10449':{ciudad:'Tabuk',pais:'Saudi Arabia',lat:28.479603,lon:36.488741},
+  '10609':{ciudad:'Yeda',pais:'Saudi Arabia',lat:21.446608,lon:39.251693},
+  '4987':{ciudad:'Estambul',pais:'Turkey',lat:41.102778,lon:28.990556},
+  '6726':{ciudad:'Konya',pais:'Turkey',lat:37.946,lon:32.488},
   '9658':{ciudad:'Brentford',pais:'England',lat:51.4907,lon:-0.2887},
   '10628':{ciudad:'Sevilla',pais:'Spain',lat:37.3840,lon:-5.9706},
   '1935':{ciudad:'Múnich',pais:'Germany',lat:48.2188,lon:11.6247},

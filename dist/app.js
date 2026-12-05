@@ -1,6 +1,7 @@
 import {marcadoresProbables} from './marcadores.js';
 import {logoLiga} from './logos-ligas.js';
 import {iniciarPronosticoPersonal} from './pronostico-personal.js';
+import {iniciarTendencias} from './tendencias.js';
 import {recomendacionesLigas} from './recomendaciones.js';
 import {fechaEncuentro,mostrarFichaPartido} from './ficha-partido.js';
 import {resumenEquipoPrevia} from './parte.js';
@@ -43,15 +44,26 @@ let ligas=[], liga, local, visita, esc=inicial(), pane='resumen', vista='inicio'
 const estimaciones=crearEstimaciones($('marketRows'));
 let directoUI;
 const extras={}, estadosExtras=new Map();
-const archivoExtras=()=>liga.grupo?'estadisticas-competiciones':'estadisticas';
+const esLigaNueva=l=>['saudi-pro','super-lig'].includes(l.id);
+const archivoExtras=(l=liga)=>esLigaNueva(l)?'estadisticas-nuevas':l.grupo?'estadisticas-competiciones':'estadisticas';
+const descargasExtras=new Map();
+function leerExtras(archivo){
+  if(!descargasExtras.has(archivo)){
+    const descarga=leerDatos(archivo).then(data=>{
+      if(!Object.values(data).length||!Object.values(data).every(v=>Array.isArray(v.partidos)&&v.fuente))throw Error();
+      return data;
+    }).catch(error=>{descargasExtras.delete(archivo);throw error;});
+    descargasExtras.set(archivo,descarga);
+  }
+  return descargasExtras.get(archivo);
+}
 async function cargarExtras(reintentar=false){
   const archivo=archivoExtras(), estado=estadosExtras.get(archivo);
   if(estado && !(reintentar && estado==='error'))return;
   estadosExtras.set(archivo,'pendiente');
   $('retryMarkets').hidden=true;
   try{
-    const data=await leerDatos(archivo);
-    if(!Object.values(data).length || !Object.values(data).every(v=>Array.isArray(v.partidos)&&v.fuente))throw Error();
+    const data=await leerExtras(archivo);
     Object.assign(extras,data);
     estadosExtras.set(archivo,'listo');
   }catch{estadosExtras.set(archivo,'error');}
@@ -189,14 +201,14 @@ async function pintarHistorial(forzar=false){
     const enlaces=[];
     if (revision.primerOficial) enlaces.push(linkExterno(revision.primerOficial,'Confirmación del club'));
     if (revision.ficha) enlaces.push(linkExterno(revision.ficha,'Ver el cruce en SofaScore'));
-    if (liga.grupo && cuenta<5 && liga.referencia) enlaces.push(linkExterno(liga.referencia,'Consultar la competición'));
-    if (cuenta<5 && !liga.grupo) enlaces.push('<a href="cruces-pendientes.html">Ver la revisión de los cruces incompletos</a>');
+    if ((liga.grupo||esLigaNueva(liga)) && cuenta<5 && liga.referencia) enlaces.push(linkExterno(liga.referencia,'Consultar la competición'));
+    if (cuenta<5 && !liga.grupo && !esLigaNueva(liga)) enlaces.push('<a href="cruces-pendientes.html">Ver la revisión de los cruces incompletos</a>');
     $('pastMore').innerHTML=enlaces.join(' · ');
     $('pastRows').innerHTML=filas.map(([d,h,v,a,b,torneo,evento,periodo],i)=>{
       const [proveedor,url]=enlaceFuente(evento);
       let fuente=linkExterno(url,proveedor);
       if (revision.sofa?.[i]) fuente+=' · '+linkExterno(revision.sofa[i],'Marcador en SofaScore');
-      else if (cuenta<5 && !liga.grupo) fuente+=' · SofaScore: no verificado';
+      else if (cuenta<5 && !liga.grupo && !esLigaNueva(liga)) fuente+=' · SofaScore: no verificado';
       return '<div class="fila-h2h"><div class="datos-cruce"><time datetime="'+d+'">'+fecha(d)+'</time><span>'+escapeHTML(torneo)+'</span>'+fuente+'</div><div class="marcador-h2h">'+clubConEscudo(equipos.get(h))+'<strong>'+a+' – '+b+'</strong>'+clubConEscudo(equipos.get(v))+'</div>'+(periodo?'<small class="sub">'+(periodo==='penaltis'?'Se decidió en penaltis · marcador sin tanda':'Marcador tras prórroga')+'</small>':'')+'</div>';
     }).join('');
   }catch{
@@ -438,7 +450,7 @@ function pintar(){
   $('sourceName').textContent=esc.manual?'Datos manuales + histórico':liga.fuente||'Histórico de Football-Data.co.uk';
   $('sofaLink').href=urlSofa();$('refLabel').textContent=liga.referencia&&!esc.enlace?'Consultar competición':'Consultar en SofaScore';
   $('historicScope').hidden=!liga.alcance;$('historicScope').textContent=liga.alcance||'';
-  $('sourcesBase').hidden=Boolean(liga.grupo);
+  $('sourcesBase').hidden=Boolean(liga.grupo||esLigaNueva(liga));
   pintarTabs();
 }
 function cambiar(l,h,v,estado=inicial(),evento=null){partidoAgenda=evento;fichaVisible='';$('officialOnly').checked=false;liga=l;local=h;visita=v;esc=structuredClone(estado);pane='resumen';irA('analisis');}
@@ -479,7 +491,7 @@ function metodologia(){
     '<h3>2. Leer el contexto</h3><p>La tabla muestra los puntos en juego y una ida confirmada permite calcular qué margen necesita el equipo en la vuelta. Una rotación o un cambio táctico solo modifican el escenario si los eliges en el simulador.</p>'+
     '<h3>3. Sumar marcadores</h3><p>Con una distribución de Poisson para cada equipo estimamos la probabilidad de cada marcador a 90 minutos. Sumamos el 1–0, 2–0, 2–1 y los demás triunfos locales para calcular la victoria local. Hacemos lo mismo con los empates y las victorias visitantes.</p>'+
     '<div class="model-example"><strong>En tu escenario actual</strong><p>'+casa+' tiene una media estimada de '+num(pred[3])+' goles y '+fuera+' de '+num(pred[4])+'. El reparto es '+gana+' % para '+casa+', '+empata+' % de empate y '+pierde+' % para '+fuera+'. El marcador individual más probable es '+pred[5]+'–'+pred[6]+'.</p></div>'+
-    '<h3>Datos y alcance</h3><p>'+(liga.grupo?escapeHTML(liga.alcance)+' Fuente: '+escapeHTML(liga.fuente):'Los marcadores de liga provienen de <a href="https://www.football-data.co.uk/data.php" target="_blank" rel="noopener">Football-Data.co.uk</a>')+'. El modelo supone que los goles de ambos equipos son independientes. En una prueba cronológica de 4.306 encuentros, el resultado de mayor probabilidad acertó el 51,2 % frente al 49,5 % anterior. Son cifras conjuntas de las 16 competiciones, con variación por liga. La prueba cubre el modo automático, sin ajustes manuales. Puedes consultar convocatorias en SofaScore y ajustar el escenario a mano.</p></div>');
+    '<h3>Datos y alcance</h3><p>'+(liga.fuente?escapeHTML(liga.alcance||liga.nombre)+' Fuente: '+escapeHTML(liga.fuente):'Los marcadores de liga provienen de <a href="https://www.football-data.co.uk/data.php" target="_blank" rel="noopener">Football-Data.co.uk</a>')+'. El modelo supone que los goles de ambos equipos son independientes. En una prueba cronológica de 4.306 encuentros, el resultado de mayor probabilidad acertó el 51,2 % frente al 49,5 % anterior. Son cifras conjuntas de las 16 competiciones evaluadas, con variación por liga. La prueba cubre el modo automático, sin ajustes manuales. Puedes consultar convocatorias en SofaScore y ajustar el escenario a mano.</p></div>');
 }
 function editarEscenario(){
  const etiqueta=(text,id,html)=>'<label>'+escapeHTML(text)+'<select id="'+id+'">'+html+'</select></label>';
@@ -558,10 +570,10 @@ function pintarRecomendaciones(){
 async function iniciar(){
  pintarIconos();
  try{
-  const [base,adicional]=await Promise.allSettled(['ligas','competiciones'].map(leerDatos));
-  ligas=[base,adicional].filter(r=>r.status==='fulfilled').flatMap(r=>r.value);
+  const catalogos=await Promise.allSettled(['ligas','ligas-nuevas','competiciones'].map(leerDatos));
+  ligas=catalogos.filter(r=>r.status==='fulfilled').flatMap(r=>r.value);
   if(!ligas.length)throw Error('Catálogo no disponible');
-  if(base.status==='rejected'||adicional.status==='rejected')mensaje('Parte del catálogo no se pudo cargar. Recarga para volver a intentarlo.');
+  if(catalogos.some(r=>r.status==='rejected'))mensaje('Parte del catálogo no se pudo cargar. Recarga para volver a intentarlo.');
   $('leagueNav').innerHTML=[...gruposCatalogo()].map(([titulo,lista])=>'<section><h3 class="catalog-group">'+escapeHTML(titulo)+'</h3>'+lista.map(l=>'<button class="leaguebtn" data-liga="'+escapeHTML(l.id)+'">'+(logoLiga(l.id)||'<i data-icon="trophy"></i>')+escapeHTML(l.nombre)+'</button>').join('')+'</section>').join('');
   pintarIconos($('leagueNav'));
   $('leagueNav').querySelectorAll('button').forEach(b=>b.onclick=()=>elegir(ligas.find(l=>l.id===b.dataset.liga)));
@@ -593,6 +605,12 @@ async function iniciar(){
   for(const id of ['liveFilter','liveLeague'])$(id).addEventListener('change',()=>{pintar();actualizarRuta();});
   tabs.forEach(tab=>tab.onclick=()=>{pane=tab.dataset.pane;pintar();actualizarRuta();});
   $('scenarioBtn').onclick=editarEscenario;$('saveBtn').onclick=()=>{const x={id:idActual(),liga:liga.id,local,visita,esc:structuredClone(esc)};if(persistir([x,...guardados.filter(y=>y.id!==x.id)])){pintar();mensaje('Análisis guardado en este navegador.');}};
+  iniciarTendencias(ligas,async()=>{
+    const archivos=[...new Set(ligas.map(l=>archivoExtras(l)))];
+    const respuestas=await Promise.allSettled(archivos.map(leerExtras));
+    return {extra:Object.assign({},...respuestas.filter(r=>r.status==='fulfilled').map(r=>r.value)),
+      fallo:respuestas.some(r=>r.status==='rejected')};
+  },elegir);
   iniciarResultados();
   pintarRecomendaciones();
   restaurarRuta();

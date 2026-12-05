@@ -9,7 +9,7 @@ const estadosFinales = new Set(['STATUS_FULL_TIME','STATUS_FINAL']);
 const iso = d => d.toISOString().slice(0,10);
 const mes = d => iso(d).slice(0,7).replace('-','');
 
-const zonas = {'liga-mx':'America/Mexico_City','liga-mx-femenil':'America/Mexico_City','liga-f':'Europe/Madrid',
+const zonas = {'super-lig':'Europe/Istanbul','saudi-pro':'Asia/Riyadh','liga-mx':'America/Mexico_City','liga-mx-femenil':'America/Mexico_City','liga-f':'Europe/Madrid',
   mls:'America/New_York',brasil:'America/Sao_Paulo',argentina:'America/Argentina/Buenos_Aires',
   premier:'Europe/London',laliga:'Europe/Madrid',ligue1:'Europe/Paris',primeira:'Europe/Lisbon',
   bundesliga:'Europe/Berlin',seriea:'Europe/Rome',eredivisie:'Europe/Amsterdam'};

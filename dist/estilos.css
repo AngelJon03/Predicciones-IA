@@ -284,3 +284,17 @@ dialog::backdrop { overflow:hidden; overscroll-behavior:contain }
   .live-card .live-score {font-size:clamp(2rem,8vw,3rem)}
   .live-actions button,.live-check .btn {min-height:44px}
 }
+.tendencias {margin-block:1.2rem;padding:clamp(1rem,2.5vw,2rem)}
+.tendencias header {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem}
+.tendencias h2,.tendencias h3 {font-family:var(--display)}
+.tendencias h2 {font-size:clamp(1.8rem,3vw,2.4rem);line-height:1.1}
+.tendencias label {display:flex;align-items:center;gap:.6rem;color:var(--muted)}
+.tendencias select {width:auto;min-height:44px}
+.tendencias .sub {margin-block:.6rem}
+.tendencias h3 {margin:.9rem 0 .25rem}
+.fila-tendencia {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.15rem .6rem;text-align:left;width:100%;border-top:1px solid var(--line);padding:.65rem .25rem}
+.fila-tendencia:hover,.fila-tendencia:focus-visible {background:#33232c}
+.fila-tendencia strong {display:flex;align-items:center;gap:.65rem}
+.fila-tendencia b {font:700 1.45rem var(--display);color:var(--accent);font-variant-numeric:tabular-nums}
+.fila-tendencia small {grid-column:1/-1;color:var(--muted)}
+.tendencias .btn {margin-top:.8rem}
