@@ -51,21 +51,23 @@ function localizar(sede, resultados, pais) {
   return null;
 }
 
-function leerHora(respuesta, inicio, ubicacion) {
+function leerHora(respuesta, inicio, ubicacion, pasado) {
   const h = respuesta.hourly;
   const i = h?.time?.indexOf(inicio / 1000) ?? -1;
   if (i < 0 || respuesta.utc_offset_seconds !== 0) return sinDatos();
   const temperatura = h.temperature_2m?.[i], lluvia = h.precipitation_probability?.[i];
+  const precipitacion = h.precipitation?.[i];
   const viento = h.wind_speed_10m?.[i], datos = [];
   const condicion = WMO.get(h.weather_code?.[i]);
   if (condicion) datos.push(condicion);
   if (Number.isFinite(temperatura)) datos.push(numero.format(temperatura)+' °C');
+  if (Number.isFinite(precipitacion) && precipitacion >= 0) datos.push(numero.format(precipitacion)+' mm de precipitación');
   if (Number.isFinite(lluvia) && lluvia >= 0 && lluvia <= 100) datos.push(lluvia+' % de precipitación');
   if (Number.isFinite(viento) && viento >= 0) datos.push('Viento de '+numero.format(viento)+' km/h');
   if (!datos.length) return sinDatos();
   const horaUTC = ms => new Date(ms).toISOString().slice(11,16);
-  return {estado:'disponible', condicion, temperatura, lluvia, viento, codigoTiempo:condicion?h.weather_code[i]:null, esDeDia:h.is_day?.[i]!==0, texto:datos.join(' · '),
-    detalle:ubicacion+' · '+horaUTC(inicio)+'–'+horaUTC(inicio+HORA)+' UTC · Open-Meteo'};
+  return {estado:'disponible', condicion, temperatura, lluvia, precipitacion, viento, codigoTiempo:condicion?h.weather_code[i]:null, esDeDia:h.is_day?.[i]!==0, texto:datos.join(' · '),
+    detalle:ubicacion+' · '+horaUTC(inicio)+'–'+horaUTC(inicio+HORA)+' UTC · '+(pasado?'Estimación histórica del modelo':'Pronóstico')+' · Open-Meteo'};
 }
 
 function leerActual(respuesta, ubicacion, ahora) {
@@ -115,12 +117,13 @@ export function crearConsultaClima(solicitar = fetch, reloj = Date.now) {
     cache.set(url,registro);
     return registro.promesa;
   }
-  return async function consultar(sede, fecha, {enVivo=false}={}) {
+  return async function consultar(sede, fecha, {enVivo=false,finalizado=false}={}) {
     const instante = fecha instanceof Date ? +fecha :
       typeof fecha === 'string' && /T.*(?:Z|[+-]\d\d:\d\d)$/i.test(fecha) ? Date.parse(fecha) : NaN;
     if (!enVivo && !Number.isFinite(instante)) return {estado:'sin-hora', texto:'Hora de inicio por confirmar.'};
     const ahora = +reloj();
-    if (!enVivo && instante < ahora) return {estado:'pasado',texto:'El partido ya comenzó. Previsión previa no disponible.'};
+    const pasado=!enVivo && instante<ahora;
+    if (pasado && (!finalizado || ahora-instante>7*DIA)) return {estado:'pasado',texto:'El partido ya comenzó. Previsión previa no disponible.'};
     const inicio = Math.floor(instante/HORA)*HORA;
     if (!enVivo && Math.floor(inicio/DIA)-Math.floor(ahora/DIA) >= 16)
       return {estado:'fuera-de-plazo',texto:'La previsión aún no alcanza la fecha del partido.'};
@@ -153,10 +156,10 @@ export function crearConsultaClima(solicitar = fetch, reloj = Date.now) {
       }
       const diaUTC = new Date(inicio).toISOString().slice(0,10);
       const q = new URLSearchParams({latitude:lugar.lat,longitude:lugar.lon,
-        hourly:'temperature_2m,precipitation_probability,weather_code,wind_speed_10m,is_day',
+        hourly:pasado?'temperature_2m,precipitation,weather_code,wind_speed_10m,is_day':'temperature_2m,precipitation_probability,weather_code,wind_speed_10m,is_day',
         timezone:'GMT',timeformat:'unixtime',temperature_unit:'celsius',wind_speed_unit:'kmh',
         start_date:diaUTC,end_date:diaUTC});
-      return leerHora(await pedir('https://api.open-meteo.com/v1/forecast?'+q,30*60000),inicio,ubicacion);
+      return leerHora(await pedir('https://api.open-meteo.com/v1/forecast?'+q,pasado?6*HORA:30*60000),inicio,ubicacion,pasado);
     } catch { return enVivo?{estado:'no-disponible',texto:'Clima actual no disponible.'}:sinDatos(); }
   };
 }

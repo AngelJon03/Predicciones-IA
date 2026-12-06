@@ -1,0 +1,95 @@
+{
+  "mls:401937601": {
+    "189": {
+      "nombre": "Marko Mitrović",
+      "fuente": "https://www.revolutionsoccer.net/club/bios/marko-mitrovic",
+      "procedencia": "plantilla",
+      "retrato": "https://images.fotmob.com/image_resources/playerimages/142232.png",
+      "fuenteFoto": "https://www.fotmob.com/players/142232"
+    }
+  },
+  "champions:401915372": {
+    "21922": {
+      "nombre": "Valdas Dambrauskas",
+      "fuente": "https://sabahfc.az/teams",
+      "procedencia": "plantilla",
+      "retrato": "https://sabahfc.az/static/uploads/689279_Cocach.webp",
+      "fuenteFoto": "https://sabahfc.az/teams"
+    }
+  },
+  "liga-f:401882444": {
+    "21372": {
+      "nombre": "Víctor Martín Alba",
+      "fuente": "https://www.athletic-club.eus/entrenadores/victor-martin-alba/",
+      "procedencia": "plantilla",
+      "retrato": "https://cdn.athletic-club.eus/imagenes/entrenadores/victor-martin.png",
+      "fuenteFoto": "https://www.athletic-club.eus/entrenadores/victor-martin-alba/"
+    },
+    "21378": {
+      "nombre": "Andrea Esteban",
+      "fuente": "https://deportivoalaves.com/noticias/otra-ronda-reinas",
+      "procedencia": "plantilla",
+      "retrato": "https://images.fotmob.com/image_resources/playerimages/1346847.png",
+      "fuenteFoto": "https://www.fotmob.com/players/1346847/andrea-esteban"
+    }
+  },
+  "liga-f:401882439": {
+    "21149": {
+      "nombre": "Marc Ballester",
+      "fuente": "https://www.fcbadalonawomen.com/news/club-news/fcbw-marcballester",
+      "procedencia": "plantilla",
+      "retrato": "https://images.prismic.io/fc-badalona/agwagKYofJOwHWpy_MARCBALLESTER5.jpeg?auto=format%2Ccompress&w=320",
+      "fuenteFoto": "https://www.fcbadalonawomen.com/news/club-news/fcbw-marcballester"
+    },
+    "21374": {
+      "nombre": "Lucas Piccinato",
+      "fuente": "https://www.valenciacf.com/comunicado-oficial-lucas-piccinato",
+      "procedencia": "plantilla",
+      "retrato": "https://www.valenciacf.com/public/Image/2026/11/weblucaspiccinato.jpg",
+      "fuenteFoto": "https://www.valenciacf.com/comunicado-oficial-lucas-piccinato"
+    }
+  },
+  "liga-f:401882443": {
+    "20093": {
+      "nombre": "David González Sanz",
+      "fuente": "https://www.atleticodemadrid.com/primer-equipo-femenino",
+      "procedencia": "plantilla",
+      "retrato": "https://cdtudelano.com/archivos/nuevo-entrenador.webp",
+      "fuenteFoto": "https://cdtudelano.com/actualidad/david-gonzalez-nuevo-entrenador-del-cd-tudelano/"
+    },
+    "131393": {
+      "nombre": "Yerai Martín",
+      "fuente": "https://tenerifefemenino.com/jugadoras/primer_equipo",
+      "procedencia": "plantilla",
+      "retrato": "https://directus.tenerifefemenino.com/assets/efd3e796-7f57-422c-bd53-ae535b26676f?width=450&quality=72&format=webp&withoutEnlargement=true",
+      "fuenteFoto": "https://tenerifefemenino.com/jugadoras/primer_equipo"
+    }
+  },
+  "liga-f:401882440": {
+    "21154": {
+      "nombre": "Sara Monforte",
+      "fuente": "https://www.rcdespanyol.com/es/equipos/femenino/6",
+      "procedencia": "plantilla",
+      "retrato": "https://www.rcdespanyol.com/uploads/_images/employee/3755/resized/155728_backendGallery.png",
+      "fuenteFoto": "https://www.rcdespanyol.com/es/equipos/femenino/6"
+    }
+  },
+  "liga-f:401882438": {
+    "21425": {
+      "nombre": "José Luis Sánchez Vera",
+      "fuente": "https://madridcff.com/manager/jose-luis-sanchez-vera/",
+      "procedencia": "plantilla",
+      "retrato": "https://madridcff.com/wp-content/uploads/2023/01/MADRIDCFF5424_luis_sanchez_vera-200x300.jpg",
+      "fuenteFoto": "https://madridcff.com/manager/jose-luis-sanchez-vera/"
+    }
+  },
+  "saudi-pro:401900869": {
+    "21446": {
+      "nombre": "Mohamed Dahmane",
+      "fuente": "https://www.spl.com.sa/en/teams/al-faisaly/squad",
+      "procedencia": "plantilla",
+      "retrato": "https://images.spl.com.sa/image/private/t_ratio16_9-size20-f_webp-c_fill/v1795591909/prd/ja2zhxfn2zx9gpolyekc",
+      "fuenteFoto": "https://www.spl.com.sa/en/news/new-manager-fresh-hope-but-why-the-stats-say-al-faisaly-don-t-need-overhaul"
+    }
+  }
+}

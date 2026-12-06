@@ -161,3 +161,9 @@ Durante los partidos en juego o al descanso, **Clima actual** muestra las condic
 Las 18 competiciones se pueden comparar desde la portada. Cada porcentaje muestra los aciertos y la cantidad de partidos con dato dentro de los últimos 120 resultados de esa competición. Con menos de 60 observaciones aparece «Muestra limitada». Las expulsiones se ordenan por separado según el proveedor que cuenta las tarjetas rojas. La fecha de corte corresponde al último resultado del catálogo de esa liga.
 
 ESPN aporta los resultados, el calendario y las fichas de Arabia Saudita y Turquía. El cara a cara recoge hasta cinco cruces de la propia liga. Para córners y tarjetas usamos las fichas de ESPN en Arabia y filas T1 de Football-Data.co.uk cotejadas por fecha y equipos en Turquía. Las fotos disponibles acreditan a su autor y licencia junto a la imagen. Para actualizar ambas ligas, con Pillow instalado, ejecuta `python actualizar_ligas_nuevas.py --cache /ruta/a/cache`. Puedes fijar la fecha con `--hasta AAAA-MM-DD`.
+
+### Técnicos, árbitros y tiempo en la ficha
+
+En la jornada del 4 al 8 de diciembre de 2026 (fechas de Ciudad de México) se cotejaron 104 partidos. La ficha indica si el director técnico proviene de la previa o de la plantilla del club y enlaza la fuente. Los retratos identificados se sirven como miniaturas locales. La designación arbitral corresponde al encuentro concreto. Si queda por confirmar, la ficha conserva el enlace para consultar novedades.
+
+El clima se consulta en Open-Meteo con la ubicación del estadio. Antes del partido se muestra el pronóstico para el saque inicial, durante el juego la estimación actual y, para partidos recientes finalizados, la estimación horaria del inicio. La [revisión por partido](dist/data/revision-4-8-diciembre-2026.csv) recoge los datos disponibles en la consulta. El catálogo editorial de técnicos y árbitros tiene ese alcance de fechas.

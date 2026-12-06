@@ -1,3 +1,4 @@
+import {coordenadasEstadios} from './coordenadas-estadios.js';
 const nombres = new Intl.DisplayNames('es-MX', {type:'region'});
 const ingles = new Intl.DisplayNames('en', {type:'region'});
 const clave = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
@@ -13,6 +14,8 @@ for(let a=65;a<=90;a++)for(let b=65;b<=90;b++){
 for(const [n,id] of Object.entries({england:'GB',scotland:'GB',wales:'GB','northern ireland':'GB',uk:'GB',usa:'US','united states of america':'US',turkey:'TR',turkiye:'TR','czech republic':'CZ','republic of ireland':'IE'}))regiones.set(n,id);
 // Correcciones por ID de sede: la ciudad de ESPN a veces es la región o el país de la liga.
 const sedesConocidas={
+  '5963':{ciudad:'Palamós',pais:'Spain'},
+  '8270':{ciudad:'Sant Joan Despí',pais:'Spain'},
   '10675':{ciudad:'Riad',pais:'Saudi Arabia',lat:24.729167,lon:46.623889},
   '6756':{ciudad:'Riad',pais:'Saudi Arabia',lat:24.6626,lon:46.7397},
   '10449':{ciudad:'Tabuk',pais:'Saudi Arabia',lat:28.479603,lon:36.488741},
@@ -50,8 +53,9 @@ export function normalizarSede(v){
   const codigoPais=regiones.get(clave(raw))||regiones.get(clave(texto(dir.countryCode)))||null;
   const bandera=brit?.[1]?String.fromCodePoint(0x1f3f4,...[...brit[1]].map(c=>0xe0000+c.charCodeAt(0)),0xe007f):
     codigoPais?String.fromCodePoint(...[...codigoPais].map(c=>0x1f1e6+c.charCodeAt(0)-65)):'';
-  const lat=coordenada(conocida?.lat??v?.latitude??v?.coordinates?.latitude,90);
-  const lon=coordenada(conocida?.lon??v?.longitude??v?.coordinates?.longitude,180);
+  const posicion=coordenadasEstadios[v?.id];
+  const lat=coordenada(posicion?.[0]??conocida?.lat??v?.latitude??v?.coordinates?.latitude,90);
+  const lon=coordenada(posicion?.[1]??conocida?.lon??v?.longitude??v?.coordinates?.longitude,180);
   return {id:/^\d+$/.test(String(v?.id??''))?String(v.id):null,estadio:texto(v?.fullName)||texto(v?.shortName),ciudad:conocida?.ciudad||texto(dir.city).split(',')[0],region:texto(dir.state)||texto(dir.city).split(',')[1]?.trim()||'',
     pais:brit?.[0]||(codigoPais?nombres.of(codigoPais):raw),codigoPais,bandera,
     lat:lon===null?null:lat,lon:lat===null?null:lon};

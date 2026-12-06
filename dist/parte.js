@@ -75,16 +75,19 @@ function extraerParte(ficha,id){
     if(!equipo||porEquipo.has(equipo))return null;
     const grupo=ficha.rosters?.find(r=>String(r.team?.id)===equipo);
     const titulares=new Set((grupo?.roster||[]).filter(j=>j.starter===true).map(j=>String(j.athlete?.id)));
+    const entrenador=grupo?.coach||rival.coach||grupo?.headCoach||rival.headCoach;
     porEquipo.set(equipo,{nombre:rival.team?.displayName||grupo?.team?.displayName,
       once:equipoTitular(grupo,competicion.status?.type?.state),bajas:leerBajas(ficha,equipo,titulares),
       id:equipo,formacion:/^[2-6](?:-[1-6]){2,4}$/.test(grupo?.formation||'')?grupo.formation:null,
-      tecnico:grupo?.coach?.displayName||rival.coach?.displayName,
+      tecnico:entrenador?.displayName||entrenador?.fullName, fotoTecnico:entrenador?.headshot?.href,
       suplentes:(grupo?.roster||[]).filter(j=>j.starter===false).map(jugadorFicha).filter(j=>j.nombre),
       jugadores:(grupo?.roster||[]).filter(j=>j.starter===true).map(jugadorFicha).filter(j=>j.nombre)});
   }
-  const oficiales=ficha.gameInfo?.officials||competicion.officials||[];
-  const principal=oficiales.find(o=>/^(head referee|referee|main referee|referee central)$/i.test(o.position?.name||o.role?.name||o.position||o.role||''));
-  const arbitro=principal?.fullName||principal?.displayName||ficha.gameInfo?.referee?.displayName;
+  const oficiales=[...(ficha.gameInfo?.officials||[]),...(competicion.officials||[])];
+  const principal=oficiales.find(o=>[o.position?.name,o.role?.name,o.position?.displayName,o.role?.displayName,o.position,o.role]
+    .some(rol=>typeof rol==='string'&&/^(head referee|referee|main referee|central referee|referee central|árbitro central)$/i.test(rol.trim())));
+  const juez=principal||ficha.gameInfo?.referee;
+  const arbitro=juez?.fullName||juez?.displayName;
   return {porEquipo,arbitro,jugadas:jugadasESPN(ficha,competicion),sede:normalizarSede(ficha.gameInfo?.venue||competicion.venue)};
 }
 

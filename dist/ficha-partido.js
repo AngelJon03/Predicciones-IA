@@ -16,15 +16,42 @@ function enlace(url,nombre){
   return a;
 }
 
-let autoridades;
-function fuentesOficiales(liga,id){
-  if(liga.id!=='liga-mx')return Promise.resolve(null);
-  autoridades??=fetch('./data/autoridades-partidos.json').then(r=>r.ok?r.json():{}).catch(()=>{autoridades=null;return {};});
-  return autoridades.then(data=>data[liga.id+':'+id]||null);
+const registros=new Map();
+function registro(archivo){
+  const previo=registros.get(archivo);
+  if(previo&&Date.now()<previo.vence)return previo.peticion;
+  const consulta={vence:Infinity};
+  consulta.peticion=fetch('./data/'+archivo+'.json').then(r=>{
+    if(!r.ok)throw Error();
+    return r.json();
+  }).catch(()=>{consulta.vence=Date.now()+60000;return {};});
+  registros.set(archivo,consulta);
+  return consulta.peticion;
 }
-function datoConFuente(nodo,oficial,dato){
-  nodo.textContent=oficial?.nombre||dato||'No verificado';
-  if(oficial?.fuente)nodo.append(' · ',enlace(oficial.fuente,'Fuente oficial'));
+async function autoridadesPartido(liga,id){
+  const clave=liga.id+':'+id;
+  const [clubes,jueces,manual]=await Promise.all([
+    registro('tecnicos-jornada'),registro('arbitros-jornada'),
+    liga.id==='liga-mx'?registro('autoridades-partidos'):{}
+  ]);
+  const oficial=manual[clave];
+  return {tecnicos:{...clubes[clave],...oficial?.tecnicos},
+    arbitroOficial:oficial?.arbitro,arbitro:jueces[clave]};
+}
+function datoConFuente(nodo,dato,pendiente){
+  nodo.textContent=dato?.nombre||pendiente;
+  if(dato?.fuente?.startsWith('https://'))nodo.append(' · ',enlace(dato.fuente,'Ver fuente'));
+}
+function mostrarRetrato(linea,persona){
+  let ruta=retrato(persona?.retrato,persona?.foto);
+  const otra=persona?.retrato;
+  if(typeof otra==='string'&&/^(?:assets\/tecnicos\/[\w-]+\.webp|https:\/\/images\.fotmob\.com\/image_resources\/playerimages\/\d+\.png)$/.test(otra))ruta=otra;
+  if(/^assets\/tecnicos\/[a-zA-Z0-9_-]+\.webp$/.test(persona?.retratoLocal||''))ruta=persona.retratoLocal;
+  if(!ruta)return;
+  const img=document.createElement('img');img.alt='';img.className='retrato-tecnico';
+  img.width=40;img.height=40;img.loading='lazy';img.referrerPolicy='no-referrer';
+  img.addEventListener('error',()=>{img.replaceWith(document.createTextNode(''));},{once:true});
+  img.src=ruta;linea.append(img);
 }
 function subtitulo(texto){
   const h=document.createElement('h4');h.textContent=texto;return h;
@@ -82,6 +109,7 @@ export function fechaEncuentro(inicio,confirmada){
 export function mostrarFichaPartido(root,partido,alParte){
   const {sede,inicio,horaConfirmada,liga,id,ids}=partido;
   const enJuego=partido.fase?['juego','descanso'].includes(partido.fase):partido.estado==='in';
+  const etiquetaClima=enJuego?'Clima actual':partido.estado==='post'?'Clima estimado al inicio':'Clima al inicio';
   const conJugadas=enJuego||partido.estado==='post';
   const clave=liga.id+':'+id;
   const textoSede=s=>[s?.estadio||'Estadio por confirmar',s?.ciudad,[s?.bandera,s?.pais].filter(Boolean).join(' ')].filter(Boolean).join(' · ');
@@ -93,7 +121,7 @@ export function mostrarFichaPartido(root,partido,alParte){
       dt.textContent=etiqueta;dd.textContent=valor;grupo.append(dt,dd);lista.append(grupo);return dd;
     }
     const lugar=fila('Sede',textoSede(sede));
-    const clima=fila(enJuego?'Clima actual':'Clima al inicio',enJuego||horaConfirmada?'Consultando el clima…':'Hora pendiente');
+    const clima=fila(etiquetaClima,enJuego||horaConfirmada?'Consultando el clima…':'Hora pendiente');
     clima.parentNode.classList.add('ficha-clima');
     const alineacion=fila('Alineaciones','Consultando la ficha…');
     const arbitro=fila('Árbitro central','Consultando la ficha…');
@@ -118,7 +146,7 @@ export function mostrarFichaPartido(root,partido,alParte){
   if(mostrarCuenta&&ficha.inicio!==+new Date(inicio)){
     ficha.inicio=+new Date(inicio);montarCuentaRegresiva(cuenta,inicio);
   }
-  clima.previousElementSibling.textContent=enJuego?'Clima actual':'Clima al inicio';
+  clima.previousElementSibling.textContent=etiquetaClima;
 
   function cargarFoto(ubicacion){
     if(!ubicacion?.id||ubicacion.id===ficha.idFoto)return;
@@ -127,7 +155,7 @@ export function mostrarFichaPartido(root,partido,alParte){
   }
   function cargarClima(ubicacion){
     if(!enJuego&&!horaConfirmada)return;
-    consultarClima(ubicacion||{},inicio,{enVivo:enJuego}).then(r=>{
+    consultarClima(ubicacion||{},inicio,{enVivo:enJuego,finalizado:partido.estado==='post'}).then(r=>{
       if(!vigente())return;
       const sello=JSON.stringify(r);
       if(sello===ficha.selloClima)return;
@@ -185,7 +213,7 @@ export function mostrarFichaPartido(root,partido,alParte){
   cargarFoto(sede);
   const sedeCompleta=Boolean(sede?.estadio && ((sede.lat!=null&&sede.lon!=null)||(sede.ciudad&&sede.codigoPais)));
   if(sedeCompleta)cargarClima(sede);
-  Promise.all([consultarParte(liga,id,ids,enJuego&&(ficha.detalle?.open||partido.onceAbierto)),fuentesOficiales(liga,id)]).then(([r,oficial])=>{
+  Promise.all([consultarParte(liga,id,ids,enJuego&&(ficha.detalle?.open||partido.onceAbierto)),autoridadesPartido(liga,id)]).then(([r,oficial])=>{
     if(!vigente())return;
     if(!sede?.id)cargarFoto(r.sede);
     if(!sedeCompleta){
@@ -197,23 +225,30 @@ export function mostrarFichaPartido(root,partido,alParte){
 
     conservarPosicion(()=>{
       alineacion.textContent=r.alineaciones;
-      const selloTecnicos=JSON.stringify([oficial,r.arbitro,r.equipos?.map(e=>[e.id,e.nombre,e.tecnico])]);
+      const selloTecnicos=JSON.stringify([oficial,r.arbitro,r.equipos?.map(e=>[e.id,e.nombre,e.tecnico,e.fotoTecnico])]);
       if(selloTecnicos!==ficha.selloTecnicos){
         ficha.selloTecnicos=selloTecnicos;
-        datoConFuente(arbitro,oficial?.arbitro,r.arbitro);
+        const fuenteESPN='https://www.espn.com/soccer/match/_/gameId/'+encodeURIComponent(id);
+        const juez=oficial.arbitroOficial||(r.arbitro&&{nombre:r.arbitro,fuente:fuenteESPN})||oficial.arbitro;
+        datoConFuente(arbitro,juez,juez?.estado==='pendiente'?'Designación pendiente según la fuente':'Designación no verificada');
         tecnicos.replaceChildren();
         const equipos=r.equipos||ids.map(idEquipo=>({id:String(idEquipo)}));
         for(const [i,equipo] of equipos.entries()){
           const linea=document.createElement('span');linea.className='tecnico-equipo';
           const valor=document.createElement('span');
-          const dt=oficial?.tecnicos?.[equipo.id];
-          datoConFuente(valor,dt,equipo.tecnico);
-          const ruta=retrato(dt?.retrato);
-          if(ruta){
-            const img=document.createElement('img');img.src=ruta;img.alt='';img.className='retrato-tecnico';img.width=32;img.height=32;img.loading='lazy';linea.append(img);
-          }
+          const verificado=oficial.tecnicos[equipo.id];
+          const dt=equipo.tecnico&&equipo.tecnico!==verificado?.nombre?
+            {nombre:equipo.tecnico,fuente:fuenteESPN,foto:equipo.fotoTecnico}:verificado;
+          datoConFuente(valor,dt,'Técnico no verificado');
+          mostrarRetrato(linea,dt);
           const rotulo=document.createElement('span'),club=document.createElement('small');
-          club.textContent=equipo.nombre||(i===0?'Local':'Visitante');rotulo.append(club,valor);
+          const nombreClub=equipo.nombre||partido[i===0?'h':'a']?.nombre||liga.equipos?.find(n=>liga.ids?.[n]===equipo.id||liga.escudos?.[n]?.split('.')[0]===equipo.id);
+          club.textContent=nombreClub||(i===0?'Local':'Visitante');rotulo.append(club,valor);
+          if(dt?.procedencia==='plantilla'||dt?.procedencia==='previa'){
+            const origen=document.createElement('small');
+            origen.textContent=dt.procedencia==='plantilla'?'Según la plantilla del club':'Según la previa del partido';
+            rotulo.append(origen);
+          }
           linea.append(rotulo);tecnicos.append(linea);
         }
       }
