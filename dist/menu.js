@@ -3,21 +3,30 @@ const temas=['rojo','verde','azul'];
 
 export function iniciarMenu(){
   const menu=document.getElementById('menuPrincipal'),abrir=document.getElementById('abrirMenu');
-  const opciones=menu.querySelectorAll('input[name="tema"]');
-  function aplicar(valor){
-    const tema=temas.includes(valor)?valor:'rojo';
+  function aplicar(tema){
     document.documentElement.dataset.tema=tema;
-    for(const opcion of opciones)opcion.checked=opcion.value===tema;
     document.querySelector('meta[name="theme-color"]').content={rojo:'#161419',verde:'#101c18',azul:'#121c2b'}[tema];
   }
-  try{aplicar(localStorage.getItem(clave));}catch{aplicar('rojo');}
-  document.defaultView.addEventListener('storage',e=>{
-    if(e.key===clave||e.key===null)aplicar(e.newValue);
+  function preferencia(nombre,almacen,opciones,aplicarValor){
+    const radios=menu.querySelectorAll('input[name="'+nombre+'"]');
+    function seleccionar(valor){
+      const elegida=opciones.includes(valor)?valor:opciones[0];
+      aplicarValor(elegida);
+      for(const radio of radios)radio.checked=radio.value===elegida;
+    }
+    try{seleccionar(localStorage.getItem(almacen));}catch{seleccionar(null);}
+    document.defaultView.addEventListener('storage',e=>{
+      if(e.key===almacen||e.key===null)seleccionar(e.newValue);
+    });
+    for(const radio of radios)radio.onchange=()=>{
+      seleccionar(radio.value);
+      try{localStorage.setItem(almacen,radio.value);}catch{/* Preferencia de la sesión. */}
+    };
+  }
+  preferencia('tema',clave,temas,aplicar);
+  preferencia('lectura','cancha-lab-lectura',['normal','grande','extra'],valor=>{
+    document.documentElement.dataset.lectura=valor;
   });
-  for(const opcion of opciones)opcion.onchange=()=>{
-    aplicar(opcion.value);
-    try{localStorage.setItem(clave,opcion.value);}catch{/* Sigue activo durante esta visita. */}
-  };
   abrir.onclick=()=>{menu.showModal();abrir.setAttribute('aria-expanded','true');};
   menu.addEventListener('close',()=>abrir.setAttribute('aria-expanded',String(menu.open)));
   document.getElementById('cerrarMenu').onclick=()=>menu.close();

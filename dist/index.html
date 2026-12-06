@@ -24,6 +24,11 @@
     <label><input type="radio" name="tema" value="verde"><span class="muestra verde"></span>Verde</label>
     <label><input type="radio" name="tema" value="azul"><span class="muestra azul"></span>Azul</label>
     </fieldset>
+    <fieldset class="ajuste-lectura"><legend>Tamaño de texto y controles</legend>
+      <label><input type="radio" name="lectura" value="normal" checked>Normal</label>
+      <label><input type="radio" name="lectura" value="grande">Grande</label>
+      <label><input type="radio" name="lectura" value="extra">Extra grande</label>
+    </fieldset>
   </details>
   <div class="navsection leagues"><p class="eyebrow">COMPETICIONES</p><nav id="leagueNav" aria-label="Competiciones"></nav></div>
   <button id="methodBtn" class="navitem bottom"><i data-icon="info"></i>Datos y modelo</button>
@@ -121,7 +126,7 @@
       </article>
       <article class="panel mercados"><div class="panel-title"><span class="ico accent"><i data-icon="bars"></i></span><h2>Goles, córners y tarjetas</h2></div>
         <p class="sub">Pronóstico a 90 minutos. Elige un mínimo para ver la probabilidad de alcanzarlo.</p>
-        <table class="tabla-mercados"><thead><tr><th scope="col">Medida</th><th scope="col">Media</th><th scope="col">Mínimo</th><th scope="col">Prob.</th></tr></thead><tbody id="marketRows"></tbody></table>
+        <div class="tabla-deslizable" role="region" tabindex="0" aria-label="Pronósticos de goles, córners y tarjetas"><table class="tabla-mercados"><thead><tr><th scope="col">Medida</th><th scope="col">Media</th><th scope="col">Mínimo</th><th scope="col">Prob.</th></tr></thead><tbody id="marketRows"></tbody></table></div>
         <button id="retryMarkets" class="btn secondary" hidden>Reintentar histórico</button>
         <div class="clave-chance"><span class="alta">● Alta · 70 % o más</span><span class="menor">● Menor de 70 %</span></div>
         <details><summary>Cómo leer estas cifras</summary><p class="sub">La media es la cantidad esperada. Un mínimo de 2+ significa dos o más. Los goles usan el modelo de este escenario. Para córners y tarjetas contamos en cuántos partidos comparables se alcanzó el mínimo, con un pequeño ajuste por tamaño de muestra. La rotación modifica el modelo de goles. Las frecuencias de córners y tarjetas se basan en lo observado.</p></details>
