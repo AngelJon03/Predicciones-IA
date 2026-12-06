@@ -298,3 +298,38 @@ dialog::backdrop { overflow:hidden; overscroll-behavior:contain }
 .fila-tendencia b {font:700 1.45rem var(--display);color:var(--accent);font-variant-numeric:tabular-nums}
 .fila-tendencia small {grid-column:1/-1;color:var(--muted)}
 .tendencias .btn {margin-top:.8rem}
+
+:root {--tinta:#160c10;--suave:#ffc2cb;--realce:#3a222c;--borde-tema:#79505c;--velo:#22121bd9}
+:root[data-tema=verde] {--accent:#66e4a7;--away:#bfe5e9;--pink:#9eeaca;--side:#101c18;--bg:#0e1513;--panel:#17251f;--line:#384e44;--tinta:#092316;--suave:#c0f5d9;--realce:#213e31;--borde-tema:#4d7963;--velo:#10261cdb}
+:root[data-tema=azul] {--accent:#83bdff;--away:#d7cbff;--pink:#b6d6ff;--side:#121c2b;--bg:#0e1520;--panel:#172436;--line:#354a63;--tinta:#0b1d33;--suave:#cbe2ff;--realce:#243a56;--borde-tema:#526e91;--velo:#102137db}
+body main {margin-inline:auto;max-width:90rem}
+.barra-app {display:flex;align-items:center;gap:1rem;padding:.4rem clamp(.8rem,3vw,3rem);background:var(--side);border-bottom:1px solid var(--line)}
+.barra-app .brand {border:0;padding:.25rem 0;font-size:1.6rem}
+.boton-menu,.menu-cab button {min-height:44px;min-width:44px;border-radius:.5rem;color:var(--text)}
+.boton-menu {display:inline-flex;align-items:center;gap:.65rem;padding:0 .8rem;border:1px solid var(--borde-tema);background:var(--panel);font-weight:600}
+.rayas {width:1.15rem;height:2px;background:currentColor;box-shadow:0 -.35rem,0 .35rem}
+.menu-panel {margin:0 auto 0 0;width:min(22rem,92vw);height:100%;max-height:100%;max-width:100%;border:0;border-right:1px solid var(--line);border-radius:0;background:var(--side);overflow:auto;overscroll-behavior:contain}
+.menu-panel:modal {max-block-size:100dvh}
+.menu-cab {display:flex;align-items:center;justify-content:space-between;padding:.6rem 1rem;border-bottom:1px solid var(--line)}
+.menu-cab h2 {font:700 1.8rem var(--display)}
+.menu-cab button {font-size:1.8rem}
+.menu-panel .navsection,.menu-panel .leagues {display:block;padding:.9rem}
+.menu-panel .eyebrow {display:block}
+.menu-panel .navitem,.menu-panel .leaguebtn {display:flex;width:100%;min-height:44px;text-align:left}
+.menu-panel .bottom {margin:.5rem 0;padding:1rem}
+.ajustes {margin-inline:1rem;padding-block:.55rem;border-block:1px solid var(--line)}
+.ajustes summary {min-height:44px;align-content:center;font-weight:600;margin:0}
+.ajustes fieldset {margin:.2rem 0 .8rem;padding:.55rem;border:1px solid var(--line);border-radius:.5rem}
+.ajustes label {display:flex;gap:.65rem;align-items:center;min-height:44px;padding-inline:.5rem;cursor:pointer}
+.ajustes input {width:1.1rem;height:1.1rem;margin:0;accent-color:var(--accent)}
+.muestra {width:.9rem;height:.9rem;border-radius:50%;background:var(--muestra)}
+.muestra.rojo {--muestra:#ff5263}.muestra.verde {--muestra:#66e4a7}.muestra.azul {--muestra:#83bdff}
+.inicio-texto em {color:var(--accent)}
+.primary,.primary:hover {color:var(--tinta);background:var(--accent)}
+.primary:hover {box-shadow:inset 0 0 0 2px var(--tinta)}
+.menu-panel :is(.navitem,.leaguebtn):is(:hover,.active),.ico.accent,.ico.rose {background:var(--realce);color:var(--accent)}
+html[data-tema]:not([data-tema=rojo]) :is(.inicio-portada,.archivo-marcador,.live-card,.inicio-tarjeta,.secondary,.scoreline,.model-example,.scenario,.live-card .live-score,.franja-inicio) {background:var(--panel);border-color:var(--borde-tema)}
+html[data-tema]:not([data-tema=rojo]) .inicio-portada::after,html[data-tema]:not([data-tema=rojo]) .hero::before {background:linear-gradient(90deg,var(--velo),#0a101880),linear-gradient(0deg,#0a1018be,transparent)}
+html[data-tema]:not([data-tema=rojo]) :is(.inicio-grid[aria-label] .inicio-tarjeta,.archivo-pie button:hover,.navitem.active) {background:var(--realce);border-color:var(--borde-tema)}
+html[data-tema]:not([data-tema=rojo]) :is(.archivo-pie button,.cuenta-regresiva,.fixture-label,.inicio-sugeridas small) {color:var(--suave)}
+#recentMatches [data-signo="D"] {color:#ff9ba7}

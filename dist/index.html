@@ -7,15 +7,27 @@
 </head>
 <body>
 <a class="skip" href="#principal">Ir al contenido</a>
-<aside class="sidebar" aria-label="Navegación">
+<header class="barra-app"><button type="button" id="abrirMenu" class="boton-menu" aria-label="Abrir menú principal" aria-haspopup="dialog" aria-controls="menuPrincipal" aria-expanded="false"><span class="rayas" aria-hidden="true"></span>Menú</button>
   <a href="./" class="brand" id="navHome" aria-current="page" aria-label="Cancha Lab, inicio"><span class="brand-icon" aria-hidden="true"><b></b><b></b><b></b></span>CANCHA<span>LAB</span></a>
+</header>
+<dialog id="menuPrincipal" class="menu-panel" aria-labelledby="tituloMenu">
+  <div class="menu-cab"><h2 id="tituloMenu">Menú</h2><button type="button" id="cerrarMenu" aria-label="Cerrar menú" autofocus>×</button></div>
   <div class="navsection"><p class="eyebrow">ESPACIO DE TRABAJO</p>
+  <button id="menuInicio" class="navitem"><i data-icon="grid"></i>Inicio</button>
   <button id="navAnalysis" class="navitem"><i data-icon="pulse"></i>Pronósticos</button>
   <button id="navLive" class="navitem"><i data-icon="pulse"></i>En vivo</button>
+  <button id="menuAgenda" class="navitem"><i data-icon="calendar"></i>Próximos partidos</button>
   <button id="navSaved" class="navitem"><i data-icon="bookmark"></i>Mis análisis<span id="savedCount" class="count">0</span></button></div>
+  <details class="ajustes"><summary><span aria-hidden="true">⚙</span> Ajustes</summary>
+    <fieldset><legend>Color de Cancha Lab</legend>
+    <label><input type="radio" name="tema" value="rojo" checked><span class="muestra rojo"></span>Rojo</label>
+    <label><input type="radio" name="tema" value="verde"><span class="muestra verde"></span>Verde</label>
+    <label><input type="radio" name="tema" value="azul"><span class="muestra azul"></span>Azul</label>
+    </fieldset>
+  </details>
   <div class="navsection leagues"><p class="eyebrow">COMPETICIONES</p><nav id="leagueNav" aria-label="Competiciones"></nav></div>
   <button id="methodBtn" class="navitem bottom"><i data-icon="info"></i>Datos y modelo</button>
-</aside>
+</dialog>
 <main id="principal" tabindex="-1">
   <div class="topline"><span class="crumb"><i data-icon="field"></i> Fútbol <b>/</b> <span id="crumbPage">Análisis de partido</span></span><span class="topmark"><span></span> CANCHA LAB</span></div>
   <header class="heading" id="viewHeading" hidden><div><div class="kicker"><b></b><span id="pageKicker">PREPARTIDO</span></div><h1 id="title" tabindex="-1">Análisis de partido</h1></div><button id="selectBtn" class="btn primary"><i data-icon="sliders"></i>Cambiar partido</button></header>

@@ -1,3 +1,4 @@
+import {iniciarMenu} from './menu.js';
 import {marcadoresProbables} from './marcadores.js';
 import {logoLiga} from './logos-ligas.js';
 import {iniciarPronosticoPersonal} from './pronostico-personal.js';
@@ -568,6 +569,7 @@ function pintarRecomendaciones(){
   }));
 }
 async function iniciar(){
+ iniciarMenu();
  pintarIconos();
  try{
   const catalogos=await Promise.allSettled(['ligas','ligas-nuevas','competiciones'].map(leerDatos));
@@ -592,7 +594,8 @@ async function iniciar(){
   });
   const abrirJornada=filtro=>{directoUI.verJornada(filtro);irAlDirecto();};
   $('navLive').onclick=$('inicioVivo').onclick=()=>abrirJornada('in');
-  $('proximosBtn').onclick=$('inicioProximos').onclick=()=>abrirJornada('proximos');
+  $('menuInicio').onclick=()=>irA('inicio');
+  $('menuAgenda').onclick=$('proximosBtn').onclick=$('inicioProximos').onclick=()=>abrirJornada('proximos');
   $('retryMarkets').onclick=()=>cargarExtras(true);
   $('selectBtn').onclick=$('inicioElegir').onclick=()=>elegir();
   $('navSaved').onclick=$('inicioGuardados').onclick=()=>irA('guardados');
