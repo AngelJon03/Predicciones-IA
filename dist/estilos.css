@@ -393,3 +393,29 @@ main {container:contenido / inline-size}
   dialog:not(.menu-panel):modal {max-block-size:94dvh}
   .modalhead,.menu-cab {padding-block:.35rem}
 }
+
+.tantos-aviso {display:inline-block;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:no-preference){
+  .cambio-marcador {animation:resaltar-tantos 1.25s ease-out 1}
+  .cambio-tiempo,.cuenta-ultima {animation:resaltar-minuto .85s ease-out 1}
+  @keyframes resaltar-tantos {
+    18% {transform:scale(1.09);color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+    100% {transform:scale(1);box-shadow:0 0 0 0 transparent}
+  }
+  @keyframes resaltar-minuto {30% {box-shadow:0 0 .6rem currentColor}}
+}
+
+.match-status:has(.inicio-final) {white-space:normal;text-align:end;line-height:1.45}
+.foto-jugador {display:grid;place-items:center}
+.foto-jugador :is(img,.dorsal-jugador) {box-shadow:0 0 0 2px var(--aro,#87d5fb),0 2px 6px #0006}
+.mitad-visita,.banca-equipos section:nth-child(2) {--aro:#e7b8fe}
+.mitad-tactica .nombre-jugador {background:#0d241fdd;border-radius:.28rem;padding:.15rem .23rem;color:#fff}
+.suplentes-retratos {display:grid;grid-template-columns:repeat(auto-fill,minmax(4.55rem,1fr));gap:.4rem}
+.suplentes-retratos .ficha-jugador {padding:.55rem .2rem;border:1px solid var(--line);border-radius:.6rem;gap:.38rem}
+.cambios-partido {display:grid;gap:.45rem;padding:0;list-style:none}
+.cambios-partido li {display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .55rem;padding:.55rem .7rem;border:1px solid var(--line);border-radius:.6rem}
+.cambios-partido strong {font-variant-numeric:tabular-nums}
+.cambios-partido span {border-radius:.35rem;padding:.13rem .42rem}
+.mov-entra {color:#b2f3d2;background:#163b30}
+.mov-sale {color:#ffd0ad;background:#422d22}
+.mov-tarjeta {color:var(--text);background:#8882}

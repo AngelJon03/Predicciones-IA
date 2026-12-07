@@ -1,3 +1,4 @@
+import {completarHorario} from './horario-historico.js';
 import {montarCuentaRegresiva} from './cuenta-regresiva.js';
 import {logoLiga} from './logos-ligas.js';
 import {buscarCruce,consultarFicha,crearFuenteJornada,esDirecto,hora} from './jornada.js';
@@ -63,7 +64,18 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
     rotulo.append(elemento('small',null,local?'LOCAL':'VISITANTE'),elemento('strong',null,nombreEquipo(t)));
     bloque.append(escudo,rotulo);return bloque;
   }
-  function pintarEstado(chip,p){
+  function resaltarCambio(nodo,clase){
+    nodo.classList.remove(clase);
+    // Sólo se reinicia la animación al recibir un valor diferente.
+    void nodo.offsetWidth;
+    nodo.classList.add(clase);
+  }
+  function cambioMarcador(anterior,p){
+    return anterior?.id===p.id && anterior.liga.id===p.liga.id && anterior.estado!=='pre' &&
+      p.vigente && [anterior,p].every(j=>j.h.marcador!=null && j.a.marcador!=null) &&
+      marcador(anterior)!==marcador(p);
+  }
+  function pintarEstado(chip,p,anterior){
     chip.replaceChildren();
     chip.classList.remove('estado-juego','estado-descanso','estado-previo');
     if(p.vigente && ['juego','descanso','previo'].includes(p.fase))chip.classList.add('estado-'+p.fase);
@@ -73,13 +85,21 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
       chip.textContent='MT · Medio tiempo';
     }else if(p.fase==='previo'){
       chip.textContent='Por iniciar · '+fechaEncuentro(p.fecha,p.horaConfirmada);
+    }else if(p.fase==='final'){
+      const inicio=elemento('time','inicio-final');
+      completarHorario(inicio,p.liga,[p.fecha.toISOString().slice(0,10),null,null,null,null,null,p.id],true,p.horaConfirmada?p.inicio:null);
+      chip.append('Finalizado · ',inicio);
     }else chip.textContent=p.etiqueta;
     if(!p.vigente)chip.append(' · dato anterior');
+    if(p.vigente && anterior?.id===p.id && (anterior.fase!==p.fase || anterior.reloj!==p.reloj)){
+      resaltarCambio(chip,'cambio-tiempo');
+    }
     return chip;
   }
   function pintarAviso(){
     if(modo!=='analisis'||!seleccion)return;
     const {liga,local,visita}=seleccion;
+    const anterior=cruce;
     cruce=buscarCruce(datos,liga,local,visita,preferido?.id);
     const panel=$('fixtureBanner'),accion=$('fixtureAction'),reintentar=$('fixtureRetry');
     const detalle=$('fixtureInfo'),titulo=$('fixtureTitle'),marca=$('fixtureLabel');
@@ -94,8 +114,10 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
     }
     const p=cruce;
     if(p.vigente)preferido=p;
-    pintarEstado(marca,p);
-    titulo.textContent=nombreEquipo(p.h)+'  '+marcador(p)+'  '+nombreEquipo(p.a);
+    pintarEstado(marca,p,anterior);
+    const tantos=elemento('span','tantos-aviso',marcador(p));
+    titulo.replaceChildren(nombreEquipo(p.h)+'  ',tantos,'  '+nombreEquipo(p.a));
+    if(cambioMarcador(anterior,p))resaltarCambio(tantos,'cambio-marcador');
     detalle.textContent=(p.h.catalogo!==local?'Sede real invertida respecto al escenario. ':'')+
       (p.vigente?'ESPN · Consulta ':'ESPN · Última confirmación ')+hora.format(p.consultado);
     accion.textContent=!p.vigente?'Ver último dato':esDirecto(p)?'Ver en vivo':p.fase==='final'?'Ver resultado':'Ver partido';
@@ -179,10 +201,13 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
     const anterior=vista.partido;
     vista.partido=p;
     card.classList.toggle('focused',Boolean(enfocado));
-    pintarEstado(estado,p);
+    pintarEstado(estado,p,anterior);
     score.textContent=marcador(p);
+    if(cambioMarcador(anterior,p))resaltarCambio(score,'cambio-marcador');
     penales.hidden=p.h.penales==null||p.a.penales==null;
     if(!penales.hidden)penales.textContent='Penales '+p.h.penales+' – '+p.a.penales;
+    if(p.vigente && !penales.hidden && anterior?.h.penales!=null && anterior?.a.penales!=null &&
+      (anterior.h.penales!==p.h.penales || anterior.a.penales!==p.a.penales))resaltarCambio(penales,'cambio-marcador');
     franja.hidden=p.fase!=='previo'||!p.horaConfirmada;
     if(!franja.hidden&&(anterior?.fase!=='previo'||+anterior.fecha!==+p.fecha||!anterior.horaConfirmada))montarCuentaRegresiva(cuenta,p.fecha);
     if(anterior!==p){

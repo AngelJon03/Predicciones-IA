@@ -106,16 +106,37 @@ export function retrato(nombreId,foto){
 
 // IDs comprobados con los planteles oficiales y los dorsales del cruce.
 import {retratos} from './retratos.js';
+import {fotosJugadores} from './fotos-jugadores.js';
+
+const fotosFallidas=new Map();
+function mostrarFotoJugador(celda,dorsal,j){
+  const id=/^\d+$/.test(j.id)?j.id:null;
+  const opciones=[...new Set([
+    retrato(id),id&&fotosJugadores[id],retrato(null,j.foto),
+    id&&'https://a.espncdn.com/i/headshots/soccer/players/full/'+id+'.png'
+  ].filter(Boolean))];
+  const imagen=nodo('img');imagen.alt='';imagen.width=34;imagen.height=34;
+  imagen.loading='lazy';imagen.decoding='async';imagen.referrerPolicy='no-referrer';
+  function siguiente(){
+    const url=opciones.find(u=>(fotosFallidas.get(u)||0)<=Date.now());
+    if(!url){
+      dorsal.title='Foto no disponible · '+(j.nombre||'Jugador');
+      celda.replaceChildren(dorsal);return;
+    }
+    opciones.splice(opciones.indexOf(url),1);
+    imagen.onerror=()=>{fotosFallidas.set(url,Date.now()+300000);siguiente();};
+    imagen.src=url;
+    if(!imagen.parentNode)celda.append(imagen);
+  }
+  siguiente();
+}
 
 export function fichaJugador(j){
   const celda=nodo('div',null,'ficha-jugador');
   const dorsal=nodo('span',j.numero||'·','dorsal-jugador');
-  const url=retrato(j.id,j.foto);
-  if(url){
-    const imagen=nodo('img');imagen.src=url;imagen.alt='';imagen.width=34;imagen.height=34;
-    imagen.loading='lazy';imagen.decoding='async';
-    imagen.addEventListener('error',()=>imagen.replaceWith(dorsal),{once:true});celda.append(imagen);
-  }else celda.append(dorsal);
+  const retratoJugador=nodo('span',null,'foto-jugador');
+  celda.append(retratoJugador);
+  mostrarFotoJugador(retratoJugador,dorsal,j);
   const nombre=nodo('span',j.nombreCorto||j.nombre,'nombre-jugador');
   nombre.setAttribute('aria-label',j.nombre);celda.append(nombre);
   const distintivos=nodo('div',null,'distintivos-jugador');

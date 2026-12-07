@@ -66,9 +66,17 @@ function pintarJugadas(contenedor,jugadas){
   const lista=document.createElement('ul');lista.className='cambios-partido';
   for(const jugada of [...jugadas].reverse()){
     const li=document.createElement('li');
-    const accion=jugada.tipo==='cambio'?'Entra '+jugada.entra+' · sale '+jugada.sale+(jugada.lesion?' por lesión reportada':''):
-      etiquetas[jugada.tipo]+' a '+jugada.jugador;
-    li.textContent=[jugada.minuto,jugada.equipo,accion].filter(Boolean).join(' · ');
+    const cabecera=document.createElement('strong');
+    cabecera.textContent=[jugada.minuto,jugada.equipo].filter(Boolean).join(' · ');
+    li.append(cabecera);
+    function detalle(clase,texto){
+      const marca=document.createElement('span');
+      marca.className=clase;marca.textContent=texto;li.append(marca);
+    }
+    if(jugada.tipo==='cambio'){
+      detalle('mov-entra','↗ Entra '+jugada.entra);
+      detalle('mov-sale','↙ sale '+jugada.sale+(jugada.lesion?' · lesión reportada':''));
+    }else detalle('mov-tarjeta',(jugada.tipo==='amarilla'?'🟨 ':'🟥 ')+etiquetas[jugada.tipo]+' a '+jugada.jugador);
     lista.append(li);
   }
   contenedor.replaceChildren(titulo,lista);

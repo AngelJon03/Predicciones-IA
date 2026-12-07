@@ -1,3 +1,4 @@
+import {completarHorario} from './horario-historico.js';
 import {iniciarMenu} from './menu.js';
 import {marcadoresProbables} from './marcadores.js';
 import {logoLiga} from './logos-ligas.js';
@@ -152,6 +153,8 @@ function pintarRecientes(){
     }).join('');
     return '<section><h3>'+clubConEscudo(equipo)+'</h3><ul>'+filas+'</ul></section>';
   }).join('');
+  const filas=[...ultimosDelEquipo(liga,local),...ultimosDelEquipo(liga,visita)];
+  $('recentMatches').querySelectorAll('time').forEach((t,i)=>completarHorario(t,liga,filas[i]));
 }
 function enlaceFuente(valor) {
   if (valor==='archivo-A') return ['Archivo de selecciones','https://github.com/martj42/international_results/blob/master/results.csv'];
@@ -212,6 +215,7 @@ async function pintarHistorial(forzar=false){
       else if (cuenta<5 && !liga.grupo && !esLigaNueva(liga)) fuente+=' · SofaScore: no verificado';
       return '<div class="fila-h2h"><div class="datos-cruce"><time datetime="'+d+'">'+fecha(d)+'</time><span>'+escapeHTML(torneo)+'</span>'+fuente+'</div><div class="marcador-h2h">'+clubConEscudo(equipos.get(h))+'<strong>'+a+' – '+b+'</strong>'+clubConEscudo(equipos.get(v))+'</div>'+(periodo?'<small class="sub">'+(periodo==='penaltis'?'Se decidió en penaltis · marcador sin tanda':'Marcador tras prórroga')+'</small>':'')+'</div>';
     }).join('');
+    $('pastRows').querySelectorAll('time').forEach((t,i)=>completarHorario(t,liga,filas[i],true));
   }catch{
     if (ficha!==idActual()) return;
     $('pastStatus').textContent='No se pudo cargar el histórico de este cruce.';
@@ -540,7 +544,7 @@ function iniciarResultados(){
     const {torneo,recientes}=disponibles.get(selector.value);
     const [dia,local,visita,a,b]=recientes[indice];
     const marcador=document.createElement('div');marcador.className='archivo-tanteo';
-    const fechaPartido=document.createElement('time');fechaPartido.dateTime=dia;fechaPartido.textContent=fecha(dia);
+    const fechaPartido=document.createElement('time');completarHorario(fechaPartido,torneo,recientes[indice]);
     const goles=document.createElement('b');goles.textContent=a+' – '+b;
     marcador.append(goles,fechaPartido);
     $('archivoResultado').replaceChildren(equipoArchivo(local,torneo),marcador,equipoArchivo(visita,torneo));
