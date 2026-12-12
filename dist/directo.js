@@ -27,6 +27,32 @@ function marcador(p){
   if(p.estado==='pre'||(p.h.marcador==null&&p.a.marcador==null))return 'vs.';
   return (p.h.marcador??'—')+' – '+(p.a.marcador??'—');
 }
+// El mayor recuento no implica una ventaja (por ejemplo, en tarjetas).
+export function ladoMayor(local,visita){
+  const numero=valor=>{
+    const texto=String(valor).trim().replace(/\s*%$/,'').replace(',','.');
+    return /^\d+(?:\.\d+)?$/.test(texto)?Number(texto):NaN;
+  };
+  const a=numero(local), b=numero(visita);
+  return a>b?'local':b>a?'visita':null;
+}
+
+export function agregarEstadistica(body,[local,etiqueta,visita]){
+  const fila=body.insertRow(), mayor=ladoMayor(local,visita);
+  function dato(valor,lado){
+    const celda=fila.insertCell();
+    celda.textContent=valor;
+    if(mayor===lado){
+      celda.className='dato-mayor';
+      celda.append(elemento('span','solo-lector',' (valor más alto)'));
+    }
+  }
+  dato(local,'local');
+  const titulo=elemento('th',null,etiqueta);
+  titulo.scope='row';fila.append(titulo);
+  dato(visita,'visita');
+}
+
 const medidas=[['wonCorners','Córners'],['yellowCards','Amarillas'],['redCards','Rojas'],['totalShots','Tiros'],['shotsOnTarget','A puerta'],['possessionPct','Posesión (%)']];
 
 export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizarAnalisis}){
@@ -167,7 +193,7 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
       tabla.setAttribute('aria-label','Estadísticas del partido');
       for(const etiqueta of [nombreEquipo(p.h),'Estadística',nombreEquipo(p.a)])cab.append(elemento('th',null,etiqueta));
       const body=tabla.createTBody();
-      for(const fila of ficha.filas){const row=body.insertRow();for(const valor of fila)row.insertCell().textContent=valor;}
+      for(const fila of ficha.filas)agregarEstadistica(body,fila);
       contenedor.append(tabla);
     }
     if(nota)contenedor.append(elemento('p','sub',nota));

@@ -141,7 +141,7 @@ export function fichaJugador(j){
   celda.append(retratoJugador);
   mostrarFotoJugador(retratoJugador,dorsal,j);
   const nombre=nodo('span',j.nombreCorto||j.nombre,'nombre-jugador');
-  nombre.setAttribute('aria-label',j.nombre);celda.append(nombre);
+  nombre.title=j.nombre;nombre.setAttribute('aria-label',j.nombre);celda.append(nombre);
   const distintivos=nodo('div',null,'distintivos-jugador');
   for(const tarjeta of j.tarjetas||[]){
     const expulsado=tarjeta.tipo!=='amarilla';
