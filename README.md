@@ -2,6 +2,12 @@
 
 Un panel de fútbol en español para estudiar un cruce antes del partido. Elige dos equipos de una de las dieciocho competiciones, compara su rendimiento en casa y fuera y prueba qué cambiaría con otra alineación. Usa resultados históricos de liga y funciona sin claves de API.
 
+**Aplicación** · Python, JavaScript, HTML, CSS y SQLite
+
+**Windows** · NSIS y Batch
+
+**[Laboratorio opcional](laboratorio/)** · Rust, Go, TypeScript, R, SQL y PowerShell
+
 ## Windows 10 y 11 x64
 
 [Descarga el instalador de Cancha Lab](https://github.com/AngelJon03/Predicciones-IA/releases/latest/download/CanchaLab-Setup-x64.exe) y ejecútalo. Incluye Python y crea accesos en el escritorio y en Inicio. Abre la aplicación en tu navegador predeterminado. Mantén abierta la consola minimizada mientras lo uses. Para detenerlo, cierra esa consola. Los datos en vivo necesitan internet. Los ajustes del navegador de la web pública y los locales se guardan por separado.
@@ -63,16 +69,16 @@ Para el cruce seleccionado, los finales recientes de ESPN pueden complementar el
 
 ### Comparación histórica
 
-Se simularon los pronósticos de 4.306 partidos de 2026 con los resultados entonces disponibles en la muestra, antes de incorporar los de cada jornada. Se utilizó el catálogo archivado con corte de noviembre de 2026. Los archivos de las cinco competiciones adicionales priorizan los participantes del catálogo actual. Esto puede favorecer a los equipos que siguen presentes y limita la representatividad en temporadas anteriores. Se excluyeron los escenarios manuales y las tablas actuales; esta comparación evalúa las probabilidades previas. La pérdida logarítmica penaliza especialmente una predicción muy segura y equivocada. En las dos métricas de Brier un valor menor es mejor.
+Se simularon los pronósticos de 4.905 partidos de 2026 con los resultados entonces disponibles en la muestra, antes de incorporar los de cada jornada. Se utilizó el catálogo archivado con cortes por competición hasta el 4 de diciembre de 2026. Los archivos de las cinco competiciones adicionales priorizan los participantes del catálogo actual. Esto puede favorecer a los equipos que siguen presentes y limita la representatividad en temporadas anteriores. Se excluyeron los escenarios manuales y las tablas actuales; esta comparación evalúa las probabilidades previas. La pérdida logarítmica penaliza especialmente una predicción muy segura y equivocada. En las dos métricas de Brier un valor menor es mejor.
 
 | Medida | Anterior | Nuevo |
 | --- | ---: | ---: |
-| Aciertos del resultado más probable | 49,51 % | 51,18 % |
-| Pérdida logarítmica de local/empate/visita | 1,02151 | 1,00325 |
-| Brier de local/empate/visita | 0,61228 | 0,59913 |
-| Brier de más de 2,5 goles | 0,24183 | 0,23878 |
+| Aciertos del resultado más probable | 50,17 % | 51,87 % |
+| Pérdida logarítmica de local/empate/visita | 1,01500 | 0,99624 |
+| Brier de local/empate/visita | 0,60764 | 0,59415 |
+| Brier de más de 2,5 goles | 0,24233 | 0,23983 |
 
-La pérdida logarítmica mejoró en 15 de las 16 competiciones. En los 157 partidos de Liga MX varonil subió de 1,08739 a 1,09888. Para reproducir las cifras y ver cada liga, ejecuta `node evaluar_modelo.mjs` sobre esta versión del catálogo. Las cifras describen ese periodo; la precisión futura puede variar.
+La pérdida logarítmica mejoró en 17 de las 18 competiciones. En los 157 partidos de Liga MX varonil subió de 1,08739 a 1,09888. Para reproducir las cifras y ver cada liga, ejecuta `node evaluar_modelo.mjs` sobre esta versión del catálogo. Las cifras describen ese periodo; la precisión futura puede variar.
 
 El modo **Editar estadísticas de la muestra** mantiene el cálculo anterior con los totales introducidos, forma e historial directo, para poder reproducir los escenarios guardados. Los córners y las tarjetas conservan su estimador de frecuencias.
 

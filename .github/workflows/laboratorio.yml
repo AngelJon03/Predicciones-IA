@@ -28,6 +28,7 @@ jobs:
       - name: Compilar el diagnóstico de jornada
         run: |
           go build -o /tmp/jornada laboratorio/jornada.go
+          go test laboratorio/jornada.go laboratorio/jornada_test.go
           if echo '{}' | /tmp/jornada; then exit 1; fi
       - name: Comprobar descarga de Windows
         shell: pwsh
