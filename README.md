@@ -8,13 +8,19 @@ Un panel de fútbol en español para estudiar un cruce antes del partido. Elige 
 
 **[Laboratorio opcional](laboratorio/)** · Rust, Go, TypeScript, R, SQL y PowerShell
 
+## Menú → Rendimiento por liga
+
+Compara los aciertos de las 18 competiciones o abre **Rendimiento de la liga** al pie de un pronóstico. Rust revisa las probabilidades históricas y R calcula los errores. TypeScript valida los catálogos y genera el JSON que consume la página. Ejecuta `bash laboratorio/informe.sh` tras cambiar los datos o el modelo. El flujo de GitHub comprueba que el informe esté actualizado.
+
+La instalación de Windows incluye la consulta de ESPN bajo demanda en Go y un resumen de momios locales con SQL. El recuento de ESPN refleja la jornada predeterminada del proveedor, puede incluir otras fases y se reutiliza hasta 60 segundos. Para habilitarlo desde el código fuente compila `go build -o jornada laboratorio/jornada.go` (usa jornada.exe en Windows). PowerShell valida el hash del instalador en la publicación.
+
 ## Windows 10 y 11 x64
 
 [Descarga el instalador de Cancha Lab](https://github.com/AngelJon03/Predicciones-IA/releases/latest/download/CanchaLab-Setup-x64.exe) y ejecútalo. Incluye Python y crea accesos en el escritorio y en Inicio. Abre la aplicación en tu navegador predeterminado. Mantén abierta la consola minimizada mientras lo uses. Para detenerlo, cierra esa consola. Los datos en vivo necesitan internet. Los ajustes del navegador de la web pública y los locales se guardan por separado.
 
 Cierra Cancha Lab antes de actualizar o desinstalar desde Configuración → Aplicaciones. Se conserva el historial de cuotas. El instalador no está firmado digitalmente. Verifica el SHA-256 en GitHub Releases.
 
-Para generar el instalador desde Linux con NSIS 3.11 y Python 3, ejecuta `python3 /ruta/al/proyecto/windows/build.py` en una carpeta de trabajo vacía fuera del proyecto.
+Para generar el instalador desde Linux con NSIS 3.11 y Python 3, desde la raíz ejecuta `GOOS=windows GOARCH=amd64 go build -o /tmp/jornada.exe laboratorio/jornada.go` y después `(cd /tmp && python3 /ruta/al/proyecto/windows/build.py)`. Para publicar utiliza el flujo Instalador de Windows.
 
 ## Ejecutarlo desde el código fuente
 

@@ -533,3 +533,22 @@ main {container:contenido / inline-size}
   .live-toolbar {padding:.8rem}
 }
 @media(max-width:360px){#liveFilters:not([hidden]) {grid-template-columns:1fr}}
+
+/* Informe retrospectivo */
+.rendimiento{font-variant-numeric:tabular-nums;line-height:1.45}
+.rendimiento select{display:block;width:100%;margin:.4rem 0 1rem;min-height:46px;padding:.6rem;background:var(--bg);border:1px solid var(--line);border-radius:9px;color:var(--text);font:inherit}
+.rendimiento p,.rendimiento small{color:var(--muted);font-size:.92rem;margin:.5rem 0}
+.rendimiento .balance{padding:1rem;border-left:4px solid var(--accent);border-radius:10px;background:linear-gradient(110deg,color-mix(in srgb,var(--accent) 12%,var(--bg)),var(--bg))}
+.balance small{display:block;margin:0}
+.rendimiento strong{font:800 2.7rem var(--display);color:var(--text)}
+.rendimiento details,.datos-pc{margin:1rem 0;padding:.8rem 0;border-block:1px solid var(--line)}
+.rendimiento summary{cursor:pointer;font-weight:600}
+.rendimiento dl{display:grid;grid-template-columns:1fr auto}
+.comparativa{display:grid;gap:5px}
+.comparativa button{padding:10px;display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:3px 9px;text-align:left;border-radius:9px;background:var(--bg);border:1px solid transparent;font:inherit;color:var(--text)}
+.comparativa button:is(:hover,[aria-pressed=true]){border-color:var(--accent)}
+.comparativa img{width:30px;height:30px;object-fit:contain;grid-row:1/3}
+.comparativa small{margin:0;font-size:.8rem}
+.comparativa i{grid-column:2/-1;height:4px;border-radius:4px;background:linear-gradient(to right,var(--accent) var(--acierto),var(--line) var(--acierto))}
+.datos-pc [role=status] div{padding:.5rem 0;border-bottom:1px solid var(--line)}
+@container formulario (max-width:360px){.comparativa button{grid-template-columns:1fr auto}.comparativa img{display:none}.comparativa i{grid-column:1/-1}}

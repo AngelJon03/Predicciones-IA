@@ -614,6 +614,10 @@ async function iniciar(){
   $('navSaved').onclick=$('inicioGuardados').onclick=()=>irA('guardados');
   $('navAnalysis').onclick=$('inicioPronosticos').onclick=()=>irA('analisis');
   $('navHome').onclick=e=>{if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();irA('inicio');};
+  const informe=id=>import('./rendimiento.js').then(m=>m.mostrar(abrir,ligas,id))
+    .catch(()=>mensaje('No se pudo abrir el informe. Inténtalo de nuevo.'));
+  $('verInforme').onclick=()=>informe('TOTAL');
+  $('informeLiga').onclick=()=>informe(liga.id);
   $('methodBtn').onclick=$('methodInline').onclick=$('explainBtn').onclick=$('inicioModelo').onclick=metodologia;
   $('compartirCruce').onclick=compartirCruce;
   $('geminiBtn').onclick=pedirGemini;
