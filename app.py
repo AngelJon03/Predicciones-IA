@@ -1,5 +1,6 @@
 """Abre Cancha Lab en el puerto 8080. Usa Ctrl+C para salir."""
 import argparse
+from http.client import HTTPConnection, HTTPException
 import json
 import sys
 import webbrowser
@@ -29,6 +30,9 @@ class CanchaHandler(SimpleHTTPRequestHandler):
         self.wfile.write(cuerpo)
 
     def do_GET(self):
+        if self.path == '/api/cancha':
+            self.responder(200, {'app': 'Cancha Lab'})
+            return
         ruta = urlsplit(self.path).path.split('/')
         if ruta[:3] == ['', 'api', 'cuotas']:
             if len(ruta) != 5 or ruta[3] not in CODIGOS or not ruta[4].isdigit():
@@ -90,6 +94,18 @@ if __name__ == '__main__':
     parser.add_argument('--abrir', action='store_true', help='Abre el navegador al arrancar.')
     parser.add_argument('--sin-cuotas', action='store_true', help='Sólo consulta el historial guardado.')
     args = parser.parse_args()
+    if args.abrir and args.host == '127.0.0.1':
+        cliente = HTTPConnection(args.host, args.puerto, timeout=1)
+        try:
+            cliente.request('GET', '/api/cancha')
+            respuesta = cliente.getresponse()
+            if respuesta.status == 200 and respuesta.read(128) == b'{"app": "Cancha Lab"}':
+                webbrowser.open(f'http://127.0.0.1:{args.puerto}/')
+                raise SystemExit(0)
+        except (OSError, HTTPException):
+            pass
+        finally:
+            cliente.close()
     raiz = Path(__file__).resolve().parent / 'dist'
     gemini = AnalisisGemini(raiz)
     if args.probar_gemini:

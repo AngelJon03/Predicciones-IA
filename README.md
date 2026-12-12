@@ -2,7 +2,15 @@
 
 Un panel de fútbol en español para estudiar un cruce antes del partido. Elige dos equipos de una de las dieciocho competiciones, compara su rendimiento en casa y fuera y prueba qué cambiaría con otra alineación. Usa resultados históricos de liga y funciona sin claves de API.
 
-## Ejecutarlo en tu computadora
+## Windows 10 y 11 x64
+
+[Descarga el instalador de Cancha Lab](https://github.com/AngelJon03/Predicciones-IA/releases/latest/download/CanchaLab-Setup-x64.exe) y ejecútalo. Incluye Python y crea accesos en el escritorio y en Inicio. Abre la aplicación en tu navegador predeterminado. Mantén abierta la consola minimizada mientras lo uses. Para detenerlo, cierra esa consola. Los datos en vivo necesitan internet. Los ajustes del navegador de la web pública y los locales se guardan por separado.
+
+Cierra Cancha Lab antes de actualizar o desinstalar desde Configuración → Aplicaciones. Se conserva el historial de cuotas. El instalador no está firmado digitalmente. Verifica el SHA-256 en GitHub Releases.
+
+Para generar el instalador desde Linux con NSIS 3.11 y Python 3, ejecuta `python3 /ruta/al/proyecto/windows/build.py` en una carpeta de trabajo vacía fuera del proyecto.
+
+## Ejecutarlo desde el código fuente
 
 1. Descarga el [ZIP del proyecto](https://github.com/AngelJon03/Predicciones-IA/archive/refs/heads/main.zip) y extrae la carpeta completa.
 2. Instala [Python 3.10 o posterior](https://www.python.org/downloads/). El servidor utiliza la biblioteca estándar.

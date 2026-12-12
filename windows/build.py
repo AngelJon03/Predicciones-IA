@@ -1,0 +1,26 @@
+"""Genera Cancha Lab para Windows x64 con NSIS desde una carpeta externa."""
+import hashlib
+from pathlib import Path
+import subprocess
+import tempfile
+from urllib.request import urlopen
+from zipfile import ZipFile
+
+root = Path(__file__).resolve().parents[1]
+zipfile = Path('python-3.13.17-embed-amd64.zip')
+if not zipfile.exists():
+    with urlopen(f'https://www.python.org/ftp/python/3.13.17/{zipfile}', timeout=90) as response:
+        zipfile.write_bytes(response.read())
+if hashlib.sha256(zipfile.read_bytes()).hexdigest() != '9e35319bffedab8b36ad44d8f377cb4f1733bcec257a0b6d04d94f01486ddb38':
+    raise SystemExit('Archivo de Python no verificado')
+with tempfile.TemporaryDirectory() as folder:
+    stage = Path(folder)
+    with ZipFile(zipfile) as runtime:
+        runtime.extractall(stage)
+    for name in ('app.py', 'cuotas_locales.py', 'gemini_cancha.py'):
+        (stage / name).write_bytes((root / name).read_bytes())
+    files = list(stage.iterdir())
+    cleanup = '\n'.join(f'Delete "$INSTDIR\\{p.name}"' for p in files)
+    script = (root / 'windows/setup.nsi').read_text()
+    script = script.replace('@STAGE@', folder).replace('@ROOT@', str(root)).replace('@CLEAN@', cleanup)
+    subprocess.run(['makensis', '-V2', '-'], input=script.encode('utf-8-sig'), check=True)
