@@ -583,3 +583,34 @@ main {container:contenido / inline-size}
 .tv-video.tv-flotante iframe{height:min(14rem,38dvh);min-height:0}
 .tv-externos summary{padding:.55rem 0;font-size:.9rem}
 .tv-externos nav{font-size:.92rem}
+
+/* Última acción publicada y actividad ofensiva en intervalos de cinco minutos. */
+.momento-vivo{margin:.8rem clamp(.55rem,2vw,1.1rem);padding:.85rem;border:1px solid var(--line);background:var(--bg);border-radius:.85rem;container:jugada / inline-size}
+.mom-cab,.mom-equipos{display:flex;align-items:center;justify-content:space-between;gap:.45rem}
+.mom-cab{flex-wrap:wrap;margin-bottom:.6rem}
+.mom-cab strong{font:700 1.22rem var(--display)}
+.mom-cab small,.mom-nota,.mom-equipos span{color:var(--muted);font-size:.81rem}
+.mom-campo{position:relative;isolation:isolate;display:grid;align-items:center;min-height:9rem;aspect-ratio:2.45;max-height:16rem;width:100%;padding:.65rem;border-radius:.6rem;background:repeating-linear-gradient(90deg,#145038 0 10%,#17583d 10% 20%);box-shadow:inset 0 0 48px #031b15aa}
+.mom-campo svg{position:absolute;inset:5%;height:90%;width:90%;opacity:.55;z-index:-1}
+.mom-accion{display:grid;justify-self:center;text-align:center;gap:.17rem;width:fit-content;max-width:86%;padding:.55rem .75rem;background:#041913eb;color:#fff;border-radius:.55rem;line-height:1.2;overflow-wrap:anywhere}
+.mom-accion small{color:#b8efd2;font-size:.73rem;font-weight:600;letter-spacing:.035em;text-transform:uppercase}
+.mom-accion strong{font:700 clamp(1.1rem,4cqi,1.65rem) var(--display)}
+.mom-accion span{font-size:.87rem}
+.mom-campo[data-zona=izquierda] .mom-accion{justify-self:end;max-width:46%}
+.mom-campo[data-zona=derecha] .mom-accion{justify-self:start;max-width:46%}
+.mom-punto{position:absolute;translate:-50% -50%;width:.85rem;height:.85rem;border-radius:50%;background:white;box-shadow:0 0 0 3px #15231e,0 0 0 8px #ffffff52}
+.mom-punto::before{content:"";position:absolute;inset:-6px;border:2px solid white;border-radius:50%}
+@media(prefers-reduced-motion:no-preference){.mom-punto::before{animation:eco-jugada 2s ease-out 3}}
+@keyframes eco-jugada{to{transform:scale(1.7);opacity:0}}
+.mom-equipos{padding:.6rem 0;font-size:.89rem;font-variant-numeric:tabular-nums}
+.mom-equipos b{flex:1;overflow-wrap:anywhere}
+.mom-equipos b:first-child{border-left:4px solid var(--accent);padding-left:.45rem}
+.mom-equipos b:last-child{text-align:right;border-right:4px solid #bd9aff;padding-right:.45rem}
+.mom-barras{display:flex;height:3.6rem;gap:2px;background:linear-gradient(transparent 49%,var(--line) 49% 51%,transparent 51%)}
+.mom-barras span{flex:1;position:relative;background:#ffffff05}
+.mom-barras i{position:absolute;inset-inline:0;bottom:50%;background:var(--accent);border-radius:3px 3px 0 0}
+.mom-barras i+i{top:50%;bottom:auto;background:#bd9aff;border-radius:0 0 3px 3px}
+.momento-vivo summary{padding:.55rem 0;cursor:pointer;font-weight:600}
+.momento-vivo ol{list-style:none;padding:0;margin:0 0 .6rem}
+.momento-vivo li{padding:.45rem 0;border-top:1px solid var(--line);font-size:.91rem}
+.mom-nota{display:block;line-height:1.35}

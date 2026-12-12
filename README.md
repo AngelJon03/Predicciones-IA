@@ -19,6 +19,12 @@
 
 La web funciona desde el celular. En Windows 10 y 11 de 64 bits, el instalador incluye Python y crea un acceso directo. El historial de momios se guarda en tu computadora. Los datos en vivo requieren internet.
 
+## Momento del partido
+
+En **En vivo**, cada partido en juego muestra la última acción identificada, hasta seis jugadas y la posesión acumulada si ESPN la publica. El punto señala la posición aproximada de esa acción en una cancha orientada con el local hacia la derecha. Desaparece cuando faltan coordenadas, se interrumpe la actualización o llega el descanso. El relato puede tener retraso.
+
+Las barras cuentan tiros y córners por tramos de cinco minutos del relato disponible, con el descuento en el último tramo del periodo. Un tiro al poste o un tiro con coordenadas en la zona del área rival se etiqueta como ataque peligroso estimado. El panel comparte las consultas del VAR y no modifica los pronósticos.
+
 ## Ver un partido
 
 En **En vivo** o **Próximos partidos**, abre **Ver partido · TV y video** bajo el marcador. Elige TV Azteca o Azteca Deportes Network para abrir su página dentro del panel. Son señales generales y su programación o disponibilidad puede variar. Pulsa **Fijar video** para mantener el recuadro a la vista mientras lees las estadísticas.

@@ -1,3 +1,4 @@
+import {pintarMomento} from './momento.js';
 import {crearTV,cerrarVideo} from './television.js';
 import {mostrarVAR} from './var.js';
 import {pintarGoles} from './goles.js';
@@ -127,7 +128,7 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
     return chip;
   }
   const consultasVAR=new WeakMap();
-  async function revisarVAR(root,p){
+  async function revisarVAR(root,p,panel){
     const clave=p?.liga.id+':'+p?.id;
     let estado=consultasVAR.get(root);
     if(estado?.clave!==clave){
@@ -137,14 +138,20 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
     }
     const activo=p?.fase==='juego'&&p.vigente;
     estado.activo=activo;
+    estado.partido=p;
+    pintarMomento(panel,p,estado.momento,estado.recibido,estado.fallo);
     mostrarVAR(root,estado.datos,activo&&Date.now()-estado.recibido<30000);
     if(!p||!['juego','descanso','final'].includes(p.fase)||!p.vigente||estado.cargando||document.hidden)return;
-    if(!activo&&estado.fase===p.fase&&estado.datos)return;
+    if(!activo&&estado.fase===p.fase&&estado.datos&&!(p.fase==='descanso'&&estado.fallo))return;
     if(estado.fase===p.fase&&Date.now()-estado.hora<9000)return;
     estado.hora=Date.now();estado.fase=p.fase;estado.cargando=true;
     try{
       const parte=await consultarParte(p.liga,p.id,[p.h.id,p.a.id],true,true);
-      if(consultasVAR.get(root)!==estado||!root.isConnected||!parte.varPartido)return;
+      if(consultasVAR.get(root)!==estado||!root.isConnected||estado.partido.fase!==p.fase)return;
+      estado.fallo=!parte.momento;
+      if(parte.momento)estado.momento=parte.momento;
+      pintarMomento(panel,estado.partido,estado.momento,estado.fallo?estado.recibido:Date.now(),estado.fallo);
+      if(!parte.varPartido)return;
       estado.datos=parte.varPartido;estado.recibido=Date.now();
       mostrarVAR(root,estado.datos,estado.activo&&!document.hidden);
     }finally{estado.cargando=false;}
@@ -255,8 +262,11 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
       const revision=elemento('div','aviso-var');
       revision.hidden=true;
       revision.setAttribute('role','status');
-      card.append(cabeza,match,revision,goles,franja,ubicacion,actions,box);
-      vista={card,revision,goles,estado,score,penales,franja,cuenta,ubicacion,actions,stats,previa,box};
+      const momento=elemento('section','momento-vivo');
+      momento.hidden=true;
+      momento.setAttribute('aria-label','Momento del partido');
+      card.append(cabeza,match,revision,goles,franja,momento,ubicacion,actions,box);
+      vista={card,momento,revision,goles,estado,score,penales,franja,cuenta,ubicacion,actions,stats,previa,box};
       tarjetas.set(clave,vista);
     }
     const {card,estado,score,penales,franja,cuenta,ubicacion,actions,stats,previa,box}=vista;
@@ -264,6 +274,7 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
     vista.partido=p;
     card.classList.toggle('focused',Boolean(enfocado));
     card.dataset.fase=p.fase;
+    if(!esDirecto(p))vista.momento.hidden=true;
     if(!anterior||anterior.fase!==p.fase||anterior.reloj!==p.reloj||anterior.corre!==p.corre||
        anterior.vigente!==p.vigente||anterior.etiqueta!==p.etiqueta||+anterior.fecha!==+p.fecha||
        anterior.horaConfirmada!==p.horaConfirmada)pintarEstado(estado,p,anterior);
@@ -371,7 +382,7 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
     for(const vista of tarjetas.values()){
       const rect=vista.card.getBoundingClientRect();
       if(rect.bottom<0||rect.top>document.defaultView.innerHeight)continue;
-      revisarVAR(vista.revision,vista.partido);
+      revisarVAR(vista.revision,vista.partido,vista.momento);
     }
     if(lista.contains(foco)&&foco!==document.activeElement)foco.focus({preventScroll:true});
   }
