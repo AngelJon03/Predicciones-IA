@@ -419,3 +419,18 @@ main {container:contenido / inline-size}
 .mov-entra {color:#b2f3d2;background:#163b30}
 .mov-sale {color:#ffd0ad;background:#422d22}
 .mov-tarjeta {color:var(--text);background:#8882}
+
+.goles-vivo:not([hidden]) {
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  gap:clamp(.45rem,2vw,1.2rem);padding:.25rem .7rem .75rem;
+  font-size:.92rem;line-height:1.35;overflow-wrap:anywhere
+}
+.goles-vivo>div:first-child {text-align:right}
+.goles-vivo>div:last-child {text-align:left}
+.goles-vivo>div>div+div {margin-top:.65rem}
+.goles-vivo>span {font-size:1rem}
+.goles-vivo b {color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.goles-vivo small {display:block;color:var(--muted);font-size:.82rem}
+#fixtureGoals {padding:.6rem 0}
+@media(max-width:480px){.goles-vivo:not([hidden]){font-size:.85rem}.goles-vivo small{font-size:.76rem}}
+.fixture-copy .goles-vivo strong {font:inherit;font-weight:700}

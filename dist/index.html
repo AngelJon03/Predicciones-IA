@@ -92,7 +92,7 @@
     </article>
     <section id="fixtureBanner" class="fixture-banner" aria-label="Estado real del partido">
       <div class="fixture-copy"><span id="fixtureLabel" class="fixture-label">Jornada de hoy</span>
-        <strong id="fixtureTitle">Consultando el cruce…</strong><small id="fixtureInfo"></small></div>
+        <strong id="fixtureTitle">Consultando el cruce…</strong><div id="fixtureGoals" class="goles-vivo" hidden></div><small id="fixtureInfo"></small></div>
       <button id="proximosBtn" class="btn secondary">Próximos 4 días</button>
       <button id="fixtureAction" class="btn primary" hidden>Ver en vivo</button>
       <button id="fixtureRetry" class="btn secondary" hidden>Reintentar consulta</button>
@@ -157,7 +157,7 @@
     <label>Mostrar<select id="liveFilter"><option value="in">En juego</option><option value="all">Toda la jornada de hoy</option><option value="proximos">Próximos 4 días</option></select></label></div>
     <div class="live-check"><p class="sub" id="liveStatus" role="status"></p><button class="btn secondary" id="liveRefresh">Actualizar</button></div>
     <p class="sub" id="liveError"></p></article>
-    <div id="liveList"></div><p class="sub">Fuente: ESPN. Los marcadores se consultan cada 20 segundos con partidos en juego y cada minuto en el resto de la jornada. Los horarios se muestran en tu hora local.</p>
+    <div id="liveList"></div><p class="sub">Fuente: ESPN. Los marcadores se consultan cada 5 segundos con partidos en juego y cada minuto en el resto de la jornada. Los horarios se muestran en tu hora local.</p>
   </section>
   <section id="savedView" hidden>
     <div id="savedList"></div>

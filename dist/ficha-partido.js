@@ -222,7 +222,7 @@ export function mostrarFichaPartido(root,partido,alParte){
   cargarFoto(sede);
   const sedeCompleta=Boolean(sede?.estadio && ((sede.lat!=null&&sede.lon!=null)||(sede.ciudad&&sede.codigoPais)));
   if(sedeCompleta)cargarClima(sede);
-  Promise.all([consultarParte(liga,id,ids,enJuego&&(ficha.detalle?.open||partido.onceAbierto)),autoridadesPartido(liga,id)]).then(([r,oficial])=>{
+  Promise.all([consultarParte(liga,id,ids,enJuego&&(ficha.detalle?.open||partido.onceAbierto||partido.golReciente),partido.golReciente),autoridadesPartido(liga,id)]).then(([r,oficial])=>{
     if(!vigente())return;
     if(!sede?.id)cargarFoto(r.sede);
     if(!sedeCompleta){

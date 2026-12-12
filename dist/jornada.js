@@ -1,3 +1,4 @@
+import {golesPartido} from './goles.js';
 import {normalizarSede,horaDeInicio} from './sede.js';
 export const codigos={premier:'eng.1',laliga:'esp.1',bundesliga:'ger.1',seriea:'ita.1',ligue1:'fra.1',brasil:'bra.1',argentina:'arg.1',eredivisie:'ned.1',primeira:'por.1','liga-mx':'mex.1',mls:'usa.1'};
 const base='https://site.api.espn.com/apis/site/v2/sports/soccer/';
@@ -57,7 +58,7 @@ export function normalizarPartido(e,liga,ahora,conservarId=null,diasFuturos=0){
   else if(estado==='pre'){fase='previo';etiqueta=horario.horaConfirmada?'Programado · '+hora.format(fecha):'Programado · horario por confirmar';}
   const reloj=fase==='juego' && /^\d{1,3}(?:[+:]\d{1,2})?['’′]?$/.test(st.displayClock||'')?st.displayClock:null;
   const corre=Boolean(reloj && tipo!=='STATUS_PENALTIES' && !/SHOOTOUT|BREAK|PENALTIES/.test(tipo));
-  return {id,liga,fecha,estado,fase,etiqueta,h,a,reloj,corre,sede:normalizarSede(c.venue),...horario};
+  return {id,liga,fecha,estado,fase,etiqueta,h,a,reloj,corre,goles:golesPartido(c.details),sede:normalizarSede(c.venue),...horario};
 }
 
 export function buscarCruce(datos,liga,local,visita,idPreferido=null){
@@ -78,7 +79,8 @@ export function crearFuenteJornada(){
       if(!diasFuturos && partido?.liga.id===liga.id)dias.add(diaProveedor(partido.fecha));
       return [...dias].map(dia=>async()=>{
         const clave=liga.id+':'+dia,prev=cache.get(clave);
-        if(!forzar && prev && !prev.revalidar && ahora-prev.instante<(diasFuturos?300000:35000))return {...prev,liga,ok:true};
+        const activa=prev?.eventos.some(e=>e.competitions?.[0]?.status?.type?.state==='in');
+        if(!forzar && prev && !prev.revalidar && ahora-prev.instante<(diasFuturos?300000:activa?4000:35000))return {...prev,liga,ok:true};
         try{
           const j=await solicitar(base+(liga.codigo||codigos[liga.id])+'/scoreboard?dates='+dia+(diasFuturos?'&limit=1000':''),signal);
           if(!Array.isArray(j.events) || (diasFuturos && j.events.length>=1000))throw Error('Jornada inválida');

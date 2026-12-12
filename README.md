@@ -106,7 +106,7 @@ Estas decisiones siguen las guías de Modern Web Guidance sobre imágenes de por
 
 Si hay hora y ubicación verificables, Open-Meteo muestra temperatura, probabilidad de lluvia y viento previstos para la hora de inicio. Cuando solo se conoce la ciudad, la ficha indica que el pronóstico corresponde a esa zona. [ESPN](https://www.espn.com/soccer/) · [Open-Meteo](https://open-meteo.com/).
 
-En la jornada, el minuto en juego tiene un pulso verde de un segundo. El reloj conserva el último minuto reportado por ESPN, con consultas de 20 segundos cuando hay juegos en curso. El medio tiempo muestra **MT** en naranja y un partido programado aparece en rojo. Si ESPN publica los nombres de los titulares, **Ver titulares** abre el once. La ficha distingue un once publicado de uno confirmado.
+En la jornada, el minuto en juego tiene un pulso verde de un segundo. El reloj conserva el último minuto reportado por ESPN, con consultas de 5 segundos cuando hay juegos en curso. El medio tiempo muestra **MT** en naranja y un partido programado aparece en rojo. Si ESPN publica los nombres de los titulares, **Ver titulares** abre el once. La ficha distingue un once publicado de uno confirmado.
 
 ### Inicio y navegación
 
