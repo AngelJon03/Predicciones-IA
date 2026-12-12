@@ -1,3 +1,4 @@
+import {iniciarCuotas} from './cuotas.js';
 import {completarHorario} from './horario-historico.js';
 import {iniciarMenu} from './menu.js';
 import {marcadoresProbables} from './marcadores.js';
@@ -227,6 +228,7 @@ $('officialOnly').onchange=()=>pintarHistorial(true);
 function formaRow(equipo,datos){return '<div class="formrow"><strong>'+clubConEscudo(equipo)+'</strong><div class="dots">'+([...datos.forma].map(v=>'<b class="'+({V:'w',E:'d',D:'l'}[v])+'" aria-label="'+formNames[v]+'" title="'+formNames[v]+'">'+v+'</b>').join('')||'Sin muestra')+'</div></div>';}
 function filaStat(a,etiqueta,b){return '<div class="statrow"><strong class="localColor">'+escapeHTML(a)+'</strong><span>'+escapeHTML(etiqueta)+'</span><strong class="awayColor">'+escapeHTML(b)+'</strong></div>';}
 const consultarContexto=crearConsultaContexto();
+const cuotas=iniciarCuotas($('cuotas'));
 const pronosticoPersonal=iniciarPronosticoPersonal($('personalForm'));
 let partidoAgenda=null, selloFicha='', bajasPrevias=null;
 let claveContexto='', contexto=null, ligaPronostico=null, intentoContexto=0;
@@ -249,6 +251,7 @@ function pintarPrevia(){
   if(!liga || vista!=='analisis' || pane!=='resumen')return;
   const ids=[idClub(liga,local),idClub(liga,visita)], e=contexto?.encuentro;
   const p=partidoAgenda && (!e || partidoAgenda.id!==e.id || partidoAgenda.consultado>contexto.hora) ? partidoAgenda : e;
+  cuotas.actualizar(p,liga,nombre(local),nombre(visita),(p?.h?.id||p?.local)===ids[1]);
   pronosticoPersonal.elegir({liga:liga.id,local,visita,nombreLocal:nombre(local),nombreVisita:nombre(visita),
     evento:p?.id,fecha:p?fechaEncuentro(p.inicio,p.horaConfirmada):null});
   const sello=JSON.stringify([idActual(),p?.id,p?.inicio,p?.horaConfirmada,p?.estado,p?.fase,p?.sede,Math.floor(Date.now()/(p?.estado==='in'?20000:60000))]);
@@ -259,6 +262,7 @@ function pintarPrevia(){
       $('fechaPrevia').textContent=fechaEncuentro(p.inicio,p.horaConfirmada)+' · tu hora local';
       mostrarFichaPartido(root,{...p,liga,ids},parte=>{
         if(selloFicha!==sello || vista!=='analisis')return;
+        cuotas.confirmar(p.id,parte);
         bajasPrevias=parte.bajas;pintarTextoPrevia();
       });
     }else {root.replaceChildren();$('fechaPrevia').textContent=contexto?'Escenario sin partido verificado. Sede y clima pendientes.':'Buscando la ficha del encuentro…';}

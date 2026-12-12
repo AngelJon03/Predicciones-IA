@@ -434,3 +434,15 @@ main {container:contenido / inline-size}
 #fixtureGoals {padding:.6rem 0}
 @media(max-width:480px){.goles-vivo:not([hidden]){font-size:.85rem}.goles-vivo small{font-size:.76rem}}
 .fixture-copy .goles-vivo strong {font:inherit;font-weight:700}
+
+#listaCuotas {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));gap:.5rem}
+#listaCuotas button {display:grid;text-align:left;align-content:space-between;gap:.25rem;border:1px solid var(--line);border-radius:.65rem;padding:.65rem;color:inherit;background:#ffffff06;overflow-wrap:anywhere}
+#listaCuotas button[aria-pressed=true] {border-color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,transparent)}
+#listaCuotas strong {font-size:1.35rem;font-variant-numeric:tabular-nums}
+#listaCuotas small,.eje-cuotas {color:var(--muted)}
+#graficaCuotas {max-width:48rem;margin:auto}
+#graficaCuotas svg {width:100%;height:auto;display:block}
+.eje-cuotas {display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:.6rem}
+#marcaOnce {font-size:.85rem;color:#ffcb70}
+#formCuotas:not([hidden]) {padding-block:.9rem;border-top:1px solid var(--line)}
+#cuotas [hidden] {display:none}

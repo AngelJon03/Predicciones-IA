@@ -82,7 +82,7 @@ export function emparejar(eventos, ids, liga, ahora, idPreferido=null) {
     if(!lados.every(t=>t?.team?.id))continue;
     const equipos=lados.map(t=>String(t.team.id));
     if(!ids.every(i=>equipos.includes(i)))continue;
-    validos.push({id:String(e.id),fecha:new Date(e.date),equipos,estado:st,marcadores:lados.map(t=>t.score),
+    validos.push({id:String(e.id),fecha:new Date(e.date),equipos,cuotas:c.odds,estado:st,marcadores:lados.map(t=>t.score),
       sede:normalizarSede(c.venue),...horaDeInicio(c,e),pierna:c.leg?.value,fase:e.season.slug,temporada:e.season.year});
   }
   const inicio=new Date(ahora);inicio.setHours(0,0,0,0);
@@ -92,7 +92,7 @@ export function emparejar(eventos, ids, liga, ahora, idPreferido=null) {
     .sort((a,b)=>Number(b.id===idPreferido)-Number(a.id===idPreferido)||orden(a)-orden(b)||a.fecha-b.fecha)[0];
   if(!cruce)return null;
   const fechaModelo=fechaLiga(cruce.fecha,liga);
-  const info={id:cruce.id, inicio:cruce.inicio, horaConfirmada:cruce.horaConfirmada, sede:cruce.sede, estado:cruce.estado.state, fecha:fechaModelo, local:cruce.equipos[0], vuelta:cruce.pierna===2, ida:null};
+  const info={id:cruce.id, cuotas:cruce.cuotas,consultado:ahora, inicio:cruce.inicio, horaConfirmada:cruce.horaConfirmada, sede:cruce.sede, estado:cruce.estado.state, fecha:fechaModelo, local:cruce.equipos[0], vuelta:cruce.pierna===2, ida:null};
   if(!info.vuelta||!cruce.fase||!cruce.temporada)return info;
   const idas=validos.filter(e=>e.pierna===1&&e.temporada===cruce.temporada&&e.fase===cruce.fase&&
     e.fecha<cruce.fecha&&cruce.fecha-e.fecha<=42*dia&&e.estado.completed&&estadosFinales.has(e.estado.name)&&

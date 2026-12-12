@@ -1,0 +1,169 @@
+const fecha=new Intl.DateTimeFormat('es-MX',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const decimal=n=>n.toFixed(2);
+export function convertirMomio(valor){
+  const n=Number(valor);
+  if(!Number.isFinite(n)||Math.abs(n)<100)return null;
+  return n>0?1+n/100:1-100/n;
+}
+
+export function mercadosESPN(datos,local,visita){
+  const mercados=[];
+  for(const o of Array.isArray(datos)?datos:[]){
+    const casa=o?.provider?.name;
+    if(!casa)continue;
+    function agregar(nombre,actual,apertura){
+      const cuota=convertirMomio(actual);
+      if(cuota)mercados.push({casa,nombre,cuota,apertura:convertirMomio(apertura)});
+    }
+    for(const [lado,nombre] of [['home',local],['draw','Empate'],['away',visita]]){
+      const m=o.moneyline?.[lado];
+      agregar(lado==='draw'?nombre:'Gana '+nombre,m?.close?.odds??o[lado==='draw'?'drawOdds':lado+'TeamOdds']?.moneyLine,m?.open?.odds);
+    }
+    for(const lado of ['over','under']){
+      const m=o.total?.[lado];
+      const linea=Number(String(m?.close?.line??o.overUnder).replace(/^[ou]/i,''));
+      if(!Number.isFinite(linea)||linea<=0)continue;
+      const inicio=Number(String(m?.open?.line).replace(/^[ou]/i,''));
+      agregar((lado==='over'?'Más':'Menos')+' de '+linea+' goles',m?.close?.odds??o[lado+'Odds'],inicio===linea?m?.open?.odds:null);
+    }
+  }
+  return mercados;
+}
+
+function nodo(tag,texto){
+  const el=document.createElement(tag);el.textContent=texto;return el;
+}
+function grafica(root,serie,confirmacion){
+  const puntos=serie.puntos;
+  const inicio=serie.apertura;
+  const valores=[...(inicio?[inicio]:[]),...puntos.map(p=>p[1])];
+  const ultimo=valores.at(-1),cambio=ultimo-valores[0];
+  const resumen=nodo('p',decimal(valores[0])+' → '+decimal(ultimo)+' · '+(cambio>0?'Subió '+decimal(cambio):cambio<0?'Bajó '+decimal(-cambio):'Sin variación'));
+  const cambios=valores.reduce((n,v,i)=>n+Number(i>0&&v!==valores[i-1]),0);
+  resumen.append(' · '+cambios+(cambios===1?' cambio':' cambios'));
+  root.replaceChildren(resumen);
+  if(confirmacion){
+    const antes=puntos.filter(p=>p[0]<confirmacion).at(-1);
+    const despues=puntos.find(p=>p[0]>=confirmacion);
+    const texto=antes&&despues?'Antes de detectar los onces '+decimal(antes[1])+' · Primera cuota posterior '+decimal(despues[1]):
+      'Faltan registros a ambos lados de la confirmación para comparar.';
+    root.append(nodo('small',texto));
+  }
+  if(valores.length>1){
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox','0 0 560 115');svg.setAttribute('aria-hidden','true');
+    function trazo(tag,attrs){
+      const el=document.createElementNS(svg.namespaceURI,tag);
+      for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+      svg.append(el);
+    }
+    const bajo=Math.min(...valores),alto=Math.max(...valores);
+    const x=i=>16+i*528/(valores.length-1);
+    const y=v=>alto===bajo?56:96-78*(v-bajo)/(alto-bajo);
+    for(const nivel of [18,57,96])trazo('line',{x1:16,x2:544,y1:nivel,y2:nivel,stroke:'currentColor',opacity:.18});
+    const indice=puntos.findIndex(p=>p[0]>=confirmacion);
+    if(confirmacion&&indice>=0){
+      const pos=x(indice+Number(Boolean(inicio)));
+      trazo('line',{x1:pos,x2:pos,y1:2,y2:112,stroke:'#ffcb70','stroke-width':3,'stroke-dasharray':'5 4'});
+    }
+    trazo('polyline',{points:valores.map((v,i)=>x(i)+','+y(v)).join(' '),fill:'none',stroke:'var(--accent)','stroke-width':3});
+    valores.forEach((v,i)=>trazo('circle',{cx:x(i),cy:y(v),r:4,fill:'currentColor'}));
+    root.append(svg);
+  }else root.append(nodo('small','Primera observación. La gráfica aparecerá al recibir otra cuota.'));
+  const fechas=nodo('div','');fechas.className='eje-cuotas';
+  fechas.append(nodo('span',inicio?'Apertura':fecha.format(puntos[0][0])),nodo('span',fecha.format(puntos.at(-1)[0])));
+  root.append(fechas);
+  const lista=nodo('details','');
+  lista.append(nodo('summary','Ver registros · '+serie.casa));
+  if(inicio)lista.append(nodo('p','Apertura sin fecha publicada · '+decimal(inicio)));
+  for(const [tiempo,valor] of puntos)lista.append(nodo('p',fecha.format(tiempo)+' · '+decimal(valor)));
+  root.append(lista);
+}
+
+export function iniciarCuotas(panel){
+  const $=id=>panel.querySelector('#'+id);
+  let clave='',archivo,seleccion='',partido,local,visita;
+  const memoria=new Map();
+  function guardar(){
+    memoria.set(clave,archivo);
+    try{localStorage.setItem(clave,JSON.stringify(archivo));}
+    catch{$('notaCuotas').textContent='Almacenamiento no disponible. Los registros durarán esta sesión.';}
+  }
+  function anotar(m,hora){
+    const id=JSON.stringify([m.casa,m.nombre]);
+    const serie=archivo.series[id]??={nombre:m.nombre,casa:m.casa,puntos:[]};
+    const nuevaApertura=m.apertura&&!serie.apertura;
+    if(nuevaApertura)serie.apertura=m.apertura;
+    const ultimo=serie.puntos.at(-1);
+    if(!ultimo||hora>=ultimo[0]&&(ultimo[1]!==m.cuota||ultimo[0]<archivo.confirmacion&&hora>=archivo.confirmacion)){
+      serie.puntos.push([hora,m.cuota]);guardar();
+    }else if(nuevaApertura)guardar();
+    return id;
+  }
+  function pintar(){
+    const filas=$('listaCuotas');filas.replaceChildren();
+    const entradas=Object.entries(archivo.series);
+    if(!archivo.series[seleccion])seleccion=entradas[0]?.[0];
+    for(const [id,s] of entradas){
+      const b=nodo('button','');b.type='button';b.setAttribute('aria-pressed',String(id===seleccion));
+      b.append(nodo('small',s.casa),nodo('span',s.nombre),nodo('strong',decimal(s.puntos.at(-1)[1])));
+      b.onclick=()=>{
+        seleccion=id;
+        for(const boton of filas.children)boton.setAttribute('aria-pressed',String(boton===b));
+        grafica($('graficaCuotas'),s,archivo.confirmacion);
+      };
+      filas.append(b);
+    }
+    $('graficaCuotas').replaceChildren();
+    if(seleccion)grafica($('graficaCuotas'),archivo.series[seleccion],archivo.confirmacion);
+    $('marcaOnce').textContent=archivo.confirmacion?'┊ Ambos onces confirmados por primera vez en este dispositivo el '+fecha.format(archivo.confirmacion):'Aún sin registro de ambos onces confirmados antes del inicio.';
+  }
+  function opciones(){
+    const mercado=$('mercadoManual').value;
+    const resultado=mercado==='Resultado',ambos=mercado==='Ambos anotan';
+    $('lineaManual').parentElement.hidden=resultado||ambos;
+    $('lineaManual').disabled=resultado||ambos;
+    $('ladoManual').replaceChildren(...(resultado?['Gana '+local,'Empate','Gana '+visita]:ambos?['Sí','No']:['Más','Menos']).map(s=>nodo('option',s)));
+  }
+  $('mercadoManual').onchange=opciones;
+  $('formCuotas').onsubmit=e=>{
+    e.preventDefault();
+    const mercado=$('mercadoManual').value,lado=$('ladoManual').value;
+    const linea=Number($('lineaManual').value);
+    const nombre=mercado==='Resultado'?lado:mercado==='Ambos anotan'?mercado+' · '+lado:lado+' de '+linea+' '+mercado;
+    const cuota=Number($('precioManual').value);
+    if(!clave||partido.estado!=='pre'||Date.now()>=Date.parse(partido.inicio)||!e.currentTarget.checkValidity())return;
+    seleccion=anotar({nombre,casa:'PLAYDOIT · manual',cuota},Date.now());
+    $('precioManual').value='';pintar();
+  };
+  return {
+    actualizar(p,l,h,v,invertido){
+      panel.hidden=!p?.id;
+      if(panel.hidden){clave='';return;}
+      partido=p;
+      const key='cuotas-v1:'+l.id+':'+p.id;
+      if(key!==clave){
+        clave=key;seleccion='';
+        [local,visita]=invertido?[v,h]:[h,v];
+        archivo=memoria.get(key);
+        try{archivo??=JSON.parse(localStorage.getItem(key));}catch{}
+        archivo??={series:{},confirmacion:null};
+        $('mercadoManual').replaceChildren(...['Resultado','Ambos anotan','goles','goles de '+local,'goles de '+visita,'córners','tarjetas'].map(n=>nodo('option',n)));
+        $('precioManual').value='';opciones();
+      }
+      const mercados=mercadosESPN(p.cuotas,local,visita);
+      const previa=p.estado==='pre'&&Date.now()<Date.parse(p.inicio);
+      panel.hidden=!previa&&!Object.keys(archivo.series).length;
+      $('formCuotas').hidden=!previa;
+      $('estadoCuotas').textContent=!previa?'Historial previo al inicio.':mercados.length?'ESPN · Cuotas decimales de prepartido. Elige una para ver su evolución.':'ESPN no publicó cuotas identificables para este partido. Puedes registrar las de PLAYDOIT.';
+      if(previa&&p.vigente!==false)for(const m of mercados)anotar(m,Number(p.consultado)||Date.now());
+      pintar();
+    },
+    confirmar(id,parte){
+      if(!clave||partido.id!==id||archivo.confirmacion||partido.estado!=='pre'||Date.now()>=Date.parse(partido.inicio))return;
+      if(parte.onces?.length===2&&parte.onces.every(o=>o.estado==='confirmado')){
+        archivo.confirmacion=Date.now();guardar();pintar();
+      }
+    }
+  };
+}

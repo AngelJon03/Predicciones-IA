@@ -102,6 +102,22 @@
       <div class="cards"><article class="panel prediction"><div class="panel-title"><span class="ico accent"><i data-icon="pulse"></i></span><h2>Probabilidad de resultado</h2></div>
         <p class="sub" id="alcanceModelo">Estimación a 90 minutos</p><div id="probabilities" class="probabilities"></div><div class="probbar" id="probbar" aria-hidden="true"></div><div class="scoreline"><i data-icon="target"></i><span>Marcador más probable</span><strong id="score"></strong></div><ul id="marcadoresProbables" class="marcadores-probables" aria-label="Probabilidad por marcador"></ul><div id="geminiPanel" hidden><button type="button" class="textbutton model-action" id="geminiBtn">Consultar a Gemini</button><p id="geminiResultado" class="sub" role="status"></p></div><p class="sub" id="diferenciaEscenario" hidden></p><div class="acciones-pronostico"><button class="textbutton model-action" id="explainBtn">¿Cómo se calcula?</button><button type="button" class="textbutton model-action" id="compartirCruce">Compartir cruce</button></div></article>
       <article class="panel form"><div class="panel-title"><span class="ico rose"><i data-icon="trend"></i></span><h2>Forma reciente</h2></div><p class="sub">Últimos 5 partidos · más reciente a la derecha</p><div id="formRows"></div><div class="legend"><span><b class="win"></b>Victoria</span><span><b class="draw"></b>Empate</span><span><b class="loss"></b>Derrota</span></div></article></div>
+      <article class="panel mercados" id="cuotas" hidden>
+        <div class="panel-title"><span class="ico accent"><i data-icon="trend"></i></span><h2>Movimiento de momios</h2></div>
+        <p class="sub" id="estadoCuotas"></p>
+        <div id="listaCuotas"></div><div id="graficaCuotas"></div>
+        <p id="marcaOnce"></p>
+        <form id="formCuotas" class="personal-form">
+          <strong>Registrar cuota de PLAYDOIT</strong>
+          <div class="personal-grid">
+            <label>Mercado<select id="mercadoManual"></select></label>
+            <label>Selección<select id="ladoManual"></select></label>
+            <label>Línea<input id="lineaManual" type="number" min="0.5" step="0.5" value="2.5" required></label>
+            <label>Cuota decimal<input id="precioManual" type="number" min="1.01" max="10000" step="0.01" required placeholder="Ej. 1.85"></label>
+          </div><button class="btn secondary" type="submit">Guardar cuota</button>
+        </form>
+        <small class="sub" id="notaCuotas">Cada punto es un registro, con el mismo espacio entre registros. Los cambios se guardan en este navegador mientras consultas el partido.</small>
+      </article>
       <article class="panel mercados"><div class="panel-title"><span class="ico rose"><i data-icon="field"></i></span><h2>Previa del partido</h2></div>
         <p id="fechaPrevia" class="sub"></p><div id="fichaPrevia"></div><div class="previa-equipos" id="resumenEquipos"></div>
         <p id="contextoObjetivo" class="sub" aria-live="polite"></p><div id="posiciones"></div><p id="contextoFuente" class="sub"></p>
