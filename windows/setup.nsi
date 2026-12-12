@@ -10,6 +10,26 @@ SetCompressor zlib
 !insertmacro MUI_UNPAGE_CONFIRM
 !insertmacro MUI_UNPAGE_INSTFILES
 !insertmacro MUI_LANGUAGE "Spanish"
+Function .onInit
+ ; Esperar la salida del lanzador antes de sustituir el Python integrado.
+ inicio:
+ IfFileExists "$INSTDIR\python.exe" 0 listo
+ StrCpy $0 20
+ comprobar:
+  ClearErrors
+  FileOpen $1 "$INSTDIR\python.exe" a
+  IfErrors ocupado
+  FileClose $1
+  Goto listo
+ ocupado:
+  Sleep 150
+  IntOp $0 $0 - 1
+  IntCmp $0 0 preguntar preguntar comprobar
+ preguntar:
+  MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "Cierra la consola de Cancha Lab y pulsa Reintentar para actualizar." /SD IDCANCEL IDRETRY inicio
+  Abort
+ listo:
+FunctionEnd
 Section
  SetOutPath "$INSTDIR"
  File "@STAGE@/*"
@@ -19,6 +39,7 @@ Section
  SetOutPath "$INSTDIR"
  WriteUninstaller "$INSTDIR\Desinstalar.exe"
  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\CanchaLab" "DisplayName" "Cancha Lab"
+ WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\CanchaLab" "DisplayVersion" "@VERSION@"
  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\CanchaLab" "UninstallString" '"$INSTDIR\Desinstalar.exe"'
  CreateShortcut "$DESKTOP\Cancha Lab.lnk" "$INSTDIR\python.exe" '"$INSTDIR\app.py" --abrir' "$INSTDIR\CanchaLab.ico" 0 SW_SHOWMINIMIZED
  CreateShortcut "$SMPROGRAMS\Cancha Lab.lnk" "$INSTDIR\python.exe" '"$INSTDIR\app.py" --abrir' "$INSTDIR\CanchaLab.ico" 0 SW_SHOWMINIMIZED

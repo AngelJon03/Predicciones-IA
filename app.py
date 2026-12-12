@@ -120,7 +120,15 @@ if __name__ == '__main__':
             pass
         finally:
             cliente.close()
-    raiz = Path(__file__).resolve().parent / 'dist'
+    base = Path(__file__).resolve().parent
+    if args.abrir and sys.platform == 'win32' and (base / 'version.txt').is_file():
+        try:
+            from actualizador import actualizar
+            if actualizar((base / 'version.txt').read_text(encoding='ascii').strip()):
+                raise SystemExit(0)
+        except Exception as error:
+            print(f'No se pudo consultar la actualización: {error}', file=sys.stderr)
+    raiz = base / 'dist'
     gemini = AnalisisGemini(raiz)
     if args.probar_gemini:
         raise SystemExit(probar_gemini(gemini))

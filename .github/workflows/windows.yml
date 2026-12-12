@@ -5,20 +5,23 @@ on:
       version:
         description: Etiqueta de la versión en borrador
         required: true
-        default: v1.1.0
 permissions:
   contents: write
 jobs:
   installer:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - name: Probar el actualizador
+        run: python3 -m unittest discover -s tests -p test_actualizador.py
       - name: Compilar con NSIS
+        env:
+          CANCHA_VERSION: ${{ inputs.version }}
         run: |
           GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o "$RUNNER_TEMP/jornada.exe" laboratorio/jornada.go
-          docker run --rm -v "$PWD:/src:ro" -v "$RUNNER_TEMP:/output" -w /output debian:trixie-slim sh -ec '
+          docker run --rm -e CANCHA_VERSION -v "$PWD:/src:ro" -v "$RUNNER_TEMP:/output" -w /output debian:trixie-slim sh -ec '
             apt-get update -qq
             apt-get install -y --no-install-recommends nsis python3 ca-certificates
             python3 /src/windows/build.py

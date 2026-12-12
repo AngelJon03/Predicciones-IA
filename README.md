@@ -62,9 +62,13 @@ La instalación de Windows incluye la consulta de ESPN bajo demanda en Go y un r
 
 [Descarga el instalador de Cancha Lab](https://github.com/AngelJon03/Predicciones-IA/releases/latest/download/CanchaLab-Setup-x64.exe) y ejecútalo. Incluye Python y crea accesos en el escritorio y en Inicio. Abre la aplicación en tu navegador predeterminado. Mantén abierta la consola minimizada mientras lo uses. Para detenerlo, cierra esa consola. Los datos en vivo necesitan internet. Los ajustes del navegador de la web pública y los locales se guardan por separado.
 
-Cierra Cancha Lab antes de actualizar o desinstalar desde Configuración → Aplicaciones. Se conserva el historial de cuotas. El instalador no está firmado digitalmente. Verifica el SHA-256 en GitHub Releases.
+Desde la versión **1.6.0**, el acceso directo consulta la última versión estable de GitHub antes de arrancar el servidor. Si hay una versión más nueva, pulsa **Sí** para descargarla, verificar el SHA-256 e iniciar la instalación. **No** abre tu versión y vuelve a preguntar en el próximo arranque. Sin conexión se abre la versión instalada. Si la consola ya está abierta, el acceso directo reutiliza ese servidor. Ciérrala y vuelve a abrir Cancha Lab para comprobar actualizaciones.
 
-Para generar el instalador desde Linux con NSIS 3.11 y Python 3, desde la raíz ejecuta `GOOS=windows GOARCH=amd64 go build -o /tmp/jornada.exe laboratorio/jornada.go` y después `(cd /tmp && python3 /ruta/al/proyecto/windows/build.py)`. Para publicar utiliza el flujo Instalador de Windows.
+Si tienes una versión entre la 1.0 y la 1.5, cierra la consola anterior e instala una vez la última versión encima, sin desinstalar. No necesitas las versiones intermedias. El aviso no existe en los instaladores antiguos.
+
+Cierra Cancha Lab antes de actualizar manualmente o desinstalar desde Configuración → Aplicaciones. Se conserva el historial de cuotas. El instalador no está firmado digitalmente. Verifica el SHA-256 en GitHub Releases.
+
+GitHub Actions incorpora en cada instalador la etiqueta estable del borrador (formato `v1.6.0`). En compilaciones locales define `CANCHA_VERSION` con la etiqueta correspondiente. Para generar el instalador desde Linux con NSIS 3.11 y Python 3, desde la raíz ejecuta `GOOS=windows GOARCH=amd64 go build -o /tmp/jornada.exe laboratorio/jornada.go` y después `(cd /tmp && python3 /ruta/al/proyecto/windows/build.py)`. Para publicar utiliza el flujo Instalador de Windows.
 
 ## Ejecutarlo desde el código fuente
 
