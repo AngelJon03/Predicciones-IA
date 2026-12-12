@@ -563,3 +563,14 @@ main {container:contenido / inline-size}
 .comparativa i{grid-column:2/-1;height:4px;border-radius:4px;background:linear-gradient(to right,var(--accent) var(--acierto),var(--line) var(--acierto))}
 .datos-pc [role=status] div{padding:.5rem 0;border-bottom:1px solid var(--line)}
 @container formulario (max-width:360px){.comparativa button{grid-template-columns:1fr auto}.comparativa img{display:none}.comparativa i{grid-column:1/-1}}
+
+.guia-tv{margin:.5rem 1rem .85rem;border:1px solid var(--line);border-radius:.65rem;background:var(--panel)}
+.guia-tv summary{padding:.75rem;color:var(--suave,var(--text));font-weight:600;cursor:pointer}
+.tv-cuerpo{padding:0 .8rem .8rem;overflow-wrap:anywhere}
+.tv-cuerpo :is(nav,form),.tv-video:not(:empty){display:flex;align-items:end;gap:.65rem 1rem;flex-wrap:wrap;margin-top:.85rem}
+.tv-cuerpo a{color:var(--suave,var(--text));text-underline-offset:.2em}
+.tv-senal a{display:inline-block;padding:.7rem .9rem;background:var(--accent);color:var(--tinta,#220811);font-weight:700;border-radius:.5rem}
+.tv-cuerpo label{display:grid;flex:1 1 13rem;gap:.4rem;min-width:0}
+.tv-cuerpo input{font:inherit;width:100%;min-width:0;padding:.65rem;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:.45rem}
+.tv-video iframe{width:100%;max-width:760px;aspect-ratio:16/9;min-height:200px;border:0;border-radius:.5rem;background:#000;margin:auto}
+.tv-video .textbutton{margin-left:auto}

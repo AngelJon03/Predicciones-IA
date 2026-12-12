@@ -1,3 +1,4 @@
+import {crearTV,cerrarVideo} from './television.js';
 import {mostrarVAR} from './var.js';
 import {pintarGoles} from './goles.js';
 import {completarHorario} from './horario-historico.js';
@@ -291,6 +292,13 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
         observador.observe(ubicacion);
       }else mostrarFichaPartido(ubicacion,ficha,ficha.alRecibirParte);
     }
+    if(p.fase==='previo'||esDirecto(p)){
+      if(!vista.tv||anterior?.fecha?.getTime()!==p.fecha.getTime()){
+        vista.tv?.remove();
+        vista.tv=crearTV(p);
+        card.insertBefore(vista.tv,ubicacion);
+      }
+    }else if(vista.tv){vista.tv.remove();vista.tv=null;}
     stats.hidden=p.fase==='previo'||p.fase==='incidencia';
     previa.hidden=p.fase==='final'||!p.h.catalogo||!p.a.catalogo;
     actions.hidden=stats.hidden&&previa.hidden;
@@ -429,7 +437,7 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
     const mismoTorneo=seleccion?.liga.id===liga.id;
     if(!igual&&preferido&& !buscarCruce([preferido],liga,local,visita))preferido=null;
     modo=vista;seleccion={liga,local,visita};
-    if(modo!=='directo'){enfocado=null;abierto=null;}
+    if(modo!=='directo'){cerrarVideo();enfocado=null;abierto=null;}
     // El emparejamiento se vuelve a validar al pintar, aun con una respuesta en curso.
     reiniciar(!mismoTorneo);
   }
