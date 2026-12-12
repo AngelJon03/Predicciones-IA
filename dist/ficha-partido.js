@@ -6,7 +6,8 @@ import {crearConsultaClima} from './clima.js';
 import {crearConsultaParte} from './parte.js';
 import {conservarPosicion} from './posicion-vivo.js';
 
-const consultarClima=crearConsultaClima(), consultarParte=crearConsultaParte();
+const consultarClima=crearConsultaClima();
+export const consultarParte=crearConsultaParte();
 const fichas=new WeakMap();
 const dia=new Intl.DateTimeFormat('es-MX',{weekday:'short',day:'numeric',month:'short'});
 const hora=new Intl.DateTimeFormat('es-MX',{hour:'2-digit',minute:'2-digit'});

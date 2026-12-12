@@ -1,3 +1,4 @@
+import {mostrarVAR} from './var.js';
 import {pintarGoles} from './goles.js';
 import {completarHorario} from './horario-historico.js';
 import {montarCuentaRegresiva} from './cuenta-regresiva.js';
@@ -5,7 +6,7 @@ import {logoLiga} from './logos-ligas.js';
 import {buscarCruce,consultarFicha,crearFuenteJornada,esDirecto,hora} from './jornada.js';
 import {nombre} from './partidos.js';
 import {conservarPosicion} from './posicion-vivo.js';
-import {fechaEncuentro,mostrarFichaPartido} from './ficha-partido.js';
+import {consultarParte,fechaEncuentro,mostrarFichaPartido} from './ficha-partido.js';
 export {normalizarPartido,fechasConsulta} from './jornada.js';
 
 const normalizar=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -98,6 +99,29 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
     }
     return chip;
   }
+  const consultasVAR=new WeakMap();
+  async function revisarVAR(root,p){
+    const clave=p?.liga.id+':'+p?.id;
+    let estado=consultasVAR.get(root);
+    if(estado?.clave!==clave){
+      estado={clave,hora:0};
+      consultasVAR.set(root,estado);
+      mostrarVAR(root,null,false);
+    }
+    const activo=p?.fase==='juego'&&p.vigente;
+    estado.activo=activo;
+    mostrarVAR(root,estado.datos,activo&&Date.now()-estado.recibido<30000);
+    if(!p||!['juego','descanso','final'].includes(p.fase)||!p.vigente||estado.cargando||document.hidden)return;
+    if(!activo&&estado.fase===p.fase&&estado.datos)return;
+    if(estado.fase===p.fase&&Date.now()-estado.hora<9000)return;
+    estado.hora=Date.now();estado.fase=p.fase;estado.cargando=true;
+    try{
+      const parte=await consultarParte(p.liga,p.id,[p.h.id,p.a.id],true,true);
+      if(consultasVAR.get(root)!==estado||!root.isConnected||!parte.varPartido)return;
+      estado.datos=parte.varPartido;estado.recibido=Date.now();
+      mostrarVAR(root,estado.datos,estado.activo&&!document.hidden);
+    }finally{estado.cargando=false;}
+  }
   function pintarAviso(){
     if(modo!=='analisis'||!seleccion)return;
     const {liga,local,visita}=seleccion;
@@ -105,6 +129,7 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
     cruce=buscarCruce(datos,liga,local,visita,preferido?.id);
     const panel=$('fixtureBanner'),accion=$('fixtureAction'),reintentar=$('fixtureRetry');
     const detalle=$('fixtureInfo'),titulo=$('fixtureTitle'),marca=$('fixtureLabel');
+    revisarVAR($('fixtureVAR'),cruce);
     const goles=$('fixtureGoals');
     if(cruce)pintarGoles(goles,cruce);
     goles.hidden=!cruce||!goles.childElementCount;
@@ -200,14 +225,18 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
       const box=elemento('div','live-detail');box.id='detalle-'+p.id;
       const goles=elemento('div','goles-vivo');
       goles.setAttribute('aria-live','polite');
-      card.append(cabeza,match,goles,franja,ubicacion,actions,box);
-      vista={card,goles,estado,score,penales,franja,cuenta,ubicacion,actions,stats,previa,box};
+      const revision=elemento('div','aviso-var');
+      revision.hidden=true;
+      revision.setAttribute('role','status');
+      card.append(cabeza,match,revision,goles,franja,ubicacion,actions,box);
+      vista={card,revision,goles,estado,score,penales,franja,cuenta,ubicacion,actions,stats,previa,box};
       tarjetas.set(clave,vista);
     }
     const {card,estado,score,penales,franja,cuenta,ubicacion,actions,stats,previa,box}=vista;
     const anterior=vista.partido;
     vista.partido=p;
     card.classList.toggle('focused',Boolean(enfocado));
+    card.dataset.fase=p.fase;
     if(!anterior||anterior.fase!==p.fase||anterior.reloj!==p.reloj||anterior.corre!==p.corre||
        anterior.vigente!==p.vigente||anterior.etiqueta!==p.etiqueta||+anterior.fecha!==+p.fecha||
        anterior.horaConfirmada!==p.horaConfirmada)pintarEstado(estado,p,anterior);
@@ -264,6 +293,9 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
       observador?.unobserve(ubicacion);
       card.remove();tarjetas.delete(clave);
     }
+    $('filtroRapido').hidden=Boolean(enfocado);
+    for(const b of $('filtroRapido').children)b.setAttribute('aria-pressed',String(b.dataset.filtro===filtro.value));
+    $('cantidadVivo').textContent=visibles.length+(visibles.length===1?' partido':' partidos');
     $('liveFocus').hidden=!enfocado;$('liveFilters').hidden=Boolean(enfocado);
     if(enfocado)$('liveFocusTitle').textContent=nombreEquipo(enfocado.h)+' vs. '+nombreEquipo(enfocado.a);
     if(!visibles.length){
@@ -277,7 +309,7 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
       else if(proximos())texto='Sin partidos programados en los próximos cuatro días para esta selección.';
       else texto=filtro.value==='in'?'En este momento no hay partidos en juego en estas ligas.':'No hay partidos en la jornada seleccionada.';
       vacio.append(elemento('p',null,texto));
-      if(!enfocado&&filtro.value!=='all')vacio.append(boton('Ver toda la jornada',()=>{filtro.value='all';reiniciar();}));
+      if(!enfocado&&filtro.value!=='all')vacio.append(boton('Ver toda la jornada',()=>elegirFiltro('all')));
       lista.append(vacio);return;
     }
     const nodos=[], dias=new Set();
@@ -301,6 +333,11 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
         else lista.insertBefore(nodo,siguiente);
       }
       siguiente=nodo.nextElementSibling;
+    }
+    for(const vista of tarjetas.values()){
+      const rect=vista.card.getBoundingClientRect();
+      if(rect.bottom<0||rect.top>document.defaultView.innerHeight)continue;
+      revisarVAR(vista.revision,vista.partido);
     }
     if(lista.contains(foco)&&foco!==document.activeElement)foco.focus({preventScroll:true});
   }
@@ -349,6 +386,11 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
   }
   $('liveBack').onclick=()=>{verJornada();selector.focus();};
   selector.onchange=()=>{abierto=null;reiniciar();};
+  function elegirFiltro(valor){
+    filtro.value=valor;
+    filtro.dispatchEvent(new document.defaultView.Event('change',{bubbles:true}));
+  }
+  for(const b of $('filtroRapido').children)b.onclick=()=>elegirFiltro(b.dataset.filtro);
   filtro.onchange=()=>{abierto=null;reiniciar();};
   busqueda.oninput=()=>{abierto=null;pintarLista();};
   $('liveRefresh').onclick=()=>consultar(true);

@@ -446,3 +446,90 @@ main {container:contenido / inline-size}
 #marcaOnce {font-size:.85rem;color:#ffcb70}
 #formCuotas:not([hidden]) {padding-block:.9rem;border-top:1px solid var(--line)}
 #cuotas [hidden] {display:none}
+
+/* Jerarquía visual compartida por los tres temas. */
+.fecha-panel {margin-inline-start:auto;color:var(--muted);text-transform:capitalize}
+.topline {gap:.55rem;flex-wrap:wrap}
+.barra-app {box-shadow:0 5px 20px #0002}
+.inicio-grid[aria-label] .inicio-tarjeta {
+  position:relative;isolation:isolate;border:1px solid var(--line);
+  background:linear-gradient(130deg,var(--realce),var(--panel) 72%);
+  transition:transform .18s ease,border-color .18s ease
+}
+.inicio-grid[aria-label] .inicio-tarjeta::after {
+  content:"";position:absolute;top:1.35rem;right:1.25rem;width:.55rem;height:.55rem;
+  border:solid var(--suave);border-width:2px 2px 0 0;transform:rotate(45deg)
+}
+.inicio-grid[aria-label] .inicio-tarjeta:is(:hover,:focus-visible) {border-color:var(--accent);background:var(--realce)}
+.inicio-grid .inicio-tarjeta .ico {width:2.65rem;height:2.65rem;border-radius:.8rem;background:var(--panel);border:1px solid var(--borde-tema)}
+.inicio-grid #inicioVivo .ico {color:#81efba;background:#15372e;border-color:#30664d}
+.formrow .dots .w {background:#163d32;color:#99f0c3}
+.formrow .dots .l {background:#49232d;color:#ffabb8}
+.formrow .dots .d {background:#373747;color:#e4e4fc}
+.formrow .dots b:last-child {outline:1px solid currentColor;outline-offset:2px}
+.panel {box-shadow:0 5px 18px #00000014}
+.panel-title .ico {border-radius:.65rem}
+#probabilities strong,.archivo-tanteo b,.live-score,.match-status {font-variant-numeric:tabular-nums}
+#probbar {border-radius:1rem;overflow:hidden}
+.tab.active {box-shadow:inset 0 -2px var(--accent)}
+.live-toolbar {background:linear-gradient(115deg,var(--panel) 50%,color-mix(in srgb,var(--realce),var(--panel)))}
+.live-check #cantidadVivo {font-size:.92rem;font-weight:600;color:var(--suave)}
+.live-check #liveStatus {margin-inline-end:auto}
+.live-toolbar #liveError:empty {display:none}
+.live-card[data-fase=juego] .live-score {background:#112e25;border-color:#38795d;color:#96ffcb;box-shadow:0 0 20px #4bffac0f}
+.live-card[data-fase=descanso] .live-score {background:#37291c;border-color:#916037;color:#ffd698}
+.live-card .live-meta {gap:.55rem;flex-wrap:wrap}
+.live-card .live-league {font-size:.95rem;letter-spacing:.015em}
+.live-card .goles-vivo {padding-bottom:1.1rem}
+.live-card .goles-vivo small {margin-top:.18rem}
+.aviso-var:not([hidden]) {
+  display:flex;gap:.75rem;align-items:flex-start;margin:.3rem 1rem 1rem;padding:.8rem 1rem;
+  background:#202e43;border:1px solid #415878;border-radius:.75rem;color:#e1ecff;overflow-wrap:anywhere
+}
+.aviso-var b {display:inline-flex;align-items:center;font:800 .87rem/1.1 var(--display);letter-spacing:.06em;
+  background:#b6d5ff;color:#16243b;padding:.32rem .5rem;border-radius:.3rem}
+.aviso-var small,.fixture-copy .aviso-var small {display:block;color:inherit;margin-top:.18rem}
+.aviso-var strong,.fixture-copy .aviso-var strong {font:700 1.05rem/1.25 Barlow,sans-serif}
+.aviso-var.revisando {background:#392c17;border-color:#9d7635;color:#ffdf9d}
+.aviso-var.revisando b {background:#ffcb70;color:#35250e}
+.aviso-var details {margin-top:.4rem;font-size:.88rem}
+.aviso-var summary {cursor:pointer}
+.aviso-var p {margin:.5rem 0 0}
+#fixtureVAR {margin:.6rem 0}
+.datos-partido>div {border-radius:.75rem}
+.datos-partido dt {font-size:.79rem;font-weight:600;letter-spacing:.025em;color:var(--suave)}
+.suplentes-retratos .ficha-jugador {background:color-mix(in srgb,var(--panel),white 3%)}
+.live-actions .btn {flex:1 1 11rem;justify-content:center}
+@media(prefers-reduced-motion:no-preference){
+  .aviso-var.revisando b {animation:pulso-var 1.5s ease-in-out infinite}
+  @keyframes pulso-var {50%{box-shadow:0 0 0 .3rem #ffcb702b}}
+  @media(hover:hover){.inicio-grid[aria-label] .inicio-tarjeta:hover {transform:translateY(-3px)}}
+}
+@media(max-width:600px){
+  .live-check #liveStatus {order:3;flex-basis:100%;font-size:.83rem}
+  .live-check {gap:.4rem}
+  .fecha-panel {font-size:.8rem}
+  .aviso-var:not([hidden]) {padding:.7rem;margin-inline:.65rem;gap:.6rem}
+  .live-card .live-match {align-items:start}
+  .live-card .score-box {padding-top:.35rem}
+  .live-meta .match-status {max-width:100%;white-space:normal}
+  .inicio-grid[aria-label] .inicio-tarjeta {padding:.85rem}
+  .inicio-grid .inicio-tarjeta .ico {width:2.15rem;height:2.15rem}
+  .inicio-grid[aria-label] .inicio-tarjeta::after {right:1rem}
+}
+#filtroRapido:not([hidden]) {display:grid;grid-template-columns:1fr .8fr 1.5fr;gap:.25rem;padding:.25rem;background:var(--bg);border-radius:.8rem;margin-bottom:.9rem}
+#filtroRapido button {font-weight:600;color:var(--muted);border-radius:.58rem;min-height:var(--alto-control);line-height:1.15;padding:.45rem .2rem}
+#filtroRapido button[aria-pressed=true] {background:var(--realce);box-shadow:inset 0 0 0 1px var(--borde-tema);color:var(--suave)}
+#filtroRapido button:first-child::before {display:inline-block;content:"";width:.45rem;height:.45rem;background:#6ae3a8;border-radius:50%;margin-right:.38rem;vertical-align:.12em}
+#liveFilters:not([hidden]) {grid-template-columns:repeat(2,minmax(0,1fr))}
+#liveFilters label:nth-child(2) {grid-column:auto;grid-row:auto}
+.fecha-panel {text-transform:none}
+.fecha-panel::first-letter {text-transform:uppercase}
+@media(max-width:520px){
+  #filtroRapido {font-size:.88rem}
+  #liveFilters label {font-size:.82rem}
+  #liveFilters :is(select,input) {padding-inline:.5rem}
+  #liveFilters select {padding-right:1.5rem}
+  .live-toolbar {padding:.8rem}
+}
+@media(max-width:360px){#liveFilters:not([hidden]) {grid-template-columns:1fr}}

@@ -1,3 +1,4 @@
+import {escudosLocales} from './escudos-locales.js';
 import {iniciarCuotas} from './cuotas.js';
 import {completarHorario} from './horario-historico.js';
 import {iniciarMenu} from './menu.js';
@@ -84,7 +85,7 @@ function avisoEscudo(equipo) {
   return '<span class="missing-crest" role="img" aria-label="Escudo pendiente de '+escapeHTML(nombre(equipo))+'">Sin escudo</span>';
 }
 function crest(equipo, competicion=liga, principal=false) {
-  const archivo=competicion?.escudos?.[equipo];
+  const archivo=competicion?.escudos?.[equipo]||escudosLocales[competicion?.logosRemotos?.[equipo]];
   if (!archivo) {
     const remota=competicion?.logosRemotos?.[equipo];
     if (remota?.startsWith('https://a.espncdn.com/')) return '<img src="'+escapeHTML(remota)+'" data-club="'+escapeHTML(equipo)+'" alt="" width="500" height="500" decoding="async">';
@@ -577,6 +578,10 @@ function pintarRecomendaciones(){
   }));
 }
 async function iniciar(){
+  const fechaPanel=new Intl.DateTimeFormat('es-MX',{weekday:'long',day:'numeric',month:'long'});
+  const actualizarFecha=()=>{$('fechaPanel').textContent=fechaPanel.format(new Date());};
+  actualizarFecha();
+  document.addEventListener('visibilitychange',actualizarFecha);
  iniciarMenu();
  pintarIconos();
  try{

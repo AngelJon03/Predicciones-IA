@@ -1,3 +1,4 @@
+import {revisionesVAR} from './var.js';
 import {golesPartido} from './goles.js';
 import {jugadorFicha,jugadasESPN} from './alineaciones.js';
 import {consultarFicha} from './jornada.js';
@@ -89,7 +90,7 @@ function extraerParte(ficha,id){
     .some(rol=>typeof rol==='string'&&/^(head referee|referee|main referee|central referee|referee central|árbitro central)$/i.test(rol.trim())));
   const juez=principal||ficha.gameInfo?.referee;
   const arbitro=juez?.fullName||juez?.displayName;
-  return {porEquipo,goles:golesPartido(competicion.details?.length?competicion.details:ficha.keyEvents),arbitro,jugadas:jugadasESPN(ficha,competicion),sede:normalizarSede(ficha.gameInfo?.venue||competicion.venue)};
+  return {porEquipo,varPartido:revisionesVAR(ficha),goles:golesPartido(competicion.details?.length?competicion.details:ficha.keyEvents),arbitro,jugadas:jugadasESPN(ficha,competicion),sede:normalizarSede(ficha.gameInfo?.venue||competicion.venue)};
 }
 
 export function crearConsultaParte(pedir=consultarFicha,reloj=Date.now){
@@ -118,6 +119,6 @@ export function crearConsultaParte(pedir=consultarFicha,reloj=Date.now){
       alineaciones='Once publicado'+(publicados[0].nombre?' de '+publicados[0].nombre:' de un equipo')+'. Falta el rival.';
     }
     const onces=publicados.filter(t=>t.jugadores.length===11).map(t=>({id:t.id,nombre:t.nombre,estado:t.once,formacion:t.formacion,jugadores:t.jugadores}));
-    return {alineaciones,onces,goles:datos.goles,arbitro:datos.arbitro,jugadas:datos.jugadas,equipos,sede:datos.sede,bajas:equipos.map(t=>t.bajas)};
+    return {alineaciones,onces,varPartido:datos.varPartido,goles:datos.goles,arbitro:datos.arbitro,jugadas:datos.jugadas,equipos,sede:datos.sede,bajas:equipos.map(t=>t.bajas)};
   };
 }

@@ -34,7 +34,7 @@
   <button id="methodBtn" class="navitem bottom"><i data-icon="info"></i>Datos y modelo</button>
 </dialog>
 <main id="principal" tabindex="-1">
-  <div class="topline"><span class="crumb"><i data-icon="field"></i> Fútbol <b>/</b> <span id="crumbPage">Análisis de partido</span></span><span class="topmark"><span></span> CANCHA LAB</span></div>
+  <div class="topline"><span class="crumb"><i data-icon="field"></i> Fútbol <b>/</b> <span id="crumbPage">Análisis de partido</span></span><time class="fecha-panel" id="fechaPanel"></time></div>
   <header class="heading" id="viewHeading" hidden><div><div class="kicker"><b></b><span id="pageKicker">PREPARTIDO</span></div><h1 id="title" tabindex="-1">Análisis de partido</h1></div><button id="selectBtn" class="btn primary"><i data-icon="sliders"></i>Cambiar partido</button></header>
   <p id="loading" role="status">Cargando resultados históricos…</p>
   <section id="homeView" class="inicio" aria-labelledby="inicioTitulo">
@@ -62,7 +62,7 @@
     </section>
     <nav class="inicio-grid" aria-label="Secciones de Cancha Lab">
       <button type="button" id="inicioPronosticos" class="inicio-tarjeta" disabled><span class="ico accent"><i data-icon="trend"></i></span><strong>Pronósticos</strong><span>Probabilidades, goles y escenarios por partido.</span></button>
-      <button type="button" id="inicioVivo" class="inicio-tarjeta" disabled><span class="ico accent"><i data-icon="pulse"></i></span><strong>En vivo</strong><span>Marcadores, minuto de juego y titulares.</span></button>
+      <button type="button" id="inicioVivo" class="inicio-tarjeta" disabled><span class="ico accent"><i data-icon="pulse"></i></span><strong>En vivo</strong><span>Goles, revisiones del VAR y alineaciones.</span></button>
       <button type="button" id="inicioProximos" class="inicio-tarjeta" disabled><span class="ico accent"><i data-icon="calendar"></i></span><strong>Próximos 4 días</strong><span>Horarios, estadio, clima y previa.</span></button>
       <button type="button" id="inicioGuardados" class="inicio-tarjeta" disabled><span class="ico accent"><i data-icon="bookmark"></i></span><strong>Mis análisis</strong><span id="inicioGuardadosTexto">Recupera tus cruces guardados.</span></button>
     </nav>
@@ -92,7 +92,7 @@
     </article>
     <section id="fixtureBanner" class="fixture-banner" aria-label="Estado real del partido">
       <div class="fixture-copy"><span id="fixtureLabel" class="fixture-label">Jornada de hoy</span>
-        <strong id="fixtureTitle">Consultando el cruce…</strong><div id="fixtureGoals" class="goles-vivo" hidden></div><small id="fixtureInfo"></small></div>
+        <strong id="fixtureTitle">Consultando el cruce…</strong><div id="fixtureVAR" class="aviso-var" role="status" hidden></div><div id="fixtureGoals" class="goles-vivo" hidden></div><small id="fixtureInfo"></small></div>
       <button id="proximosBtn" class="btn secondary">Próximos 4 días</button>
       <button id="fixtureAction" class="btn primary" hidden>Ver en vivo</button>
       <button id="fixtureRetry" class="btn secondary" hidden>Reintentar consulta</button>
@@ -168,12 +168,17 @@
   <section id="liveView" hidden>
     <article class="panel live-toolbar">
     <div id="liveFocus" class="live-focus" hidden><div><span class="fixture-label">Partido seleccionado</span><h2 id="liveFocusTitle" tabindex="-1"></h2></div><button id="liveBack" class="btn secondary">Volver a la jornada</button></div>
+    <div id="filtroRapido" role="group" aria-label="Partidos que quieres ver">
+      <button type="button" data-filtro="in">En juego</button>
+      <button type="button" data-filtro="all">Hoy</button>
+      <button type="button" data-filtro="proximos">Próximos 4 días</button>
+    </div>
     <div class="live-controls" id="liveFilters"><label>Competición<select id="liveLeague"><option value="">Todas mis ligas</option></select></label>
-    <label>Buscar equipo<input id="liveSearch" type="search" placeholder="Manchester United" autocomplete="off"></label>
-    <label>Mostrar<select id="liveFilter"><option value="in">En juego</option><option value="all">Toda la jornada de hoy</option><option value="proximos">Próximos 4 días</option></select></label></div>
-    <div class="live-check"><p class="sub" id="liveStatus" role="status"></p><button class="btn secondary" id="liveRefresh">Actualizar</button></div>
+    <label>Buscar equipo<input id="liveSearch" type="search" placeholder="Nombre del equipo" autocomplete="off"></label>
+    <label hidden>Mostrar<select id="liveFilter"><option value="in">En juego</option><option value="all">Toda la jornada de hoy</option><option value="proximos">Próximos 4 días</option></select></label></div>
+    <div class="live-check"><strong id="cantidadVivo"></strong><p class="sub" id="liveStatus" role="status"></p><button class="btn secondary" id="liveRefresh">Actualizar</button></div>
     <p class="sub" id="liveError"></p></article>
-    <div id="liveList"></div><p class="sub">Fuente: ESPN. Los marcadores se consultan cada 5 segundos con partidos en juego y cada minuto en el resto de la jornada. Los horarios se muestran en tu hora local.</p>
+    <div id="liveList"></div><p class="sub">Fuente: ESPN. Los marcadores se consultan cada 5 segundos con partidos en juego y cada minuto en el resto de la jornada. El VAR depende de la cobertura de comentarios de ESPN. Los horarios se muestran en tu hora local.</p>
   </section>
   <section id="savedView" hidden>
     <div id="savedList"></div>
