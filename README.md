@@ -1,4 +1,34 @@
-# Predicciones IA · Cancha Lab
+# Cancha Lab ⚽
+
+**Pronósticos, marcadores y análisis de fútbol en español.** Compara equipos de 18 competiciones varoniles y femeniles, sigue la jornada y consulta cómo rindió el modelo en cada liga.
+
+[![Versión de Windows](https://img.shields.io/github/v/release/AngelJon03/Predicciones-IA?label=Windows%20x64&color=ff5263)](https://github.com/AngelJon03/Predicciones-IA/releases/latest)
+[![Pruebas del laboratorio](https://github.com/AngelJon03/Predicciones-IA/actions/workflows/laboratorio.yml/badge.svg)](https://github.com/AngelJon03/Predicciones-IA/actions/workflows/laboratorio.yml)
+[![Instalador](https://github.com/AngelJon03/Predicciones-IA/actions/workflows/windows.yml/badge.svg)](https://github.com/AngelJon03/Predicciones-IA/actions/workflows/windows.yml)
+
+**[Abrir Cancha Lab ↗](https://cancha-lab.saltycairn33.chatgpt.site/)** · **[Descargar para Windows](https://github.com/AngelJon03/Predicciones-IA/releases/latest/download/CanchaLab-Setup-x64.exe)** · [Todas las versiones](https://github.com/AngelJon03/Predicciones-IA/releases)
+
+## Primeros pasos
+
+| En el menú | Qué encontrarás |
+| --- | --- |
+| **Pronósticos** | Elige dos equipos y compara su forma reciente, el cara a cara y las probabilidades de goles. |
+| **En vivo** | Sigue el marcador, los cambios y las revisiones del VAR cuando la fuente los publique. |
+| **Rendimiento por liga** | Consulta los aciertos y el error histórico de cada competición. |
+| **Mis análisis** | Recupera los cruces que guardaste en ese navegador. |
+
+La web funciona desde el celular. En Windows 10 y 11 de 64 bits, el instalador incluye Python y crea un acceso directo. El historial de momios se guarda en tu computadora. Los datos en vivo requieren internet.
+
+## Lenguajes
+
+![Distribución del código de Cancha Lab por lenguaje](docs/lenguajes.svg)
+
+Porcentaje de bytes de los archivos de código versionados, incluidas las pruebas. Se excluyen los archivos marcados como generados. [Cómo se calcula](docs/lenguajes.py) · [Herramientas del laboratorio](laboratorio/)
+
+## Guía del proyecto
+
+<details>
+<summary><strong>Ver instalación, fuentes, funcionamiento del modelo y pruebas históricas</strong></summary>
 
 Un panel de fútbol en español para estudiar un cruce antes del partido. Elige dos equipos de una de las dieciocho competiciones, compara su rendimiento en casa y fuera y prueba qué cambiaría con otra alineación. Usa resultados históricos de liga y funciona sin claves de API.
 
@@ -200,3 +230,11 @@ ESPN aporta los resultados, el calendario y las fichas de Arabia Saudita y Turqu
 En la jornada del 4 al 8 de diciembre de 2026 (fechas de Ciudad de México) se cotejaron 104 partidos. La ficha indica si el director técnico proviene de la previa o de la plantilla del club y enlaza la fuente. Los retratos identificados se sirven como miniaturas locales. La designación arbitral corresponde al encuentro concreto. Si queda por confirmar, la ficha conserva el enlace para consultar novedades.
 
 El clima se consulta en Open-Meteo con la ubicación del estadio. Antes del partido se muestra el pronóstico para el saque inicial, durante el juego la estimación actual y, para partidos recientes finalizados, la estimación horaria del inicio. La [revisión por partido](dist/data/revision-4-8-diciembre-2026.csv) recoge los datos disponibles en la consulta. El catálogo editorial de técnicos y árbitros tiene ese alcance de fechas.
+
+</details>
+
+## Comunidad
+
+[Cómo colaborar](CONTRIBUTING.md) · [Código de conducta](CODE_OF_CONDUCT.md) · [Reportar un problema](https://github.com/AngelJon03/Predicciones-IA/issues/new) · [Personas que contribuyen](https://github.com/AngelJon03/Predicciones-IA/graphs/contributors)
+
+Los pronósticos son estimaciones. Los resultados históricos no garantizan aciertos futuros.

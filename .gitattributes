@@ -3,3 +3,19 @@ dist/*.js linguist-vendored=false
 dist/index.html linguist-vendored=false
 dist/estilos.css linguist-vendored=false
 dist/modelo/** linguist-generated=true
+
+# Fuentes de la aplicación, los informes y el instalador.
+dist/*.js linguist-detectable=true
+dist/index.html linguist-detectable=true
+dist/estilos.css linguist-detectable=true
+laboratorio/*.R linguist-language=R linguist-detectable=true
+laboratorio/*.go linguist-detectable=true
+laboratorio/*.ts linguist-detectable=true
+laboratorio/*.rs linguist-detectable=true
+laboratorio/*.sql linguist-language=SQL linguist-detectable=true
+laboratorio/*.ps1 linguist-detectable=true
+laboratorio/*.sh linguist-detectable=true
+windows/*.nsi linguist-language=NSIS linguist-detectable=true
+dist/fotos-jugadores.js linguist-generated=true
+docs/lenguajes.svg linguist-generated=true
+dist/cruces-pendientes.html linguist-generated=true
