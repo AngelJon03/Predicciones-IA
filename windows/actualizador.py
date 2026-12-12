@@ -1,4 +1,4 @@
-"""Actualización opcional del instalador por usuario, antes de abrir el servidor."""
+"""Actualización obligatoria del instalador por usuario, antes de abrir el servidor."""
 import ctypes
 import hashlib
 import json
@@ -56,26 +56,38 @@ def abrir(url, espera):
 
 
 def consultar(instalada):
-    with abrir(API, 3) as r:
-        return candidato(json.loads(r.read(512 * 1024)), instalada)
+    with abrir(API, 6) as r:
+        datos = json.loads(r.read(512 * 1024))
+    if datos.get('draft') or datos.get('prerelease'):
+        raise ValueError('Se esperaba una versión estable')
+    if version(datos.get('tag_name')) <= version(instalada):
+        return None
+    info = candidato(datos, instalada)
+    if info is None:
+        raise ValueError('Instalador no verificado')
+    return info
 
 
-def comprobar(instalada, espera=4):
-    # El tiempo de DNS o de una red lenta tampoco debe bloquear el arranque.
+def comprobar(instalada, espera=8):
     cola = Queue()
+
     def tarea():
         try:
             cola.put(consultar(instalada))
-        except Exception:
-            cola.put(None)
+        except Exception as fallo:
+            cola.put(fallo)
+
     Thread(target=tarea, daemon=True).start()
     try:
-        return cola.get(timeout=espera)
+        resultado = cola.get(timeout=espera)
     except Empty:
-        return None
+        raise TimeoutError('GitHub no respondió') from None
+    if isinstance(resultado, Exception):
+        raise resultado
+    return resultado
 
 
-def descargar(info, carpeta):
+def descargar(info, carpeta, progreso=None):
     tag, base, cantidad, digest = info
     if not digest:
         with abrir(base + 'SHA256SUMS.txt', 8) as r:
@@ -95,7 +107,8 @@ def descargar(info, carpeta):
                 raise ValueError('Descarga interrumpida')
             suma.update(bloque)
             f.write(bloque)
-            print(f'\rDescargando Cancha Lab {tag} - {100*total//cantidad} %', end='', flush=True)
+            if progreso:
+                progreso(100*total//cantidad)
     if total != cantidad or 'sha256:' + suma.hexdigest() != digest:
         raise ValueError('No coincide el SHA-256')
     return archivo
@@ -106,42 +119,79 @@ def aviso(texto, opciones):
                                            opciones | 0x10000 | 0x40000)
 
 
-def mostrar_consola():
-    kernel = ctypes.windll.kernel32
-    kernel.GetConsoleWindow.restype = ctypes.c_void_p
-    ventana = kernel.GetConsoleWindow()
-    if ventana:
-        ctypes.windll.user32.ShowWindow(ctypes.c_void_p(ventana), 9)
+def descarga_con_ventana(info, carpeta):
+    """La interfaz se mantiene receptiva durante la transferencia."""
+    from ctypes import wintypes
+    user = ctypes.windll.user32
+    user.CreateWindowExW.restype = wintypes.HWND
+    ventana = user.CreateWindowExW(0x00000008, 'STATIC', 'Descargando Cancha Lab…',
+                                  0x90C00201, (user.GetSystemMetrics(0)-360)//2,
+                                  (user.GetSystemMetrics(1)-100)//2, 360, 100,
+                                  None, None, None, None)
+    if not ventana:
+        return descargar(info, carpeta)
+    hwnd = wintypes.HWND(ventana)
+    cola = Queue()
 
+    def tarea():
+        try:
+            cola.put(descargar(info, carpeta, cola.put))
+        except Exception as exc:
+            cola.put(exc)
 
-def actualizar(instalada):
-    info = comprobar(instalada)
-    if not info:
-        return False
-    tag, _, cantidad, _ = info
-    pregunta = (f'Hay una nueva versión de Cancha Lab.\n\n'
-                f'Instalada: {instalada}     Disponible: {tag}\n'
-                f'Descarga: {cantidad/1048576:.1f} MB desde GitHub\n\n'
-                '¿Quieres actualizar ahora?\n\n'
-                'Sí: descargar, verificar e iniciar la instalación.\n'
-                'No: abrir la versión actual y recordarlo al próximo inicio.')
-    if aviso(pregunta, 0x24) != 6:  # MB_YESNO, IDYES
-        return False
-    carpeta = None
     try:
-        mostrar_consola()
-        carpeta = Path(tempfile.mkdtemp(prefix='CanchaLab-'))
-        exe = descargar(info, carpeta)
-        # El instalador es independiente. El proceso actual libera Python al salir.
-        subprocess.Popen([str(exe)], cwd=carpeta, close_fds=True)
-        return True
-    except Exception:
-        if carpeta:
+        Thread(target=tarea, daemon=True).start()
+        msg = wintypes.MSG()
+        while True:
+            while user.PeekMessageW(ctypes.byref(msg), None, 0, 0, 1):
+                user.TranslateMessage(ctypes.byref(msg))
+                user.DispatchMessageW(ctypes.byref(msg))
             try:
-                (carpeta / ARCHIVO).unlink(missing_ok=True)
-                carpeta.rmdir()
-            except OSError:
-                pass
-        aviso('No se pudo descargar, verificar o iniciar la actualización.\n'
-              'Se abrirá tu versión actual. Vuelve a intentarlo al iniciar Cancha Lab.', 0x30)
-        return False
+                dato = cola.get(timeout=0.08)
+            except Empty:
+                continue
+            if isinstance(dato, Exception):
+                raise dato
+            if isinstance(dato, Path):
+                return dato
+            user.SetWindowTextW(hwnd, f'Descargando Cancha Lab {info[0]} · {dato} %')
+    finally:
+        user.DestroyWindow(hwnd)
+
+
+def permitir_inicio(instalada, detener):
+    """Solo un resultado verificado sin actualización autoriza abrir la app."""
+    while True:
+        try:
+            info = comprobar(instalada)
+        except Exception:
+            if aviso('No se pudo comprobar la versión en GitHub.\n'
+                     'Revisa tu conexión. Cancha Lab necesita verificar la versión para abrir.', 0x35) == 4:
+                continue
+            return False
+        if info is None:
+            return True
+        detener()
+        tag, _, cantidad, _ = info
+        pregunta = (f'Actualización obligatoria de Cancha Lab\n\n'
+                    f'Instalada: {instalada}     Disponible: {tag}\n'
+                    f'Descarga: {cantidad/1048576:.1f} MB desde GitHub\n\n'
+                    'Aceptar para actualizar ahora. Cancelar para salir.')
+        if aviso(pregunta, 0x41) != 1:  # MB_OKCANCEL, IDOK
+            return False
+        carpeta = None
+        try:
+            carpeta = Path(tempfile.mkdtemp(prefix='CanchaLab-'))
+            exe = descarga_con_ventana(info, carpeta)
+            subprocess.Popen([str(exe)], cwd=carpeta, close_fds=True)
+            return False
+        except Exception:
+            if carpeta:
+                try:
+                    (carpeta / ARCHIVO).unlink(missing_ok=True)
+                    carpeta.rmdir()
+                except OSError:
+                    pass
+            if aviso('No se pudo descargar, verificar o iniciar la actualización.\n'
+                     'Reintenta la actualización o cancela para salir.', 0x35) != 4:
+                return False

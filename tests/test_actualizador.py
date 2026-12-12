@@ -3,7 +3,8 @@ from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
+import json
 
 from windows import actualizador as a
 
@@ -34,23 +35,37 @@ class Actualizador(unittest.TestCase):
         self.assertIsNone(a.candidato(otro, 'v1.6.0'))
         self.assertIsNone(a.candidato({**release(), 'assets': []}, 'v1.6.0'))
 
-    def test_sin_red_continua(self):
-        with patch.object(a, 'consultar', side_effect=TimeoutError):
-            self.assertFalse(a.actualizar('v1.6.0'))
+    def test_sin_red_cancelar_bloquea(self):
+        with patch.object(a, 'consultar', side_effect=TimeoutError), patch.object(a, 'aviso', return_value=2):
+            self.assertFalse(a.permitir_inicio('v1.7.0', Mock()))
 
-    def test_posponer_no_descarga(self):
-        with patch.object(a, 'consultar', return_value=a.candidato(release(), 'v1.6.0')), \
-             patch.object(a, 'aviso', return_value=7), patch.object(a, 'descargar') as descargar:
-            self.assertFalse(a.actualizar('v1.6.0'))
+    def test_reintentar_y_abrir_solo_al_verificar(self):
+        detener = Mock()
+        with patch.object(a, 'consultar', side_effect=[TimeoutError(), None]), patch.object(a, 'aviso', return_value=4):
+            self.assertTrue(a.permitir_inicio('v1.7.0', detener))
+            detener.assert_not_called()
+
+    def test_instalador_ausente_no_equivale_a_version_vigente(self):
+        for tag, esperado in [('v1.7.0', True), ('v1.8.0', False)]:
+            datos = {**release(tag), 'assets': []}
+            with patch.object(a, 'abrir', return_value=BytesIO(json.dumps(datos).encode())), patch.object(a, 'aviso', return_value=2):
+                self.assertEqual(a.permitir_inicio('v1.7.0', Mock()), esperado)
+
+    def test_cancelar_no_descarga_ni_permite_reutilizar_servidor(self):
+        detener = Mock()
+        with patch.object(a, 'consultar', return_value=a.candidato(release(), 'v1.7.0')), \
+             patch.object(a, 'aviso', return_value=2), patch.object(a, 'descargar') as descargar:
+            self.assertFalse(a.permitir_inicio('v1.7.0', detener))
+            detener.assert_called_once()
             descargar.assert_not_called()
 
     def test_solo_ejecuta_si_hash_y_longitud_coinciden(self):
         for datos in (DATOS, DATOS[:-1], DATOS+b'!', b'X'+DATOS[1:]):
-            with TemporaryDirectory() as carpeta, patch.object(a, 'mostrar_consola'), \
-                 patch.object(a, 'comprobar', return_value=a.candidato(release(), 'v1.6.0')), \
-                 patch.object(a, 'aviso', return_value=6), patch.object(a, 'abrir', return_value=BytesIO(datos)), \
+            with TemporaryDirectory() as carpeta, patch.object(a, 'descarga_con_ventana', a.descargar), \
+                 patch.object(a, 'comprobar', return_value=a.candidato(release(), 'v1.7.0')), \
+                 patch.object(a, 'aviso', return_value=1), patch.object(a, 'abrir', return_value=BytesIO(datos)), \
                  patch.object(a.tempfile, 'mkdtemp', return_value=carpeta), patch.object(a.subprocess, 'Popen') as iniciar:
-                self.assertEqual(a.actualizar('v1.6.0'), datos == DATOS)
+                self.assertFalse(a.permitir_inicio('v1.7.0', Mock()))
                 self.assertEqual(iniciar.call_count, int(datos == DATOS))
 
     def test_lista_de_hashes_si_api_no_publica_digest(self):

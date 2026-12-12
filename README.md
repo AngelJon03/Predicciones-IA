@@ -60,15 +60,15 @@ La instalación de Windows incluye la consulta de ESPN bajo demanda en Go y un r
 
 ## Windows 10 y 11 x64
 
-[Descarga el instalador de Cancha Lab](https://github.com/AngelJon03/Predicciones-IA/releases/latest/download/CanchaLab-Setup-x64.exe) y ejecútalo. Incluye Python y crea accesos en el escritorio y en Inicio. Abre la aplicación en tu navegador predeterminado. Mantén abierta la consola minimizada mientras lo uses. Para detenerlo, cierra esa consola. Los datos en vivo necesitan internet. Los ajustes del navegador de la web pública y los locales se guardan por separado.
+[Descarga el instalador de Cancha Lab](https://github.com/AngelJon03/Predicciones-IA/releases/latest/download/CanchaLab-Setup-x64.exe) y ejecútalo. Incluye Python y crea accesos en el escritorio y en Inicio. Abre la aplicación en tu navegador predeterminado. Funciona en segundo plano sin consola. Para detenerlo usa **Menú → Cerrar Cancha Lab** o busca **Cerrar Cancha Lab** en Inicio. Cerrar la pestaña deja el servidor activo. Los datos en vivo necesitan internet. Los ajustes del navegador de la web pública y los locales se guardan por separado.
 
-Desde la versión **1.6.0**, el acceso directo consulta la última versión estable de GitHub antes de arrancar el servidor. Si hay una versión más nueva, pulsa **Sí** para descargarla, verificar el SHA-256 e iniciar la instalación. **No** abre tu versión y vuelve a preguntar en el próximo arranque. Sin conexión se abre la versión instalada. Si la consola ya está abierta, el acceso directo reutiliza ese servidor. Ciérrala y vuelve a abrir Cancha Lab para comprobar actualizaciones.
+Desde la versión **1.7.0**, antes de iniciar o reutilizar el servidor, el acceso directo verifica la última versión estable en GitHub. Si hay una nueva, pulsa **Aceptar** para descargarla, verificar el SHA-256 y abrir el instalador. **Cancelar** sale del programa. Si no hay conexión, GitHub limita las consultas o el archivo no se puede verificar, debes reintentar o salir. La comprobación es al iniciar, sin actualización forzada durante un partido.
 
-Si tienes una versión entre la 1.0 y la 1.5, cierra la consola anterior e instala una vez la última versión encima, sin desinstalar. No necesitas las versiones intermedias. El aviso no existe en los instaladores antiguos.
+Si tienes la 1.6.0, cierra la consola y abre el acceso directo. Acepta la actualización. Con versiones anteriores instala la última versión encima, sin desinstalar.
 
 Cierra Cancha Lab antes de actualizar manualmente o desinstalar desde Configuración → Aplicaciones. Se conserva el historial de cuotas. El instalador no está firmado digitalmente. Verifica el SHA-256 en GitHub Releases.
 
-GitHub Actions incorpora en cada instalador la etiqueta estable del borrador (formato `v1.6.0`). En compilaciones locales define `CANCHA_VERSION` con la etiqueta correspondiente. Para generar el instalador desde Linux con NSIS 3.11 y Python 3, desde la raíz ejecuta `GOOS=windows GOARCH=amd64 go build -o /tmp/jornada.exe laboratorio/jornada.go` y después `(cd /tmp && python3 /ruta/al/proyecto/windows/build.py)`. Para publicar utiliza el flujo Instalador de Windows.
+GitHub Actions incorpora en cada instalador la etiqueta estable del borrador (formato `v1.7.0`). En compilaciones locales define `CANCHA_VERSION` con la etiqueta correspondiente. Para generar el instalador desde Linux con NSIS 3.11 y Python 3, desde la raíz ejecuta `GOOS=windows GOARCH=amd64 go build -o /tmp/jornada.exe laboratorio/jornada.go` y después `(cd /tmp && python3 /ruta/al/proyecto/windows/build.py)`. Para publicar utiliza el flujo Instalador de Windows.
 
 ## Ejecutarlo desde el código fuente
 

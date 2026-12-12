@@ -8,7 +8,7 @@ import tempfile
 from urllib.request import urlopen
 from zipfile import ZipFile
 
-tag = os.environ.get('CANCHA_VERSION', 'v1.6.0')
+tag = os.environ.get('CANCHA_VERSION', 'v1.7.0')
 if not re.fullmatch(r'v[0-9]{1,6}\.[0-9]{1,6}\.[0-9]{1,6}', tag):
     raise SystemExit('Etiqueta no válida')
 root = Path(__file__).resolve().parents[1]

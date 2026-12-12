@@ -79,6 +79,8 @@ class Recolector(Thread):
         limite = ahora + timedelta(days=5)
         meses = {(ahora - timedelta(days=1)).strftime('%Y%m'), ahora.strftime('%Y%m'), limite.strftime('%Y%m')}
         for mes in sorted(meses):
+            if self.parar.is_set():
+                return
             datos = consultar(f'{codigo}/scoreboard?dates={mes}&limit=1000')
             for e in datos['events']:
                 if self.parar.is_set():

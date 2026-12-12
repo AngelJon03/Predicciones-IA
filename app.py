@@ -1,6 +1,7 @@
 """Abre Cancha Lab en el puerto 8080. Usa Ctrl+C para salir."""
 import argparse
 import sqlite3
+import os
 import subprocess
 from informe_local import historial_por_liga, jornada
 from http.client import HTTPConnection, HTTPException
@@ -59,6 +60,18 @@ class CanchaHandler(SimpleHTTPRequestHandler):
             super().do_GET()
 
     def do_POST(self):
+        if self.path == '/api/cerrar':
+            host = f'127.0.0.1:{self.server.server_port}'
+            if (self.server.server_address[0] != '127.0.0.1' or
+                    self.client_address[0] != '127.0.0.1' or
+                    self.headers.get('Host') != host or
+                    self.headers.get('Origin') != 'http://' + host or
+                    self.headers.get('X-Cancha-Lab') != 'cerrar'):
+                self.responder(403, {})
+                return
+            self.responder(200, {'cerrado': True})
+            self.server.shutdown()
+            return
         if self.path != '/api/gemini/analisis':
             self.responder(404, {'mensaje': 'Ruta no disponible.'})
             return
@@ -99,7 +112,24 @@ def probar_gemini(gemini):
     return 0
 
 
+def cerrar_local(puerto):
+    cliente = HTTPConnection('127.0.0.1', puerto, timeout=2)
+    try:
+        cliente.request('POST', '/api/cerrar', headers={
+            'Origin': f'http://127.0.0.1:{puerto}', 'X-Cancha-Lab': 'cerrar'})
+        return cliente.getresponse().status == 200
+    except (OSError, HTTPException):
+        return False
+    finally:
+        cliente.close()
+
+
 if __name__ == '__main__':
+    silencioso = sys.executable.lower().endswith('pythonw.exe')
+    if silencioso or sys.stderr is None:
+        sys.stderr = open(os.devnull, 'w')
+    if silencioso or sys.stdout is None:
+        sys.stdout = open(os.devnull, 'w')
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--host', default='127.0.0.1')
     parser.add_argument('--puerto', type=int, default=8080)
@@ -107,7 +137,25 @@ if __name__ == '__main__':
                         help='Hace una consulta de prueba y sale sin arrancar el servidor.')
     parser.add_argument('--abrir', action='store_true', help='Abre el navegador al arrancar.')
     parser.add_argument('--sin-cuotas', action='store_true', help='Sólo consulta el historial guardado.')
+    parser.add_argument('--instalado', action='store_true', help=argparse.SUPPRESS)
+    parser.add_argument('--cerrar', action='store_true', help='Detiene el servidor local.')
     args = parser.parse_args()
+    if args.cerrar:
+        cerrar_local(args.puerto)
+        raise SystemExit(0)
+    base = Path(__file__).resolve().parent
+    instalado = sys.platform == 'win32' and (args.instalado or (base / 'version.txt').is_file())
+    if instalado and not args.probar_gemini:
+        import ctypes
+        try:
+            from actualizador import permitir_inicio
+            instalada = (base / 'version.txt').read_text(encoding='ascii').strip()
+            if not permitir_inicio(instalada, lambda: cerrar_local(args.puerto)):
+                raise SystemExit(0)
+        except Exception:
+            ctypes.windll.user32.MessageBoxW(None, 'No se pudo verificar la instalación. '
+                'Vuelve a instalar Cancha Lab desde GitHub Releases.', 'Cancha Lab', 0x10)
+            raise SystemExit(1)
     if args.abrir and args.host == '127.0.0.1':
         cliente = HTTPConnection(args.host, args.puerto, timeout=1)
         try:
@@ -120,14 +168,6 @@ if __name__ == '__main__':
             pass
         finally:
             cliente.close()
-    base = Path(__file__).resolve().parent
-    if args.abrir and sys.platform == 'win32' and (base / 'version.txt').is_file():
-        try:
-            from actualizador import actualizar
-            if actualizar((base / 'version.txt').read_text(encoding='ascii').strip()):
-                raise SystemExit(0)
-        except Exception as error:
-            print(f'No se pudo consultar la actualización: {error}', file=sys.stderr)
     raiz = base / 'dist'
     gemini = AnalisisGemini(raiz)
     if args.probar_gemini:
@@ -137,7 +177,15 @@ if __name__ == '__main__':
     historial = Historial(carpeta / 'cuotas.sqlite3')
     recolector = Recolector(historial)
     handler = partial(CanchaHandler, directory=str(raiz), gemini=gemini, historial=historial)
-    with ThreadingHTTPServer((args.host, args.puerto), handler) as servidor:
+    try:
+        servidor = ThreadingHTTPServer((args.host, args.puerto), handler)
+    except OSError:
+        if not instalado:
+            raise
+        ctypes.windll.user32.MessageBoxW(None, 'No se pudo iniciar el servidor local. '
+            'Comprueba si el puerto está ocupado.', 'Cancha Lab', 0x10)
+        raise SystemExit(1)
+    with servidor:
         print(f'Cancha Lab en http://{args.host}:{args.puerto}', flush=True)
         print(f'Historial: {historial.ruta}', flush=True)
         if not args.sin_cuotas:
@@ -147,4 +195,6 @@ if __name__ == '__main__':
         try:
             servidor.serve_forever()
         except KeyboardInterrupt:
+            pass
+        finally:
             recolector.parar.set()

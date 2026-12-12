@@ -3,6 +3,20 @@ const temas=['rojo','verde','azul'];
 
 export function iniciarMenu(){
   const menu=document.getElementById('menuPrincipal'),abrir=document.getElementById('abrirMenu');
+  if(location.hostname==='127.0.0.1'){
+    const salir=document.createElement('button');
+    salir.className='navitem';
+    salir.textContent='⏻  Cerrar Cancha Lab';
+    menu.querySelector('.ajustes').after(salir);
+    salir.onclick=async()=>{
+      if(!confirm('¿Detener Cancha Lab y la recopilación de momios en este equipo?'))return;
+      try{
+        const r=await fetch('/api/cerrar',{method:'POST',headers:{'X-Cancha-Lab':'cerrar'}});
+        if(!r.ok||!(await r.json()).cerrado)throw Error();
+        location.replace('about:blank');
+      }catch{alert('No se pudo confirmar el cierre. Usa Cerrar Cancha Lab desde Inicio.');}
+    };
+  }
   function aplicar(tema){
     document.documentElement.dataset.tema=tema;
     document.querySelector('meta[name="theme-color"]').content={rojo:'#161419',verde:'#101c18',azul:'#121c2b'}[tema];
