@@ -1,3 +1,4 @@
+import {fotosLocales,idsFotMob} from './catalogo-retratos.js';
 import {retratosFemenil} from './femenil.js';
 // Las posiciones numeradas siguen el orden publicado por ESPN para estas formaciones.
 const posicionesESPN={
@@ -113,7 +114,8 @@ const fotosFallidas=new Map();
 function mostrarFotoJugador(celda,dorsal,j){
   const id=/^\d+$/.test(j.id)?j.id:null;
   const opciones=[...new Set([
-    retrato(id),id&&fotosJugadores[id],retrato(null,j.foto),
+    id&&fotosLocales[id],retrato(id),id&&fotosJugadores[id],retrato(null,j.foto),
+    id&&idsFotMob[id]&&'https://images.fotmob.com/image_resources/playerimages/'+idsFotMob[id]+'.png',
     id&&'https://a.espncdn.com/i/headshots/soccer/players/full/'+id+'.png'
   ].filter(Boolean))];
   const imagen=nodo('img');imagen.alt='';imagen.width=34;imagen.height=34;

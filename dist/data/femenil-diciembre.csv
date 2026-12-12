@@ -1,17 +1,17 @@
 ﻿Club ESPN,Persona,ID ESPN,Retrato,Fuente
 131393,Noelia Ramos,335772,Verificado,https://www.fotmob.com/players/1345711
-131393,Elba Vergés,323315,Pendiente,https://www.espn.com/soccer/player/_/id/323315
-131393,Patricia Gavira,335769,Pendiente,https://www.espn.com/soccer/player/_/id/335769
+131393,Elba Vergés,323315,Verificado,cobertura-retratos.csv
+131393,Patricia Gavira,335769,Verificado,cobertura-retratos.csv
 131393,Cinta Rodríguez,333542,Verificado,https://www.fotmob.com/players/1259196
-131393,Quiles,334480,Pendiente,https://www.espn.com/soccer/player/_/id/334480
+131393,Quiles,334480,Verificado,cobertura-retratos.csv
 131393,Aleksandra Zaremba,335765,Verificado,https://www.fotmob.com/players/1195383
 131393,Henar Muiña,334434,Verificado,https://www.fotmob.com/players/1676467
 131393,Annahita Zamanian,295679,Verificado,https://www.fotmob.com/players/965168
 131393,Ariadna Mingueza,312952,Verificado,https://www.fotmob.com/players/1345249
-131393,Natalia Padilla-Bidas,317916,Pendiente,https://www.espn.com/soccer/player/_/id/317916
+131393,Natalia Padilla-Bidas,317916,Verificado,cobertura-retratos.csv
 131393,Paulina Gramaglia,331482,Verificado,https://www.fotmob.com/players/1360361
-131393,Ariana Alvarez,313732,Pendiente,https://www.espn.com/soccer/player/_/id/313732
-131393,Lys Tiwa,411348,Pendiente,https://www.espn.com/soccer/player/_/id/411348
+131393,Ariana Alvarez,313732,Verificado,cobertura-retratos.csv
+131393,Lys Tiwa,411348,Verificado,cobertura-retratos.csv
 131393,Alba Pérez,334507,Verificado,https://www.fotmob.com/players/1546608
 131393,Nayluisa Cáceres,330700,Verificado,https://www.fotmob.com/players/1345714
 131393,Aithiara Carballo,335776,Pendiente,https://www.espn.com/soccer/player/_/id/335776
@@ -127,7 +127,7 @@
 133982,Daniela Calderón García,3142881,Verificado,https://ligafemenil.mx/cancha/jugador/139175
 133982,Brenda Ceren,340393,Verificado,https://ligafemenil.mx/cancha/jugador/162514
 133982,Liliana Rodríguez Alejo,3142885,Verificado,https://ligafemenil.mx/cancha/jugador/124764
-133982,Uchenna Kanu,287381,Pendiente,https://www.espn.com/soccer/player/_/id/287381
+133982,Uchenna Kanu,287381,Verificado,cobertura-retratos.csv
 133982,Ana Martínez,320236,Verificado,https://ligafemenil.mx/cancha/jugador/170586
 133982,Belén Cruz,288592,Verificado,https://ligafemenil.mx/cancha/jugador/124875
 133982,Ana Rosa García López,3142878,Verificado,https://ligafemenil.mx/cancha/jugador/130086
@@ -211,7 +211,7 @@
 133985,Karla Rodríguez,3142974,Verificado,https://ligafemenil.mx/cancha/jugador/180650
 133985,Jhonathan Lazcano,DT,Verificado,https://ligafemenil.mx/cancha/club/13712/santos-laguna
 133986,Natalia Acuña Soto,3142903,Verificado,https://ligafemenil.mx/cancha/jugador/125351
-133986,Fernanda Pinilla,264856,Pendiente,https://www.espn.com/soccer/player/_/id/264856
+133986,Fernanda Pinilla,264856,Verificado,cobertura-retratos.csv
 133986,Daniela Arias,298692,Verificado,https://ligafemenil.mx/cancha/jugador/156736
 133986,Karen Daniela Jasso Islas,3142917,Verificado,https://ligafemenil.mx/cancha/jugador/152397
 133986,Selene Deyanira Cortés Valero,3142915,Verificado,https://ligafemenil.mx/cancha/jugador/125425
@@ -294,7 +294,7 @@
 133989,Sheila Vivanco,3142818,Verificado,https://ligafemenil.mx/cancha/jugador/182332
 133989,Karoll López,3142819,Verificado,https://ligafemenil.mx/cancha/jugador/162483
 133989,Nailea Vidrio,393163,Verificado,https://ligafemenil.mx/cancha/jugador/125500
-133989,Chandler McDaniel,242373,Pendiente,https://www.espn.com/soccer/player/_/id/242373
+133989,Chandler McDaniel,242373,Verificado,cobertura-retratos.csv
 133989,Ricshya Walker,380846,Verificado,https://ligafemenil.mx/cancha/jugador/192782
 133989,Jennifer Amaro,3142830,Verificado,https://ligafemenil.mx/cancha/jugador/162456
 133989,Judith Félix,3142833,Verificado,https://ligafemenil.mx/cancha/jugador/143752
@@ -347,7 +347,7 @@
 133992,Dayra María Bustos Duarte,3142870,Verificado,https://ligafemenil.mx/cancha/jugador/154651
 133992,Regina Aguirre Tello,3142865,Verificado,https://ligafemenil.mx/cancha/jugador/152320
 133992,Frida Gómez Vargas,3142857,Verificado,https://ligafemenil.mx/cancha/jugador/189452
-133992,Elaily Hernández-Represa,340401,Pendiente,https://www.espn.com/soccer/player/_/id/340401
+133992,Elaily Hernández-Represa,340401,Verificado,cobertura-retratos.csv
 133992,Erin Nicole Houston,3142860,Verificado,https://ligafemenil.mx/cancha/jugador/192411
 133992,Michelle Guadalupe Gutierrez Hernandez,3142859,Verificado,https://ligafemenil.mx/cancha/jugador/154970
 133992,Daniela Delgado,393143,Verificado,https://ligafemenil.mx/cancha/jugador/129953
@@ -539,18 +539,18 @@
 20093,Lucia Rodriguez,127084,Verificado,https://www.fotmob.com/players/1044269
 20093,Natalia Peñalvo,408811,Verificado,https://www.fotmob.com/players/1821332
 20093,Jenni Hermoso,220006,Verificado,https://www.fotmob.com/players/298612
-20093,Fiamma,335788,Pendiente,https://www.espn.com/soccer/player/_/id/335788
+20093,Fiamma,335788,Verificado,cobertura-retratos.csv
 20093,Synne Jensen,252358,Verificado,https://www.fotmob.com/players/440247
 20093,Celia Segura,386635,Verificado,https://www.fotmob.com/players/1686784
 20093,Luany,358743,Verificado,https://www.fotmob.com/players/1451903
 20093,Katherine Møller Kühl,317573,Pendiente,https://www.espn.com/soccer/player/_/id/317573
 20093,Xènia Pérez,328638,Verificado,https://www.fotmob.com/players/1261806
-20093,Gabi Nunes,257469,Pendiente,https://www.espn.com/soccer/player/_/id/257469
+20093,Gabi Nunes,257469,Verificado,cobertura-retratos.csv
 20093,Maite Zubieta,333471,Verificado,https://www.fotmob.com/players/1345266
 20093,Alba Bucero,382646,Verificado,https://www.fotmob.com/players/1626522
-20093,Henrietta Csiszár,336062,Pendiente,https://www.espn.com/soccer/player/_/id/336062
+20093,Henrietta Csiszár,336062,Verificado,cobertura-retratos.csv
 20093,Allegra Poljak,335819,Verificado,https://www.fotmob.com/players/1088415
-20093,Giovana,305982,Pendiente,https://www.espn.com/soccer/player/_/id/305982
+20093,Giovana,305982,Verificado,cobertura-retratos.csv
 20093,Alexia Fernández,355154,Verificado,https://www.fotmob.com/players/1423597
 20093,Rosa Otermín,335834,Verificado,https://www.fotmob.com/players/887334
 20093,Claudia Barrios,405093,Verificado,https://www.fotmob.com/players/1887801
@@ -667,7 +667,7 @@
 21127,Laura Munk Hermann,315075,Verificado,https://www.fotmob.com/players/1229840
 21127,Mai Bøge Wendicke,3099435,Verificado,https://www.fotmob.com/players/1647259
 21127,Mercy Chipasula,394172,Pendiente,https://www.fotmob.com/players/1796050
-21127,Andrea Termansen,3111961,Pendiente,https://www.espn.com/soccer/player/_/id/3111961
+21127,Andrea Termansen,3111961,Verificado,cobertura-retratos.csv
 21127,Emilie Møller,416829,Verificado,https://www.fotmob.com/players/1444314
 21127,Aemu Oyama,399001,Verificado,https://www.fotmob.com/players/1708281
 21127,Zuzanna Witek,386601,Verificado,https://www.fotmob.com/players/2028745
@@ -699,8 +699,8 @@
 21128,Sandie Toletti,248832,Verificado,https://www.fotmob.com/players/856527
 21128,Pau Quesada,DT,Verificado,https://www.fotmob.com/teams/1077486/squad
 21140,Laura Sanchez,41988,Verificado,https://www.fotmob.com/players/1680091
-21140,Jujuba,354912,Pendiente,https://www.espn.com/soccer/player/_/id/354912
-21140,Gabriela Rocío Álvarez Huerta,3126269,Pendiente,https://www.espn.com/soccer/player/_/id/3126269
+21140,Jujuba,354912,Verificado,cobertura-retratos.csv
+21140,Gabriela Rocío Álvarez Huerta,3126269,Verificado,cobertura-retratos.csv
 21140,Teresa Mérida,335831,Verificado,https://www.fotmob.com/players/1213982
 21140,Blanca Muñoz,371686,Verificado,https://www.fotmob.com/players/1552985
 21140,Miku Ito,333448,Pendiente,https://www.espn.com/soccer/player/_/id/333448
@@ -713,14 +713,14 @@
 21140,Maya Evans,349340,Verificado,https://www.fotmob.com/players/1714704
 21140,Success Ameyaa,417646,Verificado,https://www.fotmob.com/players/1888952
 21140,Welma Fon,359278,Verificado,https://www.fotmob.com/players/1553446
-21140,Mireya Zafra,355056,Pendiente,https://www.espn.com/soccer/player/_/id/355056
+21140,Mireya Zafra,355056,Verificado,cobertura-retratos.csv
 21140,Yohana Gómez,333508,Verificado,https://www.fotmob.com/players/1345411
 21140,Paula Perea,333529,Verificado,https://www.fotmob.com/players/1256318
-21140,Alba Ibáñez Molino,372153,Pendiente,https://www.espn.com/soccer/player/_/id/372153
+21140,Alba Ibáñez Molino,372153,Verificado,cobertura-retratos.csv
 21140,Lucía Hernández Antón,3144269,Pendiente,https://www.espn.com/soccer/player/_/id/3144269
 21140,Alba Galindo,5334125,Pendiente,https://www.espn.com/soccer/player/_/id/5334125
-21140,Ángela Mateos,396475,Pendiente,https://www.espn.com/soccer/player/_/id/396475
-21140,Naiara Sanmartín,386649,Pendiente,https://www.espn.com/soccer/player/_/id/386649
+21140,Ángela Mateos,396475,Verificado,cobertura-retratos.csv
+21140,Naiara Sanmartín,386649,Verificado,cobertura-retratos.csv
 21140,Adrian Martin,DT,Verificado,https://www.fotmob.com/match/5882375
 21145,Andrea Tarazona,335789,Verificado,https://www.fotmob.com/players/1345369
 21145,Adriana Ranera,344457,Verificado,https://www.fotmob.com/players/1888693
@@ -728,23 +728,23 @@
 21145,Vega Montesinos,409774,Verificado,https://www.fotmob.com/players/1807293
 21145,Daniela Caracas,288682,Verificado,https://www.fotmob.com/players/1244267
 21145,Redru,390870,Verificado,https://www.fotmob.com/players/1714468
-21145,Olaya Enrique,344460,Pendiente,https://www.espn.com/soccer/player/_/id/344460
+21145,Olaya Enrique,344460,Verificado,cobertura-retratos.csv
 21145,Lucía Rivas,386757,Verificado,https://www.fotmob.com/players/1846802
 21145,Marisa,377249,Verificado,https://www.fotmob.com/players/1584991
 21145,Lucia Pardo,335805,Verificado,https://www.fotmob.com/players/1345450
 21145,Ainoa Gómez,386634,Verificado,https://www.fotmob.com/players/1844269
 21145,Carla Castiñeyras,409772,Verificado,https://www.fotmob.com/players/1807290
-21145,Eva Dios,328627,Pendiente,https://www.espn.com/soccer/player/_/id/328627
-21145,Floriangel Apóstol,393898,Pendiente,https://www.espn.com/soccer/player/_/id/393898
+21145,Eva Dios,328627,Verificado,cobertura-retratos.csv
+21145,Floriangel Apóstol,393898,Verificado,cobertura-retratos.csv
 21145,Paula Monteagudo,389779,Verificado,https://www.fotmob.com/players/1676466
 21145,Antia Veiga,397459,Verificado,https://www.fotmob.com/players/1698550
 21145,Esperanza Pizarro,286612,Verificado,https://www.fotmob.com/players/1466054
-21145,Paula Novo Saborido,398937,Pendiente,https://www.espn.com/soccer/player/_/id/398937
+21145,Paula Novo Saborido,398937,Verificado,cobertura-retratos.csv
 21145,Paula Hernández,395784,Verificado,https://www.fotmob.com/players/1927965
 21145,Karla Bermejo,352173,Verificado,https://www.fotmob.com/players/2172817
 21145,Elena Vázquez,391482,Verificado,https://www.fotmob.com/players/1678493
 21145,Sofía Domínguez,384862,Verificado,https://www.fotmob.com/players/1691628
-21145,Antía Mayo,390875,Pendiente,https://www.espn.com/soccer/player/_/id/390875
+21145,Antía Mayo,390875,Verificado,cobertura-retratos.csv
 21145,Alberto Rodriguez,DT,Verificado,https://www.fotmob.com/match/5882374
 21149,Meritxell Font,351289,Verificado,https://www.fotmob.com/players/1410506
 21149,Sonia García Majarín,295637,Verificado,https://www.fotmob.com/players/1091780
@@ -761,13 +761,13 @@
 21149,Zineb Redouani,329935,Verificado,https://www.fotmob.com/players/1464883
 21149,Andrea Cano Sánchez,3139104,Pendiente,https://www.espn.com/soccer/player/_/id/3139104
 21149,Chinyere Kalu,395775,Verificado,https://www.fotmob.com/players/1692238
-21149,Aitana Fernández,373923,Pendiente,https://www.espn.com/soccer/player/_/id/373923
+21149,Aitana Fernández,373923,Verificado,cobertura-retratos.csv
 21149,Lorena Navarro,328115,Verificado,https://www.fotmob.com/players/1102361
 21149,Izarne Sarasola,335812,Verificado,https://www.fotmob.com/players/1345399
 21149,Irina Rosena,5334036,Verificado,https://www.fotmob.com/players/1751848
 21149,Nerea Carmona,371637,Verificado,https://www.fotmob.com/players/1552839
-21149,Sheila Guijarro,333578,Pendiente,https://www.espn.com/soccer/player/_/id/333578
-21149,Mirari Uria,335820,Pendiente,https://www.espn.com/soccer/player/_/id/335820
+21149,Sheila Guijarro,333578,Verificado,cobertura-retratos.csv
+21149,Mirari Uria,335820,Verificado,cobertura-retratos.csv
 21149,Marc Ballester,DT,Verificado,https://www.fotmob.com/match/5882364
 21154,Meritxell Muñoz,311211,Verificado,https://www.fotmob.com/players/1236788
 21154,Júlia Guerra,328654,Verificado,https://www.fotmob.com/players/1676742
@@ -775,7 +775,7 @@
 21154,Lucía Vallejo,334478,Verificado,https://www.fotmob.com/players/1676743
 21154,Ariadna Domènech,403307,Verificado,https://www.fotmob.com/players/1751849
 21154,Paula Arana,333474,Verificado,https://www.fotmob.com/players/1345267
-21154,Claudia Iglesias,313014,Pendiente,https://www.espn.com/soccer/player/_/id/313014
+21154,Claudia Iglesias,313014,Verificado,cobertura-retratos.csv
 21154,Paula Gutiérrez,390986,Verificado,https://www.fotmob.com/players/1678490
 21154,Natalia Escot,355143,Verificado,https://www.fotmob.com/players/1423577
 21154,Iara Lacosta,354971,Verificado,https://www.fotmob.com/players/1638306
@@ -785,7 +785,7 @@
 21154,Patricia Ojeda,333539,Verificado,https://www.fotmob.com/players/1044290
 21154,Cristina Baudet,286332,Verificado,https://www.fotmob.com/players/1044309
 21154,Clara Rodríguez,341399,Verificado,https://www.fotmob.com/players/1402763
-21154,Naima García,354909,Pendiente,https://www.espn.com/soccer/player/_/id/354909
+21154,Naima García,354909,Verificado,cobertura-retratos.csv
 21154,Ana Velázquez,329681,Verificado,https://www.fotmob.com/players/1241600
 21154,Phoenetia Browne,302454,Verificado,https://www.fotmob.com/players/1235054
 21154,Mar Torrás,355048,Verificado,https://www.fotmob.com/players/1676745
@@ -796,7 +796,7 @@
 21154,Sara Monforte,DT,Verificado,https://www.fotmob.com/match/5882365
 21175,María Miralles,334477,Verificado,https://www.fotmob.com/players/1546586
 21175,Marta Masferrer,334419,Verificado,https://www.fotmob.com/players/1807887
-21175,Rebeca,351942,Pendiente,https://www.espn.com/soccer/player/_/id/351942
+21175,Rebeca,351942,Verificado,cobertura-retratos.csv
 21175,Daiana Falfán,298688,Verificado,https://www.fotmob.com/players/1366901
 21175,Valentina Donolato,3107929,Verificado,https://www.fotmob.com/players/1353022
 21175,Justina Morcillo,298690,Verificado,https://www.fotmob.com/players/1544914
@@ -814,10 +814,10 @@
 21175,Maria Barquero,355023,Verificado,https://www.fotmob.com/players/1807233
 21175,Comfort Yeboah,406703,Verificado,https://www.fotmob.com/players/1796052
 21175,Flavine Mawete,406798,Verificado,https://www.fotmob.com/players/1408454
-21175,Santiago Garcia,DT,Pendiente,https://www.fotmob.com/match/5882366
+21175,Santiago Garcia,DT,Verificado,cobertura-retratos.csv
 21372,Adriana Nanclares,335824,Verificado,https://www.fotmob.com/players/1345395
 21372,Bibiane Schulze Solano,333545,Verificado,https://www.fotmob.com/players/896305
-21372,Maddi Torre,335825,Pendiente,https://www.espn.com/soccer/player/_/id/335825
+21372,Maddi Torre,335825,Verificado,cobertura-retratos.csv
 21372,Garazi Facila,333459,Verificado,https://www.fotmob.com/players/1345284
 21372,Ane Elexpuru,333482,Verificado,https://www.fotmob.com/players/1345261
 21372,Elene Gurtubay,401073,Verificado,https://www.fotmob.com/players/1724528
@@ -833,7 +833,7 @@
 21372,Ane Campos,327778,Verificado,https://www.fotmob.com/players/1345302
 21372,Ane Azkona,333470,Verificado,https://www.fotmob.com/players/1044328
 21372,Nerea Benito,409764,Verificado,https://www.fotmob.com/players/1807363
-21372,Vilariño,354973,Pendiente,https://www.espn.com/soccer/player/_/id/354973
+21372,Vilariño,354973,Verificado,cobertura-retratos.csv
 21372,Irene Oguiza,333484,Verificado,https://www.fotmob.com/players/1229271
 21372,Marina Artero,344361,Verificado,https://www.fotmob.com/players/1676374
 21372,Eider Arana,366516,Verificado,https://www.fotmob.com/players/1546581
@@ -842,33 +842,33 @@
 21374,Alice Pinguet,306042,Verificado,https://www.fotmob.com/players/1091827
 21374,Lena Pérez,334443,Verificado,https://www.fotmob.com/players/1401710
 21374,Nazareth Martín,335836,Verificado,https://www.fotmob.com/players/1345665
-21374,Yasmin Mrabet,348933,Pendiente,https://www.espn.com/soccer/player/_/id/348933
-21374,Pauleta,333516,Pendiente,https://www.espn.com/soccer/player/_/id/333516
+21374,Yasmin Mrabet,348933,Verificado,cobertura-retratos.csv
+21374,Pauleta,333516,Verificado,cobertura-retratos.csv
 21374,Sara Tamarit,340756,Verificado,https://www.fotmob.com/players/1364216
 21374,Carolina Marín,329687,Verificado,https://www.fotmob.com/players/1091068
 21374,Teresa Morató,333569,Verificado,https://www.fotmob.com/players/1236354
 21374,Rebecca Elloh,219894,Verificado,https://www.fotmob.com/players/645956
-21374,Marta Constantino,350941,Pendiente,https://www.espn.com/soccer/player/_/id/350941
-21374,Lucía Moral,347396,Pendiente,https://www.espn.com/soccer/player/_/id/347396
+21374,Marta Constantino,350941,Verificado,cobertura-retratos.csv
+21374,Lucía Moral,347396,Verificado,cobertura-retratos.csv
 21374,Amanda Mbadi,320401,Verificado,https://www.fotmob.com/players/1402037
 21374,Camila Sáez,264860,Verificado,https://www.fotmob.com/players/1044301
 21374,Celia Fernández,355049,Verificado,https://www.fotmob.com/players/2155800
 21374,Salomé Prat,411900,Verificado,https://www.fotmob.com/players/1682008
 21374,Andrea Recio,392350,Verificado,https://www.fotmob.com/players/1680278
-21374,Débora García,286335,Pendiente,https://www.espn.com/soccer/player/_/id/286335
-21374,Danielle Marcano,224883,Pendiente,https://www.espn.com/soccer/player/_/id/224883
+21374,Débora García,286335,Verificado,cobertura-retratos.csv
+21374,Danielle Marcano,224883,Verificado,cobertura-retratos.csv
 21374,Esther Gómez,356010,Verificado,https://www.fotmob.com/players/1427025
 21374,Marina Llàcer,370552,Verificado,https://www.fotmob.com/players/1546945
-21374,Noa Marchena,370550,Pendiente,https://www.espn.com/soccer/player/_/id/370550
+21374,Noa Marchena,370550,Verificado,cobertura-retratos.csv
 21374,Zahra Bains,5335882,Verificado,https://www.fotmob.com/players/1824665
 21374,Lucas Piccinato,DT,Verificado,https://www.fotmob.com/match/5882364
 21376,Anna Wellmann,374066,Verificado,https://www.fotmob.com/players/1345232
-21376,Mireia Masegur Torrent,376297,Pendiente,https://www.espn.com/soccer/player/_/id/376297
+21376,Mireia Masegur Torrent,376297,Verificado,cobertura-retratos.csv
 21376,Carla Andrés,334426,Verificado,https://www.fotmob.com/players/1546582
-21376,Estefanía Botero,354950,Pendiente,https://www.espn.com/soccer/player/_/id/354950
+21376,Estefanía Botero,354950,Verificado,cobertura-retratos.csv
 21376,Emma Moreno,386681,Verificado,https://www.fotmob.com/players/1679320
 21376,Aitana Zumarraga,354961,Verificado,https://www.fotmob.com/players/1807281
-21376,Adela Rico Torres,395705,Pendiente,https://www.espn.com/soccer/player/_/id/395705
+21376,Adela Rico Torres,395705,Verificado,cobertura-retratos.csv
 21376,Noelia Fernández,355013,Verificado,https://www.fotmob.com/players/2155729
 21376,Nerea Sánchez,328656,Verificado,https://www.fotmob.com/players/1728025
 21376,Sara Martín,277246,Verificado,https://www.fotmob.com/players/1686809
@@ -878,13 +878,13 @@
 21376,María Carvajal,341646,Verificado,https://www.fotmob.com/players/1591799
 21376,Nahia Azpiazu,376359,Verificado,https://www.fotmob.com/players/2155727
 21376,Thirsa Nwabuogor De Meester,3099898,Verificado,https://www.fotmob.com/players/2155730
-21376,Ángeles Del Álamo,334425,Pendiente,https://www.espn.com/soccer/player/_/id/334425
+21376,Ángeles Del Álamo,334425,Verificado,cobertura-retratos.csv
 21376,Laura Martí,395827,Verificado,https://www.fotmob.com/players/1401712
 21376,Intza Apellaniz Murillo,3142100,Pendiente,https://www.espn.com/soccer/player/_/id/3142100
 21376,Iñaki Goikoetxea,DT,Verificado,https://www.fotmob.com/match/5882376
 21378,Sofía Fuente,328110,Verificado,https://www.fotmob.com/players/1301542
 21378,Pichi,328109,Verificado,https://www.fotmob.com/players/1301543
-21378,Inés Juan,329682,Pendiente,https://www.espn.com/soccer/player/_/id/329682
+21378,Inés Juan,329682,Verificado,cobertura-retratos.csv
 21378,Nayadet López,296741,Verificado,https://www.fotmob.com/players/1271157
 21378,Merche Izal,354962,Verificado,https://www.fotmob.com/players/1843411
 21378,Hanane Aït El Haj,329927,Verificado,https://www.fotmob.com/players/1464952
@@ -899,10 +899,10 @@
 21378,Celia Ochoa,354963,Verificado,https://www.fotmob.com/players/2155701
 21378,Almudena Rivero,335839,Verificado,https://www.fotmob.com/players/1345657
 21378,Amaya Garcia,377832,Verificado,https://www.fotmob.com/players/1592032
-21378,Yorladiz Díaz,416050,Pendiente,https://www.espn.com/soccer/player/_/id/416050
+21378,Yorladiz Díaz,416050,Verificado,cobertura-retratos.csv
 21378,Juliette Vidal,327064,Verificado,https://www.fotmob.com/players/1346033
 21378,Laia Parera,348935,Verificado,https://www.fotmob.com/players/1402573
-21378,Sarah Brasero,330576,Pendiente,https://www.espn.com/soccer/player/_/id/330576
+21378,Sarah Brasero,330576,Verificado,cobertura-retratos.csv
 21378,Elene Viles,335817,Verificado,https://www.fotmob.com/players/1345400
 21378,Andrea Esteban,DT,Verificado,https://www.fotmob.com/match/5882372
 21424,Esther Sullastres,335829,Verificado,https://www.fotmob.com/players/1345651
@@ -910,7 +910,7 @@
 21424,Alice Marques,344392,Verificado,https://www.fotmob.com/players/1544656
 21424,Raquel Morcillo,334528,Verificado,https://www.fotmob.com/players/1402694
 21424,Alba López,375055,Verificado,https://www.fotmob.com/players/1573124
-21424,Gemma Gili Giner,265534,Pendiente,https://www.espn.com/soccer/player/_/id/265534
+21424,Gemma Gili Giner,265534,Verificado,cobertura-retratos.csv
 21424,Sandra Castelló,333533,Verificado,https://www.fotmob.com/players/1057182
 21424,Alicia Redondo,334516,Verificado,https://www.fotmob.com/players/1546614
 21424,Fatoumata Kanteh,333540,Verificado,https://www.fotmob.com/players/1057184
@@ -920,9 +920,9 @@
 21424,Claudia Blanco,347395,Verificado,https://www.fotmob.com/players/1406208
 21424,Andrea Alvarez,320239,Verificado,https://www.fotmob.com/players/1546576
 21424,Jassina Blom,264717,Verificado,https://www.fotmob.com/players/1298865
-21424,María Echezarreta,381469,Pendiente,https://www.espn.com/soccer/player/_/id/381469
+21424,María Echezarreta,381469,Verificado,cobertura-retratos.csv
 21424,Xenia Barrios,397597,Verificado,https://www.fotmob.com/players/1700555
-21424,Esther Martín-Pozuelo,333544,Pendiente,https://www.espn.com/soccer/player/_/id/333544
+21424,Esther Martín-Pozuelo,333544,Verificado,cobertura-retratos.csv
 21424,Mabel Sierra,403433,Verificado,https://www.fotmob.com/players/1757423
 21424,Andrea Gálvez,391380,Verificado,https://www.fotmob.com/players/1678288
 21424,Mercedes Pérez,409777,Pendiente,https://www.espn.com/soccer/player/_/id/409777
@@ -931,16 +931,16 @@
 21425,Monica,219830,Verificado,https://www.fotmob.com/players/646056
 21425,Mariana Silva,386706,Verificado,https://www.fotmob.com/players/1835420
 21425,Alba Ruiz,335799,Verificado,https://www.fotmob.com/players/1345451
-21425,Alejandra Gómez,5333358,Pendiente,https://www.espn.com/soccer/player/_/id/5333358
+21425,Alejandra Gómez,5333358,Verificado,cobertura-retratos.csv
 21425,Belén De Gracia,328911,Verificado,https://www.fotmob.com/players/1345378
-21425,Débora Letícia Da Silva Paz,3117266,Pendiente,https://www.espn.com/soccer/player/_/id/3117266
+21425,Débora Letícia Da Silva Paz,3117266,Verificado,cobertura-retratos.csv
 21425,Paula León,373762,Verificado,https://www.fotmob.com/players/1559374
 21425,Paola Ulloa,335810,Verificado,https://www.fotmob.com/players/1044311
 21425,Romane Lejeune,347184,Verificado,https://www.fotmob.com/players/1346003
 21425,Kate Taylor,332237,Verificado,https://www.fotmob.com/players/1341216
 21425,Raiderlin Carrasco,343666,Verificado,https://www.fotmob.com/players/1406571
 21425,Sandra Villafañe,344371,Verificado,https://www.fotmob.com/players/1406210
-21425,Hasnath Ubamba,352097,Pendiente,https://www.espn.com/soccer/player/_/id/352097
+21425,Hasnath Ubamba,352097,Verificado,cobertura-retratos.csv
 21425,Ana González,333523,Verificado,https://www.fotmob.com/players/1093242
 21425,Sakina Ouzraoui,351883,Verificado,https://www.fotmob.com/players/1077625
 21425,Emilie Holt,416765,Verificado,https://www.fotmob.com/players/1531752
@@ -1066,7 +1066,7 @@
 22413,Natalia Muñoz,386666,Verificado,https://ligafemenil.mx/cancha/jugador/158284
 22413,Deiry Ramírez,344421,Verificado,https://ligafemenil.mx/cancha/jugador/151240
 22413,Pedro Martínez,DT,Verificado,https://ligafemenil.mx/cancha/club/11186/tigres
-22414,Stephany Barrera,258847,Pendiente,https://www.espn.com/soccer/player/_/id/258847
+22414,Stephany Barrera,258847,Verificado,cobertura-retratos.csv
 22414,Jocelyn Orejel,272482,Verificado,https://ligafemenil.mx/cancha/jugador/139708
 22414,Yirleidis Quejada Minota,386858,Verificado,https://ligafemenil.mx/cancha/jugador/171805
 22414,Berenice Ibarra,386657,Verificado,https://ligafemenil.mx/cancha/jugador/151026

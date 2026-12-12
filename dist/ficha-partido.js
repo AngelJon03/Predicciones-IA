@@ -1,4 +1,4 @@
-import {tecnicosFemenil} from './femenil.js';
+import {cuerposTecnicos} from './catalogo-retratos.js';
 import {fichaJugador,pintarCancha,retrato,onceEnJuego} from './alineaciones.js';
 import {montarCuentaRegresiva} from './cuenta-regresiva.js';
 import {mostrarFotoEstadio} from './fotos-estadios.js';
@@ -245,22 +245,27 @@ export function mostrarFichaPartido(root,partido,alParte){
         for(const [i,equipo] of equipos.entries()){
           const linea=document.createElement('span');linea.className='tecnico-equipo';
           const valor=document.createElement('span');
-          const femenil=['liga-mx-femenil','champions-femenil','liga-f'].includes(liga.id);
-          const plantilla=femenil?tecnicosFemenil[equipo.id]:null;
+          const plantilla=cuerposTecnicos[equipo.id];
           const fechaPartido=new Date(inicio);
           const enPeriodo=fechaPartido.getUTCFullYear()===2026 && fechaPartido.getUTCMonth()===11;
-          const verificado=oficial.tecnicos[equipo.id]||(enPeriodo?plantilla:null);
+          const referencia=plantilla?.procedencia==='anterior'?Date.parse(plantilla.fecha):0;
+          const anterior=referencia && fechaPartido<referencia;
+          const verificado=oficial.tecnicos[equipo.id]||(enPeriodo&&!anterior?plantilla:null);
           const dt=equipo.tecnico&&equipo.tecnico!==verificado?.nombre?
             {nombre:equipo.tecnico,fuente:fuenteESPN,foto:equipo.fotoTecnico}:verificado;
-          if(plantilla?.retratoLocal && dt?.nombre===plantilla.nombre && !dt.retratoLocal){
-            dt.retratoLocal=plantilla.retratoLocal;
-          }
+          const mismoNombre=dt?.nombre && plantilla?.nombre &&
+            dt.nombre.localeCompare(plantilla.nombre,'es',{sensitivity:'base'})===0;
+          const retratoDT=mismoNombre&&!dt.retratoLocal?plantilla:dt;
           datoConFuente(valor,dt,'Técnico no verificado');
-          mostrarRetrato(linea,dt);
+          mostrarRetrato(linea,retratoDT);
           const rotulo=document.createElement('span'),club=document.createElement('small');
           const nombreClub=equipo.nombre||partido[i===0?'h':'a']?.nombre||liga.equipos?.find(n=>liga.ids?.[n]===equipo.id||liga.escudos?.[n]?.split('.')[0]===equipo.id);
           club.textContent=nombreClub||(i===0?'Local':'Visitante');rotulo.append(club,valor);
-          if(dt?.procedencia==='plantilla'||dt?.procedencia==='previa'){
+          if(dt?.procedencia==='anterior'){
+            const fuente=document.createElement('small');
+            fuente.textContent='Dirigió el '+dt.fecha+' · sin confirmar para este partido';
+            rotulo.append(fuente);
+          }else if(dt?.procedencia==='plantilla'||dt?.procedencia==='previa'){
             const origen=document.createElement('small');
             origen.textContent=dt.procedencia==='plantilla'?'Según la plantilla del club':'Según la previa del partido';
             rotulo.append(origen);
