@@ -84,6 +84,36 @@ export function iniciarCuotas(panel){
   const $=id=>panel.querySelector('#'+id);
   let clave='',archivo,seleccion='',partido,local,visita;
   const memoria=new Map();
+  const servidorLocal=['localhost','127.0.0.1','[::1]'].includes(globalThis.location?.hostname);
+  let ultimaLectura=0;
+  async function importarHistorial(liga,id,key){
+    const respuesta=await fetch('/api/cuotas/'+encodeURIComponent(liga)+'/'+encodeURIComponent(id),{cache:'no-store'});
+    if(!respuesta.ok)return;
+    const lecturas=await respuesta.json();
+    if(clave!==key||!Array.isArray(lecturas))return;
+    $('notaCuotas').textContent='Tu servidor local revisa las cuotas cada 5 minutos, incluso si cierras el navegador. Cada punto representa un registro. Las cuotas manuales se guardan en este navegador.';
+    if(!lecturas.length)return;
+    const primera=lecturas.find(r=>r.confirmado)?.hora;
+    if(primera&&(!archivo.confirmacion||primera<archivo.confirmacion))archivo.confirmacion=primera;
+    const series=new Set();
+    for(const lectura of lecturas){
+      for(const m of mercadosESPN(lectura.cuotas,local,visita)){
+        const idSerie=JSON.stringify([m.casa,m.nombre]);
+        const serie=archivo.series[idSerie]??={nombre:m.nombre,casa:m.casa,puntos:[]};
+        if(m.apertura&&!serie.apertura)serie.apertura=m.apertura;
+        serie.puntos.push([lectura.hora,m.cuota]);
+        series.add(serie);
+      }
+    }
+    for(const serie of series){
+      const ordenados=[...new Map(serie.puntos)].sort((a,b)=>a[0]-b[0]);
+      serie.puntos=ordenados.filter(([t,v],i)=>i===0||v!==ordenados[i-1][1]||
+        (ordenados[i-1][0]<archivo.confirmacion&&t>=archivo.confirmacion));
+    }
+    guardar();
+    panel.hidden=!Object.keys(archivo.series).length&&$('formCuotas').hidden;
+    pintar();
+  }
   function guardar(){
     memoria.set(clave,archivo);
     try{localStorage.setItem(clave,JSON.stringify(archivo));}
@@ -143,13 +173,19 @@ export function iniciarCuotas(panel){
       partido=p;
       const key='cuotas-v1:'+l.id+':'+p.id;
       if(key!==clave){
-        clave=key;seleccion='';
+        clave=key;seleccion='';ultimaLectura=0;
         [local,visita]=invertido?[v,h]:[h,v];
         archivo=memoria.get(key);
         try{archivo??=JSON.parse(localStorage.getItem(key));}catch{}
         archivo??={series:{},confirmacion:null};
         $('mercadoManual').replaceChildren(...['Resultado','Ambos anotan','goles','goles de '+local,'goles de '+visita,'córners','tarjetas'].map(n=>nodo('option',n)));
         $('precioManual').value='';opciones();
+      }
+      if(servidorLocal&&Date.now()-ultimaLectura>=60000){
+        ultimaLectura=Date.now();
+        importarHistorial(l.id,p.id,key).catch(()=>{
+          if(clave===key)$('notaCuotas').textContent='Historial local sin conexión. Se muestran los registros de este navegador.';
+        });
       }
       const mercados=mercadosESPN(p.cuotas,local,visita);
       const previa=p.estado==='pre'&&Date.now()<Date.parse(p.inicio);

@@ -1,8 +1,21 @@
 # Predicciones IA · Cancha Lab
 
-Un panel de fútbol en español para estudiar un cruce antes del partido. Elige dos equipos de una de las dieciséis competiciones, compara su rendimiento en casa y fuera y prueba qué cambiaría con otra alineación. Usa resultados históricos de liga y funciona sin claves de API.
+Un panel de fútbol en español para estudiar un cruce antes del partido. Elige dos equipos de una de las dieciocho competiciones, compara su rendimiento en casa y fuera y prueba qué cambiaría con otra alineación. Usa resultados históricos de liga y funciona sin claves de API.
 
-## Abrir el panel
+## Ejecutarlo en tu computadora
+
+1. Descarga el [ZIP del proyecto](https://github.com/AngelJon03/Predicciones-IA/archive/refs/heads/main.zip) y extrae la carpeta completa.
+2. Instala [Python 3.10 o posterior](https://www.python.org/downloads/). El servidor utiliza la biblioteca estándar.
+3. En Windows, abre **Iniciar Cancha Lab.bat** con doble clic. En macOS o Linux ejecuta `python3 app.py --abrir` en la carpeta extraída.
+4. Guarda [Cancha Lab local](http://127.0.0.1:8080/) en favoritos. Mantén la terminal abierta y el equipo despierto para recolectar cuotas. Pulsa Ctrl+C para detener el servidor. Después de reiniciar el equipo, vuelve a abrir el programa.
+
+### Historial de momios
+
+El servidor consulta ESPN al iniciar y cada cinco minutos para partidos de los próximos cinco días. Guarda cambios en `CanchaLab/cuotas.sqlite3` dentro de tu carpeta de usuario. Durante las dos horas previas comprueba también si ESPN confirma explícitamente los dos onces. La marca indica cuándo el programa detectó la confirmación. En **Pronósticos → Resumen → Movimiento de momios** puedes consultar las observaciones. Para respaldarlas, detén el servidor y copia el archivo SQLite. Al actualizar el proyecto, el servidor seguirá leyendo esa misma carpeta. Con `python app.py --sin-cuotas` puedes consultar el archivo sin activar la recolección.
+
+Los datos históricos incluidos permiten hacer cálculos locales. Las cuotas, los marcadores, las alineaciones, el clima y algunas fotos requieren internet y dependen de las fuentes externas. ESPN ofrece cobertura variable de ganador, empate y total de goles. Las capturas de PLAYDOIT y los análisis guardados pertenecen al navegador y a la dirección donde se crearon. Los datos de la página pública no se trasladan automáticamente. Gemini es opcional. El panel y el recolector funcionan sin suscripción a ChatGPT ni claves.
+
+## Abrir el panel en Codespaces
 
 En GitHub, pulsa **Code → Codespaces → Create codespace on main**. Cuando se abra la terminal ejecuta:
 

@@ -2,6 +2,8 @@
 import argparse
 import json
 import sys
+import webbrowser
+from cuotas_locales import Historial, Recolector, CODIGOS
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -11,7 +13,9 @@ from gemini_cancha import AnalisisGemini
 
 
 class CanchaHandler(SimpleHTTPRequestHandler):
-    def __init__(self, *args, gemini, **kwargs):
+    extensions_map = {**SimpleHTTPRequestHandler.extensions_map, '.js': 'text/javascript'}
+    def __init__(self, *args, gemini, historial, **kwargs):
+        self.historial = historial
         self.gemini = gemini
         super().__init__(*args, **kwargs)
 
@@ -25,7 +29,13 @@ class CanchaHandler(SimpleHTTPRequestHandler):
         self.wfile.write(cuerpo)
 
     def do_GET(self):
-        if self.path == '/api/gemini/estado':
+        ruta = urlsplit(self.path).path.split('/')
+        if ruta[:3] == ['', 'api', 'cuotas']:
+            if len(ruta) != 5 or ruta[3] not in CODIGOS or not ruta[4].isdigit():
+                self.responder(400, {'mensaje': 'Partido inválido'})
+                return
+            self.responder(200, self.historial.leer(ruta[3], ruta[4]))
+        elif self.path == '/api/gemini/estado':
             self.responder(200, {'disponible': self.gemini.disponible})
         else:
             super().do_GET()
@@ -77,15 +87,26 @@ if __name__ == '__main__':
     parser.add_argument('--puerto', type=int, default=8080)
     parser.add_argument('--probar-gemini', action='store_true',
                         help='Hace una consulta de prueba y sale sin arrancar el servidor.')
+    parser.add_argument('--abrir', action='store_true', help='Abre el navegador al arrancar.')
+    parser.add_argument('--sin-cuotas', action='store_true', help='Sólo consulta el historial guardado.')
     args = parser.parse_args()
     raiz = Path(__file__).resolve().parent / 'dist'
     gemini = AnalisisGemini(raiz)
     if args.probar_gemini:
         raise SystemExit(probar_gemini(gemini))
-    handler = partial(CanchaHandler, directory=str(raiz), gemini=gemini)
+    carpeta = Path.home() / 'CanchaLab'
+    carpeta.mkdir(exist_ok=True)
+    historial = Historial(carpeta / 'cuotas.sqlite3')
+    recolector = Recolector(historial)
+    handler = partial(CanchaHandler, directory=str(raiz), gemini=gemini, historial=historial)
     with ThreadingHTTPServer((args.host, args.puerto), handler) as servidor:
         print(f'Cancha Lab en http://{args.host}:{args.puerto}', flush=True)
+        print(f'Historial: {historial.ruta}', flush=True)
+        if not args.sin_cuotas:
+            recolector.start()
+        if args.abrir:
+            webbrowser.open(f'http://127.0.0.1:{args.puerto}/')
         try:
             servidor.serve_forever()
         except KeyboardInterrupt:
-            pass
+            recolector.parar.set()
