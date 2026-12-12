@@ -573,4 +573,13 @@ main {container:contenido / inline-size}
 .tv-cuerpo label{display:grid;flex:1 1 13rem;gap:.4rem;min-width:0}
 .tv-cuerpo input{font:inherit;width:100%;min-width:0;padding:.65rem;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:.45rem}
 .tv-video iframe{width:100%;max-width:760px;aspect-ratio:16/9;min-height:200px;border:0;border-radius:.5rem;background:#000;margin:auto}
-.tv-video .textbutton{margin-left:auto}
+.tv-canales,.tv-barra{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.tv-canales button{flex:1 1 11rem;min-height:44px;white-space:normal}
+.tv-barra{width:100%}
+.tv-barra strong{flex:1 1 6rem;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tv-barra .btn{padding:.45rem .65rem;min-height:40px}
+.tv-video .tv-canal{max-width:none;height:clamp(320px,64dvh,700px)}
+.tv-video.tv-flotante{position:fixed;z-index:100;bottom:max(.65rem,env(safe-area-inset-bottom));right:.65rem;width:min(26rem,calc(100vw - 1.3rem));padding:.55rem;background:var(--panel);border:1px solid var(--accent);border-radius:.8rem;box-shadow:0 6px 36px #0009;max-height:90dvh;overflow:auto}
+.tv-video.tv-flotante iframe{height:min(14rem,38dvh);min-height:0}
+.tv-externos summary{padding:.55rem 0;font-size:.9rem}
+.tv-externos nav{font-size:.92rem}

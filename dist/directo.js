@@ -294,11 +294,11 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
     }
     if(p.fase==='previo'||esDirecto(p)){
       if(!vista.tv||anterior?.fecha?.getTime()!==p.fecha.getTime()){
-        vista.tv?.remove();
+        if(vista.tv){cerrarVideo(vista.tv);vista.tv.remove();}
         vista.tv=crearTV(p);
         card.insertBefore(vista.tv,ubicacion);
       }
-    }else if(vista.tv){vista.tv.remove();vista.tv=null;}
+    }else if(vista.tv){cerrarVideo(vista.tv);vista.tv.remove();vista.tv=null;}
     stats.hidden=p.fase==='previo'||p.fase==='incidencia';
     previa.hidden=p.fase==='final'||!p.h.catalogo||!p.a.catalogo;
     actions.hidden=stats.hidden&&previa.hidden;
@@ -325,7 +325,7 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
     for(const [clave,{card,ubicacion,box}] of tarjetas)if(!claves.has(clave)){
       if(detalleReq?.contenedor===box)cancelarDetalle();
       observador?.unobserve(ubicacion);
-      card.remove();tarjetas.delete(clave);
+      cerrarVideo(card);card.remove();tarjetas.delete(clave);
     }
     $('filtroRapido').hidden=Boolean(enfocado);
     for(const b of $('filtroRapido').children)b.setAttribute('aria-pressed',String(b.dataset.filtro===filtro.value));

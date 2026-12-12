@@ -3,55 +3,55 @@
 <rect width="100%" height="100%" rx="14" fill="#0d1117"/>
 <clipPath id="barra"><rect x="20" y="20" width="460" height="12" rx="6"/></clipPath>
 <g font-family="Arial,sans-serif" font-size="16">
-<rect clip-path="url(#barra)" x="20.0000" y="20" width="333.1034" height="12" fill="#f1e05a"/>
+<rect clip-path="url(#barra)" x="20.0000" y="20" width="333.0392" height="12" fill="#f1e05a"/>
 <circle cx="27" cy="58" r="6" stroke="#ffffff" stroke-opacity=".3" fill="#f1e05a"/>
 <text x="41" y="63" fill="#f0f6fc" font-weight="bold">JavaScript</text>
-<text x="237" y="63" text-anchor="end" fill="#bac5d1">72,41 %</text>
-<rect clip-path="url(#barra)" x="353.1034" y="20" width="68.6460" height="12" fill="#3572A5"/>
+<text x="237" y="63" text-anchor="end" fill="#bac5d1">72,40 %</text>
+<rect clip-path="url(#barra)" x="353.0392" y="20" width="68.4120" height="12" fill="#3572A5"/>
 <circle cx="266" cy="58" r="6" stroke="#ffffff" stroke-opacity=".3" fill="#3572A5"/>
 <text x="280" y="63" fill="#f0f6fc" font-weight="bold">Python</text>
-<text x="476" y="63" text-anchor="end" fill="#bac5d1">14,92 %</text>
-<rect clip-path="url(#barra)" x="421.7494" y="20" width="38.2328" height="12" fill="#663399"/>
+<text x="476" y="63" text-anchor="end" fill="#bac5d1">14,87 %</text>
+<rect clip-path="url(#barra)" x="421.4512" y="20" width="38.5992" height="12" fill="#663399"/>
 <circle cx="27" cy="90" r="6" stroke="#ffffff" stroke-opacity=".3" fill="#663399"/>
 <text x="41" y="95" fill="#f0f6fc" font-weight="bold">CSS</text>
-<text x="237" y="95" text-anchor="end" fill="#bac5d1">8,31 %</text>
-<rect clip-path="url(#barra)" x="459.9822" y="20" width="13.3754" height="12" fill="#e34c26"/>
+<text x="237" y="95" text-anchor="end" fill="#bac5d1">8,39 %</text>
+<rect clip-path="url(#barra)" x="460.0504" y="20" width="13.3298" height="12" fill="#e34c26"/>
 <circle cx="266" cy="90" r="6" stroke="#ffffff" stroke-opacity=".3" fill="#e34c26"/>
 <text x="280" y="95" fill="#f0f6fc" font-weight="bold">HTML</text>
-<text x="476" y="95" text-anchor="end" fill="#bac5d1">2,91 %</text>
-<rect clip-path="url(#barra)" x="473.3575" y="20" width="1.7309" height="12" fill="#00ADD8"/>
+<text x="476" y="95" text-anchor="end" fill="#bac5d1">2,90 %</text>
+<rect clip-path="url(#barra)" x="473.3802" y="20" width="1.7250" height="12" fill="#00ADD8"/>
 <circle cx="27" cy="122" r="6" stroke="#ffffff" stroke-opacity=".3" fill="#00ADD8"/>
 <text x="41" y="127" fill="#f0f6fc" font-weight="bold">Go</text>
 <text x="237" y="127" text-anchor="end" fill="#bac5d1">0,38 %</text>
-<rect clip-path="url(#barra)" x="475.0885" y="20" width="1.5063" height="12" fill="#3178c6"/>
+<rect clip-path="url(#barra)" x="475.1052" y="20" width="1.5012" height="12" fill="#3178c6"/>
 <circle cx="266" cy="122" r="6" stroke="#ffffff" stroke-opacity=".3" fill="#3178c6"/>
 <text x="280" y="127" fill="#f0f6fc" font-weight="bold">TypeScript</text>
 <text x="476" y="127" text-anchor="end" fill="#bac5d1">0,33 %</text>
-<rect clip-path="url(#barra)" x="476.5948" y="20" width="0.9008" height="12" fill="#e3ceab"/>
+<rect clip-path="url(#barra)" x="476.6064" y="20" width="0.8978" height="12" fill="#e3ceab"/>
 <circle cx="27" cy="154" r="6" stroke="#ffffff" stroke-opacity=".3" fill="#e3ceab"/>
 <text x="41" y="159" fill="#f0f6fc" font-weight="bold">NSIS</text>
 <text x="237" y="159" text-anchor="end" fill="#bac5d1">0,20 %</text>
-<rect clip-path="url(#barra)" x="477.4956" y="20" width="0.8325" height="12" fill="#dea584"/>
+<rect clip-path="url(#barra)" x="477.5042" y="20" width="0.8297" height="12" fill="#dea584"/>
 <circle cx="266" cy="154" r="6" stroke="#ffffff" stroke-opacity=".3" fill="#dea584"/>
 <text x="280" y="159" fill="#f0f6fc" font-weight="bold">Rust</text>
 <text x="476" y="159" text-anchor="end" fill="#bac5d1">0,18 %</text>
-<rect clip-path="url(#barra)" x="478.3282" y="20" width="0.5243" height="12" fill="#198CE7"/>
+<rect clip-path="url(#barra)" x="478.3339" y="20" width="0.5225" height="12" fill="#198CE7"/>
 <circle cx="27" cy="186" r="6" stroke="#ffffff" stroke-opacity=".3" fill="#198CE7"/>
 <text x="41" y="191" fill="#f0f6fc" font-weight="bold">R</text>
 <text x="237" y="191" text-anchor="end" fill="#bac5d1">0,11 %</text>
-<rect clip-path="url(#barra)" x="478.8524" y="20" width="0.3760" height="12" fill="#012456"/>
+<rect clip-path="url(#barra)" x="478.8563" y="20" width="0.3747" height="12" fill="#012456"/>
 <circle cx="266" cy="186" r="6" stroke="#ffffff" stroke-opacity=".3" fill="#012456"/>
 <text x="280" y="191" fill="#f0f6fc" font-weight="bold">PowerShell</text>
 <text x="476" y="191" text-anchor="end" fill="#bac5d1">0,08 %</text>
-<rect clip-path="url(#barra)" x="479.2284" y="20" width="0.2732" height="12" fill="#C1F12E"/>
+<rect clip-path="url(#barra)" x="479.2310" y="20" width="0.2723" height="12" fill="#C1F12E"/>
 <circle cx="27" cy="218" r="6" stroke="#ffffff" stroke-opacity=".3" fill="#C1F12E"/>
 <text x="41" y="223" fill="#f0f6fc" font-weight="bold">Batch</text>
 <text x="237" y="223" text-anchor="end" fill="#bac5d1">0,06 %</text>
-<rect clip-path="url(#barra)" x="479.5016" y="20" width="0.2609" height="12" fill="#e38c00"/>
+<rect clip-path="url(#barra)" x="479.5033" y="20" width="0.2600" height="12" fill="#e38c00"/>
 <circle cx="266" cy="218" r="6" stroke="#ffffff" stroke-opacity=".3" fill="#e38c00"/>
 <text x="280" y="223" fill="#f0f6fc" font-weight="bold">SQL</text>
 <text x="476" y="223" text-anchor="end" fill="#bac5d1">0,06 %</text>
-<rect clip-path="url(#barra)" x="479.7625" y="20" width="0.2375" height="12" fill="#89e051"/>
+<rect clip-path="url(#barra)" x="479.7633" y="20" width="0.2367" height="12" fill="#89e051"/>
 <circle cx="27" cy="250" r="6" stroke="#ffffff" stroke-opacity=".3" fill="#89e051"/>
 <text x="41" y="255" fill="#f0f6fc" font-weight="bold">Shell</text>
 <text x="237" y="255" text-anchor="end" fill="#bac5d1">0,05 %</text>

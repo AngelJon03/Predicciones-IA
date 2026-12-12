@@ -21,7 +21,9 @@ La web funciona desde el celular. En Windows 10 y 11 de 64 bits, el instalador i
 
 ## Ver un partido
 
-En **En vivo** o **Próximos partidos**, abre **Ver partido · TV y video** bajo el marcador. Para Liga MX y Liga MX Femenil, la aplicación consulta la [cartelera pública de ViX](https://vix.com/es-es/deportes) al abrir el apartado. Busca la misma competición, los dos equipos en el mismo orden y una hora de inicio a menos de 16 minutos del horario de ESPN. Una coincidencia única con ficha mexicana permite abrir ViX. La disponibilidad depende del país y de los derechos. La cartelera no es una API garantizada y puede cambiar de formato.
+En **En vivo** o **Próximos partidos**, abre **Ver partido · TV y video** bajo el marcador. Elige TV Azteca o Azteca Deportes Network para abrir su página dentro del panel. Son señales generales y su programación o disponibilidad puede variar. Pulsa **Fijar video** para mantener el recuadro a la vista mientras lees las estadísticas.
+
+En **Consultar otras opciones fuera de Cancha Lab**, para Liga MX y Liga MX Femenil la aplicación consulta la [cartelera pública de ViX](https://vix.com/es-es/deportes) al abrir el apartado. Busca la misma competición, los dos equipos en el mismo orden y una hora de inicio a menos de 16 minutos del horario de ESPN. Una coincidencia única con ficha mexicana permite abrir ViX. La disponibilidad depende del país y de los derechos. La cartelera no es una API garantizada y puede cambiar de formato.
 
 Si la liga o el club publica un directo en YouTube, pega el enlace y pulsa **Ver aquí**. El reproductor solo se carga con esa acción. Si el titular restringe la reproducción externa, usa **Abrir en YouTube**.
 
