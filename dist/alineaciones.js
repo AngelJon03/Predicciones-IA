@@ -1,3 +1,4 @@
+import {retratosFemenil} from './femenil.js';
 // Las posiciones numeradas siguen el orden publicado por ESPN para estas formaciones.
 const posicionesESPN={
   '4-2-3-1':[[1],[3,6,5,2],[4,8],[11,10,7],[9]],
@@ -99,7 +100,7 @@ function nodo(tag,texto,clase){
 }
 
 export function retrato(nombreId,foto){
-  const archivo=/^(?:\d+|dt-(?:almeyda|milito))$/.test(nombreId||'')?retratos[nombreId]:null;
+  const archivo=/^(?:\d+|dt-(?:almeyda|milito))$/.test(nombreId||'')?(retratosFemenil[nombreId]||retratos[nombreId]):null;
   if(archivo)return 'assets/retratos/'+archivo;
   return typeof foto==='string' && /^https:\/\/a\.espncdn\.com\//.test(foto)?foto:null;
 }

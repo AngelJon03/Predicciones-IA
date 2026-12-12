@@ -1,3 +1,4 @@
+import {tecnicosFemenil} from './femenil.js';
 import {fichaJugador,pintarCancha,retrato,onceEnJuego} from './alineaciones.js';
 import {montarCuentaRegresiva} from './cuenta-regresiva.js';
 import {mostrarFotoEstadio} from './fotos-estadios.js';
@@ -244,9 +245,16 @@ export function mostrarFichaPartido(root,partido,alParte){
         for(const [i,equipo] of equipos.entries()){
           const linea=document.createElement('span');linea.className='tecnico-equipo';
           const valor=document.createElement('span');
-          const verificado=oficial.tecnicos[equipo.id];
+          const femenil=['liga-mx-femenil','champions-femenil','liga-f'].includes(liga.id);
+          const plantilla=femenil?tecnicosFemenil[equipo.id]:null;
+          const fechaPartido=new Date(inicio);
+          const enPeriodo=fechaPartido.getUTCFullYear()===2026 && fechaPartido.getUTCMonth()===11;
+          const verificado=oficial.tecnicos[equipo.id]||(enPeriodo?plantilla:null);
           const dt=equipo.tecnico&&equipo.tecnico!==verificado?.nombre?
             {nombre:equipo.tecnico,fuente:fuenteESPN,foto:equipo.fotoTecnico}:verificado;
+          if(plantilla?.retratoLocal && dt?.nombre===plantilla.nombre && !dt.retratoLocal){
+            dt.retratoLocal=plantilla.retratoLocal;
+          }
           datoConFuente(valor,dt,'Técnico no verificado');
           mostrarRetrato(linea,dt);
           const rotulo=document.createElement('span'),club=document.createElement('small');
