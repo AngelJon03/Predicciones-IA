@@ -1,0 +1,5 @@
+# Interfaz escrita a mano dentro de la carpeta publicada.
+dist/*.js linguist-vendored=false
+dist/index.html linguist-vendored=false
+dist/estilos.css linguist-vendored=false
+dist/modelo/** linguist-generated=true
