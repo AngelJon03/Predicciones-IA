@@ -5,7 +5,7 @@ on:
       version:
         description: Etiqueta de la versión en borrador
         required: true
-        default: v1.0.0
+        default: v1.1.0
 permissions:
   contents: write
 jobs:
@@ -17,6 +17,7 @@ jobs:
           persist-credentials: false
       - name: Compilar con NSIS
         run: |
+          GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o "$RUNNER_TEMP/jornada.exe" laboratorio/jornada.go
           docker run --rm -v "$PWD:/src:ro" -v "$RUNNER_TEMP:/output" -w /output debian:trixie-slim sh -ec '
             apt-get update -qq
             apt-get install -y --no-install-recommends nsis python3 ca-certificates
@@ -31,4 +32,5 @@ jobs:
           test "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = true
           cd "$RUNNER_TEMP"
           sha256sum CanchaLab-Setup-x64.exe | tee SHA256SUMS.txt
+          pwsh -NoProfile -File "$GITHUB_WORKSPACE/laboratorio/Verificar-Instalador.ps1" -Carpeta "$RUNNER_TEMP"
           gh release upload "$TAG" CanchaLab-Setup-x64.exe SHA256SUMS.txt -R "$GITHUB_REPOSITORY"

@@ -12,3 +12,7 @@ medir <- function(d) {
 }
 tabla <- t(vapply(split(datos, datos$liga), medir, numeric(5)))
 print(round(rbind(tabla, TOTAL=medir(datos)), 5))
+if (length(commandArgs(trailingOnly=TRUE)) > 1) {
+  write.table(round(rbind(tabla,TOTAL=medir(datos)), 5),
+              commandArgs(trailingOnly=TRUE)[2], quote=FALSE, col.names=FALSE)
+}

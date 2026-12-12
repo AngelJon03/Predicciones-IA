@@ -2,7 +2,7 @@ name: Laboratorio de Cancha Lab
 on:
   workflow_dispatch:
   push:
-    paths: ['laboratorio/**', 'evaluar_modelo.mjs', '.github/workflows/laboratorio.yml']
+    paths: ['dist/data/ligas*.json', 'dist/data/competiciones.json', 'dist/data/rendimiento.json', 'dist/fuerzas.js', 'dist/modelo/**', 'laboratorio/**', 'evaluar_modelo.mjs', '.github/workflows/laboratorio.yml']
 permissions:
   contents: read
 jobs:
@@ -43,4 +43,6 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -y --no-install-recommends r-base-core
           fi
-          Rscript laboratorio/rendimiento.R /tmp/partidos.csv
+          Rscript laboratorio/rendimiento.R /tmp/partidos.csv /tmp/tabla
+          node laboratorio/catalogo.ts /tmp/tabla
+          git diff --exit-code dist/data/rendimiento.json

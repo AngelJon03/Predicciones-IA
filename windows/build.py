@@ -17,8 +17,10 @@ with tempfile.TemporaryDirectory() as folder:
     stage = Path(folder)
     with ZipFile(zipfile) as runtime:
         runtime.extractall(stage)
-    for name in ('app.py', 'cuotas_locales.py', 'gemini_cancha.py'):
+    for name in ('app.py', 'informe_local.py', 'cuotas_locales.py', 'gemini_cancha.py'):
         (stage / name).write_bytes((root / name).read_bytes())
+    (stage / 'momios.sql').write_bytes((root / 'laboratorio/momios.sql').read_bytes())
+    (stage / 'jornada.exe').write_bytes(Path('jornada.exe').read_bytes())
     files = list(stage.iterdir())
     cleanup = '\n'.join(f'Delete "$INSTDIR\\{p.name}"' for p in files)
     script = (root / 'windows/setup.nsi').read_text()

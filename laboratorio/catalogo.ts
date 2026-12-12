@@ -33,3 +33,21 @@ for (const nombre of ['ligas','competiciones','ligas-nuevas']) {
 }
 if (ids.size !== 18) throw Error('Se esperaban 18 competiciones');
 console.log(ids.size, 'competiciones y', total, 'resultados validados');
+
+// Produce el informe que lee la aplicación a partir de la tabla de R.
+import {writeFileSync} from 'node:fs';
+if (process.argv[2]) {
+  const tabla: Record<string, number[]> = Object.create(null);
+  for (const fila of readFileSync(process.argv[2], 'utf8').trim().split(/\r?\n/)) {
+    const [id,...campos] = fila.trim().split(/\s+/);
+    const valores = campos.map(Number);
+    if ((!ids.has(id) && id!=='TOTAL') || tabla[id] || valores.length!==5 ||
+        !Number.isSafeInteger(valores[0]) || valores[0]<1 ||
+        valores.some((x,i)=>!Number.isFinite(x)||x<0||x>[total,100,2,1,1][i]))
+      throw Error('Métricas inválidas en '+id);
+    tabla[id]=valores;
+  }
+  if (!tabla.TOTAL || [...ids].reduce((s,id)=>s+tabla[id][0],0)!==tabla.TOTAL[0])
+    throw Error('Muestra incompleta');
+  writeFileSync('dist/data/rendimiento.json',JSON.stringify({desde:'2026-01-01',tabla},null,2)+'\n');
+}

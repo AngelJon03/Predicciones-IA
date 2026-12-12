@@ -1,5 +1,8 @@
 """Abre Cancha Lab en el puerto 8080. Usa Ctrl+C para salir."""
 import argparse
+import sqlite3
+import subprocess
+from informe_local import historial_por_liga, jornada
 from http.client import HTTPConnection, HTTPException
 import json
 import sys
@@ -32,6 +35,17 @@ class CanchaHandler(SimpleHTTPRequestHandler):
     def do_GET(self):
         if self.path == '/api/cancha':
             self.responder(200, {'app': 'Cancha Lab'})
+            return
+        if self.path in ('/api/informe', '/api/jornada'):
+            if self.headers.get('Sec-Fetch-Site') not in (None, 'same-origin', 'none'):
+                self.responder(403, {})
+                return
+            try:
+                datos = jornada() if self.path == '/api/jornada' else historial_por_liga(self.historial.ruta)
+            except (OSError, sqlite3.Error, subprocess.SubprocessError):
+                self.responder(503, {})
+                return
+            self.responder(200, datos)
             return
         ruta = urlsplit(self.path).path.split('/')
         if ruta[:3] == ['', 'api', 'cuotas']:
