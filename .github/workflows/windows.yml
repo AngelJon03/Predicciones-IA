@@ -1,0 +1,34 @@
+name: Instalador de Windows
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Etiqueta de la versión en borrador
+        required: true
+        default: v1.0.0
+permissions:
+  contents: write
+jobs:
+  installer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compilar con NSIS
+        run: |
+          docker run --rm -v "$PWD:/src:ro" -v "$RUNNER_TEMP:/output" -w /output debian:trixie-slim sh -ec '
+            apt-get update -qq
+            apt-get install -y --no-install-recommends nsis python3 ca-certificates
+            python3 /src/windows/build.py
+          '
+      - name: Adjuntar al borrador
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.version }}
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = true
+          cd "$RUNNER_TEMP"
+          sha256sum CanchaLab-Setup-x64.exe | tee SHA256SUMS.txt
+          gh release upload "$TAG" CanchaLab-Setup-x64.exe SHA256SUMS.txt -R "$GITHUB_REPOSITORY"
