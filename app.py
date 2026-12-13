@@ -1,7 +1,6 @@
 """Abre Cancha Lab en el puerto 8080. Usa Ctrl+C para salir."""
 import argparse
 import sqlite3
-import os
 import subprocess
 from informe_local import historial_por_liga, jornada
 from http.client import HTTPConnection, HTTPException
@@ -124,12 +123,21 @@ def cerrar_local(puerto):
         cliente.close()
 
 
+class SalidaSilenciosa:
+    """pythonw no requiere consola ni permisos de escritura en dispositivos."""
+    def write(self, texto):
+        return len(texto)
+
+    def flush(self):
+        pass
+
+
 if __name__ == '__main__':
     silencioso = sys.executable.lower().endswith('pythonw.exe')
     if silencioso or sys.stderr is None:
-        sys.stderr = open(os.devnull, 'w')
+        sys.stderr = SalidaSilenciosa()
     if silencioso or sys.stdout is None:
-        sys.stdout = open(os.devnull, 'w')
+        sys.stdout = SalidaSilenciosa()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--host', default='127.0.0.1')
     parser.add_argument('--puerto', type=int, default=8080)

@@ -36,4 +36,4 @@ jobs:
           cd "$RUNNER_TEMP"
           sha256sum CanchaLab-Setup-x64.exe | tee SHA256SUMS.txt
           pwsh -NoProfile -File "$GITHUB_WORKSPACE/laboratorio/Verificar-Instalador.ps1" -Carpeta "$RUNNER_TEMP"
-          gh release upload "$TAG" CanchaLab-Setup-x64.exe SHA256SUMS.txt -R "$GITHUB_REPOSITORY"
+          gh release upload "$TAG" --clobber CanchaLab-Setup-x64.exe SHA256SUMS.txt -R "$GITHUB_REPOSITORY"
