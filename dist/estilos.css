@@ -614,3 +614,65 @@ main {container:contenido / inline-size}
 .momento-vivo ol{list-style:none;padding:0;margin:0 0 .6rem}
 .momento-vivo li{padding:.45rem 0;border-top:1px solid var(--line);font-size:.91rem}
 .mom-nota{display:block;line-height:1.35}
+
+/* Acceso al catálogo y navegación compacta */
+#buscarGlobal,.navegar-ligas button,#carrilLigas button{display:inline-flex;align-items:center;justify-content:center;gap:.65rem;min-height:44px;min-width:44px;background:var(--panel);border:1px solid var(--line);border-radius:.75rem;color:var(--text)}
+#buscarGlobal{margin-inline-start:auto;padding:0 .85rem;color:var(--muted)}
+#buscarGlobal kbd{padding:.05rem .4rem;border-radius:.25rem;border:1px solid var(--line);color:var(--text)}
+#buscarGlobal:hover,.navegar-ligas button:hover,#carrilLigas button:hover{border-color:var(--borde-tema);color:var(--text)}
+.sello-portada{display:inline-flex;gap:.5rem;align-items:center;color:var(--suave);font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-bottom:.95rem}
+.acciones-portada,.navegar-ligas,.ligas-portada>div:first-child{display:flex;align-items:center;gap:.55rem}
+.acciones-portada{flex-wrap:wrap}
+.acciones-portada .secondary{background:#0b1018bd;border-color:#ffffff4a;color:white}
+.inicio .inicio-portada{border-color:var(--borde-tema);box-shadow:0 12px 30px #0002}
+.inicio-texto h1{letter-spacing:-.035em;text-shadow:0 4px 18px #0006}
+.inicio-texto h1 em{text-shadow:0 0 30px color-mix(in srgb,var(--accent) 28%,transparent)}
+.ligas-portada{margin:1.25rem 0 .8rem}
+.ligas-portada>div:first-child{justify-content:space-between;margin-bottom:.55rem}
+.ligas-portada h2{font:700 1.45rem var(--display)}
+.navegar-ligas button{font:600 1.7rem/1 var(--display)}
+#carrilLigas{position:relative;display:flex;align-items:center;gap:.6rem;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--borde-tema) transparent;scroll-snap-type:x proximity;overscroll-behavior-inline:contain;padding:4px 3px .6rem}
+#carrilLigas button{scroll-snap-align:center;flex:none;padding:.55rem .92rem;font-weight:600;white-space:nowrap}
+#carrilLigas button[aria-pressed=true]{background:var(--realce);border-color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
+#carrilLigas .logo-liga{width:1.6rem;height:1.6rem}
+.buscador input{width:100%;min-height:3rem;font-size:max(1rem,16px);background:var(--bg);color:var(--text);padding:.8rem 1rem;border:1px solid var(--borde-tema);border-radius:.7rem}
+.buscador .sub{margin:.75rem .25rem}
+.hallazgos{display:grid;grid-template-columns:minmax(0,1fr);max-height:51dvh;overflow:auto;overscroll-behavior:contain;padding:4px;gap:.18rem}
+.hallazgos button{display:flex;align-items:center;gap:.9rem;padding:.65rem;text-align:left;font-weight:600;color:var(--text);border-radius:.6rem;overflow-wrap:anywhere}
+.hallazgos button:is(:hover,:focus-visible){background:var(--realce)}
+.hallazgos button img{width:2rem;height:2rem;object-fit:contain}
+.hallazgos small{display:block;font-weight:400;color:var(--muted)}
+.hallazgos button:after{content:'›';font-size:1.4rem;color:var(--accent);margin-left:auto}
+#invertirClubes{min-height:44px;color:var(--suave)}
+.atajos{display:none}
+.live-match .live-score{letter-spacing:.025em}
+.live-stats tbody td{font-size:1.05rem;font-variant-numeric:tabular-nums}
+.live-stats tbody th{color:var(--muted)}
+.live-stats .dato-mayor{color:var(--suave)}
+@media(max-width:740px){
+  #buscarGlobal{padding:0}
+  #buscarGlobal span,#buscarGlobal kbd{display:none}
+  .barra-app{gap:.55rem;flex-wrap:wrap}
+  .barra-app .brand{font-size:clamp(1.12rem,5.4vw,1.6rem)}
+  .barra-app .boton-menu{padding-inline:.5rem}
+  body{padding-bottom:calc(4.75rem + env(safe-area-inset-bottom))}
+  html{scroll-padding-bottom:calc(5rem + env(safe-area-inset-bottom))}
+  .atajos{display:grid;position:fixed;z-index:60;inset:auto 0 0;grid-template-columns:repeat(4,minmax(0,1fr));padding:.35rem .35rem calc(.35rem + env(safe-area-inset-bottom));background:var(--side);border-top:1px solid var(--line);box-shadow:0 -6px 20px #0003}
+  .atajos button{display:grid;justify-items:center;align-content:center;gap:.2rem;min-height:3.3rem;color:var(--muted);font-size:clamp(.68rem,3.1vw,.82rem);font-weight:600;overflow-wrap:anywhere;border-radius:.65rem;padding:0}
+  .atajos button[aria-current=page]{background:var(--realce);color:var(--suave)}
+  .atajos button[aria-current=page] svg{color:var(--accent)}
+  .tv-video.tv-flotante{bottom:calc(4.65rem + env(safe-area-inset-bottom));max-height:calc(100dvh - 5rem)}
+  #message{bottom:calc(5rem + env(safe-area-inset-bottom))}
+  .acciones-portada .btn{flex:1 1 8rem;padding-inline:.5rem}
+}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes cancha-entra{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+  @keyframes cancha-gol{from{opacity:.3;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+  @keyframes cancha-foco{from{box-shadow:inset 0 0 0 2px var(--accent)}}
+  #homeView:not([hidden]) .inicio-texto,.archivo-marcador:not([hidden]),#analysis:not([hidden]) .hero,#liveView:not([hidden]) .live-toolbar,#savedView:not([hidden]),#modal[open] .buscador{animation:cancha-entra .32s ease-out}
+  .archivo-tanteo b,.archivo-equipo img{animation:cancha-gol .26s ease-out}
+  .live-stats .dato-nuevo{animation:cancha-foco 1s ease-out}
+  #carrilLigas{scroll-behavior:smooth}
+  #carrilLigas button,.atajos button,.btn{transition:transform .16s ease,background-color .2s ease}
+  #carrilLigas button:active,.atajos button:active,.btn:active{transform:scale(.96)}
+}

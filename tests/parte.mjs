@@ -50,3 +50,17 @@ test('los titulares completos pueden consultarse y el once disputado queda confi
   assert.ok(r.onces.every(o=>o.estado==='confirmado'&&o.jugadores.length===11));
   assert.equal(r.sede.ciudad,'Guadalupe');
 });
+
+test('estadísticas y relato comparten petición y refrescan en vivo',async()=>{
+  const datos=ficha();
+  datos.boxscore={teams:[{team:{id:'1'},statistics:[{name:'wonCorners',displayValue:'3'}]}]};
+  let n=0,ahora=0;
+  const pedir=crearConsultaParte(async()=>{n++;return datos},()=>ahora);
+  const consulta=()=>pedir(liga,'10',[1,2],true,true);
+  const [a]=await Promise.all([consulta(),consulta()]);
+  assert.equal(n,1);
+  assert.deepEqual(a.estadisticas,datos.boxscore.teams);
+  ahora=10000;
+  await consulta();
+  assert.equal(n,2);
+});

@@ -1,3 +1,4 @@
+import {explorar,carrilLigas} from './explorar.js';
 import {escudosLocales} from './escudos-locales.js';
 import {iniciarCuotas} from './cuotas.js';
 import {completarHorario} from './horario-historico.js';
@@ -17,6 +18,7 @@ import {crearDirecto} from './directo.js';
 import {calcular, porcentajes, plantillas, tacticas, inicial, nombre, formNames, resumenEquipo, sofaValida} from './partidos.js';
 const $=id=>document.getElementById(id);
 const icons={
+  search:'<circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/>',
   pulse:'<path d="M2 13h5l3-8 4 14 3-8 2 2h3"/>', bookmark:'<path d="M6 4h12v17l-6-4-6 4z"/>',
   trophy:'<path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H3v2a5 5 0 0 0 5 5m9-7h4v2a5 5 0 0 1-5 5m-4 2v5m-4 2h8"/>',
   sliders:'<path d="M3 6h7m4 0h7M3 12h12m4 0h2M3 18h3m4 0h11"/><circle cx="12" cy="6" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="8" cy="18" r="2"/>',
@@ -407,6 +409,7 @@ async function pedirGemini(){
 }
 function pintar(){
   const activo=vista==='analisis',directo=vista==='directo',guardado=vista==='guardados',inicio=vista==='inicio';
+  for(const b of document.querySelectorAll('.atajos button'))b.setAttribute('aria-current',b.dataset.vista===vista?'page':'false');
   $('homeView').hidden=!inicio;$('viewHeading').hidden=inicio;
   $('selectBtn').hidden=!activo;
   $('navHome').setAttribute('aria-current',inicio?'page':'false');
@@ -464,8 +467,8 @@ function pintar(){
   pintarTabs();
 }
 function cambiar(l,h,v,estado=inicial(),evento=null){partidoAgenda=evento;fichaVisible='';$('officialOnly').checked=false;liga=l;local=h;visita=v;esc=structuredClone(estado);pane='resumen';irA('analisis');}
-function elegir(pref=liga){
-  abrir('Elegir partido','<form id="matchForm"><div class="controls"><label class="wide">Competición<select id="selLiga" autofocus></select></label><label>Equipo local<span class="team-select"><span class="select-crest" id="previewH"></span><select id="selH"></select></span></label><label>Equipo visitante<span class="team-select"><span class="select-crest" id="previewV"></span><select id="selV"></select></span></label></div><p class="sub">Puedes simular cualquier cruce entre equipos de la misma liga.</p><div class="actions"><button class="btn primary" type="submit">Analizar partido</button></div></form>');
+function elegir(pref=liga,club=null){
+  abrir('Elegir partido','<form id="matchForm"><div class="controls"><label class="wide">Competición<select id="selLiga" autofocus></select></label><label>Equipo local<span class="team-select"><span class="select-crest" id="previewH"></span><select id="selH"></select></span></label><label>Equipo visitante<span class="team-select"><span class="select-crest" id="previewV"></span><select id="selV"></select></span></label></div><button id="invertirClubes" class="textbutton" type="button">⇄ Intercambiar local y visitante</button><p class="sub">Puedes simular cualquier cruce entre equipos de la misma liga.</p><div class="actions"><button class="btn primary" type="submit">Analizar partido</button></div></form>');
   $('selLiga').innerHTML=[...gruposCatalogo()].map(([titulo,lista])=>'<optgroup label="'+escapeHTML(titulo)+'">'+opciones(lista.map(l=>[l.id,l.nombre+' · '+l.pais]),pref.id)+'</optgroup>').join('');
   const elegida=()=>ligas.find(l=>l.id===$('selLiga').value);
   function actualizarEscudos() {
@@ -475,6 +478,13 @@ function elegir(pref=liga){
   function actualizarVisita(anterior){const t=elegida().equipos.filter(x=>x!==$('selH').value);$('selV').innerHTML=opciones(t.map(x=>[x,nombre(x)]),t.includes(anterior)?anterior:t[0]);actualizarEscudos();}
   function equipos(){const l=elegida();$('selH').innerHTML=opciones(l.equipos.map(x=>[x,nombre(x)]),l.id===liga.id?local:l.equipos[0]);actualizarVisita(l.id===liga.id?visita:l.equipos[1]);}
   equipos();$('selLiga').onchange=equipos;$('selV').onchange=actualizarEscudos;$('selH').onchange=()=>actualizarVisita($('selV').value);
+  if(club&&pref.equipos.includes(club)){
+    $('selH').value=club;actualizarVisita($('selV').value);
+  }
+  $('invertirClubes').onclick=()=>{
+    const anterior=$('selH').value;
+    $('selH').value=$('selV').value;actualizarVisita(anterior);
+  };
   $('matchForm').onsubmit=e=>{e.preventDefault();const l=elegida(),h=$('selH').value,v=$('selV').value;if(l.id===liga.id&&h===local&&v===visita){irA('analisis');}else cambiar(l,h,v);modal.close();$('title').focus();};
 }
 function pintarGuardados(){
@@ -538,6 +548,9 @@ function iniciarResultados(){
   }
   if(!disponibles.size)return;
   if(disponibles.has('liga-mx'))selector.value='liga-mx';
+  carrilLigas([...disponibles.values()].map(x=>x.torneo),selector);
+  const tira=$('carrilLigas');
+  for(const [id,dir] of [['ligaIzq',-1],['ligaDer',1]])$(id).onclick=()=>tira.scrollBy({left:dir*tira.clientWidth*.8});
   let indice=0;
   function equipoArchivo(equipo,torneo){
     const club=document.createElement('div');club.className='archivo-equipo';
@@ -631,6 +644,13 @@ async function iniciar(){
     return {extra:Object.assign({},...respuestas.filter(r=>r.status==='fulfilled').map(r=>r.value)),
       fallo:respuestas.some(r=>r.status==='rejected')};
   },elegir);
+  explorar(ligas,{abrir,elegir,crest});
+  $('irHoy').disabled=false;
+  $('irHoy').onclick=()=>abrirJornada('all');
+  for(const b of document.querySelectorAll('.atajos button')){
+    b.disabled=false;
+    b.onclick=()=>{if(b.dataset.vista==='directo')abrirJornada('in');else irA(b.dataset.vista);};
+  }
   iniciarResultados();
   pintarRecomendaciones();
   restaurarRuta();

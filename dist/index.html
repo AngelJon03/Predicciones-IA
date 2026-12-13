@@ -9,7 +9,14 @@
 <a class="skip" href="#principal">Ir al contenido</a>
 <header class="barra-app"><button type="button" id="abrirMenu" class="boton-menu" aria-label="Abrir menú principal" aria-haspopup="dialog" aria-controls="menuPrincipal" aria-expanded="false"><span class="rayas" aria-hidden="true"></span>Menú</button>
   <a href="./" class="brand" id="navHome" aria-current="page" aria-label="Cancha Lab, inicio"><span class="brand-icon" aria-hidden="true"><b></b><b></b><b></b></span>CANCHA<span>LAB</span></a>
+  <button id="buscarGlobal" type="button" aria-label="Buscar equipo o liga" aria-haspopup="dialog" disabled><i data-icon="search"></i><span>Buscar equipo o liga</span><kbd>/</kbd></button>
 </header>
+<nav class="atajos" aria-label="Accesos rápidos">
+  <button data-vista="inicio" disabled><i data-icon="grid"></i>Inicio</button>
+  <button data-vista="analisis" disabled><i data-icon="trend"></i>Pronóstico</button>
+  <button data-vista="directo" disabled><i data-icon="pulse"></i>En vivo</button>
+  <button data-vista="guardados" disabled><i data-icon="bookmark"></i>Guardados</button>
+</nav>
 <dialog id="menuPrincipal" class="menu-panel" aria-labelledby="tituloMenu">
   <div class="menu-cab"><h2 id="tituloMenu">Menú</h2><button type="button" id="cerrarMenu" aria-label="Cerrar menú" autofocus>×</button></div>
   <div class="navsection"><p class="eyebrow">ESPACIO DE TRABAJO</p>
@@ -46,9 +53,10 @@
         <img src="assets/estadio.webp" srcset="assets/estadio-480.webp 480w, assets/estadio-800.webp 800w, assets/estadio.webp 1440w" sizes="(max-width:900px) 100vw, 80vw" width="1440" height="960" alt="" fetchpriority="high">
       </picture>
       <div class="inicio-texto">
+        <span class="sello-portada"><i data-icon="field"></i> Fútbol · Centro de análisis</span>
         <h1 id="inicioTitulo" tabindex="-1">Cancha <em>Lab</em></h1>
-        <p>Encuentra tu partido, compara los equipos y sigue cada jugada en vivo.</p>
-        <button type="button" id="inicioElegir" class="btn primary" disabled><i data-icon="sliders"></i>Elegir partido</button>
+        <p>Compara equipos, simula el marcador y sigue la jugada en vivo.</p>
+        <div class="acciones-portada"><button type="button" id="inicioElegir" class="btn primary" disabled><i data-icon="sliders"></i>Elegir partido</button><button id="irHoy" class="btn secondary" disabled><i data-icon="calendar"></i>Partidos de hoy</button></div>
       </div>
       <section class="archivo-marcador" id="archivoMarcador" aria-labelledby="archivoTitulo" hidden>
         <div class="archivo-cab"><h2 id="archivoTitulo">Resultados recientes</h2>
@@ -62,6 +70,8 @@
         </div>
       </section>
     </section>
+    <div class="ligas-portada"><div><h2>Resultados por liga</h2><div class="navegar-ligas"><button aria-label="Ligas anteriores" id="ligaIzq">‹</button><button aria-label="Más ligas" id="ligaDer">›</button></div></div>
+      <div id="carrilLigas" role="group" aria-label="Cambiar resultados recientes"></div></div>
     <nav class="inicio-grid" aria-label="Secciones de Cancha Lab">
       <button type="button" id="inicioPronosticos" class="inicio-tarjeta" disabled><span class="ico accent"><i data-icon="trend"></i></span><strong>Pronósticos</strong><span>Probabilidades, goles y escenarios por partido.</span></button>
       <button type="button" id="inicioVivo" class="inicio-tarjeta" disabled><span class="ico accent"><i data-icon="pulse"></i></span><strong>En vivo</strong><span>Goles, revisiones del VAR y alineaciones.</span></button>

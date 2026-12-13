@@ -5,7 +5,7 @@ import {pintarGoles} from './goles.js';
 import {completarHorario} from './horario-historico.js';
 import {montarCuentaRegresiva} from './cuenta-regresiva.js';
 import {logoLiga} from './logos-ligas.js';
-import {buscarCruce,consultarFicha,crearFuenteJornada,esDirecto,hora} from './jornada.js';
+import {buscarCruce,crearFuenteJornada,esDirecto,hora} from './jornada.js';
 import {nombre} from './partidos.js';
 import {conservarPosicion} from './posicion-vivo.js';
 import {consultarParte,fechaEncuentro,mostrarFichaPartido} from './ficha-partido.js';
@@ -194,31 +194,39 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
   };
   $('fixtureRetry').onclick=()=>consultar(true);
 
-  function tablaEstadisticas(p,contenedor,ficha,nota){
+  function tablaEstadisticas(p,contenedor,ficha,nota,anterior){
     contenedor.replaceChildren();
     if(ficha?.filas.length){
       const tabla=elemento('table','live-stats'),cab=tabla.createTHead().insertRow();
       tabla.setAttribute('aria-label','Estadísticas del partido');
       for(const etiqueta of [nombreEquipo(p.h),'Estadística',nombreEquipo(p.a)])cab.append(elemento('th',null,etiqueta));
       const body=tabla.createTBody();
-      for(const fila of ficha.filas)agregarEstadistica(body,fila);
+      for(const fila of ficha.filas){
+        agregarEstadistica(body,fila);
+        const antes=anterior?.filas.find(f=>f[1]===fila[1]);
+        if(antes)for(const i of [0,2]){
+          if(antes[i]!==fila[i]&&fila[i]!=='—')body.lastElementChild.cells[i].classList.add('dato-nuevo');
+        }
+      }
       contenedor.append(tabla);
     }
     if(nota)contenedor.append(elemento('p','sub',nota));
   }
   async function detalle(p,contenedor,forzar){
-    const previa=fichas.get(p.id);
+    const clave=p.liga.id+":"+p.id;
+    const previa=fichas.get(clave);
     if(previa&&!contenedor.firstChild)tablaEstadisticas(p,contenedor,previa,previa.filas.length?'ESPN · Consulta '+hora.format(previa.hora):'ESPN aún no publicó las estadísticas.');
-    if(previa&&!forzar&&Date.now()-previa.hora<35000)return;
+    if(previa&&!forzar&&previa.fase===p.fase&&Date.now()-previa.hora<(esDirecto(p)?9000:35000))return;
     if(detalleReq?.contenedor===contenedor)return;
     cancelarDetalle();
     const ctl=new AbortController();detalleReq={ctl,contenedor};
     const timer=setTimeout(()=>ctl.abort(),10000);
     if(!previa)contenedor.textContent='Consultando estadísticas…';
     try{
-      const data=await consultarFicha(p,ctl.signal);
+      const data=await consultarParte(p.liga,p.id,[p.h.id,p.a.id],true,true);
       if(modo!=='directo'||detalleReq?.ctl!==ctl)return;
-      const equipos=data.boxscore?.teams||[];
+      const equipos=data.estadisticas;
+      if(!equipos||(!equipos.length&&previa?.filas.length))throw Error('Sin estadísticas nuevas');
       const stats=id=>new Map((equipos.find(t=>String(t.team?.id)===id)?.statistics||[]).map(s=>[s.name,s.displayValue]));
       const h=stats(p.h.id),a=stats(p.a.id),filas=[];
       for(const [k,etiqueta] of medidas){
@@ -226,8 +234,8 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
         if((l==null||l==='')&&(v==null||v===''))continue;
         filas.push([l==null||l===''?'—':l,etiqueta,v==null||v===''?'—':v]);
       }
-      const ficha={filas,hora:new Date()};fichas.set(p.id,ficha);
-      conservarPosicion(()=>tablaEstadisticas(p,contenedor,ficha,filas.length?'ESPN · Consulta '+hora.format(ficha.hora):'ESPN aún no publicó las estadísticas de este partido.'));
+      const ficha={filas,hora:new Date(),fase:p.fase};fichas.set(clave,ficha);
+      conservarPosicion(()=>tablaEstadisticas(p,contenedor,ficha,filas.length?'ESPN · Consulta '+horaConsulta.format(ficha.hora):'ESPN aún no publicó las estadísticas de este partido.',previa));
     }catch{
       if(detalleReq?.ctl===ctl&&modo==='directo')conservarPosicion(()=>tablaEstadisticas(p,contenedor,previa,previa?'Actualización pendiente · última consulta '+hora.format(previa.hora):'No se pudieron consultar las estadísticas. Pulsa Actualizar.'));
     }finally{
