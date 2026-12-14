@@ -1,0 +1,30 @@
+// Solo registra datos deportivos públicos. Se ejecuta antes del inicio de los eventos.
+import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+import {execFile} from 'node:child_process';
+import {promisify} from 'node:util';
+import {crearFuenteJornada} from '../dist/jornada.js';
+import {registrar,clave,valido} from '../dist/veredicto.js';
+
+const archivo=process.argv[2];
+if(!archivo)throw Error('Indica el archivo de pronósticos');
+const leer=f=>JSON.parse(readFileSync('dist/data/'+f+'.json','utf8'));
+const ligas=['ligas','competiciones','ligas-nuevas'].flatMap(leer);
+const extras=Object.assign({},...['estadisticas','estadisticas-competiciones','estadisticas-nuevas'].map(leer));
+const libro=existsSync(archivo)?JSON.parse(readFileSync(archivo,'utf8')):{};
+const ejecutar=promisify(execFile);
+globalThis.fetch=async url=>{
+  if(new URL(url).origin!=='https://site.api.espn.com')throw Error('Proveedor desconocido');
+  const {stdout}=await ejecutar('curl',['--fail','--silent','--show-error','--compressed','--max-time','25','--retry','1',url],{maxBuffer:32*1024*1024});
+  return Response.json(JSON.parse(stdout));
+};
+const ahora=new Date();
+const {datos,fallos}=await crearFuenteJornada()(ligas,ahora,new AbortController().signal,{diasFuturos:5,agenda:true});
+let nuevos=0;
+for(const p of datos){
+  if(valido(libro[clave(p)],p))continue;
+  const r=registrar(p,Date.now(),extras);
+  if(r){libro[r.clave]=r;nuevos++;}
+}
+console.log('Registros nuevos',nuevos,'· Total',Object.keys(libro).length,'· Sin cobertura',fallos);
+if(fallos.length===ligas.length)throw Error('ESPN no respondió');
+writeFileSync(archivo,JSON.stringify(libro)+'\n');

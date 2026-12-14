@@ -1,3 +1,4 @@
+import {pintarAciertos} from './aciertos.js';
 import {aliasClub} from './explorar.js';
 import {favoritos,guardarFavoritos,calendario} from './seguimiento.js';
 import {pintarMomento} from './momento.js';
@@ -305,13 +306,19 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
       const momento=elemento('section','momento-vivo');
       momento.hidden=true;
       momento.setAttribute('aria-label','Momento del partido');
-      card.append(cabeza,match,revision,goles,franja,momento,ubicacion,actions,box);
-      vista={card,agenda,momento,revision,goles,estado,score,penales,franja,cuenta,ubicacion,actions,stats,previa,box};
+      const balance=elemento('section','balance-pr');
+      balance.hidden=true;
+      card.append(cabeza,match,revision,goles,franja,momento,balance,ubicacion,actions,box);
+      vista={card,balance,agenda,momento,revision,goles,estado,score,penales,franja,cuenta,ubicacion,actions,stats,previa,box};
       tarjetas.set(clave,vista);
     }
     const {card,estado,score,penales,franja,cuenta,ubicacion,actions,stats,previa,box}=vista;
     const anterior=vista.partido;
     vista.partido=p;
+    vista.balance.hidden=p.fase!=='final';
+    if(!vista.balance.hidden&&(!anterior||anterior.fase!==p.fase||forzarDetalle||
+      anterior.vigente!==p.vigente||String(anterior.final90)!==String(p.final90)||String(anterior.totales)!==String(p.totales)))
+      pintarAciertos(vista.balance,p);
     for(const b of card.querySelectorAll('.seguir-club')){
       const activo=clubes.has(b.dataset.equipo);
       if(b.getAttribute('aria-pressed')!==String(activo)){

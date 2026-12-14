@@ -801,3 +801,18 @@ main {container:contenido / inline-size}
 #explicaForma{margin-top:1rem;font-size:.93rem}
 #explicaForma summary{cursor:pointer;color:var(--suave);font-weight:600}
 #explicaForma .sub{margin-top:.5rem}
+
+/* Verificación posterior al cierre del partido */
+.linea-total{display:block;text-align:center;color:var(--suave);font-weight:600}
+.balance-pr:not([hidden]){display:grid;gap:.65rem;min-width:0}
+.live-card>.balance-pr{padding:1rem;border-block:1px solid var(--line);margin-block:.7rem}
+.balance-pr summary{color:var(--suave);cursor:pointer;font-weight:600;min-height:2rem}
+.lista-aciertos{display:grid;gap:.45rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}
+.veredicto{display:grid;align-content:start;gap:.2rem;padding:.65rem .8rem;border-radius:.65rem;border-left:3px solid currentColor;overflow-wrap:anywhere}
+.veredicto small{color:var(--muted);font-variant-numeric:tabular-nums}
+.veredicto span{font-size:.88rem;font-weight:600}
+.veredicto.acierto{background:#16844926;color:#83f4b2}
+.veredicto.fallo{background:#cc283824;color:#ffa3ac}
+.veredicto.pendiente{background:#8881;color:var(--muted)}
+.res-aciertos{font:700 1.3rem var(--display)}
+#diasPr{scroll-padding-inline:.3rem}

@@ -1,3 +1,4 @@
+import {final90,totales} from './veredicto.js';
 import {golesPartido} from './goles.js';
 import {normalizarSede,horaDeInicio} from './sede.js';
 export const codigos={premier:'eng.1',laliga:'esp.1',bundesliga:'ger.1',seriea:'ita.1',ligue1:'fra.1',brasil:'bra.1',argentina:'arg.1',eredivisie:'ned.1',primeira:'por.1','liga-mx':'mex.1',mls:'usa.1'};
@@ -58,7 +59,7 @@ export function normalizarPartido(e,liga,ahora,conservarId=null,diasFuturos=0){
   else if(estado==='pre'){fase='previo';etiqueta=horario.horaConfirmada?'Programado · '+hora.format(fecha):'Programado · horario por confirmar';}
   const reloj=fase==='juego' && /^\d{1,3}(?:[+:]\d{1,2})?['’′]?$/.test(st.displayClock||'')?st.displayClock:null;
   const corre=Boolean(reloj && tipo!=='STATUS_PENALTIES' && !/SHOOTOUT|BREAK|PENALTIES/.test(tipo));
-  return {id,liga,fecha,estado,fase,etiqueta,h,a,reloj,corre,cuotas:c.odds,goles:golesPartido(c.details),sede:normalizarSede(c.venue),...horario};
+  return {id,liga,fecha,estado,fase,etiqueta,h,a,reloj,corre,final90:final90(c),totales:totales(c.competitors,[h.id,a.id]),cuotas:c.odds,goles:golesPartido(c.details),sede:normalizarSede(c.venue),...horario};
 }
 
 export function buscarCruce(datos,liga,local,visita,idPreferido=null){
@@ -72,9 +73,10 @@ export function buscarCruce(datos,liga,local,visita,idPreferido=null){
 
 export function crearFuenteJornada(){
   const cache=new Map();
-  return async function leer(grupos,ahora,signal,{forzar=false,partido=null,diasFuturos=0,agenda=false}={}){
+  return async function leer(grupos,ahora,signal,{forzar=false,partido=null,diasFuturos=0,agenda=false,historial=false}={}){
     const hoy=diasFuturos>0?[diaProveedor(ahora).slice(0,6),diaProveedor(new Date(finVentana(ahora,diasFuturos)-1)).slice(0,6)]:fechasConsulta(ahora);
     if(agenda)hoy.push(diaProveedor(new Date(+ahora-8*3600000)).slice(0,6));
+    if(historial)hoy.push(diaProveedor(new Date(+ahora-8*86400000)).slice(0,6));
     const tareas=grupos.flatMap(liga=>{
       const dias=new Set(hoy);
       if(!diasFuturos && partido?.liga.id===liga.id)dias.add(diaProveedor(partido.fecha));
@@ -109,7 +111,11 @@ export function crearFuenteJornada(){
       if(r.instante&&(!ultima||ultima<r.instante))ultima=r.instante;
       for(const e of r.eventos){
         const enCurso=agenda&&(e.competitions?.[0]?.status||e.status)?.type?.state==='in';
-        const p=normalizarPartido(e,r.liga,ahora,partido?.liga.id===r.liga.id?partido.id:null,enCurso?0:diasFuturos);
+        const pasado=historial&&(e.competitions?.[0]?.status||e.status)?.type?.state==='post';
+        if(pasado&&(Date.parse(e.date)>+ahora||+ahora-Date.parse(e.date)>7*86400000))continue;
+        const conservar=pasado?String(e.id):partido?.liga.id===r.liga.id?partido.id:null;
+        const p=normalizarPartido(e,r.liga,ahora,conservar,enCurso||pasado?0:diasFuturos);
+        if(pasado&&p?.fase!=='final')continue;
         if(enCurso&&(!p||!esDirecto(p)||p.fecha>ahora||ahora-p.fecha>=8*3600000))continue;
         if(!p)continue;
         const previo=unicos.get(p.id);

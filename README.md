@@ -218,6 +218,14 @@ Los goles usan las distribuciones del mismo modelo de Poisson que el ganador. Pa
 
 **En vivo** consulta los marcadores de ESPN al abrir la vista y cada minuto mientras está visible. Permite buscar equipos, filtrar por liga y ver la jornada local. Abre **Estadísticas del partido** para los datos disponibles por equipo. Las previsiones prepartido se mantienen independientes del marcador en curso. El proveedor puede tener demoras o cobertura parcial. [Disponibilidad de API de SofaScore](https://sofascore.helpscoutdocs.com/article/129-sports-data-api-availability).
 
+### Revisar aciertos y fallos
+
+En **Pronósticos → Finalizados** se muestran los encuentros cerrados de los últimos siete días disponibles en ESPN. La ficha de **En vivo** también muestra el balance al terminar. Verde indica un acierto, rojo un fallo y gris un dato sin verificar. Se evalúan por separado el resultado a 90 minutos, más o menos de 2.5 goles, ambos anotan, marcador exacto, si marca cada equipo y, con datos suficientes, 8 o más córners, 3 o más amarillas y al menos una roja, o sus alternativas. Abre el detalle para consultar las estadísticas adicionales. Una elección al 50 % sin favorito o un empate por el máximo en 1X2 se omite.
+
+Se usa el primer pronóstico automático de la cartelera para ese evento, horario y equipos. El [registro público](https://github.com/AngelJon03/Predicciones-IA/tree/pronosticos-publicos) se alimenta cada seis horas mediante [GitHub Actions](.github/workflows/pronosticos.yml). El navegador conserva una copia local de respaldo de los mercados de goles y resultado. El análisis ampliado puede incluir datos posteriores a esa primera previsión. Los ajustes personales no se publican ni se puntúan aquí.
+
+Las ejecuciones programadas pueden retrasarse o interrumpirse. Sin un registro previo al inicio, el partido no se puntúa. Tampoco se atribuyen aciertos a partir de un marcador con prórroga o penales sin resultado reglamentario confirmado. La suma por partido cuenta solo predicciones verificadas, que pueden estar relacionadas entre sí. Es independiente del informe de rendimiento histórico por competición.
+
 ### Del pronóstico al marcador
 
 **Pronósticos** muestra los encuentros en juego y los programados para hoy y los cinco días siguientes según la zona horaria del dispositivo. Filtra por fecha, competición o equipo. La agenda consulta ESPN cada minuto mientras está visible. Los cruces sin correspondencia en el catálogo no reciben porcentajes.

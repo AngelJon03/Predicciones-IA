@@ -1,3 +1,4 @@
+import {guardarAgenda,pintarAciertos} from './aciertos.js';
 import {favoritos} from './seguimiento.js';
 import {aliasClub} from './explorar.js';
 import {crearFuenteJornada,esDirecto,hora} from './jornada.js';
@@ -25,7 +26,7 @@ export function crearCartelera(ligas,crest,analizar,ver){
   let filtro='todos',datos=[],fallos=[],ultima,control,timer,activa=false;
   const cache=new Map(),favoritosPr=$('favoritosPr');
   let solo=false,firma='';
-  const clavePartido=p=>[p.id,p.liga.id,p.h.id,p.a.id,+p.fecha,p.fase,p.horaConfirmada].join(':');
+  const clavePartido=p=>[p.id,p.liga.id,p.h.id,p.a.id,+p.fecha,p.fase,p.horaConfirmada,p.final90,p.totales,p.h.marcador,p.a.marcador].join(':');
   favoritosPr.onclick=()=>{solo=!solo;pintar();};
   function tarjeta(p){
     const clave=clavePartido(p);
@@ -46,12 +47,23 @@ export function crearCartelera(ligas,crest,analizar,ver){
       duelo.append(lado);
     }
     caja.append(duelo);
+    if(p.fase==='final'){
+      cab.lastChild.textContent='Final · '+(p.final90?p.final90.join(' – '):'90 min sin verificar');
+      if(p.horaConfirmada)duelo.append(nodo('small','sub','Inicio previsto · '+hora.format(p.fecha)));
+      const balance=nodo('section','balance-pr');
+      pintarAciertos(balance,p);
+      const boton=nodo('button','btn secondary','Ver partido');
+      boton.onclick=()=>ver(p);
+      caja.append(balance,boton);
+      cache.set(clave,caja);
+      return caja;
+    }
     const posible=p.h.catalogo&&p.a.catalogo&&p.h.catalogo!==p.a.catalogo;
     if(posible){
       const {pred,muestras}=calcular(p.liga,p.h.catalogo,p.a.catalogo,inicial(),p.inicio||p.fecha.toISOString());
       const prob=porcentajes(pred.slice(0,3)),fila=nodo('div','terna-pr');
       for(const [i,n] of prob.entries()){
-        const dato=nodo('span',n===Math.max(...prob)?'destacado-pr':'');
+        const dato=nodo('span',pred[i]===Math.max(...pred.slice(0,3))?'destacado-pr':'');
         dato.append(nodo('small','',['Local','Empate','Visita'][i]),nodo('b','',n+'%'));
         const barra=nodo('i','');
         barra.style.setProperty('--valor',n+'%');
@@ -65,6 +77,8 @@ export function crearCartelera(ligas,crest,analizar,ver){
         linea.append(bloque);
       }
       caja.append(fila,linea);
+      const etiqueta=pred[7]>.5?'Más de 2.5 goles':pred[7]<.5?'Menos de 2.5 goles':'Sin favorito en 2.5 goles';
+      caja.append(nodo('small','linea-total',etiqueta+' · '+(100*Math.max(pred[7],1-pred[7])).toFixed(1)+' %'));
       if(muestras.some(m=>m<5))caja.append(nodo('small','sub','Historial limitado · menos de 5 partidos'));
     }else caja.append(nodo('p','sub','Equipo sin identificar en el catálogo. Pronóstico no disponible.'));
     const acciones=nodo('div','acciones-pr');
@@ -86,8 +100,8 @@ export function crearCartelera(ligas,crest,analizar,ver){
     if(!seguidos.size)solo=false;
     favoritosPr.setAttribute('aria-pressed',String(solo));
     const base=datos.filter(p=>coincide(p,liga.value,q,solo?seguidos:null));
-    const porDia=(p,id)=>id==='todos'||(id==='vivo'?esDirecto(p):id===p.fecha.toDateString());
-    const opciones=[['todos','Todos'],['vivo','En juego']];
+    const porDia=(p,id)=>p.fase==='final'?id==='final':id==='todos'||(id==='vivo'?esDirecto(p):id===p.fecha.toDateString());
+    const opciones=[['todos','Todos'],['final','Finalizados'],['vivo','En juego']];
     for(let i=0;i<=5;i++){
       const d=new Date(ahora);d.setDate(d.getDate()+i);
       opciones.push([d.toDateString(),i===0?'Hoy':i===1?'Mañana':fecha.format(d)]);
@@ -104,6 +118,8 @@ export function crearCartelera(ligas,crest,analizar,ver){
       b.onclick=()=>{filtro=id;pintar();};
     }
     const seleccion=base.filter(p=>porDia(p,filtro));
+    $('notaPr').textContent=filtro==='final'?'Últimos 7 días · Pronóstico automático registrado antes del inicio. Se evalúa la opción más probable de cada mercado a 90 minutos. Los empates de probabilidad se omiten.':'Pronóstico previo a 90 minutos, sin incluir el marcador en vivo. El análisis completo puede sumar resultados recientes.';
+    if(filtro==='final')seleccion.sort((a,b)=>b.fecha-a.fecha);
     const errores=fallos.filter(n=>!liga.value||liga.selectedOptions[0].textContent===n);
     estado.textContent=(control?'Actualizando…':seleccion.length+(seleccion.length===1?' partido':' partidos')+' · Tu hora local · ESPN'+(ultima?' · '+hora.format(ultima):''))+
       (errores.length?' · Sin confirmar en '+errores.join(', '):'');
@@ -134,14 +150,16 @@ export function crearCartelera(ligas,crest,analizar,ver){
     refrescar.disabled=true;
     pintar();
     try{
-      const r=await leer(ligas,new Date(),ctl.signal,{agenda:true,diasFuturos:5,forzar});
+      const r=await leer(ligas,new Date(),ctl.signal,{agenda:true,historial:true,diasFuturos:5,forzar});
       if(control!==ctl)return;
       datos=r.datos.filter(p=>p.vigente).sort((a,b)=>Number(esDirecto(b))-Number(esDirecto(a))||a.fecha-b.fecha);
+      guardarAgenda(datos);
       const actuales=new Map(datos.map(p=>[clavePartido(p),p]));
       for(const [k,card] of cache){
         if(!actuales.has(k))cache.delete(k);
         else{
           const p=actuales.get(k);
+          if(p.fase==='final'&&forzar)pintarAciertos(card.querySelector('.balance-pr'),p);
           const abrir=card.querySelector('.primary');
           if(abrir)abrir.onclick=()=>analizar(p);
           card.querySelector('.secondary').onclick=()=>ver(p);
