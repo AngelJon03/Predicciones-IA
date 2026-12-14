@@ -430,7 +430,7 @@ function pintar(){
   if(!activo){if(guardado){pintarGuardados();pronosticoPersonal.mostrarGuardados();}return;}
   prepararContexto();
   const base=ligaPronostico;
-  const {hogar,fuera,pred,muestras}=calcular(base,local,visita,esc);
+  const {hogar,fuera,pred,muestras,impacto}=calcular(base,local,visita,esc,base.fechaPronostico||partidoAgenda?.inicio||base.hasta);
   pintarContexto(pred);pintarPrevia();
   if(pane==='resumen'){
     cargarExtras();
@@ -450,12 +450,22 @@ function pintar(){
   const ajustado=esc.manual||esc.neutral||['lh','lv','th','tv'].some(k=>esc[k]!==escenarioBase[k]);
   diferencia.hidden=!ajustado;
   if(ajustado){
-    const baseP=porcentajes(calcular(base,local,visita,escenarioBase).pred.slice(0,3));
+    const baseP=porcentajes(calcular(base,local,visita,escenarioBase,base.fechaPronostico||partidoAgenda?.inicio||base.hasta).pred.slice(0,3));
     const cambio=p=>p===0?'sin cambio':(p>0?'+':'−')+Math.abs(p)+' pp';
     diferencia.textContent='Frente al escenario base: local '+cambio(porcent[0]-baseP[0])+', empate '+cambio(porcent[1]-baseP[1])+', visita '+cambio(porcent[2]-baseP[2])+'.';
   }
   $('probbar').innerHTML=porcent.map(n=>'<b style="flex:'+n+'"></b>').join('');$('score').textContent=pred[5]+' – '+pred[6];pintarMarcadores(pred);
-  $('formRows').innerHTML=formaRow(local,hogar)+formaRow(visita,fuera);
+  const variaciones=impacto?.();
+  const tendencia=(equipo,datos,i)=>{
+    const fila=formaRow(equipo,datos),r=variaciones?.[i];
+    if(!r)return fila;
+    const puntos=Math.round(r.puntos*10)/10;
+    const efecto=puntos===0?'Sin cambio apreciable':(puntos>0?'+':'')+num(puntos)+' pp';
+    return fila+'<div class="balance-forma"><span>'+r.favor+' a favor · '+r.contra+' en contra</span><b>'+efecto+'</b></div>'+
+      '<small class="sub">Datos de ocasiones en '+r.ocasiones+' de '+r.n+' partidos</small>';
+  };
+  $('formRows').innerHTML=tendencia(local,hogar,0)+tendencia(visita,fuera,1);
+  $('explicaForma').hidden=!variaciones?.some(Boolean);
   $('sampleNote').textContent=(esc.manual?'Estadísticas introducidas a mano.':esc.neutral?'Últimos ocho partidos en cualquier sede.':'Últimos ocho del local en casa y del visitante fuera.')+' '+nombre(local)+' / '+nombre(visita)+'.';
   const ocasionesH=mediasOcasiones(base,local),ocasionesV=mediasOcasiones(base,visita);
   $('statRows').innerHTML=filaStat(hogar.pj,'Partidos en la muestra',fuera.pj)+filaStat(hogar.gf,'Goles a favor',fuera.gf)+filaStat(hogar.gc,'Goles en contra',fuera.gc)+filaStat(num(pred[3]),'Goles estimados por el modelo',num(pred[4]))+
@@ -507,16 +517,17 @@ function pintarGuardados(){
   $('savedList').querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.remove);if(persistir(guardados.filter((_,n)=>n!==i))){pintar();mensaje('Análisis eliminado de este navegador.');}});
 }
 function metodologia(){
-  const {pred}=calcular(claveContexto.startsWith(idActual()+'#')?ligaPronostico||liga:liga,local,visita,esc);
+  const base=claveContexto.startsWith(idActual()+"#")?ligaPronostico||liga:liga;
+  const {pred}=calcular(base,local,visita,esc,base.fechaPronostico||partidoAgenda?.inicio||base.hasta);
   const [gana,empata,pierde]=porcentajes(pred.slice(0,3));
   const casa=escapeHTML(nombre(local)), fuera=escapeHTML(nombre(visita));
   abrir('Cómo se calcula el pronóstico','<div class="modeltext">'+
     (esc.manual?'<h3>1. Muestra manual</h3><p>Este escenario combina tus totales, el rendimiento reciente y hasta cinco cruces directos. Se añaden tres partidos de referencia para moderar muestras pequeñas.</p>':
-    '<h3>1. Ataque y defensa frente al rival</h3><p>Partimos de los goles habituales de esta competición en casa y fuera. Después de cada partido comparamos lo que generó cada equipo con lo esperado frente a ese rival. Usamos goles esperados (xG) cuando existen, tiros a puerta como segunda opción y goles en todos los casos. Los partidos antiguos pierden peso. Un recién ascendido empieza cerca del promedio.</p>')+
+    '<h3>1. Ataque y defensa frente al rival</h3><p>Partimos de los goles habituales de esta competición en casa y fuera. Después de cada partido comparamos lo que generó cada equipo con lo esperado frente a ese rival. Usamos goles esperados (xG) cuando existen, tiros a puerta como segunda opción y goles en todos los casos. Los partidos antiguos pierden peso. También medimos si el equipo limita las ocasiones del rival y cuánto suele generar ese rival. Así una victoria amplia ante una defensa débil no cuenta igual que ante una fuerte. Un recién ascendido empieza cerca del promedio.</p>')+
     '<h3>2. Leer el contexto</h3><p>La tabla muestra los puntos en juego y una ida confirmada permite calcular qué margen necesita el equipo en la vuelta. Una rotación o un cambio táctico solo modifican el escenario si los eliges en el simulador.</p>'+
     '<h3>3. Sumar marcadores</h3><p>Con una distribución de Poisson para cada equipo estimamos la probabilidad de cada marcador a 90 minutos. Sumamos el 1–0, 2–0, 2–1 y los demás triunfos locales para calcular la victoria local. Hacemos lo mismo con los empates y las victorias visitantes.</p>'+
     '<div class="model-example"><strong>En tu escenario actual</strong><p>'+casa+' tiene una media estimada de '+num(pred[3])+' goles y '+fuera+' de '+num(pred[4])+'. El reparto es '+gana+' % para '+casa+', '+empata+' % de empate y '+pierde+' % para '+fuera+'. El marcador individual más probable es '+pred[5]+'–'+pred[6]+'.</p></div>'+
-    '<h3>Datos y alcance</h3><p>'+(liga.fuente?escapeHTML(liga.alcance||liga.nombre)+' Fuente: '+escapeHTML(liga.fuente):'Los marcadores de liga provienen de <a href="https://www.football-data.co.uk/data.php" target="_blank" rel="noopener">Football-Data.co.uk</a>')+'. El modelo supone que los goles de ambos equipos son independientes. En una prueba cronológica de 4.306 encuentros, el resultado de mayor probabilidad acertó el 51,2 % frente al 49,5 % anterior. Son cifras conjuntas de las 16 competiciones evaluadas, con variación por liga. La prueba cubre el modo automático, sin ajustes manuales. Puedes consultar convocatorias en SofaScore y ajustar el escenario a mano.</p></div>');
+    '<h3>Datos y alcance</h3><p>'+(liga.fuente?escapeHTML(liga.alcance||liga.nombre)+' Fuente: '+escapeHTML(liga.fuente):'Los marcadores de liga provienen de <a href="https://www.football-data.co.uk/data.php" target="_blank" rel="noopener">Football-Data.co.uk</a>')+'. El modelo supone que los goles de ambos equipos son independientes. En 4,905 partidos de 2026, el resultado más probable acertó el 52.25 % frente al 51.87 % anterior. El marcador exacto se acertó en el 11.95 %. Son resultados históricos de 18 competiciones, con diferencias por liga. La prueba cubre el modo automático, sin ajustes manuales. Puedes consultar convocatorias en SofaScore y ajustar el escenario a mano.</p></div>');
 }
 function editarEscenario(){
  const etiqueta=(text,id,html)=>'<label>'+escapeHTML(text)+'<select id="'+id+'">'+html+'</select></label>';

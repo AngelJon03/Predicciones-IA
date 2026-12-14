@@ -21,7 +21,7 @@ export function resumenEquipo(partidos, equipo, lado, neutral) {
   const forma=recientes.slice(-5).map(p=>{const [a,b]=marcador(p);return a>b?'V':a===b?'E':'D'}).join('');
   return {pj:separados.length,gf,gc,forma};
 }
-export function calcular(liga, local, visita, esc) {
+export function calcular(liga, local, visita, esc, fecha=liga.fechaPronostico||liga.hasta) {
   const h2h = liga.partidos.filter(p=>(p[1]===local && p[2]===visita) || (p[1]===visita && p[2]===local)).slice(-5).reverse();
   const record=[0,0,0];
   for(const [,h,,a,b] of h2h) {
@@ -38,12 +38,19 @@ export function calcular(liga, local, visita, esc) {
     const pred = analizar(entradas(hogar,esc.lh,esc.th),entradas(fuera,esc.lv,esc.tv),record,esc.neutral);
     return {hogar,fuera,h2h,record,pred,muestras:null};
   }
-  const estimacion = fuerzasLiga(liga).estimar(local,visita,liga.fechaPronostico||liga.hasta,esc.neutral);
-  const [gl,gv] = estimacion.goles;
+  const motor=fuerzasLiga(liga);
+  const estimacion=motor.estimar(local,visita,fecha,esc.neutral);
   const limitar = x => Math.min(8,Math.max(0.08,x));
-  const pred = desde_tasas(limitar(gl*plantillas[esc.lh][1]*tacticas[esc.th][1]),
-                           limitar(gv*plantillas[esc.lv][1]*tacticas[esc.tv][1]));
-  return {hogar,fuera,h2h,record,pred,muestras:estimacion.muestras};
+  const proyectar=([gl,gv])=>desde_tasas(limitar(gl*plantillas[esc.lh][1]*tacticas[esc.th][1]),
+    limitar(gv*plantillas[esc.lv][1]*tacticas[esc.tv][1]));
+  const pred=proyectar(estimacion.goles);
+  // Las tarjetas solo necesitan el resultado. Los escenarios alternativos se calculan al abrir el detalle.
+  const impacto=()=>motor.comparar(local,visita,fecha,esc.neutral).map((r,i)=>{
+    if(!r)return null;
+    const indice=i*2;
+    return {...r,puntos:100*(pred[indice]-proyectar(r.goles)[indice])};
+  });
+  return {hogar,fuera,h2h,record,pred,muestras:estimacion.muestras,impacto};
 }
 export function porcentajes(probs) {
   const total=probs.reduce((a,b)=>a+b,0);

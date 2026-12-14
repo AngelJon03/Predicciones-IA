@@ -793,3 +793,11 @@ main {container:contenido / inline-size}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* Comparación de la forma reciente frente al mismo rival */
+.balance-forma{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:.35rem;margin:.3rem 0;font-size:.94rem}
+.balance-forma b{border:1px solid var(--borde-tema);border-radius:1rem;background:var(--realce);color:var(--suave);font-variant-numeric:tabular-nums;padding:.2rem .6rem}
+#formRows>small{display:block;margin-bottom:.9rem}
+#explicaForma{margin-top:1rem;font-size:.93rem}
+#explicaForma summary{cursor:pointer;color:var(--suave);font-weight:600}
+#explicaForma .sub{margin-top:.5rem}

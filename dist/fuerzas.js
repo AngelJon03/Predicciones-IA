@@ -3,17 +3,15 @@ const dia = fecha => Date.parse(fecha.slice(0, 10) + 'T00:00:00Z') / 86400000;
 const acotar = (valor, minimo, maximo) => Math.max(minimo, Math.min(maximo, valor));
 const cache = new WeakMap();
 
-export function crearFuerzas() {
-  const clubes = new Map();
+export function crearFuerzas(experimento=null) {
+  const clubes = new Map(), recientes=new Map();
   let mediaCasa = 1.50, mediaVisita = 1.20, conversion = 0.32;
-  function equipo(nombre, fecha) {
-    const previo = clubes.get(nombre);
+  function equipo(nombre, fecha, previo=clubes.get(nombre)) {
     if (!previo) return {ataque:0, defensa:0, partidos:0};
     const peso = 0.5 ** (Math.max(0, dia(fecha) - previo.dia) / 540);
     return {ataque:previo.ataque * peso, defensa:previo.defensa * peso, partidos:previo.partidos};
   }
-  function estimar(local, visita, fecha, neutral = false) {
-    const h = equipo(local, fecha), v = equipo(visita, fecha);
+  function referencia(h,v,neutral=false) {
     const base = (mediaCasa + mediaVisita) / 2;
     return {
       goles: [acotar((neutral ? base : mediaCasa) * Math.exp(h.ataque + v.defensa), 0.08, 8),
@@ -21,9 +19,40 @@ export function crearFuerzas() {
       muestras: [h.partidos, v.partidos]
     };
   }
+  // Ajuste Poisson con datos hasta 2025. Reproducible en laboratorio/ajustar_forma.py.
+  function combinar(x,y,neutral){
+    const base=referencia(x,y,neutral);
+    const entradas=[[x.ataque,x.defensa,y.defensa,y.ataque],[y.ataque,y.defensa,x.defensa,x.ataque]];
+    const pesos=[0.056309,-0.364348,-0.054228,-0.315354];
+    const goles=entradas.map((fila,i)=>{
+      const ajuste=pesos.reduce((s,p,j)=>s+p*fila[j],0);
+      return acotar(base.goles[i]*Math.exp(acotar(ajuste,-0.45,0.45)),0.08,8);
+    });
+    return {...base,goles,original:base.goles,entradas};
+  }
+  function estimar(local,visita,fecha,neutral=false){
+    const x=equipo(local,fecha),y=equipo(visita,fecha);
+    const estimacion=combinar(x,y,neutral);
+    if(experimento)estimacion.entradas=experimento.entradas(local,visita,dia(fecha),x,y);
+    return estimacion;
+  }
+  // Aislar el cambio de un equipo manteniendo constantes rival, sede y medias de liga.
+  function comparar(local,visita,fecha,neutral=false){
+    return [local,visita].map((nombre,i)=>{
+      const r=recientes.get(nombre);
+      if(!r?.length)return null;
+      const antes=equipo(nombre,fecha,r[0].previo);
+      const x=i===0?antes:equipo(local,fecha);
+      const y=i===1?antes:equipo(visita,fecha);
+      return {goles:combinar(x,y,neutral).goles,n:r.length,
+        favor:r.reduce((a,p)=>a+p.gf,0),contra:r.reduce((a,p)=>a+p.gc,0),
+        ocasiones:r.filter(p=>p.ocasiones).length};
+    });
+  }
   function actualizar(partido, ocasiones) {
     const [fecha, local, visita, gl, gv] = partido;
-    const [ml, mv] = estimar(local, visita, fecha).goles;
+    const x=equipo(local,fecha),y=equipo(visita,fecha);
+    const [ml, mv] = referencia(x,y).goles;
     const observado = (goles, lado) => {
       if (Number.isFinite(ocasiones?.[lado + 2])) return 0.45 * goles + 0.55 * ocasiones[lado + 2];
       if (Number.isFinite(ocasiones?.[lado])) return 0.65 * goles + 0.35 * ocasiones[lado] * conversion;
@@ -37,6 +66,14 @@ export function crearFuerzas() {
       clubes.set(nombre, {ataque:acotar(0.984 * t.ataque + 0.055 * a, -1.3, 1.3),
         defensa:acotar(0.984 * t.defensa + 0.045 * d, -1.3, 1.3), partidos:t.partidos + 1, dia:dia(fecha)});
     };
+    experimento?.registrar(local,visita,dia(fecha),x,y,mediaCasa,mediaVisita,observado(gl,0),observado(gv,1));
+    for(const [i,nombre] of [local,visita].entries()){
+      const r=recientes.get(nombre)||[];
+      r.push({previo:clubes.get(nombre)||null,gf:i?gv:gl,gc:i?gl:gv,
+        ocasiones:Number.isFinite(ocasiones?.[i])||Number.isFinite(ocasiones?.[i+2])});
+      if(r.length>5)r.shift();
+      recientes.set(nombre,r);
+    }
     guardar(local, residualH, residualV);
     guardar(visita, residualV, residualH);
     mediaCasa += (gl - mediaCasa) / 160;
@@ -45,7 +82,7 @@ export function crearFuerzas() {
       conversion = acotar(conversion + (gl + gv - conversion * (ocasiones[0] + ocasiones[1])) / 600, 0.18, 0.52);
     }
   }
-  return {estimar, actualizar};
+  return {estimar, actualizar, comparar};
 }
 
 export const clavePartido = p => p.slice(0, 3).join('|');

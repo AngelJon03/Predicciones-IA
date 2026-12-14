@@ -48,7 +48,7 @@ export function crearCartelera(ligas,crest,analizar,ver){
     caja.append(duelo);
     const posible=p.h.catalogo&&p.a.catalogo&&p.h.catalogo!==p.a.catalogo;
     if(posible){
-      const {pred,muestras}=calcular(p.liga,p.h.catalogo,p.a.catalogo,inicial());
+      const {pred,muestras}=calcular(p.liga,p.h.catalogo,p.a.catalogo,inicial(),p.inicio||p.fecha.toISOString());
       const prob=porcentajes(pred.slice(0,3)),fila=nodo('div','terna-pr');
       for(const [i,n] of prob.entries()){
         const dato=nodo('span',n===Math.max(...prob)?'destacado-pr':'');

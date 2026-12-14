@@ -166,28 +166,36 @@ Para actualizar el catálogo, ejecuta `python actualizar_datos.py`. El programa 
 
 El modo automático mantiene un valor de ataque y otro de defensa para cada equipo en su competición. Usa el promedio observado de goles en casa y fuera. Después de cada encuentro compara lo que se generó con lo esperado ante ese rival. Las actuaciones recientes pesan más y el efecto de una goleada individual tiene un límite. Un equipo sin historial parte del promedio. En sede neutral se utiliza una media común para ambos lados.
 
-Cuando el proveedor publica los goles esperados (xG), el indicador de ataque combina 55 % de xG y 45 % de goles. Si solo hay tiros a puerta, combina 35 % de tiros a puerta convertidos a goles y 65 % de goles. Esa conversión se aprende con los encuentros previos de la competición. Con ambas estadísticas ausentes se usan los goles observados. La versión de noviembre incorpora tiros a puerta o xG en 7.667 partidos de doce competiciones, incluidos 763 con xG. Los huecos no se cuentan como ceros. Las dos tasas resultantes alimentan el mismo cálculo de Poisson para el ganador a 90 minutos, los goles por equipo y el marcador probable.
+Cuando el proveedor publica los goles esperados (xG), el indicador de ataque combina 55 % de xG y 45 % de goles. Si solo hay tiros a puerta, combina 35 % de tiros a puerta convertidos a goles y 65 % de goles. Esa conversión se aprende con los encuentros previos de la competición. Con ambas estadísticas ausentes se usan los goles observados. Los huecos no se cuentan como ceros. Las dos tasas resultantes alimentan el mismo cálculo de Poisson para el ganador a 90 minutos, los goles por equipo y el marcador probable.
 
 **Qué se juega cada equipo** consulta el calendario de los próximos 21 días y la tabla actual de ESPN. Muestra posición, puntos, partidos jugados y, si la tabla identifica zonas, la distancia al equipo más cercano en una zona superior. En una vuelta busca la ida finalizada entre los mismos primeros equipos, en la misma fase y edición. El panel calcula la probabilidad de igualar el global o terminar por delante tras 90 minutos. La clasificación posterior puede depender del reglamento. La posición en la tabla y la necesidad de ganar se muestran como contexto. El usuario puede simular un cambio de planteamiento o de alineación. Los ajustes manuales no se incluyeron en la prueba del modelo automático.
 
 Para el cruce seleccionado, los finales recientes de ESPN pueden complementar el archivo en el navegador. Deben aparecer ambos equipos del catálogo, tener marcador de tiempo reglamentario y ser posteriores al corte del archivo. Se excluyen la fecha del encuentro pronosticado, duplicados, prórrogas y penales. Las peticiones se comparten entre cruces de la misma competición durante cinco minutos. Si ESPN falla, el pronóstico sigue disponible con los datos del archivo. La pestaña histórica conserva su propio corte.
 
-### Comparación histórica
+### Forma reciente y validación cronológica
 
-Se simularon los pronósticos de 4.905 partidos de 2026 con los resultados entonces disponibles en la muestra, antes de incorporar los de cada jornada. Se utilizó el catálogo archivado con cortes por competición hasta el 4 de diciembre de 2026. Los archivos de las cinco competiciones adicionales priorizan los participantes del catálogo actual. Esto puede favorecer a los equipos que siguen presentes y limita la representatividad en temporadas anteriores. Se excluyeron los escenarios manuales y las tablas actuales; esta comparación evalúa las probabilidades previas. La pérdida logarítmica penaliza especialmente una predicción muy segura y equivocada. En las dos métricas de Brier un valor menor es mejor.
+El modelo estima los goles de cada lado según su ataque y la defensa contraria. A partir de la versión 2.0 también considera cómo defiende ese equipo y el ataque que suele generar su rival. La corrección está limitada a ±0.45 en escala logarítmica. El cálculo se hace en el navegador y funciona sin claves de IA.
 
-| Medida | Anterior | Nuevo |
+**Forma reciente** compara la opción de victoria actual con una simulación en la que solo ese equipo vuelve al nivel previo a sus últimos cinco partidos. Conserva el rival, la sede y las medias actuales de la competición. Los puntos porcentuales de ambos equipos son comparaciones separadas. La simulación describe la evolución del modelo, no prueba causalidad.
+
+Para elegir la corrección se entrenó con partidos anteriores a 2025 y se compararon variantes en 2025. Dar un peso adicional a bloques de cinco partidos no mejoró la pérdida logarítmica frente a usar las cuatro fuerzas que ya se actualizan después de cada partido. La variante elegida se volvió a ajustar hasta el 31 de diciembre de 2025. El laboratorio usa Node 24, Python, NumPy y SciPy. Ejecuta `python laboratorio/ajustar_forma.py` para reproducir los coeficientes.
+
+Se compararon ambas versiones en 4,905 partidos de 2026 de 18 competiciones, con distintos cortes hasta el 4 de diciembre. Para cada jornada se predicen todos los encuentros antes de incorporar los resultados del día. Los coeficientes se mantienen fijos. Las fuerzas se actualizan con cada jornada terminada. La simulación usa el archivo, sin tablas actuales ni escenarios manuales. Algunos catálogos incluyen preferentemente a participantes actuales, lo que limita la representatividad del historial.
+
+| Medida | 1.9.1 | 2.0.0 |
 | --- | ---: | ---: |
-| Aciertos del resultado más probable | 50,17 % | 51,87 % |
-| Pérdida logarítmica de local/empate/visita | 1,01500 | 0,99624 |
-| Brier de local/empate/visita | 0,60764 | 0,59415 |
-| Brier de más de 2,5 goles | 0,24233 | 0,23983 |
+| Resultado más probable | 51.87 % | 52.25 % |
+| Marcador exacto | 11.91 % | 11.95 % |
+| Pérdida logarítmica 1X2 | 0.99624 | 0.98969 |
+| Brier de local/empate/visita | 0.59415 | 0.58992 |
+| Brier de más de 2.5 goles | 0.23983 | 0.23829 |
+| Brier de ambos anotan | 0.24548 | 0.24462 |
 
-La pérdida logarítmica mejoró en 17 de las 18 competiciones. En los 157 partidos de Liga MX varonil subió de 1,08739 a 1,09888. Para reproducir las cifras y ver cada liga, ejecuta `node evaluar_modelo.mjs` sobre esta versión del catálogo. Las cifras describen ese periodo; la precisión futura puede variar.
+Un valor menor es mejor en las métricas de error. La pérdida logarítmica bajó en 15 de las 18 competiciones. Subió en Brasil, MLS y Liga MX varonil. En esta última se acertaron 63 de 157 resultados frente a 64 anteriormente. La diferencia global es pequeña y puede variar en partidos futuros. Para consultar cada competición, ejecuta `node evaluar_modelo.mjs`.
 
 El modo **Editar estadísticas de la muestra** mantiene el cálculo anterior con los totales introducidos, forma e historial directo, para poder reproducir los escenarios guardados. Los córners y las tarjetas conservan su estimador de frecuencias.
 
-La web incluye una copia compilada del mismo modelo con Transcrypt 3.9.5. Para **modificar** el modelo, edita el Python y regenera la versión web:
+La web incluye una copia compilada del mismo modelo con Transcrypt 3.9.5. La estimación de fuerzas se ajusta en `dist/fuerzas.js`. Para modificar la distribución de marcadores en Python, regenera la versión web con estos comandos.
 
 ```sh
 python -m pip install transcrypt==3.9.5
