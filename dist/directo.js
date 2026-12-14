@@ -1,3 +1,4 @@
+import {favoritos,guardarFavoritos,calendario} from './seguimiento.js';
 import {pintarMomento} from './momento.js';
 import {crearTV,cerrarVideo} from './television.js';
 import {mostrarVAR} from './var.js';
@@ -83,6 +84,28 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
   const vigente=()=>modo==='directo'||modo==='analisis';
   function cancelarDetalle(){detalleReq?.ctl.abort();detalleReq=null;}
 
+  const clubes=favoritos(),solo=$('soloFavoritos');
+  let filtrar=false;
+  function pintarFavoritos(){
+    if(!clubes.size)filtrar=false;
+    $('seguimiento').hidden=Boolean(enfocado)||!clubes.size;
+    solo.setAttribute('aria-pressed',String(filtrar));
+    solo.textContent=filtrar?'★ Solo favoritos':'☆ Solo favoritos';
+    $('misClubes').replaceChildren(...Array.from(clubes,([id,n])=>{
+      const quitar=boton(n+' ×',()=>alternar(id,n),'club-chip');
+      quitar.setAttribute('aria-label','Dejar de seguir a '+n);
+      return quitar;
+    }));
+  }
+  function alternar(id,n){
+    if(clubes.has(id))clubes.delete(id);else clubes.set(id,n);
+    $('avisoFavoritos').textContent=guardarFavoritos(clubes)?'':'Tus favoritos solo estarán disponibles en esta sesión.';
+    pintarFavoritos();
+    pintarLista();
+  }
+  solo.onclick=()=>{filtrar=!filtrar;pintarFavoritos();pintarLista();};
+  pintarFavoritos();
+
   function equipoVisual(t,liga,local){
     const bloque=elemento('div','side-club '+(local?'home-side':'away-side'));
     const escudo=elemento('div','live-crest');
@@ -93,6 +116,10 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
     }else escudo.append(elemento('small','missing-crest','Sin escudo'));
     const rotulo=elemento('div','side-name');
     rotulo.append(elemento('small',null,local?'LOCAL':'VISITANTE'),elemento('strong',null,nombreEquipo(t)));
+    const estrella=boton('',()=>alternar(t.id,nombreEquipo(t)),'seguir-club');
+    estrella.dataset.equipo=t.id;
+    estrella.setAttribute('aria-label','Seguir a '+nombreEquipo(t));
+    rotulo.append(estrella);
     bloque.append(escudo,rotulo);return bloque;
   }
   function resaltarCambio(nodo,clase){
@@ -257,7 +284,10 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
       tanteo.append(score,penales);
       match.append(equipoVisual(p.h,p.liga,true),tanteo,equipoVisual(p.a,p.liga,false));
       const franja=elemento('div','franja-inicio'),cuenta=elemento('strong','cuenta-regresiva');
-      franja.append(cuenta);
+      const agenda=elemento('a','club-chip','＋ Calendario');
+      agenda.download='CanchaLab-'+p.id+'.ics';
+      agenda.title='Descargar horario (.ics) · Duración estimada de 2 horas';
+      franja.append(cuenta,agenda);
       const ubicacion=elemento('section','ficha-compacta'),actions=elemento('div','live-actions');
       ubicacion.setAttribute('aria-label','Sede, clima y alineaciones');
       const stats=boton('Estadísticas del partido',()=>{abierto=abierto===p.id?null:p.id;pintarLista();});
@@ -274,12 +304,25 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
       momento.hidden=true;
       momento.setAttribute('aria-label','Momento del partido');
       card.append(cabeza,match,revision,goles,franja,momento,ubicacion,actions,box);
-      vista={card,momento,revision,goles,estado,score,penales,franja,cuenta,ubicacion,actions,stats,previa,box};
+      vista={card,agenda,momento,revision,goles,estado,score,penales,franja,cuenta,ubicacion,actions,stats,previa,box};
       tarjetas.set(clave,vista);
     }
     const {card,estado,score,penales,franja,cuenta,ubicacion,actions,stats,previa,box}=vista;
     const anterior=vista.partido;
     vista.partido=p;
+    for(const b of card.querySelectorAll('.seguir-club')){
+      const activo=clubes.has(b.dataset.equipo);
+      if(b.getAttribute('aria-pressed')!==String(activo)){
+        b.setAttribute('aria-pressed',String(activo));
+        b.textContent=activo?'★ Siguiendo':'☆ Seguir';
+      }
+    }
+    vista.agenda.hidden=!(p.fecha>new Date());
+    if(!anterior||+anterior.fecha!==+p.fecha||anterior.fase!==p.fase||anterior.horaConfirmada!==p.horaConfirmada){
+      const ics=calendario(p);
+      if(ics)vista.agenda.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
+      else vista.agenda.removeAttribute('href');
+    }
     card.classList.toggle('focused',Boolean(enfocado));
     card.dataset.fase=p.fase;
     if(!esDirecto(p))vista.momento.hidden=true;
@@ -337,7 +380,7 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
     if(modo!=='directo')return;
     const consulta=normalizar(busqueda.value.trim());
     const visibles=enfocado?datos.filter(p=>p.id===enfocado.id&&p.liga.id===enfocado.liga.id):datos.filter(p=>
-      (!selector.value||selector.value===p.liga.id) && (proximos()?p.fase==='previo':filtro.value==='all'?p.fecha.toDateString()===new Date().toDateString()||esDirecto(p):esDirecto(p)) && normalizar([p.h.nombre,p.a.nombre,p.h.catalogo,p.a.catalogo,nombreEquipo(p.h),nombreEquipo(p.a),p.liga.nombre].join(' ')).includes(consulta));
+      (!filtrar||clubes.has(p.h.id)||clubes.has(p.a.id)) && (!selector.value||selector.value===p.liga.id) && (proximos()?p.fase==='previo':filtro.value==='all'?p.fecha.toDateString()===new Date().toDateString()||esDirecto(p):esDirecto(p)) && normalizar([p.h.nombre,p.a.nombre,p.h.catalogo,p.a.catalogo,nombreEquipo(p.h),nombreEquipo(p.a),p.liga.nombre].join(' ')).includes(consulta));
     const orden=p=>esDirecto(p)?0:p.fase==='previo'?1:2;
     visibles.sort((a,b)=>orden(a)-orden(b)||a.fecha-b.fecha);
     const claves=new Set(visibles.map(p=>p.liga.id+':'+p.id));
@@ -346,6 +389,7 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
       observador?.unobserve(ubicacion);
       cerrarVideo(card);card.remove();tarjetas.delete(clave);
     }
+    $('seguimiento').hidden=Boolean(enfocado)||!clubes.size;
     $('filtroRapido').hidden=Boolean(enfocado);
     for(const b of $('filtroRapido').children)b.setAttribute('aria-pressed',String(b.dataset.filtro===filtro.value));
     $('cantidadVivo').textContent=visibles.length+(visibles.length===1?' partido':' partidos');
@@ -358,6 +402,7 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
       let texto;
       if(enfocado)texto=fallos.length?'No pudimos confirmar este partido con ESPN.':'Este encuentro ya no aparece en la jornada de ESPN.';
       else if(fallos.length)texto=ultima?'Sin coincidencias en los datos disponibles.':'No hay una consulta disponible. Pulsa Actualizar para reintentar.';
+      else if(filtrar)texto='Tus favoritos no tienen partidos con estos filtros.';
       else if(consulta)texto='Ningún partido coincide con tu búsqueda.';
       else if(proximos())texto='Sin partidos programados en los próximos cuatro días para esta selección.';
       else texto=filtro.value==='in'?'En este momento no hay partidos en juego en estas ligas.':'No hay partidos en la jornada seleccionada.';
@@ -433,7 +478,7 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
     },5000);}
   }
   function verJornada(vistaFiltro){
-    if(vistaFiltro)filtro.value=vistaFiltro;
+    if(vistaFiltro){filtro.value=vistaFiltro;filtrar=false;selector.value='';busqueda.value='';pintarFavoritos();}
     enfocado=null;abierto=null;
     if(modo==='directo')reiniciar();
   }

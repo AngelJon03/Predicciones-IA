@@ -188,6 +188,11 @@
     <div class="live-controls" id="liveFilters"><label>Competición<select id="liveLeague"><option value="">Todas mis ligas</option></select></label>
     <label>Buscar equipo<input id="liveSearch" type="search" placeholder="Nombre del equipo" autocomplete="off"></label>
     <label hidden>Mostrar<select id="liveFilter"><option value="in">En juego</option><option value="all">Toda la jornada de hoy</option><option value="proximos">Próximos 4 días</option></select></label></div>
+    <div id="seguimiento" hidden>
+      <button id="soloFavoritos" type="button" aria-pressed="false">★ Solo favoritos</button>
+      <div id="misClubes" aria-label="Equipos favoritos" role="group"></div>
+      <small id="avisoFavoritos" role="status"></small>
+    </div>
     <div class="live-check"><strong id="cantidadVivo"></strong><p class="sub" id="liveStatus" role="status"></p><button class="btn secondary" id="liveRefresh">Actualizar</button></div>
     <p class="sub" id="liveError"></p></article>
     <div id="liveList"></div><p class="sub">Fuente: ESPN. Los marcadores se consultan cada 5 segundos con partidos en juego y cada minuto en el resto de la jornada. El VAR depende de la cobertura de comentarios de ESPN. Los horarios se muestran en tu hora local.</p>
