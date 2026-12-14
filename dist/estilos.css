@@ -702,3 +702,40 @@ main {container:contenido / inline-size}
   .live-match .side-club{align-self:stretch}
   .live-match .side-name{flex:1;grid-template-rows:auto 1fr auto}
 }
+
+/* Pronósticos por jornada */
+.filtros-pr,.ficha-pr,.vacio-pr{padding:clamp(.8rem,2vw,1.2rem)}
+#diasPr,.acciones-pr,.pie-pr,.cab-pr,.equipo-pr{display:flex;align-items:center;gap:.55rem}
+#diasPr{overflow-x:auto;padding:4px 0 .8rem;scrollbar-width:thin}
+#diasPr button{flex:none;min-height:42px;padding:.55rem .9rem;border:1px solid var(--line);background:transparent;border-radius:2rem;color:var(--text);font:600 .94rem Barlow,sans-serif;cursor:pointer}
+#diasPr button[aria-pressed=true],#diasPr button:hover{color:var(--suave);background:var(--realce);border-color:var(--accent)}
+.opciones-pr{display:grid;grid-template-columns:1fr 1fr auto;gap:.65rem}
+.opciones-pr>*{min-width:0;width:100%}
+.cab-pr,.pie-pr{justify-content:space-between;flex-wrap:wrap}
+.pie-pr{margin-top:.65rem}
+#cartelera>.sub{margin:1rem 0}
+.dia-pr{font:700 1.45rem var(--display);margin:1.35rem 0 .7rem}
+.dia-pr::first-letter{text-transform:uppercase}
+.rejilla-pr{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.ficha-pr{display:flex;flex-direction:column;gap:.88rem;min-width:0;transition:border-color .2s}
+.ficha-pr:hover{border-color:var(--borde-tema)}
+.cab-pr{font-size:.9rem;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:.6rem}
+.cab-pr strong{color:var(--suave)}
+.cab-pr .pr-vivo{color:#71efaa}
+.equipo-pr{font:600 1.4rem/1.08 var(--display);overflow-wrap:anywhere}
+.equipo-pr+.equipo-pr{margin-top:.55rem}
+.equipo-pr img,.equipo-pr picture{width:34px;height:34px;object-fit:contain;flex:none}
+.terna-pr{display:grid;grid-template-columns:repeat(3,1fr);gap:.35rem;text-align:center}
+.terna-pr span{display:grid;gap:.15rem;padding:.5rem .2rem;border:1px solid var(--line);border-radius:.7rem}
+.terna-pr small,.goles-pr{color:var(--muted);font-size:.89rem}
+.terna-pr b{font:700 1.6rem var(--display)}
+.terna-pr .destacado-pr{background:var(--realce);color:var(--suave);border-color:var(--borde-tema)}
+.destacado-pr small{color:inherit}
+.acciones-pr{margin-top:auto;flex-wrap:wrap}
+.acciones-pr button{flex:1 1 auto}
+@media(max-width:600px){
+  .opciones-pr{grid-template-columns:1fr auto}
+  #ligaPr{grid-column:1/-1}
+  .rejilla-pr{gap:.75rem}
+  .acciones-pr .btn{padding-inline:.55rem}
+}

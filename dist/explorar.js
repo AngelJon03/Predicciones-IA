@@ -37,7 +37,7 @@ export function explorar(ligas,{abrir,elegir,crest}){
         rotulo.textContent=titulo;
         sub.textContent=equipo?liga.nombre:[liga.pais,liga.grupo].filter(Boolean).join(' · ');
         rotulo.append(sub);b.append(rotulo);
-        b.onclick=()=>{elegir(liga,equipo);document.getElementById(equipo?'selV':'selH').focus();};
+        b.onclick=()=>elegir(liga,equipo);
         lista.append(b);
       }
       lista.scrollTop=0;

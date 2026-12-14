@@ -101,3 +101,15 @@ test('consultar todas las ligas limita las solicitudes simultáneas',async t=>{
   assert.equal(maximo,6);
   assert.deepEqual(datos.fallos,[]);
 });
+
+test('agenda reúne en juego y cinco días locales sin duplicar ni ofrecer finales o aplazados',async t=>{
+  const hoy=new Date(2026,10,29,0,15);
+  const eventos=['in','pre','pre','pre','post','pre','in'].map((estado,i)=>{
+    const e=evento(String(i+1),estado,i===5?'STATUS_POSTPONED':'STATUS_SCHEDULED');
+    e.date=new Date(2026,10,29+[0,0,5,6,0,1,0][i],[-1,12,23,0,0,13,-10][i]).toISOString();
+    return e;
+  });
+  t.mock.method(globalThis,'fetch',async()=>Response.json({events:eventos}));
+  const r=await crearFuenteJornada()([liga],hoy,new AbortController().signal,{diasFuturos:5,agenda:true});
+  assert.deepEqual(r.datos.map(p=>p.id),['1','2','3']);
+});

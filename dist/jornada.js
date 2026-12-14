@@ -72,15 +72,16 @@ export function buscarCruce(datos,liga,local,visita,idPreferido=null){
 
 export function crearFuenteJornada(){
   const cache=new Map();
-  return async function leer(grupos,ahora,signal,{forzar=false,partido=null,diasFuturos=0}={}){
+  return async function leer(grupos,ahora,signal,{forzar=false,partido=null,diasFuturos=0,agenda=false}={}){
     const hoy=diasFuturos>0?[diaProveedor(ahora).slice(0,6),diaProveedor(new Date(finVentana(ahora,diasFuturos)-1)).slice(0,6)]:fechasConsulta(ahora);
+    if(agenda)hoy.push(diaProveedor(new Date(+ahora-8*3600000)).slice(0,6));
     const tareas=grupos.flatMap(liga=>{
       const dias=new Set(hoy);
       if(!diasFuturos && partido?.liga.id===liga.id)dias.add(diaProveedor(partido.fecha));
       return [...dias].map(dia=>async()=>{
         const clave=liga.id+':'+dia,prev=cache.get(clave);
         const activa=prev?.eventos.some(e=>e.competitions?.[0]?.status?.type?.state==='in');
-        if(!forzar && prev && !prev.revalidar && ahora-prev.instante<(diasFuturos?300000:activa?4000:35000))return {...prev,liga,ok:true};
+        if(!forzar && prev && !prev.revalidar && ahora-prev.instante<(agenda?55000:diasFuturos?300000:activa?4000:35000))return {...prev,liga,ok:true};
         try{
           const j=await solicitar(base+(liga.codigo||codigos[liga.id])+'/scoreboard?dates='+dia+(diasFuturos?'&limit=1000':''),signal);
           if(!Array.isArray(j.events) || (diasFuturos && j.events.length>=1000))throw Error('Jornada inválida');
@@ -107,7 +108,9 @@ export function crearFuenteJornada(){
       if(!r)continue;
       if(r.instante&&(!ultima||ultima<r.instante))ultima=r.instante;
       for(const e of r.eventos){
-        const p=normalizarPartido(e,r.liga,ahora,partido?.liga.id===r.liga.id?partido.id:null,diasFuturos);
+        const enCurso=agenda&&(e.competitions?.[0]?.status||e.status)?.type?.state==='in';
+        const p=normalizarPartido(e,r.liga,ahora,partido?.liga.id===r.liga.id?partido.id:null,enCurso?0:diasFuturos);
+        if(enCurso&&(!p||!esDirecto(p)||p.fecha>ahora||ahora-p.fecha>=8*3600000))continue;
         if(!p)continue;
         const previo=unicos.get(p.id);
         if(!previo || (r.ok&&!previo.vigente) || (r.ok===previo.vigente && r.instante>=previo.consultado)){

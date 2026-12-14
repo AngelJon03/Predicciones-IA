@@ -13,7 +13,7 @@
 </header>
 <nav class="atajos" aria-label="Accesos rápidos">
   <button data-vista="inicio" disabled><i data-icon="grid"></i>Inicio</button>
-  <button data-vista="analisis" disabled><i data-icon="trend"></i>Pronóstico</button>
+  <button data-vista="pronosticos" disabled><i data-icon="trend"></i>Pronóstico</button>
   <button data-vista="directo" disabled><i data-icon="pulse"></i>En vivo</button>
   <button data-vista="guardados" disabled><i data-icon="bookmark"></i>Guardados</button>
 </nav>
@@ -44,7 +44,7 @@
 </dialog>
 <main id="principal" tabindex="-1">
   <div class="topline"><span class="crumb"><i data-icon="field"></i> Fútbol <b>/</b> <span id="crumbPage">Análisis de partido</span></span><time class="fecha-panel" id="fechaPanel"></time></div>
-  <header class="heading" id="viewHeading" hidden><div><div class="kicker"><b></b><span id="pageKicker">PREPARTIDO</span></div><h1 id="title" tabindex="-1">Análisis de partido</h1></div><button id="selectBtn" class="btn primary"><i data-icon="sliders"></i>Cambiar partido</button></header>
+  <header class="heading" id="viewHeading" hidden><div><div class="kicker"><b></b><span id="pageKicker">PREPARTIDO</span></div><h1 id="title" tabindex="-1">Análisis de partido</h1></div><button id="selectBtn" class="btn primary"><i data-icon="sliders"></i>Otros partidos</button></header>
   <p id="loading" role="status">Cargando resultados históricos…</p>
   <section id="homeView" class="inicio" aria-labelledby="inicioTitulo">
     <section class="inicio-portada">
@@ -56,7 +56,7 @@
         <span class="sello-portada"><i data-icon="field"></i> Fútbol · Centro de análisis</span>
         <h1 id="inicioTitulo" tabindex="-1">Cancha <em>Lab</em></h1>
         <p>Compara equipos, simula el marcador y sigue la jugada en vivo.</p>
-        <div class="acciones-portada"><button type="button" id="inicioElegir" class="btn primary" disabled><i data-icon="sliders"></i>Elegir partido</button><button id="irHoy" class="btn secondary" disabled><i data-icon="calendar"></i>Partidos de hoy</button></div>
+        <div class="acciones-portada"><button type="button" id="inicioElegir" class="btn primary" disabled><i data-icon="sliders"></i>Ver pronósticos</button><button id="irHoy" class="btn secondary" disabled><i data-icon="calendar"></i>Partidos de hoy</button></div>
       </div>
       <section class="archivo-marcador" id="archivoMarcador" aria-labelledby="archivoTitulo" hidden>
         <div class="archivo-cab"><h2 id="archivoTitulo">Resultados recientes</h2>
@@ -75,7 +75,7 @@
     <nav class="inicio-grid" aria-label="Secciones de Cancha Lab">
       <button type="button" id="inicioPronosticos" class="inicio-tarjeta" disabled><span class="ico accent"><i data-icon="trend"></i></span><strong>Pronósticos</strong><span>Probabilidades, goles y escenarios por partido.</span></button>
       <button type="button" id="inicioVivo" class="inicio-tarjeta" disabled><span class="ico accent"><i data-icon="pulse"></i></span><strong>En vivo</strong><span>Goles, revisiones del VAR y alineaciones.</span></button>
-      <button type="button" id="inicioProximos" class="inicio-tarjeta" disabled><span class="ico accent"><i data-icon="calendar"></i></span><strong>Próximos 4 días</strong><span>Horarios, estadio, clima y previa.</span></button>
+      <button type="button" id="inicioProximos" class="inicio-tarjeta" disabled><span class="ico accent"><i data-icon="calendar"></i></span><strong>Próximos 5 días</strong><span>Horarios, estadio, clima y previa.</span></button>
       <button type="button" id="inicioGuardados" class="inicio-tarjeta" disabled><span class="ico accent"><i data-icon="bookmark"></i></span><strong>Mis análisis</strong><span id="inicioGuardadosTexto">Recupera tus cruces guardados.</span></button>
     </nav>
     <section class="panel tendencias" aria-labelledby="tituloTendencias">
@@ -89,6 +89,19 @@
       <h2 id="inicioSugeridasTitulo">Ligas para explorar</h2><div id="inicioSugeridas" class="inicio-grid"></div>
     </section>
     <div class="inicio-meta"><span id="inicioCompeticiones"></span><button type="button" id="inicioModelo" class="textbutton" disabled>Cómo se calcula el pronóstico</button></div>
+  </section>
+  <section id="cartelera" hidden aria-label="Pronósticos por fecha">
+    <div class="panel filtros-pr">
+      <div id="diasPr" role="group" aria-label="Fecha del partido"></div>
+      <div class="opciones-pr">
+        <select id="ligaPr" aria-label="Competición"><option value="">Todas las competiciones</option></select>
+        <input id="buscarPr" type="search" placeholder="Buscar equipo…" aria-label="Buscar equipo">
+        <button class="btn secondary" id="actualizarPr">Actualizar</button>
+      </div>
+      <div class="pie-pr"><span class="sub" id="estadoPr" role="status"></span><button class="textbutton" id="manualPr">Simular partido</button></div>
+    </div>
+    <p class="sub">Estimaciones previas a 90 minutos. El marcador en vivo no modifica el cálculo. El análisis completo puede incorporar resultados recientes.</p>
+    <div id="partidosPr"></div>
   </section>
   <section id="analysis" hidden>
     <article class="hero">
@@ -105,7 +118,7 @@
     <section id="fixtureBanner" class="fixture-banner" aria-label="Estado real del partido">
       <div class="fixture-copy"><span id="fixtureLabel" class="fixture-label">Jornada de hoy</span>
         <strong id="fixtureTitle">Consultando el cruce…</strong><div id="fixtureVAR" class="aviso-var" role="status" hidden></div><div id="fixtureGoals" class="goles-vivo" hidden></div><small id="fixtureInfo"></small></div>
-      <button id="proximosBtn" class="btn secondary">Próximos 4 días</button>
+      <button id="proximosBtn" class="btn secondary">Próximos 5 días</button>
       <button id="fixtureAction" class="btn primary" hidden>Ver en vivo</button>
       <button id="fixtureRetry" class="btn secondary" hidden>Reintentar consulta</button>
     </section>
@@ -183,11 +196,11 @@
     <div id="filtroRapido" role="group" aria-label="Partidos que quieres ver">
       <button type="button" data-filtro="in">En juego</button>
       <button type="button" data-filtro="all">Hoy</button>
-      <button type="button" data-filtro="proximos">Próximos 4 días</button>
+      <button type="button" data-filtro="proximos">Próximos 5 días</button>
     </div>
     <div class="live-controls" id="liveFilters"><label>Competición<select id="liveLeague"><option value="">Todas mis ligas</option></select></label>
     <label>Buscar equipo<input id="liveSearch" type="search" placeholder="Nombre del equipo" autocomplete="off"></label>
-    <label hidden>Mostrar<select id="liveFilter"><option value="in">En juego</option><option value="all">Toda la jornada de hoy</option><option value="proximos">Próximos 4 días</option></select></label></div>
+    <label hidden>Mostrar<select id="liveFilter"><option value="in">En juego</option><option value="all">Toda la jornada de hoy</option><option value="proximos">Próximos 5 días</option></select></label></div>
     <div id="seguimiento" hidden>
       <button id="soloFavoritos" type="button" aria-pressed="false">★ Solo favoritos</button>
       <div id="misClubes" aria-label="Equipos favoritos" role="group"></div>

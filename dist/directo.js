@@ -187,7 +187,8 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
     if(modo!=='analisis'||!seleccion)return;
     const {liga,local,visita}=seleccion;
     const anterior=cruce;
-    cruce=buscarCruce(datos,liga,local,visita,preferido?.id);
+    cruce=preferido?datos.find(p=>p.id===preferido.id&&p.liga.id===liga.id)||
+      {...preferido,vigente:false}:buscarCruce(datos,liga,local,visita);
     const panel=$('fixtureBanner'),accion=$('fixtureAction'),reintentar=$('fixtureRetry');
     const detalle=$('fixtureInfo'),titulo=$('fixtureTitle'),marca=$('fixtureLabel');
     revisarVAR($('fixtureVAR'),cruce);
@@ -404,7 +405,7 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
       else if(fallos.length)texto=ultima?'Sin coincidencias en los datos disponibles.':'No hay una consulta disponible. Pulsa Actualizar para reintentar.';
       else if(filtrar)texto='Tus favoritos no tienen partidos con estos filtros.';
       else if(consulta)texto='Ningún partido coincide con tu búsqueda.';
-      else if(proximos())texto='Sin partidos programados en los próximos cuatro días para esta selección.';
+      else if(proximos())texto='Sin partidos programados en los próximos cinco días para esta selección.';
       else texto=filtro.value==='in'?'En este momento no hay partidos en juego en estas ligas.':'No hay partidos en la jornada seleccionada.';
       vacio.append(elemento('p',null,texto));
       if(!enfocado&&filtro.value!=='all')vacio.append(boton('Ver toda la jornada',()=>elegirFiltro('all')));
@@ -458,7 +459,7 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
     const partido=modo==='directo'?enfocado:preferido;
     const scope=modo==='analisis'?seleccion.liga.id:enfocado?.liga.id||selector.value;
     try{
-      const res=await leer(ligas.filter(l=>!scope||l.id===scope),new Date(),ctl.signal,{forzar,partido,diasFuturos:modo==='directo'&&proximos()&&!enfocado?4:0});
+      const res=await leer(ligas.filter(l=>!scope||l.id===scope),new Date(),ctl.signal,{forzar,partido,diasFuturos:modo==='directo'&&proximos()&&!enfocado?5:0});
       if(turno!==generacion||!vigente())return;
       ({datos,ultima,fallos}=res);cargando=false;
       if(modo==='analisis'){pintarAviso();alActualizarAnalisis?.(cruce?.vigente?cruce:null);return;}
@@ -505,5 +506,6 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
     // El emparejamiento se vuelve a validar al pintar, aun con una respuesta en curso.
     reiniciar(!mismoTorneo);
   }
-  return {mostrar,verJornada};
+  return {mostrar,verJornada,seleccionar(p){preferido=p;},
+    enfocar(p){enfocado=p;abierto=esDirecto(p)?p.id:null;irAlDirecto();}};
 }

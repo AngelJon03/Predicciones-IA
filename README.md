@@ -161,6 +161,10 @@ Los goles usan las distribuciones del mismo modelo de Poisson que el ganador. Pa
 
 ### Del pronóstico al marcador
 
+**Pronósticos** muestra los encuentros en juego y los programados para hoy y los cinco días siguientes según la zona horaria del dispositivo. Filtra por fecha, competición o equipo. La agenda consulta ESPN cada minuto mientras está visible. Los cruces sin correspondencia en el catálogo no reciben porcentajes.
+
+Cada tarjeta usa el histórico local para estimar el resultado a 90 minutos. **Ver pronóstico** abre el análisis con la localía del calendario y puede incorporar resultados recientes. El marcador en curso no modifica las probabilidades previas. **En vivo** abre el seguimiento del encuentro. Para probar un cruce hipotético, elige **Simular partido**.
+
 Cuando eliges dos equipos, el análisis consulta la jornada de esa liga por los identificadores de los clubes. Si están jugando, **Ver en vivo** abre ese encuentro con sus escudos y estadísticas. Si se invirtió la localía en el simulador, el aviso muestra la sede real. Un partido programado muestra su hora local y uno terminado permite consultar el resultado. **Volver a la jornada** recupera la lista de partidos.
 
 Los estados y contadores dependen de la cobertura de ESPN. El marcador muestra la hora de consulta y señala los datos anteriores durante una interrupción. La hora histórica del catálogo y el marcador del encuentro tienen fuentes y fechas independientes.
@@ -183,7 +187,7 @@ Estas decisiones siguen las guías de Modern Web Guidance sobre imágenes de por
 
 ### Próximos partidos y previa
 
-**Próximos 4 días** muestra los partidos pendientes de hoy y de los cuatro días siguientes en el horario del dispositivo. ESPN aporta el estadio, el país, el horario, la alineación y las bajas que publica para cada cruce. Las ausencias sin reporte quedan como «no verificado». En la previa se muestran los últimos resultados y, cuando hay evidencia, qué se juega cada equipo según la tabla o el marcador de ida.
+**Próximos 5 días** muestra los partidos pendientes de hoy y de los cinco días siguientes en el horario del dispositivo. ESPN aporta el estadio, el país, el horario, la alineación y las bajas que publica para cada cruce. Las ausencias sin reporte quedan como «no verificado». En la previa se muestran los últimos resultados y, cuando hay evidencia, qué se juega cada equipo según la tabla o el marcador de ida.
 
 Si hay hora y ubicación verificables, Open-Meteo muestra temperatura, probabilidad de lluvia y viento previstos para la hora de inicio. Cuando solo se conoce la ciudad, la ficha indica que el pronóstico corresponde a esa zona. [ESPN](https://www.espn.com/soccer/) · [Open-Meteo](https://open-meteo.com/).
 
@@ -191,7 +195,7 @@ En la jornada, el minuto en juego tiene un pulso verde de un segundo. El reloj c
 
 ### Inicio y navegación
 
-El menú principal reúne **Pronósticos**, **En vivo**, **Próximos 4 días** y **Mis análisis**. Pulsa la marca **Cancha Lab** para volver al inicio. En la agenda los próximos cruces se agrupan por fecha. **Compartir cruce** copia un enlace a la competición, los equipos y la pestaña activa. Las alineaciones simuladas y los datos introducidos a mano se conservan en **Mis análisis** del navegador. Cuando ajustas un escenario, el panel indica cuánto cambió la estimación 1X2 en puntos porcentuales frente al escenario base.
+El menú principal reúne **Pronósticos**, **En vivo**, **Próximos 5 días** y **Mis análisis**. Pulsa la marca **Cancha Lab** para volver al inicio. En la agenda los próximos cruces se agrupan por fecha. **Compartir cruce** copia un enlace a la competición, los equipos y la pestaña activa. Las alineaciones simuladas y los datos introducidos a mano se conservan en **Mis análisis** del navegador. Cuando ajustas un escenario, el panel indica cuánto cambió la estimación 1X2 en puntos porcentuales frente al escenario base.
 
 La portada carga el catálogo desde el sitio. ESPN se consulta al abrir el análisis o la jornada. Las consultas de calendario se procesan en grupos de hasta seis solicitudes simultáneas y conservan el último resultado disponible ante un fallo temporal.
 
