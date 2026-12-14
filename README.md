@@ -8,16 +8,43 @@
 
 **[Abrir Cancha Lab ↗](https://cancha-lab.saltycairn33.chatgpt.site/)** · **[Descargar para Windows](https://github.com/AngelJon03/Predicciones-IA/releases/latest/download/CanchaLab-Setup-x64.exe)** · [Todas las versiones](https://github.com/AngelJon03/Predicciones-IA/releases)
 
+![Portada de Cancha Lab con los resultados recientes de la Liga MX](docs/portada.png)
+
+## Un mensaje de Angel Alejandro Torales
+
+¡Hola! Soy **Angel Alejandro Torales**, autor de Cancha Lab. Este es mi primer repositorio en GitHub. Empecé con una idea sencilla. Cuando veo un partido, me gusta comparar lo que espero que pase con lo que dicen los números. Quería tener a la mano el historial, los goles esperados y el marcador en vivo, incluso desde el celular.
+
+Fui armando el proyecto paso a paso con ayuda de Codex. Todavía tiene cosas por mejorar, pero ya es funcional y quiero seguir aprendiendo para crear más proyectos. Si algo te falla o se te ocurre cómo mejorarlo, [cuéntamelo en GitHub](https://github.com/AngelJon03/Predicciones-IA/issues).
+
+¡Espero que lo disfruten y que les sirva mucho para sus pronósticos!
+
+**Angel Alejandro Torales** · [@AngelJon03](https://github.com/AngelJon03)
+
+## Requisitos para usar el instalador de Windows
+
+| Necesitas | Para qué |
+| --- | --- |
+| Windows 10 u 11 de 64 bits (x64) | Ejecutar `CanchaLab-Setup-x64.exe` e instalar la aplicación en tu perfil de usuario. |
+| Un navegador actualizado, como Edge, Chrome o Firefox | Abrir la interfaz desde el acceso directo del escritorio o de Inicio. |
+| Internet y acceso a GitHub al iniciar | Comprobar la versión y descargar las actualizaciones obligatorias. La jornada, el clima y los datos en vivo también necesitan conexión. |
+| Permiso para escribir en tu perfil y abrir un servidor local | Guardar los archivos y abrir la página en `127.0.0.1` (puerto 8080 por defecto). |
+
+**Python viene incluido.** Para usar los pronósticos básicos puedes prescindir de Git, Node.js, una cuenta de ChatGPT y claves de IA. En celular, Mac o Linux puedes [abrir la web](https://cancha-lab.saltycairn33.chatgpt.site/) directamente.
+
+1. Descarga **CanchaLab-Setup-x64.exe** y **SHA256SUMS.txt** de la [misma versión](https://github.com/AngelJon03/Predicciones-IA/releases/latest). El instalador aún no tiene firma digital. [Cómo verificar la descarga](laboratorio/README.md).
+2. Ejecuta el instalador y abre **Cancha Lab** desde el escritorio. Si hay una actualización, acepta instalarla para continuar.
+3. Para detener el servidor usa **Menú → Cerrar Cancha Lab**. Cerrar la pestaña lo deja en segundo plano.
+
 ## Primeros pasos
 
 | En el menú | Qué encontrarás |
 | --- | --- |
-| **Pronósticos** | Elige dos equipos y compara su forma reciente, el cara a cara y las probabilidades de goles. |
+| **Pronósticos** | Filtra por fecha, equipo o favoritos. Abre un partido de hoy, en juego o de los próximos cinco días. |
 | **En vivo** | Sigue el marcador, los cambios y las revisiones del VAR cuando la fuente los publique. |
 | **Rendimiento por liga** | Consulta los aciertos y el error histórico de cada competición. |
 | **Mis análisis** | Recupera los cruces que guardaste en ese navegador. |
 
-La web funciona desde el celular. En Windows 10 y 11 de 64 bits, el instalador incluye Python y crea un acceso directo. El historial de momios se guarda en tu computadora. Los datos en vivo requieren internet.
+Marca equipos con **☆ Seguir** en **En vivo** para activar el filtro de favoritos. Cada navegador guarda su propia selección.
 
 ## Momento del partido
 
@@ -33,7 +60,31 @@ En **Consultar otras opciones fuera de Cancha Lab**, para Liga MX y Liga MX Feme
 
 Si la liga o el club publica un directo en YouTube, pega el enlace y pulsa **Ver aquí**. El reproductor solo se carga con esa acción. Si el titular restringe la reproducción externa, usa **Abrir en YouTube**.
 
-## Lenguajes
+## Cómo se hizo
+
+Python prepara el historial de las ligas. El navegador combina los datos de ataque, defensa, localía y forma reciente para estimar cuántos goles puede marcar cada equipo. Con una distribución de Poisson calcula las probabilidades de distintos marcadores y las suma para obtener victoria local, empate o victoria visitante. El resultado es una estimación a 90 minutos y puede fallar.
+
+La web consulta ESPN para la jornada y Open-Meteo para el clima. En Windows, un servidor local abre la misma interfaz y permite registrar el historial de momios en SQLite.
+
+## Lenguajes y código fuente
+
+| Lenguaje o tecnología | Qué hace en Cancha Lab |
+| --- | --- |
+| [Python](predicciones.py) | Modelo estadístico, preparación de datos y [servidor local](app.py). |
+| [JavaScript](dist/app.js) | Navegación, pronósticos y actualizaciones del partido. |
+| [HTML](dist/index.html) | Estructura de las vistas y formularios. |
+| [CSS](dist/estilos.css) | Diseño adaptable, temas de color y animaciones. |
+| [SQL](laboratorio/momios.sql) | Consultas sobre el historial de momios en SQLite. |
+| [Go](laboratorio/jornada.go) | Diagnóstico de la conexión con las jornadas de ESPN. |
+| [TypeScript](laboratorio/catalogo.ts) | Validación de fechas, equipos y duplicados del catálogo. |
+| [Rust](laboratorio/verificar.rs) | Comprobación independiente de las probabilidades del modelo. |
+| [R](laboratorio/rendimiento.R) | Evaluación histórica del error por competición. |
+| [Bash](laboratorio/informe.sh) | Generación del informe de rendimiento. |
+| [PowerShell](laboratorio/Verificar-Instalador.ps1) | Verificación de la suma SHA-256 del instalador. |
+| [Batch](Iniciar%20Cancha%20Lab.bat) | Arranque desde el código fuente en Windows. |
+| [NSIS](windows/setup.nsi) | Instalador, accesos directos y desinstalador. |
+
+También se usan [YAML para GitHub Actions](.github/workflows/), [JSON para los catálogos](dist/data/) y CSV para intercambiar resultados.
 
 ![Distribución del código de Cancha Lab por lenguaje](docs/lenguajes.svg)
 
@@ -95,7 +146,7 @@ En la pestaña **Ports / Puertos**, abre el **8080** con el icono del navegador.
 
 ## Tu primer análisis
 
-1. Pulsa **Cambiar partido** y elige liga, local y visitante. Puedes comparar dos equipos aunque no tengan un partido programado.
+1. En **Pronósticos**, elige un encuentro y pulsa **Ver pronóstico**. Para crear un cruce hipotético usa **Simular partido**.
 2. En **Resumen**, observa las probabilidades a 90 minutos y el marcador individual más probable. **Estadísticas** incluye la muestra de goles, más de 2.5 goles y ambos marcan. **Cara a cara** muestra los últimos cruces de liga.
 3. Abre **Consultar en SofaScore** para revisar el contexto. En **Ajustar escenario** puedes simular rotaciones, necesidad de atacar o proteger el resultado, y sede neutral. También puedes introducir los totales que consultaste y el enlace del encuentro.
 4. Abre **¿Cómo se calcula?** para ver cómo se traducen los goles estimados en probabilidades del cruce actual.
@@ -197,7 +248,7 @@ En la jornada, el minuto en juego tiene un pulso verde de un segundo. El reloj c
 
 El menú principal reúne **Pronósticos**, **En vivo**, **Próximos 5 días** y **Mis análisis**. Pulsa la marca **Cancha Lab** para volver al inicio. En la agenda los próximos cruces se agrupan por fecha. **Compartir cruce** copia un enlace a la competición, los equipos y la pestaña activa. Las alineaciones simuladas y los datos introducidos a mano se conservan en **Mis análisis** del navegador. Cuando ajustas un escenario, el panel indica cuánto cambió la estimación 1X2 en puntos porcentuales frente al escenario base.
 
-La portada carga el catálogo desde el sitio. ESPN se consulta al abrir el análisis o la jornada. Las consultas de calendario se procesan en grupos de hasta seis solicitudes simultáneas y conservan el último resultado disponible ante un fallo temporal.
+La portada carga el catálogo desde el sitio. ESPN se consulta al abrir el análisis o la jornada. Las consultas de calendario se procesan en grupos de hasta seis solicitudes simultáneas. Pronósticos indica si la cobertura está incompleta y omite los encuentros que no se pudieron actualizar.
 
 ## Mantener Cancha Lab desde GitHub
 

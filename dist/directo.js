@@ -1,3 +1,4 @@
+import {aliasClub} from './explorar.js';
 import {favoritos,guardarFavoritos,calendario} from './seguimiento.js';
 import {pintarMomento} from './momento.js';
 import {crearTV,cerrarVideo} from './television.js';
@@ -381,7 +382,7 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
     if(modo!=='directo')return;
     const consulta=normalizar(busqueda.value.trim());
     const visibles=enfocado?datos.filter(p=>p.id===enfocado.id&&p.liga.id===enfocado.liga.id):datos.filter(p=>
-      (!filtrar||clubes.has(p.h.id)||clubes.has(p.a.id)) && (!selector.value||selector.value===p.liga.id) && (proximos()?p.fase==='previo':filtro.value==='all'?p.fecha.toDateString()===new Date().toDateString()||esDirecto(p):esDirecto(p)) && normalizar([p.h.nombre,p.a.nombre,p.h.catalogo,p.a.catalogo,nombreEquipo(p.h),nombreEquipo(p.a),p.liga.nombre].join(' ')).includes(consulta));
+      (!filtrar||clubes.has(p.h.id)||clubes.has(p.a.id)) && (!selector.value||selector.value===p.liga.id) && (proximos()?p.fase==='previo':filtro.value==='all'?p.fecha.toDateString()===new Date().toDateString()||esDirecto(p):esDirecto(p)) && normalizar([p.h.nombre,p.a.nombre,p.h.catalogo,p.a.catalogo,aliasClub(p.h.catalogo),aliasClub(p.a.catalogo),nombreEquipo(p.h),nombreEquipo(p.a),p.liga.nombre].join(' ')).includes(consulta));
     const orden=p=>esDirecto(p)?0:p.fase==='previo'?1:2;
     visibles.sort((a,b)=>orden(a)-orden(b)||a.fecha-b.fecha);
     const claves=new Set(visibles.map(p=>p.liga.id+':'+p.id));

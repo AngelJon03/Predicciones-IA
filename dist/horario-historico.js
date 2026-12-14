@@ -10,7 +10,7 @@ export function escribirHorario(nodo,fecha,inicio,real=false){
   const d=new Date(inicio||NaN);
   if(Number.isFinite(+d)){
     nodo.dateTime=d.toISOString();
-    nodo.textContent=dia.format(d)+' · '+(real?'Inicio ':'Programado ')+hora.format(d);
+    nodo.textContent=dia.format(d)+' · '+(real?'Inicio ':'Hora prevista ')+hora.format(d);
     nodo.title='Horario de ESPN en tu zona horaria';
   }else{
     nodo.dateTime=fecha;

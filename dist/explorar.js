@@ -2,10 +2,13 @@ import {nombre} from './partidos.js';
 import {logoLiga} from './logos-ligas.js';
 
 const normalizar=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+export function aliasClub(equipo){
+  return ({Guadalajara:'chivas',Monterrey:'rayados','Guadalajara Chivas':'chivas','UNAM Pumas':'pumas unam'})[equipo]||'';
+}
 export function indiceCatalogo(ligas){
   return ligas.flatMap(liga=>[null,...liga.equipos].map(equipo=>{
     const titulo=equipo?nombre(equipo):liga.nombre;
-    const alias=equipo==='Guadalajara'?'chivas':equipo==='Monterrey'?'rayados':'';
+    const alias=aliasClub(equipo);
     const extra=equipo?[equipo,alias,liga.nombre,liga.grupo]:[liga.pais,liga.grupo];
     return {liga,equipo,titulo,clave:normalizar(titulo),texto:normalizar([titulo,...extra].join(' '))};
   }));

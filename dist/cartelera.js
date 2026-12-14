@@ -1,3 +1,5 @@
+import {favoritos} from './seguimiento.js';
+import {aliasClub} from './explorar.js';
 import {crearFuenteJornada,esDirecto,hora} from './jornada.js';
 import {calcular,porcentajes,inicial,nombre} from './partidos.js';
 import {logoLiga} from './logos-ligas.js';
@@ -12,14 +14,21 @@ function nodo(tipo,clase,valor){
   if(valor!=null)n.textContent=valor;
   return n;
 }
+export function coincide(p,liga,q,clubes){
+  return (!liga||liga===p.liga.id)&&(!clubes||clubes.has(p.h.id)||clubes.has(p.a.id))&&
+    texto([p.h,p.a].flatMap(t=>[club(t),t.nombre,t.catalogo,aliasClub(t.catalogo)]).join(' ')).includes(texto(q));
+}
 export function crearCartelera(ligas,crest,analizar,ver){
   const leer=crearFuenteJornada(),liga=$('ligaPr'),busca=$('buscarPr'),lista=$('partidosPr');
   const dias=$('diasPr'),estado=$('estadoPr'),refrescar=$('actualizarPr');
   for(const l of ligas){const op=nodo('option','',l.nombre);op.value=l.id;liga.append(op);}
   let filtro='todos',datos=[],fallos=[],ultima,control,timer,activa=false;
-  const cache=new Map();
+  const cache=new Map(),favoritosPr=$('favoritosPr');
+  let solo=false,firma='';
+  const clavePartido=p=>[p.id,p.liga.id,p.h.id,p.a.id,+p.fecha,p.fase,p.horaConfirmada].join(':');
+  favoritosPr.onclick=()=>{solo=!solo;pintar();};
   function tarjeta(p){
-    const clave=[p.id,p.liga.id,p.h.id,p.a.id,+p.fecha,p.fase,p.horaConfirmada].join(':');
+    const clave=clavePartido(p);
     if(cache.has(clave))return cache.get(clave);
     const caja=nodo('article','panel ficha-pr'),cab=nodo('div','cab-pr');
     const torneo=nodo('span','live-league');
@@ -33,6 +42,7 @@ export function crearCartelera(ligas,crest,analizar,ver){
       const lado=nodo('div','equipo-pr');
       if(t.catalogo)lado.innerHTML=crest(t.catalogo,p.liga);
       lado.append(nodo('strong','',club(t)));
+      lado.append(nodo('small','',t===p.h?'Local':'Visita'));
       duelo.append(lado);
     }
     caja.append(duelo);
@@ -43,9 +53,18 @@ export function crearCartelera(ligas,crest,analizar,ver){
       for(const [i,n] of prob.entries()){
         const dato=nodo('span',n===Math.max(...prob)?'destacado-pr':'');
         dato.append(nodo('small','',['Local','Empate','Visita'][i]),nodo('b','',n+'%'));
+        const barra=nodo('i','');
+        barra.style.setProperty('--valor',n+'%');
+        dato.append(barra);
         fila.append(dato);
       }
-      caja.append(fila,nodo('div','goles-pr','Marcador probable '+pred[5]+' – '+pred[6]+' · '+(pred[3]+pred[4]).toFixed(2)+' goles esperados'));
+      const linea=nodo('div','goles-pr');
+      for(const [titulo,valor] of [['Marcador probable',pred[5]+' – '+pred[6]],['Goles esperados',(pred[3]+pred[4]).toFixed(2)]]){
+        const bloque=nodo('div','');
+        bloque.append(nodo('small','',titulo),nodo('b','',valor));
+        linea.append(bloque);
+      }
+      caja.append(fila,linea);
       if(muestras.some(m=>m<5))caja.append(nodo('small','sub','Historial limitado · menos de 5 partidos'));
     }else caja.append(nodo('p','sub','Equipo sin identificar en el catálogo. Pronóstico no disponible.'));
     const acciones=nodo('div','acciones-pr');
@@ -62,6 +81,12 @@ export function crearCartelera(ligas,crest,analizar,ver){
   }
   function pintar(){
     const ahora=new Date(),q=texto(busca.value);
+    const seguidos=favoritos();
+    favoritosPr.hidden=!seguidos.size;
+    if(!seguidos.size)solo=false;
+    favoritosPr.setAttribute('aria-pressed',String(solo));
+    const base=datos.filter(p=>coincide(p,liga.value,q,solo?seguidos:null));
+    const porDia=(p,id)=>id==='todos'||(id==='vivo'?esDirecto(p):id===p.fecha.toDateString());
     const opciones=[['todos','Todos'],['vivo','En juego']];
     for(let i=0;i<=5;i++){
       const d=new Date(ahora);d.setDate(d.getDate()+i);
@@ -71,12 +96,20 @@ export function crearCartelera(ligas,crest,analizar,ver){
     for(const [i,[id,n]] of opciones.entries()){
       const b=dias.children[i]||nodo('button','');
       if(!b.isConnected)dias.append(b);
-      b.textContent=n;b.setAttribute('aria-pressed',String(filtro===id));
+      const total=base.filter(p=>porDia(p,id)).length;
+      if(b.dataset.valor!==n+total){
+        b.replaceChildren(n,nodo('small','',total));b.dataset.valor=n+total;
+      }
+      b.setAttribute('aria-pressed',String(filtro===id));
       b.onclick=()=>{filtro=id;pintar();};
     }
-    const seleccion=datos.filter(p=>(!liga.value||liga.value===p.liga.id)&&
-      (filtro==='todos'||(filtro==='vivo'?esDirecto(p):filtro===p.fecha.toDateString()))&&
-      texto([club(p.h),club(p.a),p.h.nombre,p.a.nombre,p.h.catalogo,p.a.catalogo].join(' ')).includes(q));
+    const seleccion=base.filter(p=>porDia(p,filtro));
+    const errores=fallos.filter(n=>!liga.value||liga.selectedOptions[0].textContent===n);
+    estado.textContent=(control?'Actualizando…':seleccion.length+(seleccion.length===1?' partido':' partidos')+' · Tu hora local · ESPN'+(ultima?' · '+hora.format(ultima):''))+
+      (errores.length?' · Sin confirmar en '+errores.join(', '):'');
+    const nueva=seleccion.map(clavePartido).join('|');
+    if(nueva&&nueva===firma)return;
+    firma=nueva;
     const grupos=new Map();
     for(const p of seleccion){
       const dia=esDirecto(p)?'En juego':fecha.format(p.fecha);
@@ -93,21 +126,27 @@ export function crearCartelera(ligas,crest,analizar,ver){
         if(ancla?.[0]===p.id)Array.from(card.querySelectorAll('button')).find(b=>b.textContent===ancla[1])?.focus({preventScroll:true});
       }
     }
-    const errores=fallos.filter(n=>!liga.value||liga.selectedOptions[0].textContent===n);
-    estado.textContent=(control?'Actualizando…':seleccion.length+' partidos · Tu hora local · ESPN'+(ultima?' · '+hora.format(ultima):''))+
-      (errores.length?' · Sin confirmar en '+errores.join(', '):'');
     if(!seleccion.length)lista.append(nodo('p','panel vacio-pr',control?'Buscando partidos…':errores.length?'Cobertura incompleta. Pulsa Actualizar para reintentar.':'Sin partidos con estos filtros. Prueba otra fecha o competición.'));
   }
   async function cargar(forzar=false){
     if(!activa||control||document.hidden)return;
     const ctl=control=new AbortController(),limite=setTimeout(()=>ctl.abort(),15000);
     refrescar.disabled=true;
-    if(!datos.length)pintar();
+    pintar();
     try{
       const r=await leer(ligas,new Date(),ctl.signal,{agenda:true,diasFuturos:5,forzar});
       if(control!==ctl)return;
       datos=r.datos.filter(p=>p.vigente).sort((a,b)=>Number(esDirecto(b))-Number(esDirecto(a))||a.fecha-b.fecha);
-      cache.clear();
+      const actuales=new Map(datos.map(p=>[clavePartido(p),p]));
+      for(const [k,card] of cache){
+        if(!actuales.has(k))cache.delete(k);
+        else{
+          const p=actuales.get(k);
+          const abrir=card.querySelector('.primary');
+          if(abrir)abrir.onclick=()=>analizar(p);
+          card.querySelector('.secondary').onclick=()=>ver(p);
+        }
+      }
       ultima=r.ultima;fallos=ctl.signal.aborted?ligas.map(l=>l.nombre):r.fallos;
     }catch{if(control===ctl){datos=[];ultima=null;fallos=ligas.map(l=>l.nombre);}}
     finally{
@@ -119,11 +158,11 @@ export function crearCartelera(ligas,crest,analizar,ver){
   refrescar.onclick=()=>cargar(true);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)cargar();});
   return {
-    filtrar(l,e){liga.value=l?.id||'';busca.value=e?nombre(e):'';filtro='todos';if(activa)pintar();},
+    filtrar(l,e){liga.value=l?.id||'';busca.value=e?nombre(e):'';filtro='todos';solo=false;if(activa)pintar();},
     mostrar(valor){
       if(activa===valor)return;
       activa=valor;clearInterval(timer);
-      if(activa){if(datos.length)pintar();cargar();timer=setInterval(()=>cargar(),60000);}
+      if(activa){cargar();timer=setInterval(()=>cargar(),60000);}
       else{control?.abort();control=null;}
     }
   };
