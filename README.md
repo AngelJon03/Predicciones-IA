@@ -6,7 +6,7 @@
 [![Pruebas del laboratorio](https://github.com/AngelJon03/Predicciones-IA/actions/workflows/laboratorio.yml/badge.svg)](https://github.com/AngelJon03/Predicciones-IA/actions/workflows/laboratorio.yml)
 [![Instalador](https://github.com/AngelJon03/Predicciones-IA/actions/workflows/windows.yml/badge.svg)](https://github.com/AngelJon03/Predicciones-IA/actions/workflows/windows.yml)
 
-**[Abrir Cancha Lab ↗](https://cancha-lab.saltycairn33.chatgpt.site/)** · **[Descargar para Windows](https://github.com/AngelJon03/Predicciones-IA/releases/latest/download/CanchaLab-Setup-x64.exe)** · [Todas las versiones](https://github.com/AngelJon03/Predicciones-IA/releases)
+**[Abrir Cancha Lab ↗](https://cancha-lab.saltycairn33.chatgpt.site/)** · **[Descargar para Windows](https://github.com/AngelJon03/Predicciones-IA/releases/latest/download/CanchaLab-Setup-x64.exe)** · **[Descargar Android](https://github.com/AngelJon03/Predicciones-IA/releases/download/android-v2.1.0/CanchaLab.apk)** · [Todas las versiones](https://github.com/AngelJon03/Predicciones-IA/releases)
 
 ![Portada de Cancha Lab con los resultados recientes de la Liga MX](docs/portada.png)
 
@@ -19,6 +19,10 @@ Fui armando el proyecto paso a paso con ayuda de Codex. Todavía tiene cosas por
 ¡Espero que lo disfruten y que les sirva mucho para sus pronósticos!
 
 **Angel Alejandro Torales** · [@AngelJon03](https://github.com/AngelJon03)
+
+## Android
+
+Para Android 10 o superior con Android System WebView actualizado. Abre la APK en el teléfono. El simulador y el catálogo vienen incluidos. La jornada, las actualizaciones y el clima necesitan internet. [Instalación, limitaciones y guía para compilar tu propia APK](android/README.md).
 
 ## Requisitos para usar el instalador de Windows
 
@@ -71,6 +75,7 @@ La web consulta ESPN para la jornada y Open-Meteo para el clima. En Windows, un 
 | Lenguaje o tecnología | Qué hace en Cancha Lab |
 | --- | --- |
 | [Python](predicciones.py) | Modelo estadístico, preparación de datos y [servidor local](app.py). |
+| [Java](android/src/Cancha.java) | Aplicación Android, navegación, calendario y comprobación de versiones. |
 | [JavaScript](dist/app.js) | Navegación, pronósticos y actualizaciones del partido. |
 | [HTML](dist/index.html) | Estructura de las vistas y formularios. |
 | [CSS](dist/estilos.css) | Diseño adaptable, temas de color y animaciones. |

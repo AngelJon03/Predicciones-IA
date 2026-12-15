@@ -1,0 +1,33 @@
+name: Preparar APK para firma privada
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Número de ejecución de APK de Android en main
+        required: true
+      tag:
+        description: Etiqueta del borrador de Android
+        required: true
+permissions:
+  actions: read
+  contents: write
+jobs:
+  exportar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      GH_REPO: ${{ github.repository }}
+      RUN: ${{ inputs.run_id }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$RUN" =~ ^[0-9]+$ && "$TAG" =~ ^android-v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = true
+          test "$(gh api "repos/$GH_REPO/actions/runs/$RUN" --jq '.head_branch + ":" + .path')" = main:.github/workflows/android.yml
+          gh run download "$RUN" -n paquete
+          gh run download "$RUN" -n pruebas
+          zip -0 preparacion.zip sin-firma.apk *.png *.xml
+          sha256sum preparacion.zip
+          gh release upload "$TAG" preparacion.zip --clobber
