@@ -1,6 +1,6 @@
 """Cliente nativo. Red y cálculo fuera del hilo de Tk."""
 import json
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from queue import Queue
@@ -37,12 +37,17 @@ def motor(**entrada):
 
 def agenda():
     hoy = datetime.now()
-    periodo = (hoy - timedelta(days=8)).strftime('%Y%m%d-') + (hoy + timedelta(days=6)).strftime('%Y%m%d')
+    meses = sorted({(hoy+timedelta(days=d)).strftime('%Y%m') for d in (-8,0,6)})
     def buscar(k):
-        try:
-            return consultar(f'{CODIGOS[k]}/scoreboard?dates={periodo}&limit=1000')['events']
-        except Exception:
-            return None
+        filas = []
+        for mes in meses:
+            try:
+                eventos = consultar(f'{CODIGOS[k]}/scoreboard?dates={mes}&limit=1000')['events']
+                filas.extend({n:e[n] for n in ('id','date','competitions','season','status','seasonType') if n in e}
+                             for e in eventos)
+            except Exception:
+                return None
+        return filas
     with ThreadPoolExecutor(6) as pool:
         eventos = dict(zip(LIGAS, pool.map(buscar, LIGAS)))
     if all(v is None for v in eventos.values()):
@@ -71,6 +76,28 @@ def fecha(p):
 def boton(parent, texto, fn, color=CARD):
     return tk.Button(parent, text=texto, command=fn, bg=color, fg=WHITE, font=('Segoe UI', 10, 'bold'),
                      relief='flat', activebackground=GREY, activeforeground=BG, padx=10, pady=7, cursor='hand2')
+
+
+def resumen(p):
+    try:
+        datos = consultar(f"{CODIGOS[p['liga']]}/summary?event={p['id']}")
+    except Exception:
+        datos = {}
+    sede = p.get('sede') or {}
+    if sede.get('lat') is None or p['fase']=='final' or not p.get('horaConfirmada'):
+        return datos
+    try:
+        url = (f"https://api.open-meteo.com/v1/forecast?latitude={sede['lat']}&longitude={sede['lon']}"
+               "&hourly=temperature_2m,precipitation_probability&timezone=GMT&forecast_days=8")
+        with urlopen(url,timeout=4) as r:
+            horas = json.load(r)['hourly']
+        momento = datetime.now(timezone.utc) if p['vivo'] else datetime.fromisoformat(p['fecha'])
+        i = horas['time'].index(momento.strftime('%Y-%m-%dT%H:00'))
+        datos['clima'] = (f"Open-Meteo   ·   {horas['temperature_2m'][i]:.0f} °C"
+                          f"   ·   Lluvia {horas['precipitation_probability'][i]:.0f}%")
+    except Exception:
+        pass
+    return datos
 
 
 class Vista:
@@ -319,10 +346,14 @@ class Vista:
                 self.pronostico(r)
             else:
                 self.linea('Sin muestra para estos equipos.','sub')
+            if isinstance(r,dict) and r.get('cuotas'):
+                self.linea('MOMIOS DISPONIBLES','head')
+                for m in r['cuotas'][:9]:
+                    self.linea(f"{m['casa']}   ·   {m['nombre']}   {m['cuota']}")
             self.txt.config(state='disabled')
             self.txt.yview_moveto(y)
             if self.online and p.get('id'):
-                self.tarea(lambda: consultar(f"{CODIGOS[p['liga']]}/summary?event={p['id']}"),
+                self.tarea(lambda: resumen(p),
                            lambda d: self.ficha(d,turno))
         self.tarea(lambda: analizar(p,self.eventos.get(p['liga']),neutral),resultado)
 
@@ -348,13 +379,18 @@ class Vista:
             self.linea(f'{d}     {a}   {x} – {y}   {b}')
         if not r['historial']:
             self.linea('Sin datos de este cruce.')
-        self.linea('Base histórica hasta '+r['hasta']+'  ·  Estimaciones, sin garantía de resultado.','sub')
+        self.linea('Base histórica hasta '+str(r['hasta'] or 'fecha desconocida')+'  ·  Estimaciones, sin garantía de resultado.','sub')
 
     def ficha(self,d,turno):
         if turno!=self.turno or isinstance(d,Exception):
             return
         self.txt.config(state='normal')
-        teams = d.get('boxscore',{}).get('teams',[])
+        if d.get('clima'):
+            self.linea(d['clima'],'line')
+        for arbitro in (d.get('gameInfo') or {}).get('officials',[]):
+            if arbitro.get('displayName'):
+                self.linea('Arbitraje   ·   '+arbitro['displayName'])
+        teams = (d.get('boxscore') or {}).get('teams',[])
         if len(teams)==2:
             self.linea('ESTADÍSTICAS    /    LOCAL Y VISITA','head')
             stats = [{s['name']:s.get('displayValue') for s in t.get('statistics',[])}

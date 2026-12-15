@@ -1,4 +1,4 @@
-Target amd64-unicode
+Unicode true
 RequestExecutionLevel user
 Name "Cancha Lab"
 OutFile "CanchaLab-Setup-x64.exe"
