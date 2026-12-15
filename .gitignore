@@ -6,3 +6,9 @@ dist/modelo/*.project
 .env
 .env.*
 !.env.example
+android/build/
+*.jks
+*.keystore
+*.p12
+*.apk
+*.idsig

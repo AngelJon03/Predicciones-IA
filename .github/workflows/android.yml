@@ -1,0 +1,43 @@
+name: APK de Android
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Instalar SDK y compilar
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-36' 'build-tools;36.0.0'
+          python3 android/build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paquete
+          path: android/build/sin-firma.apk
+          compression-level: 0
+          retention-days: 2
+      - name: Preparar KVM
+        run: sudo chmod 666 /dev/kvm
+      - name: Probar en Android 16
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          script: bash android/probar.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pruebas
+          path: |
+            android/build/*.png
+            android/build/*.xml

@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd android/build
+# Firma efímera de prueba. No se distribuye ni reemplaza la firma del autor.
+keytool -genkeypair -keystore prueba.p12 -alias prueba -storepass android -keypass android -keyalg RSA -dname CN=prueba -validity 3
+"$ANDROID_HOME/build-tools/36.0.0/apksigner" sign --ks prueba.p12 --ks-pass pass:android --out prueba.apk sin-firma.apk
+adb install prueba.apk
+adb shell am start -W -n com.angeljon03.canchalab/.Cancha
+sleep 12
+adb shell uiautomator dump /sdcard/pantalla.xml
+adb pull /sdcard/pantalla.xml
+adb exec-out screencap -p > inicio.png
+adb logcat -d -s AndroidRuntime:E chromium:E | tail -50
+grep -iq 'Ver pronósticos' pantalla.xml
