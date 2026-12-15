@@ -137,8 +137,7 @@ class Vista:
         self.ligas.current(0)
         self.ligas.bind('<<ComboboxSelected>>', lambda _: self.filtrar())
         self.busca = tk.Entry(izq, bg=CARD, fg=WHITE, insertbackground=WHITE, relief='flat', font=('Segoe UI',11))
-        tk.Label(izq, text='Buscar equipo', fg=GREY, bg=PANEL).pack(anchor='w')
-        self.busca.pack(fill='x', ipady=6, pady=5)
+        self.buscar_label = tk.Label(izq,text='Buscar equipo',fg=GREY,bg=PANEL)
         self.busca.bind('<KeyRelease>', lambda _: self.filtrar())
         self.sim = tk.Frame(izq, bg=PANEL)
         self.equipos = []
@@ -147,6 +146,15 @@ class Vista:
             c = ttk.Combobox(self.sim, state='readonly')
             c.pack(fill='x')
             self.equipos.append(c)
+        self.ajustes = {}
+        for lado,etiqueta in [('h','Local'),('v','Visita')]:
+            tk.Label(self.sim,text=etiqueta+' · Plantilla y táctica',bg=PANEL,fg=GREY).pack(anchor='w',pady=3)
+            for pref,valores in [('l',['Sin ajuste','Titulares','Rotación parcial','Suplentes']),
+                                 ('t',['Equilibrado','Atacar','Defender'])]:
+                combo = ttk.Combobox(self.sim, state='readonly',values=valores)
+                combo.pack(fill='x',pady=1)
+                combo.current(0)
+                self.ajustes[pref+lado] = combo
         self.neutral = tk.BooleanVar()
         tk.Checkbutton(self.sim, variable=self.neutral, text='Sede neutral', bg=PANEL, fg=WHITE,
                        selectcolor=CARD).pack(pady=8)
@@ -168,7 +176,9 @@ class Vista:
                              ('line',12,WHITE), ('head',11,WHITE)]:
             t.tag_configure(tag, foreground=col, font=('Segoe UI',size,'bold' if tag!='sub' else 'normal'),
                             spacing1=12 if tag=='head' else 5)
+        self.cargando = conectar
         self.modo(0)
+        self.cargando = False
         w.after(60,self.procesar)
         if conectar:
             self.cargar()
@@ -225,10 +235,15 @@ class Vista:
         self.sim.pack_forget()
         self.lista.pack_forget()
         if i==4:
+            self.buscar_label.pack_forget()
+            self.busca.pack_forget()
             self.sim.pack(fill='x')
             if not self.ligas.current():
                 self.ligas.current(1)
         else:
+            self.busca.pack_forget()
+            self.buscar_label.pack(anchor='w')
+            self.busca.pack(fill='x',ipady=6,pady=5)
             self.lista.pack(fill='both',expand=True)
         self.filtrar()
         if i==1 and self.online:
@@ -256,7 +271,8 @@ class Vista:
         for j,p in enumerate(self.filas):
             if mantener and p['clave']==self.activo:
                 pos = j
-            self.lista.insert('end',fecha(p)[:5]+'   '+p['h']['nombre'][:12]+'  ·  '+p['a']['nombre'][:12])
+            medio = ' · ' if p['fase']=='previo' else f" {p['h']['marcador'] or '–'}:{p['a']['marcador'] or '–'} "
+            self.lista.insert('end',fecha(p)[:5]+'   '+p['h']['nombre'][:11]+medio+p['a']['nombre'][:11])
         if self.filas:
             self.lista.selection_set(pos)
             self.lista.see(pos)
@@ -291,6 +307,7 @@ class Vista:
         if a==b:
             return messagebox.showinfo('Simulador','Selecciona dos equipos distintos.')
         self.mostrar(dict(liga=list(LIGAS)[self.ligas.current()-1], fase='sim',clave=None,
+            ajustes={k:c.current() for k,c in self.ajustes.items()},
             h=dict(nombre=a,catalogo=a),a=dict(nombre=b,catalogo=b),etiqueta='Simulación'))
 
     def iniciar(self):
@@ -304,33 +321,43 @@ class Vista:
     def mostrar(self,p):
         self.turno += 1
         turno = self.turno
-        y = self.txt.yview()[0] if self.activo and self.activo==p['clave'] else 0
+        refresco = self.online and self.activo and self.activo==p['clave'] and self.tab==getattr(self,'ultima',None)
+        self.ultima = self.tab
         self.activo = p['clave']
         self.save.config(state='normal' if self.activo else 'disabled',
                          text='Quitar de guardados' if self.activo in self.favs else 'Guardar')
-        self.iniciar()
-        l = LIGAS[p['liga']]
-        self.linea(l['nombre'].upper()+'    /    '+fecha(p),'head')
-        for lado in ['h','a']:
-            team = p[lado]
-            escudo = l.get('escudos',{}).get(team.get('catalogo'))
-            if escudo:
-                try:
-                    with Image.open(ROOT/'dist/assets/escudos/mini'/escudo) as im:
-                        im.thumbnail((42,42))
-                        self.imagenes.append(ImageTk.PhotoImage(im))
-                        self.txt.image_create('end', image=self.imagenes[-1],padx=6)
-                except OSError:
-                    pass
-            puntos = team.get('marcador') if p['fase'] not in ('sim','previo') else None
-            self.linea(team['nombre']+('   '+str(puntos) if puntos is not None else ''),'hero')
-        self.linea(p['etiqueta']+'    '+(' · '.join(filter(None,[(p.get('sede') or {}).get(k) for k in ('estadio','ciudad')]))),'sub')
-        self.linea('Calculando…','sub')
-        self.txt.config(state='disabled')
+        def cabecera():
+            self.iniciar()
+            l = LIGAS[p['liga']]
+            self.linea(l['nombre'].upper()+'    /    '+fecha(p),'head')
+            for lado in ['h','a']:
+                team = p[lado]
+                escudo = l.get('escudos',{}).get(team.get('catalogo'))
+                if escudo:
+                    try:
+                        with Image.open(ROOT/'dist/assets/escudos/mini'/escudo) as im:
+                            im.thumbnail((42,42))
+                            self.imagenes.append(ImageTk.PhotoImage(im))
+                            self.txt.image_create('end', image=self.imagenes[-1],padx=6)
+                    except OSError:
+                        pass
+                puntos = team.get('marcador') if p['fase'] not in ('sim','previo') else None
+                self.linea(team['nombre']+('   '+str(puntos) if puntos is not None else ''),'hero')
+            self.linea(p['etiqueta']+'    '+(' · '.join(filter(None,[(p.get('sede') or {}).get(k) for k in ('estadio','ciudad')]))),'sub')
+            self.linea('Calculando…','sub')
+            self.txt.config(state='disabled')
+        if not refresco:
+            cabecera()
         neutral = self.tab==4 and self.neutral.get()
-        def resultado(r):
+        def resultado(r,detalle=None):
             if turno!=self.turno:
                 return
+            if refresco and detalle is None:
+                self.tarea(lambda: resumen(p),lambda d: resultado(r,d or {}))
+                return
+            posicion = self.txt.index('@0,0') if refresco else '1.0'
+            if refresco:
+                cabecera()
             self.txt.config(state='normal')
             self.txt.delete('end-2l','end-1c')
             if isinstance(r,Exception):
@@ -349,10 +376,12 @@ class Vista:
             if isinstance(r,dict) and r.get('cuotas'):
                 self.linea('MOMIOS DISPONIBLES','head')
                 for m in r['cuotas'][:9]:
-                    self.linea(f"{m['casa']}   ·   {m['nombre']}   {m['cuota']}")
+                    self.linea(f"{m['casa']}   ·   {m['nombre']}   {m['cuota']:.2f}")
             self.txt.config(state='disabled')
-            self.txt.yview_moveto(y)
-            if self.online and p.get('id'):
+            if refresco:
+                self.ficha(detalle,turno)
+            self.txt.yview(posicion)
+            if not refresco and self.online and p.get('id'):
                 self.tarea(lambda: resumen(p),
                            lambda d: self.ficha(d,turno))
         self.tarea(lambda: analizar(p,self.eventos.get(p['liga']),neutral),resultado)
@@ -399,13 +428,13 @@ class Vista:
                         ('wonCorners','Córners'),('yellowCards','Amarillas'),('redCards','Rojas')]:
                 if all(k in s for s in stats):
                     self.linea(f'{n}     {stats[0][k]}   /   {stats[1][k]}')
-        for t in d.get('rosters',[]):
+        for t in d.get('rosters') or []:
             self.linea(t['team']['displayName']+'   ·   '+str(t.get('formation') or ''),'head')
             for inicio in (True,False):
-                nombres = [j['athlete']['displayName'] for j in t.get('roster',[]) if j.get('starter')==inicio]
+                nombres = [j['athlete']['displayName'] for j in t.get('roster',[]) if j.get('starter')==inicio and (j.get('athlete') or {}).get('displayName')]
                 if nombres:
                     self.linea(('Titulares' if inicio else 'Banca')+'   /   '+', '.join(nombres))
-        for e in d.get('keyEvents',[]):
+        for e in d.get('keyEvents') or []:
             if e.get('text'):
                 self.linea(e.get('clock',{}).get('displayValue','')+'  '+e['text'],'sub')
         self.txt.config(state='disabled')

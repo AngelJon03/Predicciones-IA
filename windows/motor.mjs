@@ -35,7 +35,14 @@ function analizar(){
   if(!h||!v||h===v||!l.equipos.includes(h)||!l.equipos.includes(v))return resultado;
   const corte=p.inicio?new Date(p.inicio):ahora;
   const base=datosPrevios(l,corte.toISOString().slice(0,10),req.eventos||[],ahora);
-  const modelo=calcular(base,h,v,{...inicial(),neutral:Boolean(req.neutral)});
+  const opciones={...inicial(),neutral:Boolean(req.neutral)};
+  if(p.fase==='sim'){
+    for(const lado of ['h','v']){
+      opciones['l'+lado]=['habitual','titulares','mixta','suplentes'][p.ajustes?.['l'+lado]]||'habitual';
+      opciones['t'+lado]=['normal','ataque','defensa'][p.ajustes?.['t'+lado]]||'normal';
+    }
+  }
+  const modelo=calcular(base,h,v,opciones);
   const {pred,hogar,fuera,muestras}=modelo;
   const archivo=['saudi-pro','super-lig'].includes(l.id)?'estadisticas-nuevas':l.grupo?'estadisticas-competiciones':'estadisticas';
   const filas=(leer(archivo)[l.id]?.partidos||[]).filter(f=>f[0]<base.fechaPronostico);
