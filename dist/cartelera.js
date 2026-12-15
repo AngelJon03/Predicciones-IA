@@ -79,6 +79,8 @@ export function crearCartelera(ligas,crest,analizar,ver){
       caja.append(fila,linea);
       const etiqueta=pred[7]>.5?'Más de 2.5 goles':pred[7]<.5?'Menos de 2.5 goles':'Sin favorito en 2.5 goles';
       caja.append(nodo('small','linea-total',etiqueta+' · '+(100*Math.max(pred[7],1-pred[7])).toFixed(1)+' %'));
+      const ambos=pred[8]===.5?'Sin favorito':pred[8]>.5?'Sí':'No';
+      caja.append(nodo('small','linea-total','Ambos anotan · '+ambos+' '+(100*Math.max(pred[8],1-pred[8])).toFixed(1)+' %'));
       if(muestras.some(m=>m<5))caja.append(nodo('small','sub','Historial limitado · menos de 5 partidos'));
     }else caja.append(nodo('p','sub','Equipo sin identificar en el catálogo. Pronóstico no disponible.'));
     const acciones=nodo('div','acciones-pr');

@@ -45,6 +45,9 @@ public final class Cancha extends Activity {
         WebSettings s=web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
+        s.setSupportZoom(true);
+        s.setBuiltInZoomControls(true);
+        s.setDisplayZoomControls(false);
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
@@ -152,8 +155,8 @@ public final class Cancha extends Activity {
             for(int i=0;i<lista.length();i++){
                 JSONObject r=lista.getJSONObject(i);
                 String tag=r.getString("tag_name");
-                if(!tag.matches("android-v[0-9]{1,3}\\.[0-9]{1,2}\\.[0-9]{1,2}")||r.optBoolean("prerelease")||r.optBoolean("draft"))continue;
-                String[] v=tag.substring(9).split("\\.");
+                if(!tag.matches("(android-)?v[0-9]{1,3}\\.[0-9]{1,2}\\.[0-9]{1,2}")||r.optBoolean("prerelease")||r.optBoolean("draft"))continue;
+                String[] v=tag.substring(tag.indexOf("v")+1).split("\\.");
                 int nueva=Integer.parseInt(v[0])*10000+Integer.parseInt(v[1])*100+Integer.parseInt(v[2]);
                 if(nueva<=actual)continue;
                 JSONArray assets=r.getJSONArray("assets");
@@ -162,7 +165,7 @@ public final class Cancha extends Activity {
                     runOnUiThread(()->{
                         if(isFinishing()||isDestroyed())return;
                         new AlertDialog.Builder(this).setTitle("Actualiza Cancha Lab")
-                            .setMessage("Ya está disponible la versión "+tag.substring(9)+". Descarga la APK e instálala sobre la anterior.")
+                            .setMessage("Ya está disponible la versión "+tag.substring(tag.indexOf("v")+1)+". Descarga la APK e instálala sobre la anterior.")
                             .setCancelable(false).setNegativeButton("Salir",(d,b)->finish())
                             .setPositiveButton("Descargar",(d,b)->{
                                 externo(Uri.parse("https://github.com/"+REPO+"/releases/download/"+tag+"/CanchaLab.apk"));finish();
