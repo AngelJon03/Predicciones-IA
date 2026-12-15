@@ -7,7 +7,11 @@ keytool -genkeypair -keystore prueba.p12 -alias prueba -storepass android -keypa
 adb install prueba.apk
 adb shell am start -W -n com.angeljon03.canchalab/.Cancha
 sleep 12
-adb shell uiautomator dump /sdcard/pantalla.xml
+for intento in {1..5}; do
+  adb shell uiautomator dump /sdcard/pantalla.xml || true
+  adb shell test -s /sdcard/pantalla.xml && break
+  sleep 4
+done
 adb pull /sdcard/pantalla.xml
 adb exec-out screencap -p > inicio.png
 adb logcat -d -s AndroidRuntime:E chromium:E | tail -50
