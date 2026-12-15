@@ -13,6 +13,19 @@ SetCompressor zlib
 Function .onInit
  ; Esperar la salida del lanzador antes de sustituir el Python integrado.
  inicio:
+ IfFileExists "$INSTDIR\CanchaLab.exe" 0 antiguo
+ StrCpy $0 100
+ nativo:
+  ClearErrors
+  FileOpen $1 "$INSTDIR\CanchaLab.exe" a
+  IfErrors esperar
+  FileClose $1
+  Goto listo
+ esperar:
+  Sleep 150
+  IntOp $0 $0 - 1
+  IntCmp $0 0 preguntar preguntar nativo
+ antiguo:
  IfFileExists "$INSTDIR\python.exe" 0 listo
  StrCpy $0 100
  comprobar:
@@ -30,24 +43,21 @@ Function .onInit
   IntOp $0 $0 - 1
   IntCmp $0 0 preguntar preguntar comprobar
  preguntar:
-  MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "Usa Menú > Cerrar Cancha Lab o cierra la consola de la versión anterior y pulsa Reintentar." /SD IDCANCEL IDRETRY inicio
+  MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "Cierra Cancha Lab y pulsa Reintentar." /SD IDCANCEL IDRETRY inicio
   Abort
  listo:
 FunctionEnd
 Section
  SetOutPath "$INSTDIR"
- File "@STAGE@/*"
+ File /r "@STAGE@/*"
  File "@ROOT@/windows/CanchaLab.ico"
- SetOutPath "$INSTDIR\dist"
- File /r "@ROOT@/dist/*"
- SetOutPath "$INSTDIR"
  WriteUninstaller "$INSTDIR\Desinstalar.exe"
  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\CanchaLab" "DisplayName" "Cancha Lab"
  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\CanchaLab" "DisplayVersion" "@VERSION@"
  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\CanchaLab" "UninstallString" '"$INSTDIR\Desinstalar.exe"'
- CreateShortcut "$DESKTOP\Cancha Lab.lnk" "$INSTDIR\pythonw.exe" '"$INSTDIR\app.py" --abrir --instalado' "$INSTDIR\CanchaLab.ico" 0 SW_SHOWNORMAL
- CreateShortcut "$SMPROGRAMS\Cancha Lab.lnk" "$INSTDIR\pythonw.exe" '"$INSTDIR\app.py" --abrir --instalado' "$INSTDIR\CanchaLab.ico" 0 SW_SHOWNORMAL
- CreateShortcut "$SMPROGRAMS\Cerrar Cancha Lab.lnk" "$INSTDIR\pythonw.exe" '"$INSTDIR\app.py" --cerrar' "$INSTDIR\CanchaLab.ico"
+ CreateShortcut "$DESKTOP\Cancha Lab.lnk" "$INSTDIR\CanchaLab.exe"
+ CreateShortcut "$SMPROGRAMS\Cancha Lab.lnk" "$INSTDIR\CanchaLab.exe"
+ Delete "$SMPROGRAMS\Cerrar Cancha Lab.lnk"
  IfSilent +2
  ExecShell "open" "$SMPROGRAMS\Cancha Lab.lnk"
 SectionEnd
@@ -56,7 +66,8 @@ Section "Uninstall"
  Delete "$DESKTOP\Cancha Lab.lnk"
  Delete "$SMPROGRAMS\Cancha Lab.lnk"
  DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\CanchaLab"
- @CLEAN@
+ Delete "$INSTDIR\CanchaLab.exe"
+ RMDir /r "$INSTDIR\_internal"
  Delete "$INSTDIR\CanchaLab.ico"
  RMDir /r "$INSTDIR\dist"
  Delete "$INSTDIR\Desinstalar.exe"

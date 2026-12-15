@@ -9,31 +9,46 @@ permissions:
   contents: write
 jobs:
   installer:
-    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    env:
+      CANCHA_VERSION: ${{ inputs.version }}
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - name: Probar el actualizador
-        run: python3 -m unittest discover -s tests -p test_actualizador.py
-      - name: Compilar con NSIS
-        env:
-          CANCHA_VERSION: ${{ inputs.version }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Preparar y probar la interfaz nativa
         run: |
-          GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o "$RUNNER_TEMP/jornada.exe" laboratorio/jornada.go
-          docker run --rm -e CANCHA_VERSION -v "$PWD:/src:ro" -v "$RUNNER_TEMP:/output" -w /output debian:trixie-slim sh -ec '
-            apt-get update -qq
-            apt-get install -y --no-install-recommends nsis python3 ca-certificates
-            python3 /src/windows/build.py
-          '
+          if (!(Test-Path "${env:ProgramFiles(x86)}\NSIS\makensis.exe")) { choco install nsis -y }
+          python -m pip install Pillow pyinstaller
+          python -m unittest discover -s tests -p test_actualizador.py
+          if ($LASTEXITCODE) { exit 1 }
+          python windows/prueba.py
+      - run: python windows/build.py
+      - name: Instalar y probar el ejecutable y el motor sin navegador
+        run: |
+          $setup = Start-Process .\CanchaLab-Setup-x64.exe -ArgumentList '/S' -Wait -PassThru
+          if ($setup.ExitCode) { throw 'Falló la instalación' }
+          $dir = "$env:LOCALAPPDATA\Programs\CanchaLab"
+          $r = '{"partido":{"liga":"premier","h":{"catalogo":"Arsenal"},"a":{"catalogo":"Chelsea"}}}' | & "$dir\_internal\node.exe" "$dir\_internal\windows\motor.mjs" | ConvertFrom-Json
+          if ($r.pred.Count -ne 9) { throw 'Motor incompleto' }
+          $p = Start-Process "$dir\CanchaLab.exe" -PassThru
+          Start-Sleep 14
+          $p.Refresh()
+          Write-Output $p.MainWindowTitle
+          if ($p.HasExited -or $p.MainWindowTitle -notlike 'Cancha Lab  |*') {throw 'No abrió el cliente'}
+          Stop-Process -Id $p.Id
       - name: Adjuntar al borrador
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.version }}
         run: |
-          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          test "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = true
-          cd "$RUNNER_TEMP"
-          sha256sum CanchaLab-Setup-x64.exe | tee SHA256SUMS.txt
-          pwsh -NoProfile -File "$GITHUB_WORKSPACE/laboratorio/Verificar-Instalador.ps1" -Carpeta "$RUNNER_TEMP"
-          gh release upload "$TAG" --clobber CanchaLab-Setup-x64.exe SHA256SUMS.txt -R "$GITHUB_REPOSITORY"
+          if ((gh release view $env:CANCHA_VERSION --json isDraft --jq .isDraft) -ne 'true') { throw 'Falta el borrador' }
+          (Get-FileHash CanchaLab-Setup-x64.exe).Hash.ToLower() + '  CanchaLab-Setup-x64.exe' | Set-Content SHA256SUMS.txt -Encoding ascii
+          ./laboratorio/Verificar-Instalador.ps1 -Carpeta $PWD
+          gh release upload $env:CANCHA_VERSION --clobber CanchaLab-Setup-x64.exe SHA256SUMS.txt

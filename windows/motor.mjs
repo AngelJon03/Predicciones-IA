@@ -1,0 +1,53 @@
+// Puente de cálculo local. Lee un único JSON por stdin y no abre puertos.
+import {readFileSync} from 'node:fs';
+import {calcular,inicial,nombre,porcentajes} from '../dist/partidos.js';
+import {normalizarPartido,esDirecto} from '../dist/jornada.js';
+import {datosPrevios} from '../dist/contexto.js';
+import {claveCruce,idClub} from '../dist/historial.js';
+import {clave,evaluar} from '../dist/veredicto.js';
+import {mercadosESPN} from '../dist/cuotas.js';
+import {muestra} from '../dist/estimaciones.js';
+
+const leer=f=>JSON.parse(readFileSync(new URL('../dist/data/'+f+'.json',import.meta.url)));
+const ligas=['ligas','ligas-nuevas','competiciones'].flatMap(leer);
+const req=JSON.parse(readFileSync(0,'utf8'));
+const ahora=new Date(req.ahora||Date.now());
+function agenda(){
+  const unicos=new Map();
+  for(const l of ligas){
+    for(const e of req.eventos[l.id]||[]){
+      const p=normalizarPartido(e,l,ahora,String(e.id));
+      if(!p||!['previo','juego','descanso','final'].includes(p.fase))continue;
+      const fin=new Date(ahora);fin.setDate(fin.getDate()+6);fin.setHours(0,0,0,0);
+      if(p.fecha>=fin||ahora-p.fecha>7*86400000||esDirecto(p)&&ahora-p.fecha>8*3600000)continue;
+      const {liga,...datos}=p;
+      unicos.set(clave(p),{...datos,liga:l.id,clave:clave(p),vivo:esDirecto(p)});
+    }
+  }
+  return [...unicos.values()].sort((a,b)=>a.fecha-b.fecha);
+}
+function analizar(){
+  const p=req.partido, l=ligas.find(x=>x.id===p.liga);
+  const h=p.h.catalogo,v=p.a.catalogo;
+  const resultado={cuotas:mercadosESPN(p.cuotas,p.h.nombre,p.a.nombre)};
+  const final={...p,liga:l,vigente:true,fecha:new Date(p.fecha)};
+  if(p.fase==='final')resultado.veredicto=evaluar(final,req.registro,p.totales);
+  if(!h||!v||h===v||!l.equipos.includes(h)||!l.equipos.includes(v))return resultado;
+  const corte=p.inicio?new Date(p.inicio):ahora;
+  const base=datosPrevios(l,corte.toISOString().slice(0,10),req.eventos||[],ahora);
+  const modelo=calcular(base,h,v,{...inicial(),neutral:Boolean(req.neutral)});
+  const {pred,hogar,fuera,muestras}=modelo;
+  const archivo=['saudi-pro','super-lig'].includes(l.id)?'estadisticas-nuevas':l.grupo?'estadisticas-competiciones':'estadisticas';
+  const filas=(leer(archivo)[l.id]?.partidos||[]).filter(f=>f[0]<base.fechaPronostico);
+  const extras=[8,3,1].map((n,j)=>{
+    const m=muestra(filas,h,v,Boolean(req.neutral),3+j);
+    return m.suficiente?(m.valores.filter(x=>x>=n).length+1)/(m.n+2):null;
+  });
+  const ids=new Map(l.equipos.map(x=>[String(idClub(l,x)),nombre(x)]));
+  const pares=leer('h2h/'+l.id).pares[claveCruce(l,h,v)]||[];
+  const historial=pares.filter(x=>x[0]<base.fechaPronostico).slice(0,5)
+    .map(([d,a,b,x,y])=>[d,ids.get(String(a)),ids.get(String(b)),x,y]);
+  return {...resultado,pred,porcentajes:porcentajes(pred.slice(0,3)),muestras,extras,
+    forma:[hogar.forma,fuera.forma],impacto:modelo.impacto(),historial,hasta:base.hasta};
+}
+console.log(JSON.stringify(req.eventos&&!req.partido?agenda():analizar()));
