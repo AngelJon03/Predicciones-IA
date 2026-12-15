@@ -43,7 +43,7 @@ with tempfile.TemporaryDirectory(dir=out) as tmp:
     run('aapt2','compile','--dir',base/'res','-o',work/'resources.zip')
     run('aapt2','link','-I',api,'--manifest',base/'AndroidManifest.xml','-A',work/'assets',
         '-o',work/'app.apk',work/'resources.zip')
-    run('javac','-encoding','UTF-8','-source','8','-target','8','-bootclasspath',api,'-d',classes,base/'src/Cancha.java')
+    run('javac','-encoding','UTF-8','-source','8','-target','8','-classpath',api,'-d',classes,base/'src/Cancha.java')
     run('jar','cf',work/'clases.jar','-C',classes,'.')
     run('d8','--lib',api,'--min-api','29','--output',work,work/'clases.jar')
     run('jar','uf',work/'app.apk','-C',work,'classes.dex')

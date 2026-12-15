@@ -11,4 +11,4 @@ adb shell uiautomator dump /sdcard/pantalla.xml
 adb pull /sdcard/pantalla.xml
 adb exec-out screencap -p > inicio.png
 adb logcat -d -s AndroidRuntime:E chromium:E | tail -50
-grep -iq 'Ver pronósticos' pantalla.xml
+python3 ../navegacion.py
