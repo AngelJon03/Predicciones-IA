@@ -26,7 +26,7 @@ function agenda(){
   }
   return [...unicos.values()].sort((a,b)=>a.fecha-b.fecha);
 }
-function analizar(){
+function analizar(req){
   const p=req.partido, l=ligas.find(x=>x.id===p.liga);
   const h=p.h.catalogo,v=p.a.catalogo;
   const resultado={cuotas:mercadosESPN(p.cuotas,p.h.nombre,p.a.nombre)};
@@ -57,4 +57,12 @@ function analizar(){
   return {...resultado,pred,porcentajes:porcentajes(pred.slice(0,3)),muestras,extras,
     forma:[hogar.forma,fuera.forma],impacto:modelo.impacto(),historial,hasta:base.hasta};
 }
-console.log(JSON.stringify(req.eventos&&!req.partido?agenda():analizar()));
+// Una sola llamada por grupo de tarjetas visibles.
+if(req.lote){
+  const salida={};
+  for(const partido of req.lote){
+    const r=analizar({partido,eventos:req.eventos[partido.liga]});
+    salida[partido.clave]={pred:r.pred,porcentajes:r.porcentajes};
+  }
+  console.log(JSON.stringify(salida));
+}else console.log(JSON.stringify(req.eventos&&!req.partido?agenda():analizar(req)));

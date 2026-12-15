@@ -16,12 +16,38 @@ def evento(i,state):
     return dict(id=i,date=now,competitions=[dict(competitors=equipos,status=dict(type=dict(state=state)))])
 v.datos=motor(eventos={'premier':[evento(1,'pre'),evento(2,'in'),evento(3,'post')]})
 assert len(v.datos)==3
-for i in (0,1,2,3,4):
-    w.geometry('820x540' if i%2 else '1140x740')
-    v.modo(i)
-    w.after(800,w.quit)
+
+def esperar(ms=320):
+    w.after(ms,w.quit)
     w.mainloop()
     assert not errores,errores
-    if i in (0,1,4):
-        assert 'Ambos anotan' in v.txt.get('1.0','end'),v.txt.get('1.0','end')
+
+for ancho,alto in [(820,540),(1210,800)]:
+    w.geometry(f'{ancho}x{alto}')
+    v.modo(-1)
+    v.portada='premier'
+    esperar()
+    assert v.acciones
+    for i in range(5):
+        v.modo(i)
+        esperar()
+        if i==4:
+            v.simular()
+        elif i==3:
+            continue
+        else:
+            v.abrir(v.datos[[0,1,2][i]])
+        for _ in range(15):
+            esperar(160)
+            if v.resultado is not None:
+                break
+        assert v.resultado is not None
+        if i!=2:
+            assert len(v.resultado['pred'])==9
+        for j in (0,1,2):
+            v.cambiar('seccion',j)
+            v.scroll(250)
+            esperar(100)
+        v.volver()
+        esperar(100)
 w.destroy()
