@@ -244,13 +244,12 @@ class Vista:
         self.lote=True
         lista=self.visibles[:10]
         gen=self.generacion
-        eventos={p['liga']:self.eventos.get(p['liga']) or [] for p in lista}
         def fin(r):
             self.lote=False
             if gen==self.generacion:
                 self.cache.update(r if isinstance(r,dict) else {p['clave']:{} for p in lista})
             self.repintar()
-        self.tarea(lambda:motor(lote=lista,eventos=eventos),fin)
+        self.tarea(lambda:motor(lote=lista),fin)
 
     def abrir(self,p,refresco=False):
         if not refresco:
@@ -603,6 +602,9 @@ class Vista:
         self.texto(x+w-20,y+153,'Simular partido',16,self.claro,0,'r')
         self.zona(x+w-160,y+133,150,40,partial(self.modo,4))
         yy=y+210
+        if self.tab==0 and partidos:
+            self.texto(x,yy,'Pronóstico previo a 90 minutos. El análisis completo puede sumar resultados recientes.',15,GREY)
+            yy+=18
         if not partidos:
             self.texto(x,yy,'Cargando…' if self.cargando else 'Sin partidos disponibles para esta selección.',16,GREY)
             return yy+50
@@ -620,7 +622,7 @@ class Vista:
                 yy+=54
                 anterior=d
                 j=0
-            alto=393 if self.tab==0 else 256
+            alto=528 if self.tab==0 else 256
             if yy+alto>58 and yy<self.H:
                 self.tarjeta(x+(size+16)*j,yy,size,alto,p)
             j=(j+1)%cols
@@ -638,7 +640,10 @@ class Vista:
         self.caja(x,y,w,h,mezcla(PANEL,self.a,.035),LINE,16)
         self.sello('ligas/'+p['liga']+'.webp',x+32,y+32,24)
         self.texto(x+55,y+32,LIGAS[p['liga']]['nombre'],14,WHITE,1,lim=w-150)
-        self.texto(x+w-20,y+32,local(p).strftime('%H:%M') if p['horaConfirmada'] else 'Por definir',15,self.claro,1,'r')
+        hora=local(p).strftime('%H:%M') if p['horaConfirmada'] else 'Por definir'
+        if p['vivo']:
+            hora=p.get('reloj') or p['etiqueta']
+        self.texto(x+w-20,y+32,hora,15,COLORES[2] if p['vivo'] else self.claro,1,'r',86)
         self.d.line((x+20,y+56,x+w-20,y+56),LINE)
         for j,k in enumerate('ha'):
             yy=y+89+j*43
@@ -657,7 +662,24 @@ class Vista:
                     cx=x+w*(1+2*i)//4
                     self.texto(cx,y+271,t,14,GREY,0,'m')
                     self.texto(cx,y+295,num,21,WHITE,2,'m')
-                self.texto(x+w//2,y+323,f'Ambos anotan · Sí {v[8]:.1%}',15,self.claro,1,'m')
+                for j,m in enumerate(r['mercados']):
+                    row=y+330+j*27
+                    self.texto(x+20,row,m['texto'],15,WHITE)
+                    self.texto(x+w-20,row,m['valor'],16,self.claro,1,'r')
+                self.d.line((x+20,y+378,x+w-20,y+378),LINE)
+                self.texto(x+20,y+396,'Últimos 5 · más reciente a la derecha',14,GREY)
+                paleta={'V':('#113f34','#91ffd2'),'D':('#55222f','#ffc1cc'),'E':('#373748','#ececfd')}
+                for j,serie in enumerate(r['forma']):
+                    xx=x+18+j*(w-36)//2
+                    self.texto(xx,y+428,['Local','Visita'][j],13,WHITE,1)
+                    for z,letra in enumerate(serie.rjust(5,'–')):
+                        fondo,color=paleta.get(letra,(CARD,GREY))
+                        cx=xx+35+z*20
+                        self.caja(cx,y+416,18,24,fondo,None,5)
+                        self.texto(cx+9,y+428,letra,13,color,1,'m')
+                if r['limitado'] or p['vivo']:
+                    aviso=' · '.join(t for t,ver in [('Pronóstico previo',p['vivo']),('Historial limitado',r['limitado'])] if ver)
+                    self.texto(x+w//2,y+456,aviso,13,self.claro,1,'m')
             else:
                 self.texto(x+w//2,y+233,'Calculando…' if r is None else 'Sin muestra suficiente',16,GREY,0,'m')
         else:

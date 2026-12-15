@@ -51,3 +51,11 @@ for ancho,alto in [(820,540),(1210,800)]:
         v.volver()
         esperar(100)
 w.destroy()
+
+# La agenda debe usar la misma referencia prepartido que la web incluso en vivo.
+fichas=motor(lote=v.datos[:2])
+for p in v.datos[:2]:
+    fila=fichas[p['clave']]
+    assert len(fila['forma'])==2 and len(fila['mercados'])==2
+    assert sum(fila['porcentajes'])==100
+    assert ('No' in fila['mercados'][1]['texto'])==(fila['pred'][8]<.4995)

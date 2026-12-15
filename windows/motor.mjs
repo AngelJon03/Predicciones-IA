@@ -1,4 +1,5 @@
 // Puente de cálculo local. Lee un único JSON por stdin y no abre puertos.
+import {resumenPrevio} from '../dist/resumen-previo.js';
 import {readFileSync} from 'node:fs';
 import {calcular,inicial,nombre,porcentajes} from '../dist/partidos.js';
 import {normalizarPartido,esDirecto} from '../dist/jornada.js';
@@ -61,8 +62,8 @@ function analizar(req){
 if(req.lote){
   const salida={};
   for(const partido of req.lote){
-    const r=analizar({partido,eventos:req.eventos[partido.liga]});
-    salida[partido.clave]={pred:r.pred,porcentajes:r.porcentajes};
+    const liga=ligas.find(l=>l.id===partido.liga);
+    salida[partido.clave]=resumenPrevio(liga,partido)||{};
   }
   console.log(JSON.stringify(salida));
 }else console.log(JSON.stringify(req.eventos&&!req.partido?agenda():analizar(req)));
