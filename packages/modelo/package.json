@@ -1,6 +1,6 @@
 {
   "name": "@angeljon03/cancha-lab",
-  "version": "2.2.1",
+  "version": "2.2.2",
   "type": "module",
   "description": "Motor de probabilidades de fútbol de Cancha Lab. Sin DOM ni solicitudes de red.",
   "repository": {"type":"git","url":"git+https://github.com/AngelJon03/Predicciones-IA.git","directory":"packages/modelo"},

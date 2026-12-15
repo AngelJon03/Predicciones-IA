@@ -2,7 +2,8 @@ import {guardarAgenda,pintarAciertos} from './aciertos.js';
 import {favoritos} from './seguimiento.js';
 import {aliasClub} from './explorar.js';
 import {crearFuenteJornada,esDirecto,hora} from './jornada.js';
-import {calcular,porcentajes,inicial,nombre} from './partidos.js';
+import {resumenPrevio} from './resumen-previo.js';
+import {nombre,formNames} from './partidos.js';
 import {logoLiga} from './logos-ligas.js';
 
 const $=id=>document.getElementById(id);
@@ -26,7 +27,7 @@ export function crearCartelera(ligas,crest,analizar,ver){
   let filtro='todos',datos=[],fallos=[],ultima,control,timer,activa=false;
   const cache=new Map(),favoritosPr=$('favoritosPr');
   let solo=false,firma='';
-  const clavePartido=p=>[p.id,p.liga.id,p.h.id,p.a.id,+p.fecha,p.fase,p.horaConfirmada,p.final90,p.totales,p.h.marcador,p.a.marcador].join(':');
+  const clavePartido=p=>[p.id,p.liga.id,p.h.id,p.a.id,+p.fecha,p.fase,p.reloj,p.horaConfirmada,p.final90,p.totales,p.h.marcador,p.a.marcador].join(':');
   favoritosPr.onclick=()=>{solo=!solo;pintar();};
   function tarjeta(p){
     const clave=clavePartido(p);
@@ -47,6 +48,10 @@ export function crearCartelera(ligas,crest,analizar,ver){
       duelo.append(lado);
     }
     caja.append(duelo);
+    if(vivo){
+      const marcador=[p.h.marcador,p.a.marcador].map(v=>v??'–').join(' – ');
+      caja.append(nodo('div','marcador-previo',marcador+'   ·   '+(p.reloj||p.etiqueta)+'   ·   Pronóstico previo'));
+    }
     if(p.fase==='final'){
       cab.lastChild.textContent='Final · '+(p.final90?p.final90.join(' – '):'90 min sin verificar');
       if(p.horaConfirmada)duelo.append(nodo('small','sub','Inicio previsto · '+hora.format(p.fecha)));
@@ -58,12 +63,12 @@ export function crearCartelera(ligas,crest,analizar,ver){
       cache.set(clave,caja);
       return caja;
     }
-    const posible=p.h.catalogo&&p.a.catalogo&&p.h.catalogo!==p.a.catalogo;
+    const posible=resumenPrevio(p.liga,p);
     if(posible){
-      const {pred,muestras}=calcular(p.liga,p.h.catalogo,p.a.catalogo,inicial(),p.inicio||p.fecha.toISOString());
-      const prob=porcentajes(pred.slice(0,3)),fila=nodo('div','terna-pr');
+      const {pred,porcentajes:prob,forma,mercados,limitado}=posible;
+      const fila=nodo('div','terna-pr');
       for(const [i,n] of prob.entries()){
-        const dato=nodo('span',pred[i]===Math.max(...pred.slice(0,3))?'destacado-pr':'');
+        const dato=nodo('span',n===Math.max(...prob)?'destacado-pr':'');
         dato.append(nodo('small','',['Local','Empate','Visita'][i]),nodo('b','',n+'%'));
         const barra=nodo('i','');
         barra.style.setProperty('--valor',n+'%');
@@ -77,11 +82,30 @@ export function crearCartelera(ligas,crest,analizar,ver){
         linea.append(bloque);
       }
       caja.append(fila,linea);
-      const etiqueta=pred[7]>.5?'Más de 2.5 goles':pred[7]<.5?'Menos de 2.5 goles':'Sin favorito en 2.5 goles';
-      caja.append(nodo('small','linea-total',etiqueta+' · '+(100*Math.max(pred[7],1-pred[7])).toFixed(1)+' %'));
-      const ambos=pred[8]===.5?'Sin favorito':pred[8]>.5?'Sí':'No';
-      caja.append(nodo('small','linea-total','Ambos anotan · '+ambos+' '+(100*Math.max(pred[8],1-pred[8])).toFixed(1)+' %'));
-      if(muestras.some(m=>m<5))caja.append(nodo('small','sub','Historial limitado · menos de 5 partidos'));
+      const bloque=nodo('div','previo-lectura');
+      for(const m of mercados){
+        const linea=nodo('div','previo-mercado');
+        linea.append(nodo('span','',m.texto),nodo('strong','',m.valor));
+        bloque.append(linea);
+      }
+      const etiqueta=nodo('small','previo-leyenda','Últimos 5 · más reciente a la derecha');
+      bloque.append(etiqueta);
+      const rachas=nodo('div','previo-rachas');
+      forma.forEach((serie,i)=>{
+        const grupo=nodo('div','previo-serie');
+        grupo.append(nodo('small','',i?'Visita':'Local'));
+        for(const letra of serie.padStart(5,'–')){
+          const ficha=nodo('span','previo-chip',letra);
+          ficha.dataset.resultado=letra;
+          ficha.title=formNames[letra]||'Sin dato';
+          ficha.setAttribute('aria-label',ficha.title);
+          grupo.append(ficha);
+        }
+        rachas.append(grupo);
+      });
+      bloque.append(rachas);
+      caja.append(bloque);
+      if(limitado)caja.append(nodo('small','sub','Historial limitado · menos de 5 partidos'));
     }else caja.append(nodo('p','sub','Equipo sin identificar en el catálogo. Pronóstico no disponible.'));
     const acciones=nodo('div','acciones-pr');
     if(posible){
