@@ -4,7 +4,7 @@ El APK incluye los archivos de `dist/`, el motor de pronósticos y el catálogo 
 
 ## Instalar y usar
 
-1. Desde el teléfono abre la [versión de Android](https://github.com/AngelJon03/Predicciones-IA/releases/tag/android-v2.1.0) y descarga **CanchaLab.apk**.
+1. Desde el teléfono abre la [versión de Android](https://github.com/AngelJon03/Predicciones-IA/releases/latest) y descarga **CanchaLab.apk**.
 2. Abre la descarga. Android puede pedirte permiso para instalar desde esa aplicación. Puedes retirarlo después de la instalación.
 3. Abre **Cancha Lab → Ver pronósticos**. Para una prueba sin red pulsa **Simular partido**, elige dos clubes y pulsa **Analizar partido**.
 
@@ -41,4 +41,4 @@ El resultado firmado está en `android/build/CanchaLab.apk`. El alias del certif
 
 En GitHub, abre **Actions → APK de Android → Run workflow** desde main. El flujo compila el código, guarda un artefacto sin firmar y usa una firma efímera para la prueba en emulador. El archivo de prueba no sirve para actualizar la aplicación del usuario.
 
-Para distribuir la versión firmada, crea un release estable con la etiqueta `android-v2.1.1` (ajústala a tu versión) y el archivo **CanchaLab.apk**. Desactiva **Set as the latest release** para conservar el enlace de Windows. Actualiza el enlace del README. No subas la clave, la contraseña ni el respaldo. La app busca versiones Android más nuevas entre los últimos 50 releases de GitHub al abrir. Si no hay conexión, se puede trabajar con los datos instalados.
+Para distribuir la versión firmada, usa el [borrador común con Windows](../README.md#publicar-una-versión-común). Conserva la clave privada y su respaldo fuera del repositorio. Si tienes la 2.1.0, instala la 2.2.0 encima manualmente. Desde la 2.2.0 la aplicación reconoce actualizaciones con etiquetas vX.Y.Z y android-vX.Y.Z. Android pide tu autorización para instalar cada APK.

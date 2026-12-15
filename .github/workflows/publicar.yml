@@ -1,0 +1,39 @@
+name: Publicar Windows y Android juntos
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publicar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Exigir ambas plataformas, versiones y hashes antes de publicar
+        run: |
+          set -euo pipefail
+          v=$(node -p "require('./packages/modelo/package.json').version")
+          [[ "$v" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          grep -F "android:versionName=\"$v\"" android/AndroidManifest.xml
+          tag="v$v"
+          test "$(gh release view "$tag" --json isDraft --jq .isDraft)" = true
+          test "$(gh release view "$tag" --json assets --jq '.assets | length')" = 4
+          mkdir -p "$RUNNER_TEMP/entrega"
+          gh release download "$tag" -D "$RUNNER_TEMP/entrega"
+          (
+            cd "$RUNNER_TEMP/entrega"
+            for archivo in CanchaLab-Setup-x64.exe CanchaLab.apk; do
+              test -s "$archivo"
+              lista=SHA256SUMS.txt
+              if [[ "$archivo" == CanchaLab.apk ]]; then lista=SHA256-Android.txt; fi
+              test "$(sha256sum "$archivo")" = "$(tr -d '\r' < "$lista")"
+            done
+            "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs CanchaLab.apk | grep -Fx 'Signer #1 certificate SHA-256 digest: 5cb5f121fc79f798dc735e43a239b69e9bd99bbba3ce2001ae53f078003e7243'
+            "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging CanchaLab.apk > info
+            grep -F "versionName='$v'" info
+          )
+          gh release edit "$tag" --target "$GITHUB_SHA" --draft=false --latest

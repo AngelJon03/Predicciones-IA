@@ -5,7 +5,7 @@ OutFile "CanchaLab-Setup-x64.exe"
 InstallDir "$LOCALAPPDATA\Programs\CanchaLab"
 SetCompressor zlib
 !include "MUI2.nsh"
-!define MUI_ICON "@ROOT@/windows/CanchaLab.ico"
+!define MUI_ICON "@ROOT@\windows\CanchaLab.ico"
 !insertmacro MUI_PAGE_INSTFILES
 !insertmacro MUI_UNPAGE_CONFIRM
 !insertmacro MUI_UNPAGE_INSTFILES
@@ -49,8 +49,8 @@ Function .onInit
 FunctionEnd
 Section
  SetOutPath "$INSTDIR"
- File /r "@STAGE@/*"
- File "@ROOT@/windows/CanchaLab.ico"
+ File /r "@STAGE@\*"
+ File "@ROOT@\windows\CanchaLab.ico"
  WriteUninstaller "$INSTDIR\Desinstalar.exe"
  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\CanchaLab" "DisplayName" "Cancha Lab"
  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\CanchaLab" "DisplayVersion" "@VERSION@"

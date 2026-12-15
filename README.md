@@ -6,7 +6,7 @@
 [![Pruebas del laboratorio](https://github.com/AngelJon03/Predicciones-IA/actions/workflows/laboratorio.yml/badge.svg)](https://github.com/AngelJon03/Predicciones-IA/actions/workflows/laboratorio.yml)
 [![Instalador](https://github.com/AngelJon03/Predicciones-IA/actions/workflows/windows.yml/badge.svg)](https://github.com/AngelJon03/Predicciones-IA/actions/workflows/windows.yml)
 
-**[Abrir Cancha Lab ↗](https://cancha-lab.saltycairn33.chatgpt.site/)** · **[Descargar para Windows](https://github.com/AngelJon03/Predicciones-IA/releases/latest/download/CanchaLab-Setup-x64.exe)** · **[Descargar Android](https://github.com/AngelJon03/Predicciones-IA/releases/download/android-v2.1.0/CanchaLab.apk)** · [Todas las versiones](https://github.com/AngelJon03/Predicciones-IA/releases)
+**[Abrir Cancha Lab ↗](https://cancha-lab.saltycairn33.chatgpt.site/)** · **[Descargar para Windows](https://github.com/AngelJon03/Predicciones-IA/releases/latest/download/CanchaLab-Setup-x64.exe)** · **[Descargar Android](https://github.com/AngelJon03/Predicciones-IA/releases/latest/download/CanchaLab.apk)** · [Todas las versiones](https://github.com/AngelJon03/Predicciones-IA/releases)
 
 ![Portada de Cancha Lab con los resultados recientes de la Liga MX](docs/portada.png)
 
@@ -29,15 +29,15 @@ Para Android 10 o superior con Android System WebView actualizado. Abre la APK e
 | Necesitas | Para qué |
 | --- | --- |
 | Windows 10 u 11 de 64 bits (x64) | Ejecutar `CanchaLab-Setup-x64.exe` e instalar la aplicación en tu perfil de usuario. |
-| Un navegador actualizado, como Edge, Chrome o Firefox | Abrir la interfaz desde el acceso directo del escritorio o de Inicio. |
+| Pantalla de 1024 × 768 o superior recomendada | Ventana propia de Windows con Python y Tk. |
 | Internet y acceso a GitHub al iniciar | Comprobar la versión y descargar las actualizaciones obligatorias. La jornada, el clima y los datos en vivo también necesitan conexión. |
-| Permiso para escribir en tu perfil y abrir un servidor local | Guardar los archivos y abrir la página en `127.0.0.1` (puerto 8080 por defecto). |
+| Permiso de escritura en tu perfil | Instalar la aplicación y guardar favoritos en CanchaLab/favoritos.json. |
 
 **Python viene incluido.** Para usar los pronósticos básicos puedes prescindir de Git, Node.js, una cuenta de ChatGPT y claves de IA. En celular, Mac o Linux puedes [abrir la web](https://cancha-lab.saltycairn33.chatgpt.site/) directamente.
 
 1. Descarga **CanchaLab-Setup-x64.exe** y **SHA256SUMS.txt** de la [misma versión](https://github.com/AngelJon03/Predicciones-IA/releases/latest). El instalador aún no tiene firma digital. [Cómo verificar la descarga](laboratorio/README.md).
 2. Ejecuta el instalador y abre **Cancha Lab** desde el escritorio. Si hay una actualización, acepta instalarla para continuar.
-3. Para detener el servidor usa **Menú → Cerrar Cancha Lab**. Cerrar la pestaña lo deja en segundo plano.
+3. Cierra la ventana para salir. El ejecutable no abre puertos, consola ni navegador.
 
 ## Primeros pasos
 
@@ -68,7 +68,7 @@ Si la liga o el club publica un directo en YouTube, pega el enlace y pulsa **Ver
 
 Python prepara el historial de las ligas. El navegador combina los datos de ataque, defensa, localía y forma reciente para estimar cuántos goles puede marcar cada equipo. Con una distribución de Poisson calcula las probabilidades de distintos marcadores y las suma para obtener victoria local, empate o victoria visitante. El resultado es una estimación a 90 minutos y puede fallar.
 
-La web consulta ESPN para la jornada y Open-Meteo para el clima. En Windows, un servidor local abre la misma interfaz y permite registrar el historial de momios en SQLite.
+La web y el programa de Windows consultan ESPN y Open-Meteo. El servidor opcional desde código fuente permite registrar el historial de momios en SQLite.
 
 ## Lenguajes y código fuente
 
@@ -104,7 +104,7 @@ Un panel de fútbol en español para estudiar un cruce antes del partido. Elige 
 
 **Aplicación** · Python, JavaScript, HTML, CSS y SQLite
 
-**Windows** · NSIS y Batch
+**Windows** · Python, Tk, Pillow, JavaScript sobre Node.js, PyInstaller y NSIS
 
 **[Laboratorio opcional](laboratorio/)** · Rust, Go, TypeScript, R, SQL y PowerShell
 
@@ -112,19 +112,23 @@ Un panel de fútbol en español para estudiar un cruce antes del partido. Elige 
 
 Compara los aciertos de las 18 competiciones o abre **Rendimiento de la liga** al pie de un pronóstico. Rust revisa las probabilidades históricas y R calcula los errores. TypeScript valida los catálogos y genera el JSON que consume la página. Ejecuta `bash laboratorio/informe.sh` tras cambiar los datos o el modelo. El flujo de GitHub comprueba que el informe esté actualizado.
 
-La instalación de Windows incluye la consulta de ESPN bajo demanda en Go y un resumen de momios locales con SQL. El recuento de ESPN refleja la jornada predeterminada del proveedor, puede incluir otras fases y se reutiliza hasta 60 segundos. Para habilitarlo desde el código fuente compila `go build -o jornada laboratorio/jornada.go` (usa jornada.exe en Windows). PowerShell valida el hash del instalador en la publicación.
+El servidor opcional desde código fuente incluye la consulta de ESPN bajo demanda en Go y un resumen de momios locales con SQL. El recuento de ESPN refleja la jornada predeterminada del proveedor, puede incluir otras fases y se reutiliza hasta 60 segundos. Para habilitarlo desde el código fuente compila `go build -o jornada laboratorio/jornada.go` (usa jornada.exe en Windows). PowerShell valida el hash del instalador en la publicación.
 
 ## Windows 10 y 11 x64
 
-[Descarga el instalador de Cancha Lab](https://github.com/AngelJon03/Predicciones-IA/releases/latest/download/CanchaLab-Setup-x64.exe) y ejecútalo. Incluye Python y crea accesos en el escritorio y en Inicio. Abre la aplicación en tu navegador predeterminado. Funciona en segundo plano sin consola. Para detenerlo usa **Menú → Cerrar Cancha Lab** o busca **Cerrar Cancha Lab** en Inicio. Cerrar la pestaña deja el servidor activo. Los datos en vivo necesitan internet. Los ajustes del navegador de la web pública y los locales se guardan por separado.
+Desde v2.2.0 el acceso directo abre una ventana nativa. El instalador incluye Python y Node.js para ejecutar el mismo cálculo estadístico de la web mediante un proceso local que recibe JSON. No necesita HTML, WebView ni un servidor local. Requiere internet por Wi-Fi o cable al iniciar para comprobar en GitHub si hay una actualización obligatoria. Si la hay, acepta la instalación o sal. Si falla la consulta, reintenta o sal.
 
-Desde la versión **1.7.0**, antes de iniciar o reutilizar el servidor, el acceso directo verifica la última versión estable en GitHub. Si hay una nueva, pulsa **Aceptar** para descargarla, verificar el SHA-256 y abrir el instalador. **Cancelar** sale del programa. Si no hay conexión, GitHub limita las consultas o el archivo no se puede verificar, debes reintentar o salir. La comprobación es al iniciar, sin actualización forzada durante un partido.
+Incluye agenda, pronósticos, simulador, marcadores, resultados, cotejo de pronósticos registrados, guardados y tres colores. El clima, los momios, los onces y las estadísticas dependen de la cobertura de cada partido. Los guardados siguen la ventana de la agenda y no se sincronizan con la web. La cancha gráfica, las fotos y la serie de cuotas de SQLite siguen en la interfaz web o en el servidor opcional. Los datos anteriores permanecen en el perfil.
 
-Si tienes la 1.6.0, cierra la consola y abre el acceso directo. Acepta la actualización. Con versiones anteriores instala la última versión encima, sin desinstalar.
+Para compilar usa Windows x64 con Python 3.12, Node 24 y NSIS. Instala Pillow y PyInstaller, define CANCHA_VERSION con la etiqueta y ejecuta desde la raíz `python windows/prueba.py` y `python windows/build.py`.
 
-Cierra Cancha Lab antes de actualizar manualmente o desinstalar desde Configuración → Aplicaciones. Se conserva el historial de cuotas. El instalador no está firmado digitalmente. Verifica el SHA-256 en GitHub Releases.
+### Publicar una versión común
 
-GitHub Actions incorpora en cada instalador la etiqueta estable del borrador (formato `v1.7.0`). En compilaciones locales define `CANCHA_VERSION` con la etiqueta correspondiente. Para generar el instalador desde Linux con NSIS 3.11 y Python 3, desde la raíz ejecuta `GOOS=windows GOARCH=amd64 go build -o /tmp/jornada.exe laboratorio/jornada.go` y después `(cd /tmp && python3 /ruta/al/proyecto/windows/build.py)`. Para publicar utiliza el flujo Instalador de Windows.
+1. Sube la versión de Android (versionCode y versionName) y la de packages/modelo/package.json. Crea un borrador vX.Y.Z.
+2. En Actions ejecuta **Instalador de Windows** para esa etiqueta y **APK de Android** desde el mismo código. Sigue la [guía de firma](android/README.md). Adjunta la APK con **Adjuntar APK firmada**. Elimina el archivo temporal preparacion.zip del borrador.
+3. Ejecuta **Motor en GitHub Packages** y **Publicar Windows y Android juntos**. Este último exige los dos binarios, sus dos sumas SHA-256 y la firma y versión de Android. Evita publicar manualmente desde la pantalla de borradores porque omite estas comprobaciones.
+
+[GitHub Packages](https://github.com/AngelJon03/Predicciones-IA/packages) distribuye el motor JavaScript `@angeljon03/cancha-lab` para desarrolladores con acceso al registro npm de GitHub. Los usuarios de la aplicación solo necesitan Releases.
 
 ## Ejecutarlo desde el código fuente
 
