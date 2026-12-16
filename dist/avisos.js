@@ -1,0 +1,95 @@
+import {lectura,cambios,estadoVAR,opcionesAvisos,predeterminados,proyeccionPartido} from './pulso.js';
+const clave=p=>[p.liga.id,p.id,p.h.id,p.a.id].join('/');
+function nodo(tag,texto=''){
+  const n=document.createElement(tag);n.textContent=texto;return n;
+}
+export function iniciarAvisos(){
+  const previos=new Map(),revisiones=new Map(),prefs={...predeterminados};
+  const panel=document.getElementById('avisosPartido'),lista=document.getElementById('registroAvisos');
+  const toast=document.getElementById('avisoFlotante'),estado=document.getElementById('estadoAvisos');
+  let audio,timer,contador=0;
+  try{Object.assign(prefs,JSON.parse(localStorage.getItem('avisos-v1')));}catch{}
+  function sonar(){
+    if(!prefs.sonido||audio?.state!=='running')return;
+    const osc=audio.createOscillator(),vol=audio.createGain(),t=audio.currentTime;
+    osc.frequency.value=660;osc.frequency.setValueAtTime(880,t+.1);
+    vol.gain.setValueAtTime(.07,t);vol.gain.exponentialRampToValueAtTime(.001,t+.3);
+    osc.connect(vol).connect(audio.destination);osc.start();osc.stop(t+.31);
+  }
+  function activar(){
+    if(!prefs.sonido)return;
+    try{audio??=new AudioContext();audio.resume().catch(()=>{});}catch{}
+  }
+  document.addEventListener('pointerdown',activar);
+  for(const [k,nombre] of Object.entries(opcionesAvisos)){
+    const l=nodo('label'),c=nodo('input');c.type='checkbox';c.checked=prefs[k];
+    c.onchange=()=>{
+      prefs[k]=c.checked;
+      try{localStorage.setItem('avisos-v1',JSON.stringify(prefs));}catch{}
+      if(k==='sonido'&&c.checked){activar();audio?.resume().then(sonar).catch(()=>{});}
+    };
+    l.append(c,nombre);panel.append(l);
+  }
+  function emitir(eventos){
+    if(document.hidden)return;
+    const nuevos=eventos.filter(e=>prefs[e.tipo]);
+    if(!nuevos.length)return;
+    for(const e of nuevos){
+      const item=nodo('li');
+      item.append(nodo('strong',e.texto),nodo('span',e.titulo),nodo('small',e.minuto||''));
+      lista.prepend(item);
+      if(lista.children.length>20)lista.lastChild.remove();
+    }
+    const ultimo=nuevos.at(-1);
+    contador+=nuevos.length;
+    estado.textContent='Avisos en vivo · '+contador;
+    toast.textContent=[ultimo.texto,ultimo.titulo,ultimo.minuto,nuevos.length>1?'+'+(nuevos.length-1)+' avisos':''].filter(Boolean).join(' · ');
+    toast.hidden=false;clearTimeout(timer);timer=setTimeout(()=>toast.hidden=true,6500);
+    sonar();
+  }
+  toast.onclick=()=>{toast.hidden=true;};
+  document.getElementById('limpiarAvisos').onclick=()=>{
+    contador=0;lista.replaceChildren();estado.textContent='Avisos en vivo';toast.hidden=true;
+  };
+  function pausa(){previos.clear();revisiones.clear();toast.hidden=true;}
+  document.addEventListener('visibilitychange',pausa);
+  return {pausa,actualizar(datos,acepta){
+    const eventos=[],vigentes=new Set();
+    for(const p of datos){
+      if(!p.vigente||!acepta(p))continue;
+      const k=clave(p);vigentes.add(k);
+      const antes=previos.get(k);
+      if(antes&&p.consultado<=antes.instante)continue;
+      eventos.push(...cambios(antes,p,p.consultado));
+      previos.set(k,lectura(p,p.consultado));
+    }
+    for(const k of previos.keys())if(!vigentes.has(k)){previos.delete(k);revisiones.delete(k);}
+    emitir(eventos);
+  },revision(p,datos){
+    const k=clave(p);
+    if(!previos.has(k))return;
+    const v=estadoVAR(datos);
+    if(v&&revisiones.has(k)&&v.clave!==revisiones.get(k)){
+      emitir([{tipo:'var',titulo:p.h.nombre+' – '+p.a.nombre,...v}]);
+    }
+    revisiones.set(k,v?.clave);
+  }};
+}
+
+export function pintarProyeccion(box,p){
+  const r=proyeccionPartido(p,p.liga);
+  box.hidden=!r;
+  if(!r){box.removeAttribute('data-firma');return;}
+  const firma=JSON.stringify(r);
+  if(box.dataset.firma===firma)return;
+  box.dataset.firma=firma;
+  const fila=nodo('div');
+  for(const [i,t] of ['Local','Empate','Visita'].entries()){
+    const col=nodo('div'),barra=nodo('i');
+    barra.style.setProperty('--p',r.actual[i]+'%');
+    col.append(nodo('span',t),nodo('b',r.actual[i]+' %'),barra,nodo('small','Antes '+r.previo[i]+' %'));
+    fila.append(col);
+  }
+  box.replaceChildren(nodo('strong','Proyección a 90 min · '+r.minuto+'′'),fila,
+    nodo('small','Usa el marcador y el tiempo restante con el ritmo previo. No incluye expulsiones ni tiempo añadido.'));
+}

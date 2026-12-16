@@ -1,3 +1,4 @@
+import {iniciarAvisos,pintarProyeccion} from './avisos.js';
 import {pintarAciertos} from './aciertos.js';
 import {aliasClub} from './explorar.js';
 import {favoritos,guardarFavoritos,calendario} from './seguimiento.js';
@@ -62,6 +63,7 @@ const medidas=[['wonCorners','Córners'],['yellowCards','Amarillas'],['redCards'
 
 export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizarAnalisis}){
   const selector=$('liveLeague'),filtro=$('liveFilter'),busqueda=$('liveSearch'),lista=$('liveList');
+  const avisos=iniciarAvisos();
   const leer=crearFuenteJornada(),fichas=new Map();
   const grupos=new Map(), tarjetas=new Map(), fechas=new Map(), pendientes=new WeakMap(), oncesAbiertos=new Set();
   const observador=typeof IntersectionObserver==='function'?new IntersectionObserver(entradas=>{
@@ -181,6 +183,7 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
       if(parte.momento)estado.momento=parte.momento;
       pintarMomento(panel,estado.partido,estado.momento,estado.fallo?estado.recibido:Date.now(),estado.fallo);
       if(!parte.varPartido)return;
+      if(modo==='directo'&&estado.activo)avisos.revision(p,parte.varPartido);
       estado.datos=parte.varPartido;estado.recibido=Date.now();
       mostrarVAR(root,estado.datos,estado.activo&&!document.hidden);
     }finally{estado.cargando=false;}
@@ -308,13 +311,15 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
       momento.setAttribute('aria-label','Momento del partido');
       const balance=elemento('section','balance-pr');
       balance.hidden=true;
-      card.append(cabeza,match,revision,goles,franja,momento,balance,ubicacion,actions,box);
-      vista={card,balance,agenda,momento,revision,goles,estado,score,penales,franja,cuenta,ubicacion,actions,stats,previa,box};
+      const proyeccion=elemento('section','proyeccion-vivo');
+      card.append(cabeza,match,revision,goles,franja,momento,proyeccion,balance,ubicacion,actions,box);
+      vista={card,proyeccion,balance,agenda,momento,revision,goles,estado,score,penales,franja,cuenta,ubicacion,actions,stats,previa,box};
       tarjetas.set(clave,vista);
     }
     const {card,estado,score,penales,franja,cuenta,ubicacion,actions,stats,previa,box}=vista;
     const anterior=vista.partido;
     vista.partido=p;
+    pintarProyeccion(vista.proyeccion,p);
     vista.balance.hidden=p.fase!=='final';
     if(!vista.balance.hidden&&(!anterior||anterior.fase!==p.fase||forzarDetalle||
       anterior.vigente!==p.vigente||String(anterior.final90)!==String(p.final90)||String(anterior.totales)!==String(p.totales)))
@@ -470,6 +475,12 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
       const res=await leer(ligas.filter(l=>!scope||l.id===scope),new Date(),ctl.signal,{forzar,partido,diasFuturos:modo==='directo'&&proximos()&&!enfocado?5:0});
       if(turno!==generacion||!vigente())return;
       ({datos,ultima,fallos}=res);cargando=false;
+      if(modo==='directo'&&(!proximos()||enfocado)&&!document.hidden){
+        const q=normalizar(busqueda.value.trim());
+        avisos.actualizar(datos,p=>enfocado?p.id===enfocado.id&&p.liga.id===enfocado.liga.id:
+          (!filtrar||clubes.has(p.h.id)||clubes.has(p.a.id))&&(!selector.value||selector.value===p.liga.id)&&
+          normalizar([p.h.nombre,p.a.nombre,p.h.catalogo,p.a.catalogo,aliasClub(p.h.catalogo),aliasClub(p.a.catalogo),nombreEquipo(p.h),nombreEquipo(p.a),p.liga.nombre].join(' ')).includes(q));
+      }
       if(modo==='analisis'){pintarAviso();alActualizarAnalisis?.(cruce?.vigente?cruce:null);return;}
       conservarPosicion(()=>{
         $('liveStatus').textContent=ultima?'Última consulta con datos · '+horaConsulta.format(ultima):'Sin actualización confirmada.';
@@ -479,6 +490,7 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
     }finally{clearTimeout(limite);}
   }
   function reiniciar(vaciar=true){
+    avisos.pausa();
     clearInterval(temporizador);generacion++;peticion?.abort();cancelarDetalle();
     if(vaciar){datos=[];fallos=[];ultima=null;}
     if(vigente()){consultar(false,true);temporizador=setInterval(()=>{

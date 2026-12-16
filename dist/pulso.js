@@ -1,0 +1,75 @@
+import {reparto} from './modelo/predicciones.js';
+import {porcentajes} from './partidos.js';
+import {resumenPrevio} from './resumen-previo.js';
+
+const entero=x=>/^\d+$/.test(String(x))?Number(x):null;
+export const opcionesAvisos={gol:'Goles y correcciones',fase:'Inicio, descanso y final',roja:'Expulsiones',var:'Revisiones VAR',sonido:'Sonido'};
+export const predeterminados={gol:true,fase:true,roja:true,var:true,sonido:false};
+const idGol=g=>[g.equipo,g.minuto,g.autor].join('/');
+export function lectura(p,instante){
+  return {goles:(p.goles||[]).map(idGol),fase:p.fase,h:entero(p.h.marcador),a:entero(p.a.marcador),rojas:entero(p.totales?.[2]),instante};
+}
+export function cambios(anterior,p,ahora=Date.now()){
+  const avisos=[],s=lectura(p,ahora);
+  if(!anterior||p.vigente===false||ahora-anterior.instante>120000||ahora<=anterior.instante||
+     !['juego','descanso','final'].includes(s.fase)||anterior.fase==='final')return avisos;
+  const titulo=p.h.nombre+' '+(s.h??'–')+' – '+(s.a??'–')+' '+p.a.nombre;
+  function agregar(tipo,texto){avisos.push({tipo,titulo,texto,minuto:p.reloj||p.etiqueta});}
+  if(anterior.fase!==s.fase){
+    if(s.fase==='juego'&&anterior.fase==='previo')agregar('fase','Comenzó el partido');
+    if(s.fase==='juego'&&anterior.fase==='descanso')agregar('fase','Comenzó el segundo tiempo');
+    if(s.fase==='descanso')agregar('fase','Medio tiempo');
+  }
+  if([s.h,s.a,anterior.h,anterior.a].every(Number.isInteger)){
+    const dh=s.h-anterior.h,da=s.a-anterior.a;
+    if(dh<0||da<0)agregar('gol','Corrección de marcador');
+    else if(dh+da===1){
+      const t=dh?p.h:p.a;
+      const goles=(p.goles||[]).filter(g=>g.equipo===t.id);
+      const distintos=goles.filter(g=>!anterior.goles?.includes(idGol(g)));
+      const nuevo=goles.length===Number(t.marcador)&&distintos.length===1?distintos[0]:null;
+      agregar('gol',[nuevo?.clase==='Penal'?'Gol de penal':nuevo?.clase==='Autogol'?'Autogol':'Gol',t.nombre,nuevo?.autor].filter(Boolean).join(' · '));
+    }else if(dh+da>1)agregar('gol','Marcador actualizado');
+  }
+  if(s.rojas!=null&&anterior.rojas!=null&&s.rojas>anterior.rojas)agregar('roja','Tarjeta roja · '+s.rojas+' en el partido');
+  if(s.fase==='final')agregar('fase','Final del partido');
+  return avisos;
+}
+
+export function estadoVAR(datos,ahora=Date.now()){
+  const actual=datos?.activa;
+  const enCurso=actual&&(!Number.isFinite(actual.instante)||ahora-actual.instante<360000);
+  const v=enCurso?actual:datos?.decisiones?.[0];
+  return v?{clave:[v.minuto,v.titulo||'VAR',v.equipo].join('|'),texto:v.titulo||'Revisión VAR',minuto:v.minuto}:null;
+}
+
+// Proyección condicional de goles restantes. No extrapola prórroga ni tandas.
+export function proyectar(p,pred){
+  const h=entero(p.h.marcador),a=entero(p.a.marcador);
+  if(p.vigente===false||h==null||a==null||!pred||p.h.penales!=null||p.a.penales!=null)return null;
+  let minuto=45;
+  if(p.fase!=='descanso'){
+    if(p.fase!=='juego'||!p.corre||!p.reloj)return null;
+    const m=p.reloj.match(/^(\d{1,2})(?:([+:])(\d{1,2}))?['’′]?$/);
+    if(!m)return null;
+    minuto=Number(m[1]);
+    if(m[2]===':'&&+m[3]<60)minuto+=+m[3]/60;
+    else if(m[2]&&!(m[2]==='+'&&minuto===45))return null;
+  }
+  if(minuto>=90)return null;
+  const fraccion=1-minuto/90;
+  const local=reparto(pred[3]*fraccion),visita=reparto(pred[4]*fraccion);
+  const r=[0,0,0];
+  local.forEach((x,i)=>visita.forEach((y,j)=>{r[h+i>a+j?0:h+i===a+j?1:2]+=x*y;}));
+  return {previo:porcentajes(pred.slice(0,3)),actual:porcentajes(r),minuto:Math.floor(minuto)};
+}
+const referencias=new Map();
+export function proyeccionPartido(p,liga){
+  if(!['juego','descanso'].includes(p.fase)||p.vigente===false)return null;
+  const k=[liga.id,p.id,p.h.id,p.a.id,p.inicio].join('/');
+  if(!referencias.has(k)){
+    if(referencias.size>=200)referencias.clear();
+    referencias.set(k,resumenPrevio(liga,p)?.pred);
+  }
+  return proyectar(p,referencias.get(k));
+}
