@@ -4,6 +4,7 @@ from datetime import datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from queue import Queue
+from time import monotonic
 import subprocess
 import sys
 from threading import Thread
@@ -24,7 +25,11 @@ LIGAS = {l['id']: l for f in ('ligas', 'ligas-nuevas', 'competiciones')
          for l in json.loads((DATA / (f + '.json')).read_text('utf8'))}
 FAVORITOS = Path.home() / 'CanchaLab' / 'favoritos.json'
 BG, PANEL, CARD, WHITE, GREY = '#100f13', '#1c1a20', '#29252c', '#f6f7f9', '#a6b3bf'
-COLORES = ['#ff5263', '#69bdff', '#51e0b0']
+COLORES = ['#ff5263','#83bdff','#66e4a7','#cf9aff','#ff995e','#ffda70','#62f5de','#254fc1']
+TEMAS = ['Rojo','Azul','Verde','Cyberpunk','Sunset','Gold','AMOLED','Claro']
+AJUSTES = FAVORITOS.with_name('apariencia.json')
+FONDOS = [BG,'#0e1520','#0e1513','#100c1c','#15100f','#11100e','#000000','#edf1f8']
+PANELES = [PANEL,'#172436','#17251f','#211a32','#251b18','#211f19','#090909','#ffffff']
 MODOS = ['Pronósticos', 'En vivo', 'Resultados', 'Guardados', 'Simulador']
 
 
@@ -145,11 +150,11 @@ def estadio(w,h,color):
 
 
 @lru_cache(12)
-def marca(size,color):
+def marca(size,color,tinta=WHITE):
     f=fuente(size,3)
     im=Image.new('RGBA',(int(size*4.6),size+6))
     d=ImageDraw.Draw(im)
-    d.text((0,1),'CANCHA',font=f,fill=WHITE,anchor='lt')
+    d.text((0,1),'CANCHA',font=f,fill=tinta,anchor='lt')
     d.text((int(f.getlength('CANCHA'))+size//8,1),'LAB',font=f,fill=color,anchor='lt')
     giro=im.transform(im.size,Image.Transform.AFFINE,(1,.26,-size*.23,0,1,0),Image.Resampling.BICUBIC)
     return giro.crop(giro.getbbox())
@@ -158,15 +163,34 @@ def marca(size,color):
 class Vista:
     def __init__(self,w,conectar=True):
         self.w,self.online=w,conectar
+        self.compacta=False
+        self.grafica=0
+        self.animacion=0
+        self.movimiento=True
+        if sys.platform=='win32':
+            import ctypes
+            habilitada=ctypes.c_int()
+            if ctypes.windll.user32.SystemParametersInfoW(0x1042,0,ctypes.byref(habilitada),0):
+                self.movimiento=bool(habilitada.value)
+        self.color=0
+        if conectar:
+            try:
+                config=json.loads(AJUSTES.read_text('utf8'))
+                if isinstance(config,dict):
+                    self.compacta=config.get('compacta') is True
+                    self.color=TEMAS.index(config.get('tema'))
+            except (OSError,ValueError):
+                pass
+        self.paleta()
         w.title('Cancha Lab  |  Fútbol')
         w.geometry(f'{min(1210,w.winfo_screenwidth()-30)}x{min(810,w.winfo_screenheight()-90)}')
         w.minsize(810,540)
         if sys.platform=='win32':
             w.iconbitmap(str(ROOT/'windows/CanchaLab.ico'))
-        self.canvas=tk.Canvas(w,bg=BG,highlightthickness=0)
+        self.canvas=tk.Canvas(w,bg=self.bg,highlightthickness=0)
         self.canvas.pack(fill='both',expand=True)
         self.layer=self.canvas.create_image(0,0,anchor='nw')
-        self.buscar=tk.Entry(w,bg='#1b232b',fg=WHITE,insertbackground=WHITE,relief='flat',font=('Segoe UI',11))
+        self.buscar=tk.Entry(w,bg=self.card,fg=self.ink,insertbackground=self.ink,relief='flat',font=('Segoe UI',11))
         self.buscar.bind('<KeyRelease>',self.busqueda)
         self.buscar.bind('<FocusOut>',self.repintar)
         self.canvas.bind('<Configure>',self.repintar)
@@ -178,7 +202,7 @@ class Vista:
         w.bind('<Escape>',lambda e:self.volver())
         w.bind('<Key-slash>',lambda e:self.buscador() if e.widget!=self.buscar else None)
         self.cola,self.datos,self.eventos=Queue(),[],{}
-        self.color,self.cargando,self.turno=0,False,0
+        self.cargando,self.turno=False,0
         self.tab,self.detalle,self.seccion=-1,None,0
         self.pos,self.maximo,self.pendiente=0,0,False
         self.liga,self.portada,self.indice=None,'liga-mx',0
@@ -297,9 +321,31 @@ class Vista:
         else:
             self.modo(-1)
 
+    def paleta(self):
+        self.a=COLORES[self.color]
+        self.bg=FONDOS[self.color]
+        self.panel_bg=PANELES[self.color]
+        self.luz=self.color==7
+        self.ink,self.grey=('#142039','#465671') if self.luz else (WHITE,GREY)
+        self.card='#f5f8ff' if self.luz else '#1b232b'
+        self.side='#f9fbff' if self.luz else self.panel_bg
+        self.line='#cbd4e3' if self.luz else LINE
+
     def cambiar(self,k,v):
         setattr(self,k,v)
-        if k in ('dia','liga','seccion'):
+        if k=='grafica' and self.movimiento:
+            self.animacion=monotonic()
+        if k in ('color','compacta'):
+            self.paleta()
+            self.buscar.configure(bg=self.card,fg=self.ink,insertbackground=self.ink)
+            self.canvas.configure(bg=self.bg)
+            if self.online:
+                try:
+                    AJUSTES.parent.mkdir(exist_ok=True,parents=True)
+                    AJUSTES.write_text(json.dumps(dict(tema=TEMAS[self.color],compacta=self.compacta)),encoding='utf8')
+                except OSError:
+                    messagebox.showwarning('Ajustes','El cambio solo se aplicará durante esta sesión.')
+        if k in ('dia','liga','seccion','compacta'):
             self.pos=0
         if k=='portada':
             self.indice=0
@@ -321,8 +367,8 @@ class Vista:
         self.repintar()
 
     def menu(self,opciones):
-        m=tk.Menu(self.w,tearoff=False,bg=PANEL,fg=WHITE,activebackground=self.a,
-                  activeforeground=BG,font=('Segoe UI',11))
+        m=tk.Menu(self.w,tearoff=False,bg=self.panel_bg,fg=self.ink,activebackground=self.a,
+                  activeforeground=self.bg,font=('Segoe UI',11))
         for texto,fn in opciones:
             if texto:
                 m.add_command(label='  '+texto+'   ',command=fn)
@@ -335,7 +381,8 @@ class Vista:
 
     def navegacion(self):
         self.menu([(t,partial(self.modo,i-1)) for i,t in enumerate(['Inicio']+MODOS)]+[('',None)]+
-                  [('Tema · '+t,partial(self.cambiar,'color',i)) for i,t in enumerate(['Rojo','Azul','Verde'])])
+                  [('Vista '+('detallada' if self.compacta else 'compacta'),partial(self.cambiar,'compacta',not self.compacta)),('',None)]+
+                  [('Tema · '+t+('   ✓' if i==self.color else ''),partial(self.cambiar,'color',i)) for i,t in enumerate(TEMAS)])
 
     def accion(self,e):
         return next((f for x,y,r,b,f in reversed(self.acciones) if x<=e.x<=r and y<=e.y<=b),None)
@@ -361,10 +408,13 @@ class Vista:
     def zona(self,x,y,w,h,fn):
         self.acciones.append((x,y,x+w,y+h,fn))
 
-    def caja(self,x,y,w,h,bg=PANEL,borde=LINE,r=10):
+    def caja(self,x,y,w,h,bg="panel",borde="line",r=10):
+        if bg=="panel": bg=self.panel_bg
+        if borde=="line": borde=self.line
         self.d.rounded_rectangle((x,y,x+w-1,y+h-1),r,fill=bg,outline=borde)
 
-    def texto(self,x,y,t,n=15,c=WHITE,s=0,ancla='l',lim=None):
+    def texto(self,x,y,t,n=15,c=None,s=0,ancla='l',lim=None):
+        if c is None: c=self.ink
         t=str(t)
         f=fuente(n,s)
         if lim and f.getlength(t)>lim:
@@ -374,8 +424,8 @@ class Vista:
         self.d.text((x,y),t,font=f,anchor=ancla+'m',fill=c)
 
     def boton(self,x,y,w,t,fn,fuerte=False,h=44):
-        self.caja(x,y,w,h,self.a if fuerte else CARD,self.a if fuerte else '#544952',6)
-        self.texto(x+w//2,y+h//2,t,16,BG if fuerte else WHITE,1,'m',w-12)
+        self.caja(x,y,w,h,self.a if fuerte else self.card,self.a if fuerte else self.line,6)
+        self.texto(x+w//2,y+h//2,t,16,self.bg if fuerte else self.ink,1,'m',w-12)
         self.zona(x,y,w,h,fn)
 
     def icono(self,x,y,i,c=None):
@@ -391,15 +441,18 @@ class Vista:
                 self.d.line((x+off,y-8,x+off,y-4),c,2)
 
     def selector(self,x,y,w,t,opciones):
-        self.caja(x,y,w,44,'#1b232b','#46525c',5)
+        self.caja(x,y,w,44,self.card,'#46525c',5)
         self.texto(x+12,y+22,t,16,lim=w-46)
-        self.d.line([(x+w-28,y+20),(x+w-23,y+24),(x+w-18,y+20)],GREY,2)
+        self.d.line([(x+w-28,y+20),(x+w-23,y+24),(x+w-18,y+20)],self.grey,2)
         self.zona(x,y,w,44,partial(self.menu,opciones))
 
     def sello(self,ruta,x,y,n):
         if ruta:
             im=logo(ruta,n)
             if im:
+                if self.luz:
+                    radio=n//2+2
+                    self.caja(x-radio,y-radio,radio*2,radio*2,"#25324a",None,radio//2)
                 self.im.paste(im,(x-im.width//2,y-im.height//2),im)
 
     def escudo(self,p,k,x,y,n):
@@ -409,19 +462,23 @@ class Vista:
 
     def fondo(self,x,y,w,h):
         img=estadio(w,h,self.a)
+        if self.luz:
+            alpha=img.getchannel("A")
+            img=Image.blend(img,Image.new('RGBA',img.size,'#ffffff'),.83)
+            img.putalpha(alpha)
         self.im.paste(img,(x,y),img)
-        self.caja(x,y,w,h,None,mezcla(LINE,self.a,.32),16)
+        self.caja(x,y,w,h,None,mezcla(self.line,self.a,.32),16)
 
     def pintar(self):
         self.pendiente=False
         W,H=self.canvas.winfo_width(),self.canvas.winfo_height()
         if W<300 or H<100:
             return
-        self.im=Image.new('RGB',(W,H),BG)
+        self.im=Image.new('RGB',(W,H),self.bg)
         self.d=ImageDraw.Draw(self.im)
         self.a=COLORES[self.color]
-        self.tono=mezcla(PANEL,self.a,.14)
-        self.claro=mezcla(WHITE,self.a,.4)
+        self.tono=mezcla(self.panel_bg,self.a,.14)
+        self.claro=mezcla(self.ink,self.a,.4)
         self.visibles,self.acciones,self.campo=[],[],None
         self.H=H
         w=min(1320,W-2*round(W*.032))
@@ -429,12 +486,12 @@ class Vista:
         y=58-self.pos
         titulo='Análisis de partido' if self.detalle else ('Inicio' if self.tab==-1 else MODOS[self.tab])
         hoy=datetime.now()
-        self.caja(x,y+24,18,13,None,GREY,2)
-        self.d.line((x+9,y+24,x+9,y+36),GREY)
-        self.d.ellipse((x+6,y+27,x+12,y+33),outline=GREY)
-        self.texto(x+28,y+30,'Fútbol    /    '+titulo,15,GREY)
-        self.texto(x+w,y+30,f'{DIAS[hoy.weekday()].capitalize()}, {hoy.day} de {MESES[hoy.month-1]}',16,GREY,0,'r')
-        self.d.line((x,y+61,x+w,y+61),LINE)
+        self.caja(x,y+24,18,13,None,self.grey,2)
+        self.d.line((x+9,y+24,x+9,y+36),self.grey)
+        self.d.ellipse((x+6,y+27,x+12,y+33),outline=self.grey)
+        self.texto(x+28,y+30,'Fútbol    /    '+titulo,15,self.grey)
+        self.texto(x+w,y+30,f'{DIAS[hoy.weekday()].capitalize()}, {hoy.day} de {MESES[hoy.month-1]}',16,self.grey,0,'r')
+        self.d.line((x,y+61,x+w,y+61),self.line)
         if self.tab==-1 and not self.detalle:
             end=self.inicio(x,y+98,w)
         else:
@@ -453,24 +510,24 @@ class Vista:
             self.buscar.place(**self.campo)
         else:
             self.buscar.place_forget()
-        self.d.rectangle((0,0,W,57),'#161419')
-        self.d.line((0,57,W,57),LINE)
+        self.d.rectangle((0,0,W,57),self.side)
+        self.d.line((0,57,W,57),self.line)
         self.zona(0,0,W,58,lambda:None)
-        self.caja(x,6,94,45,PANEL,'#72545d',8)
+        self.caja(x,6,94,45,self.panel_bg,'#72545d',8)
         for yy in (22,28,34):
-            self.d.line((x+14,yy,x+31,yy),WHITE,2)
-        self.texto(x+42,28,'Menú',16,WHITE,1)
+            self.d.line((x+14,yy,x+31,yy),self.ink,2)
+        self.texto(x+42,28,'Menú',16,self.ink,1)
         self.zona(x,6,94,45,self.navegacion)
         self.caja(x+110,12,34,33,self.a,None,6)
         for j in (0,7,14):
-            self.d.line((x+116+j,37,x+124+j,19),BG,3)
-        im=marca(25,self.a)
+            self.d.line((x+116+j,37,x+124+j,19),self.bg,3)
+        im=marca(25,self.a,self.ink)
         self.im.paste(im,(x+155,19),im)
         self.zona(x+100,0,180,56,partial(self.modo,-1))
         self.caja(x+w-230,6,230,44)
-        self.d.ellipse((x+w-214,21,x+w-203,32),outline=GREY)
-        self.d.line((x+w-204,31,x+w-200,36),GREY,2)
-        self.texto(x+w-190,28,'Buscar equipo o liga      /',16,GREY)
+        self.d.ellipse((x+w-214,21,x+w-203,32),outline=self.grey)
+        self.d.line((x+w-204,31,x+w-200,36),self.grey,2)
+        self.texto(x+w-190,28,'Buscar equipo o liga      /',16,self.grey)
         self.zona(x+w-230,6,230,44,self.buscador)
         if self.maximo:
             alto=max(38,int((H-58)**2/(H-58+self.maximo)))
@@ -491,7 +548,7 @@ class Vista:
         ancho=min(450,int(w*.43))
         bx=x+w-pad-ancho
         self.texto(left,y+88,'F Ú T B O L   ·   C E N T R O   D E   A N Á L I S I S',12,self.claro,1)
-        m=marca(96,self.a)
+        m=marca(96,self.a,self.ink)
         if m.width>bx-left-18:
             m=ImageOps.contain(m,(bx-left-18,90),Image.Resampling.LANCZOS)
         self.im.paste(m,(left,y+161-m.height//2),m)
@@ -499,9 +556,9 @@ class Vista:
         self.texto(left,y+264,'sigue la jugada en vivo.',22)
         self.boton(left,y+300,160,'Ver pronósticos',partial(self.modo,0),True)
         self.boton(left+169,y+300,158,'Partidos de hoy',self.hoy)
-        self.caja(bx,y+71,ancho,303,PANEL,mezcla(LINE,self.a,.4),14)
+        self.caja(bx,y+71,ancho,303,self.panel_bg,mezcla(self.line,self.a,.4),14)
         self.d.line((bx+12,y+72,bx+ancho-12,y+72),self.a,3)
-        self.texto(bx+20,y+102,'Resultados recientes',23,WHITE,2)
+        self.texto(bx+20,y+102,'Resultados recientes',23,self.ink,2)
         self.selector(bx+20,y+124,ancho-40,LIGAS[self.portada]['nombre'],self.ligas('portada'))
         finals=[p for p in reversed(self.datos) if p['liga']==self.portada and p['fase']=='final']
         centro=bx+ancho//2
@@ -509,19 +566,19 @@ class Vista:
             p=finals[self.indice%len(finals)]
             for k,cx in [('h',bx+ancho//6),('a',bx+ancho-ancho//6)]:
                 self.escudo(p,k,cx,y+228,50)
-                self.texto(cx,y+272,p[k]['nombre'],18,WHITE,2,'m',ancho//3-6)
-            self.texto(centro,y+223,self.marcador(p),39,WHITE,3,'m')
-            self.texto(centro,y+293,fecha(p),14,GREY,0,'m')
+                self.texto(cx,y+272,p[k]['nombre'],18,self.ink,2,'m',ancho//3-6)
+            self.texto(centro,y+223,self.marcador(p),39,self.ink,3,'m')
+            self.texto(centro,y+293,fecha(p),14,self.grey,0,'m')
             self.texto(centro,y+347,'Analizar cruce',16,self.claro,1,'m')
             self.zona(bx+50,y+180,ancho-100,190,partial(self.abrir,p))
             for i,cx in [(-1,bx+31),(1,bx+ancho-31)]:
                 self.texto(cx,y+347,'‹' if i<0 else '›',28,self.claro,1,'m')
                 self.zona(cx-21,y+321,42,50,partial(self.cambiar,'indice',self.indice+i))
         else:
-            self.texto(centro,y+236,'Cargando…' if self.cargando else 'Sin resultados recientes',18,GREY,1,'m')
+            self.texto(centro,y+236,'Cargando…' if self.cargando else 'Sin resultados recientes',18,self.grey,1,'m')
             self.boton(centro-85,y+325,170,'Actualizar',self.cargar)
-        self.d.line((bx,y+319,bx+ancho,y+319),LINE)
-        self.texto(x,y+467,'Resultados por liga',23,WHITE,2)
+        self.d.line((bx,y+319,bx+ancho,y+319),self.line)
+        self.texto(x,y+467,'Resultados por liga',23,self.ink,2)
         keys=list(LIGAS)
         idx=keys.index(self.portada)
         for i,cx in [(-1,x+w-92),(1,x+w-43)]:
@@ -531,18 +588,18 @@ class Vista:
         for j in range(cols):
             k=keys[(idx+j-cols//2)%len(keys)]
             xx=x+j*size
-            self.caja(xx,y+500,size-6,46,self.tono if k==self.portada else PANEL,self.a if k==self.portada else LINE)
+            self.caja(xx,y+500,size-6,46,self.tono if k==self.portada else self.panel_bg,self.a if k==self.portada else self.line)
             self.sello('ligas/'+k+'.webp',xx+22,y+523,25)
-            self.texto(xx+41,y+523,LIGAS[k]['nombre'],15,WHITE,1,lim=size-54)
+            self.texto(xx+41,y+523,LIGAS[k]['nombre'],15,self.ink,1,lim=size-54)
             self.zona(xx,y+500,size-6,46,partial(self.cambiar,'portada',k))
         for i,t in enumerate(['Pronósticos','En vivo','Simulador','Guardados']):
             xx=x+i*((w+12)//4)
             size=(w+12)//4-12
-            self.caja(xx,y+571,size,125,mezcla(PANEL,self.a,.075))
-            self.caja(xx+20,y+590,42,42,PANEL)
+            self.caja(xx,y+571,size,125,mezcla(self.panel_bg,self.a,.075))
+            self.caja(xx+20,y+590,42,42,self.panel_bg)
             self.icono(xx+41,y+611,i)
             self.texto(xx+size-24,y+601,'›',26,self.claro)
-            self.texto(xx+20,y+662,t,24,WHITE,2)
+            self.texto(xx+20,y+662,t,24,self.ink,2)
             self.zona(xx,y+571,size,125,partial(self.modo,[0,1,4,3][i]))
         return y+696
 
@@ -562,7 +619,7 @@ class Vista:
             q in ' '.join([p['h']['nombre'],p['a']['nombre'],LIGAS[p['liga']]['nombre']]).casefold()]
         if self.tab==3:
             partidos=[p for p in partidos if p['clave'] in self.favs]
-            self.texto(x+20,y+46,'Mis análisis',22,WHITE,2)
+            self.texto(x+20,y+46,'Mis análisis',22,self.ink,2)
         else:
             previos=[p for p in partidos if p['fase']=='previo' or p['vivo']]
             grupos=[('Todos',0,None,previos),('Finalizados',2,None,[p for p in reversed(partidos) if p['fase']=='final']),
@@ -581,8 +638,8 @@ class Vista:
                     opciones=[(n+'  '+str(len(arr)),partial(self.filtro,a,b)) for n,a,b,arr in grupos]
                     self.boton(x+w-63,y+24,48,'…',partial(self.menu,opciones))
                     break
-                self.caja(xx,y+24,size,42,self.tono if sel else PANEL,self.a if sel else LINE,21)
-                self.texto(xx+size//2,y+45,label,15,self.claro if sel else WHITE,1,'m')
+                self.caja(xx,y+24,size,42,self.tono if sel else self.panel_bg,self.a if sel else self.line,21)
+                self.texto(xx+size//2,y+45,label,15,self.claro if sel else self.ink,1,'m')
                 self.zona(xx,y+24,size,42,partial(self.filtro,i,d))
                 xx+=size+7
             partidos=next(arr for _,i,d,arr in grupos if i==self.tab and d==self.dia)
@@ -590,23 +647,23 @@ class Vista:
         self.selector(x+20,y+79,ancho,LIGAS[self.liga]['nombre'] if self.liga else 'Todas las competiciones',
                       [('Todas las competiciones',partial(self.cambiar,'liga',None))]+self.ligas('liga'))
         xx=x+30+ancho
-        self.caja(xx,y+79,ancho,44,'#1b232b','#46525c',5)
+        self.caja(xx,y+79,ancho,44,self.card,'#46525c',5)
         if y+80>=58 and y+80<self.H:
             if self.buscar.get() or self.w.focus_get()==self.buscar:
                 self.campo=dict(x=xx+12,y=y+84,width=ancho-22,height=34)
             else:
-                self.texto(xx+12,y+101,'Buscar equipo…',16,GREY)
+                self.texto(xx+12,y+101,'Buscar equipo…',16,self.grey)
                 self.zona(xx,y+79,ancho,44,self.enfocar)
         self.boton(x+w-120,y+79,102,'Actualizar',self.cargar)
-        self.texto(x+20,y+153,f'{len(partidos)} partidos · '+('Actualizando…' if self.cargando else self.estado),14,GREY)
+        self.texto(x+20,y+153,f'{len(partidos)} partidos · '+('Actualizando…' if self.cargando else self.estado),14,self.grey)
         self.texto(x+w-20,y+153,'Simular partido',16,self.claro,0,'r')
         self.zona(x+w-160,y+133,150,40,partial(self.modo,4))
         yy=y+210
         if self.tab==0 and partidos:
-            self.texto(x,yy,'Pronóstico previo a 90 minutos. El análisis completo puede sumar resultados recientes.',15,GREY)
+            self.texto(x,yy,'Pronóstico previo a 90 minutos. El análisis completo puede sumar resultados recientes.',15,self.grey)
             yy+=18
         if not partidos:
-            self.texto(x,yy,'Cargando…' if self.cargando else 'Sin partidos disponibles para esta selección.',16,GREY)
+            self.texto(x,yy,'Cargando…' if self.cargando else 'Sin partidos disponibles para esta selección.',16,self.grey)
             return yy+50
         cols=3 if w>=1000 else 2
         size=(w+16)//cols-16
@@ -617,12 +674,12 @@ class Vista:
             if anterior!=d:
                 if j:
                     yy+=alto+15
-                self.texto(x,yy+27,dia(d),23,WHITE,2)
-                self.d.line((x+125,yy+27,x+w,yy+27),LINE)
+                self.texto(x,yy+27,dia(d),23,self.ink,2)
+                self.d.line((x+125,yy+27,x+w,yy+27),self.line)
                 yy+=54
                 anterior=d
                 j=0
-            alto=528 if self.tab==0 else 256
+            alto=(390 if self.compacta else 528) if self.tab==0 else 256
             if yy+alto>58 and yy<self.H:
                 self.tarjeta(x+(size+16)*j,yy,size,alto,p)
             j=(j+1)%cols
@@ -637,20 +694,21 @@ class Vista:
             self.cargar()
 
     def tarjeta(self,x,y,w,h,p):
-        self.caja(x,y,w,h,mezcla(PANEL,self.a,.035),LINE,16)
+        self.caja(x,y,w,h,mezcla(self.panel_bg,self.a,.035),self.line,16)
+        self.d.line((x+22,y+1,x+w-22,y+1),self.a,2)
         self.sello('ligas/'+p['liga']+'.webp',x+32,y+32,24)
-        self.texto(x+55,y+32,LIGAS[p['liga']]['nombre'],14,WHITE,1,lim=w-150)
+        self.texto(x+55,y+32,LIGAS[p['liga']]['nombre'],14,self.ink,1,lim=w-150)
         hora=local(p).strftime('%H:%M') if p['horaConfirmada'] else 'Por definir'
         if p['vivo']:
             hora=p.get('reloj') or p['etiqueta']
-        self.texto(x+w-20,y+32,hora,15,COLORES[2] if p['vivo'] else self.claro,1,'r',86)
-        self.d.line((x+20,y+56,x+w-20,y+56),LINE)
+        self.texto(x+w-20,y+32,hora,15,('#09654b' if self.luz else COLORES[2]) if p['vivo'] else self.claro,1,'r',86)
+        self.d.line((x+20,y+56,x+w-20,y+56),self.line)
         for j,k in enumerate('ha'):
             yy=y+89+j*43
             self.escudo(p,k,x+36,yy,32)
-            self.texto(x+62,yy,p[k]['nombre'],22,WHITE,2,lim=w-166)
+            self.texto(x+62,yy,p[k]['nombre'],22,self.ink,2,lim=w-166)
             valor=['LOCAL','VISITA'][j] if p['fase']=='previo' else str(p[k]['marcador'] or '–')
-            self.texto(x+w-20,yy,valor,13 if p['fase']=='previo' else 24,GREY,1,'r')
+            self.texto(x+w-20,yy,valor,13 if p['fase']=='previo' else 24,self.grey,1,'r')
         if self.tab==0:
             r=self.cache.get(p['clave'])
             if r is None:
@@ -658,32 +716,34 @@ class Vista:
             if r and r.get('pred'):
                 self.probas(x+18,y+161,w-36,r)
                 v=r['pred']
-                for i,(t,num) in enumerate([('Marcador probable',f'{v[5]} – {v[6]}'),('Goles esperados',f'{v[3]+v[4]:.2f}')]):
-                    cx=x+w*(1+2*i)//4
-                    self.texto(cx,y+271,t,14,GREY,0,'m')
-                    self.texto(cx,y+295,num,21,WHITE,2,'m')
+                if not self.compacta:
+                    for i,(t,num) in enumerate([('Marcador probable',f'{v[5]} – {v[6]}'),('Goles esperados',f'{v[3]+v[4]:.2f}')]):
+                        cx=x+w*(1+2*i)//4
+                        self.texto(cx,y+271,t,14,self.grey,0,'m')
+                        self.texto(cx,y+295,num,21,self.ink,2,'m')
                 for j,m in enumerate(r['mercados']):
-                    row=y+330+j*27
-                    self.texto(x+20,row,m['texto'],15,WHITE)
+                    row=y+(266 if self.compacta else 330)+j*27
+                    self.texto(x+20,row,m['texto'],15,self.ink)
                     self.texto(x+w-20,row,m['valor'],16,self.claro,1,'r')
-                self.d.line((x+20,y+378,x+w-20,y+378),LINE)
-                self.texto(x+20,y+396,'Últimos 5 · más reciente a la derecha',14,GREY)
-                paleta={'V':('#113f34','#91ffd2'),'D':('#55222f','#ffc1cc'),'E':('#373748','#ececfd')}
-                for j,serie in enumerate(r['forma']):
-                    xx=x+18+j*(w-36)//2
-                    self.texto(xx,y+428,['Local','Visita'][j],13,WHITE,1)
-                    for z,letra in enumerate(serie.rjust(5,'–')):
-                        fondo,color=paleta.get(letra,(CARD,GREY))
-                        cx=xx+35+z*20
-                        self.caja(cx,y+416,18,24,fondo,None,5)
-                        self.texto(cx+9,y+428,letra,13,color,1,'m')
+                if not self.compacta:
+                    self.d.line((x+20,y+378,x+w-20,y+378),self.line)
+                    self.texto(x+20,y+396,'Últimos 5 · más reciente a la derecha',14,self.grey)
+                    paleta={'V':('#113f34','#91ffd2'),'D':('#55222f','#ffc1cc'),'E':('#373748','#ececfd')}
+                    for j,serie in enumerate(r['forma']):
+                        xx=x+18+j*(w-36)//2
+                        self.texto(xx,y+428,['Local','Visita'][j],13,self.ink,1)
+                        for z,letra in enumerate(serie.rjust(5,'–')):
+                            fondo,color=paleta.get(letra,(self.card,self.grey))
+                            cx=xx+35+z*20
+                            self.caja(cx,y+416,18,24,fondo,None,5)
+                            self.texto(cx+9,y+428,letra,13,color,1,'m')
                 if r['limitado'] or p['vivo']:
                     aviso=' · '.join(t for t,ver in [('Pronóstico previo',p['vivo']),('Historial limitado',r['limitado'])] if ver)
-                    self.texto(x+w//2,y+456,aviso,13,self.claro,1,'m')
+                    self.texto(x+w//2,y+h-70,aviso,13,self.claro,1,'m')
             else:
-                self.texto(x+w//2,y+233,'Calculando…' if r is None else 'Sin muestra suficiente',16,GREY,0,'m')
+                self.texto(x+w//2,y+233,'Calculando…' if r is None else 'Sin muestra suficiente',16,self.grey,0,'m')
         else:
-            self.texto(x+20,y+174,p['etiqueta'],16,COLORES[2] if p['vivo'] else GREY,1)
+            self.texto(x+20,y+174,p['etiqueta'],16,('#09654b' if self.luz else COLORES[2]) if p['vivo'] else self.grey,1)
         fn=partial(self.abrir,p)
         self.boton(x+18,y+h-55,w-36,'Ver pronóstico' if self.tab==0 else 'Ver partido',fn,True,39)
         self.zona(x,y,w,h,fn)
@@ -693,13 +753,13 @@ class Vista:
         for i,n in enumerate(r['porcentajes']):
             xx=x+i*(size+6)
             top=n==max(r['porcentajes'])
-            c=self.claro if top else WHITE
-            self.caja(xx,y,size,85,self.tono if top else PANEL,mezcla(LINE,self.a,.33) if top else LINE)
-            self.texto(xx+size//2,y+21,['Local','Empate','Visita'][i],15,self.claro if top else GREY,0,'m')
+            c=self.claro if top else self.ink
+            self.caja(xx,y,size,85,self.tono if top else self.panel_bg,mezcla(self.line,self.a,.33) if top else self.line)
+            self.texto(xx+size//2,y+21,['Local','Empate','Visita'][i],15,self.claro if top else self.grey,0,'m')
             self.texto(xx+size//2,y+50,str(n)+'%',24,c,2,'m')
-            self.caja(xx+10,y+71,size-20,5,LINE,None,2)
+            self.caja(xx+10,y+71,size-20,5,self.line,None,2)
             if n:
-                self.caja(xx+10,y+71,max(4,int((size-20)*n/100)),5,self.a if top else GREY,None,2)
+                self.caja(xx+10,y+71,max(4,int((size-20)*n/100)),5,self.a if top else self.grey,None,2)
     def simulador(self,x,y,w):
         self.caja(x,y,w,400)
         self.selector(x+24,y+22,w-48,LIGAS[self.simliga]['nombre'],self.ligas('simliga'))
@@ -733,7 +793,7 @@ class Vista:
         d=self.info or {}
         self.fondo(x,y,w,219)
         self.sello('ligas/'+p['liga']+'.webp',x+43,y+37,26)
-        self.texto(x+66,y+37,LIGAS[p['liga']]['nombre'].upper(),14,WHITE,1)
+        self.texto(x+66,y+37,LIGAS[p['liga']]['nombre'].upper(),14,self.ink,1)
         if p['clave']:
             self.boton(x+w-143,y+16,120,'Guardado' if p['clave'] in self.favs else 'Guardar',self.guardar)
         for i,k in enumerate('ha'):
@@ -741,27 +801,27 @@ class Vista:
             base=x+(0 if not i else w)+signo*(w//8)
             self.escudo(p,k,base,y+113,76)
             ancla='r' if i else 'l'
-            self.texto(base+signo*55,y+95,['L O C A L','V I S I T A'][i],12,WHITE,1,ancla)
-            self.texto(base+signo*55,y+129,p[k]['nombre'],min(38,w//28),WHITE,3,ancla,w*3//8-120)
-        self.texto(x+w//2,y+116,'VS' if p['fase'] in ('sim','previo') else self.marcador(p),37,WHITE,3,'m')
-        self.texto(x+22,y+197,fecha(p),14,WHITE)
-        self.texto(x+w-22,y+197,'Datos al '+str(r['hasta']) if r.get('hasta') else '',14,WHITE,0,'r')
+            self.texto(base+signo*55,y+95,['L O C A L','V I S I T A'][i],12,self.ink,1,ancla)
+            self.texto(base+signo*55,y+129,p[k]['nombre'],min(38,w//28),self.ink,3,ancla,w*3//8-120)
+        self.texto(x+w//2,y+116,'VS' if p['fase'] in ('sim','previo') else self.marcador(p),37,self.ink,3,'m')
+        self.texto(x+22,y+197,fecha(p),14,self.ink)
+        self.texto(x+w-22,y+197,'Datos al '+str(r['hasta']) if r.get('hasta') else '',14,self.ink,0,'r')
         self.caja(x,y+231,w,103)
-        self.texto(x+20,y+255,p['etiqueta'].upper(),13,COLORES[2] if p.get('vivo') else self.claro,1)
+        self.texto(x+20,y+255,p['etiqueta'].upper(),13,('#09654b' if self.luz else COLORES[2]) if p.get('vivo') else self.claro,1)
         sede=' · '.join(filter(None,[(p.get('sede') or {}).get(k) for k in ('estadio','ciudad')]))
-        self.texto(x+20,y+281,sede or p['h']['nombre']+' vs. '+p['a']['nombre'],22,WHITE,2,lim=w-215)
-        self.texto(x+20,y+310,d.get('clima') or self.estado,14,GREY,lim=w-210)
+        self.texto(x+20,y+281,sede or p['h']['nombre']+' vs. '+p['a']['nombre'],22,self.ink,2,lim=w-215)
+        self.texto(x+20,y+310,d.get('clima') or self.estado,14,self.grey,lim=w-210)
         self.boton(x+w-170,y+262,150,'Otros partidos' if p['clave'] else 'Ajustar',self.volver,True)
-        self.d.line((x,y+392,x+w,y+392),LINE)
+        self.d.line((x,y+392,x+w,y+392),self.line)
         for i,t in enumerate(['Resumen','Estadísticas','Cara a cara']):
             xx=x+i*150
-            self.texto(xx+4,y+366,t,17,self.a if self.seccion==i else GREY,1)
+            self.texto(xx+4,y+366,t,17,self.a if self.seccion==i else self.grey,1)
             if self.seccion==i:
                 self.d.line((xx,y+390,xx+105,y+390),self.a,4)
             self.zona(xx,y+344,140,46,partial(self.cambiar,'seccion',i))
         yy=y+412
         if self.resultado is None:
-            self.texto(x,yy+30,'Calculando…',18,GREY)
+            self.texto(x,yy+30,'Calculando…',18,self.grey)
             return yy+75
         if self.seccion==1:
             return self.ficha(x,yy,w,d)
@@ -780,17 +840,17 @@ class Vista:
             self.caja(xx,yy,size,208)
             self.caja(xx+21,yy+19,32,32,self.tono,None,9)
             self.icono(xx+37,yy+35,1-i,self.a)
-            self.texto(xx+64,yy+35,t,24,WHITE,2)
-            self.texto(xx+22,yy+68,sub,15,GREY)
+            self.texto(xx+64,yy+35,t,24,self.ink,2)
+            self.texto(xx+22,yy+68,sub,15,self.grey)
         self.probas(x+20,yy+94,size-40,r)
         for i,k in enumerate('ha'):
             row=yy+114+i*45
             self.escudo(p,k,xx+34,row,26)
-            self.texto(xx+54,row,p[k]['nombre'],16,WHITE,1,lim=size-230)
+            self.texto(xx+54,row,p[k]['nombre'],16,self.ink,1,lim=size-230)
             for j,l in enumerate(r['forma'][i][-5:]):
                 cx=xx+size-166+j*30
-                color={'V':COLORES[2],'D':COLORES[0]}.get(l,GREY)
-                self.caja(cx,row-14,26,28,mezcla(PANEL,color,.21),None,5)
+                color={'V':COLORES[2],'D':COLORES[0]}.get(l,self.grey)
+                self.caja(cx,row-14,26,28,mezcla(self.panel_bg,color,.21),None,5)
                 self.texto(cx+13,row,l,14,color,1,'m')
         filas=[('Marcador probable',f'{v[5]} – {v[6]}'),('Goles esperados',f'{v[3]:.2f} / {v[4]:.2f}'),
                ('Más de 2.5 goles',f'{v[7]:.0%}'),('Ambos anotan',f'{v[8]:.0%}')]
@@ -802,31 +862,38 @@ class Vista:
         return yy
 
     def escenarios(self,x,y,w,datos,p):
-        self.texto(x,y+20,'Escenarios de partido',25,WHITE,2)
-        self.texto(x,y+50,'A 90 minutos · Local a la izquierda. Las opciones de doble oportunidad se superponen.',15,GREY)
+        self.texto(x,y+20,'Escenarios de partido',25,self.ink,2)
+        self.texto(x,y+50,'A 90 minutos · Local a la izquierda. Las opciones de doble oportunidad se superponen.',15,self.grey)
         ancho=(w-16)//2
+        fase=min(1,(monotonic()-self.animacion)/.32)
+        if fase<1:
+            self.repintar()
         def bloque(xx,yy,titulo,filas):
             alto=62+len(filas)*42
             if yy<self.H and yy+alto>=58:
                 self.caja(xx,yy,ancho,alto)
-                self.texto(xx+18,yy+28,titulo,20,WHITE,2)
+                self.texto(xx+18,yy+28,titulo,20,self.ink,2)
                 for i,(etiqueta,valor) in enumerate(filas):
                     cy=yy+66+i*42
-                    self.texto(xx+18,cy,etiqueta,15,WHITE,1)
-                    self.texto(xx+ancho-18,cy,f'{valor*100:.1f} %',16,WHITE,1,'r')
+                    self.texto(xx+18,cy,etiqueta,15,self.ink,1)
+                    self.texto(xx+ancho-18,cy,f'{valor*100:.1f} %',16,self.ink,1,'r')
                     inicio=xx+165
                     largo=ancho-249
-                    self.caja(inicio,cy-3,largo,6,LINE,None,3)
+                    self.caja(inicio,cy-3,largo,6,self.line,None,3)
                     if valor>0:
-                        self.caja(inicio,cy-3,max(5,round(largo*valor)),6,self.a,None,3)
+                        self.caja(inicio,cy-3,max(5,round(largo*valor*(1-(1-fase)**3 if xx==x else 1))),6,self.a,None,3)
             return yy+alto
         derecha=x+ancho+16
-        izq=bloque(x,y+72,'Cinco marcadores más probables',datos['marcadores'])
+        for i,t in enumerate(['Marcadores','Goles totales']):
+            self.boton(x+150*i,y+73,142,t,partial(self.cambiar,'grafica',i),self.grafica==i)
+        y+=62
+        titulo,clave=('Goles totales','totales') if self.grafica else ('Cinco marcadores más probables','marcadores')
+        izq=bloque(x,y+72,titulo,datos[clave])
         der=bloque(derecha,y+72,'Doble oportunidad',datos['doble'])
         der=bloque(derecha,der+12,'Portería a cero',datos['cero'])
         y=max(izq,der)+16
-        self.texto(x,y+18,'Evolución de la forma',24,WHITE,2)
-        self.texto(x,y+48,'Últimos 5, 10 y 20 partidos disponibles · Goles a favor y en contra y puntos por partido (3/1/0).',15,GREY)
+        self.texto(x,y+18,'Evolución de la forma',24,self.ink,2)
+        self.texto(x,y+48,'Últimos 5, 10 y 20 partidos disponibles · Goles a favor y en contra y puntos por partido (3/1/0).',15,self.grey)
         fin=y+72
         for i,serie in enumerate(datos['forma']):
             filas=[(f"{r['n']} PJ · {r['v']} V · {r['e']} E · {r['d']} D",
@@ -837,13 +904,13 @@ class Vista:
     def panel(self,x,y,w,t,filas):
         alto=76+len(filas)*39
         self.caja(x,y,w,alto)
-        self.texto(x+22,y+34,t,24,WHITE,2,lim=w-44)
+        self.texto(x+22,y+34,t,24,self.ink,2,lim=w-44)
         for j,(a,b) in enumerate(filas):
             yy=y+60+j*39
             if yy+40<58 or yy>self.H:
                 continue
-            self.d.line((x+22,yy,x+w-22,yy),LINE)
-            self.texto(x+22,yy+19,a,14 if w<500 else 16,WHITE,0,lim=w-(202 if b else 44))
+            self.d.line((x+22,yy,x+w-22,yy),self.line)
+            self.texto(x+22,yy+19,a,14 if w<500 else 16,self.ink,0,lim=w-(202 if b else 44))
             self.texto(x+w-22,yy+19,b,14 if w<500 else 16,{'Acierto':COLORES[2],'Fallo':COLORES[0]}.get(b,self.claro),1,'r',180)
         return y+alto
 

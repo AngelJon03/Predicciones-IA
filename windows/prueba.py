@@ -53,6 +53,19 @@ for ancho,alto in [(820,540),(1210,800)]:
             esperar(100)
         v.volver()
         esperar(100)
+for indice in range(8):
+    v.cambiar('color',indice)
+    v.cambiar('compacta',indice%2==1)
+    v.modo(0)
+    esperar(150)
+    assert v.acciones
+v.modo(4)
+v.simular()
+esperar(950)
+v.scroll(1150)
+v.cambiar('grafica',1)
+esperar(500)
+assert len(v.resultado['escenarios']['totales'])==6
 w.destroy()
 
 # La agenda debe usar la misma referencia prepartido que la web incluso en vivo.
