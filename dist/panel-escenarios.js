@@ -23,7 +23,24 @@ export function pintarEscenarios(destino,pred,base,local,visita,nombre){
   }
   const lado=nodo('div');
   lado.append(grupo('Doble oportunidad',datos.doble),grupo('Portería a cero',datos.cero));
-  grid.append(grupo('Cinco marcadores más probables',datos.marcadores),lado);
+  const selector=nodo('div'),izq=nodo('div');
+  selector.className='selector-esc';
+  selector.setAttribute('role','group');
+  selector.setAttribute('aria-label','Distribución a 90 minutos');
+  const botones=['Marcadores','Goles totales'].map((t,i)=>{
+    const btn=nodo('button',t);
+    btn.type='button';
+    btn.onclick=()=>mostrar(i);
+    selector.append(btn);
+    return btn;
+  });
+  function mostrar(i){
+    destino.dataset.grafica=String(i);
+    botones.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+    izq.replaceChildren(grupo(i?'Goles totales':'Cinco marcadores más probables',i?datos.totales:datos.marcadores));
+  }
+  mostrar(destino.dataset.grafica==='1'?1:0);
+  grid.append(izq,lado);
   const forma=nodo('div');
   forma.className='esc-grid';
   datos.forma.forEach((series,i)=>{
@@ -41,5 +58,5 @@ export function pintarEscenarios(destino,pred,base,local,visita,nombre){
   const nota=nodo('p','A 90 minutos · Local a la izquierda. Las opciones de doble oportunidad se superponen.');
   const leyenda=nodo('p','Últimos 5, 10 y 20 partidos disponibles en esta competición. Goles a favor y en contra, y puntos por partido (3/1/0).');
   nota.className=leyenda.className='sub';
-  destino.replaceChildren(nodo('h2','Escenarios de partido'),nota,grid,nodo('h2','Evolución de la forma'),leyenda,forma);
+  destino.replaceChildren(nodo('h2','Escenarios de partido'),nota,selector,grid,nodo('h2','Evolución de la forma'),leyenda,forma);
 }

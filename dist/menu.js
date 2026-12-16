@@ -1,5 +1,5 @@
 const clave='cancha-lab-tema';
-const temas=['rojo','verde','azul'];
+const temas=['rojo','verde','azul','morado','naranja','oro','negro','claro'];
 
 export function iniciarMenu(){
   const menu=document.getElementById('menuPrincipal'),abrir=document.getElementById('abrirMenu');
@@ -19,7 +19,7 @@ export function iniciarMenu(){
   }
   function aplicar(tema){
     document.documentElement.dataset.tema=tema;
-    document.querySelector('meta[name="theme-color"]').content={rojo:'#161419',verde:'#101c18',azul:'#121c2b'}[tema];
+    document.querySelector('meta[name="theme-color"]').content={rojo:'#161419',verde:'#101c18',azul:'#121c2b',morado:'#1c142d',naranja:'#211911',oro:'#1c1912',negro:'#000000',claro:'#f4f6fb'}[tema];
   }
   function preferencia(nombre,almacen,opciones,aplicarValor){
     const radios=menu.querySelectorAll('input[name="'+nombre+'"]');
@@ -38,6 +38,9 @@ export function iniciarMenu(){
     };
   }
   preferencia('tema',clave,temas,aplicar);
+  preferencia('densidad','cancha-lab-densidad',['detallada','compacta'],valor=>{
+    document.documentElement.dataset.densidad=valor;
+  });
   preferencia('lectura','cancha-lab-lectura',['normal','grande','extra'],valor=>{
     document.documentElement.dataset.lectura=valor;
   });

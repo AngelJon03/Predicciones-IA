@@ -22,13 +22,15 @@ function tendencia(partidos,equipo){
 export function desglose(pred,partidos,local,visita){
   const [l,e,v,gl,gv]=pred;
   const a=reparto(gl),b=reparto(gv);
-  const pares=[];
+  const pares=[],totales=Array(6).fill(0);
   for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++){
+    totales[Math.min(i+j,5)]+=a[i]*b[j];
     pares.push([i+' – '+j,a[i]*b[j]]);
   }
   const mejores=pares.sort((x,y)=>y[1]-x[1]).slice(0,5);
   const resto=Math.max(0,1-mejores.reduce((s,p)=>s+p[1],0));
   return {
+    totales:totales.map((p,n)=>[n===5?'5 o más goles':n===1?'1 gol':n+' goles',p]),
     marcadores:[...mejores,['Otros marcadores',resto]],
     doble:[['Local o empate',l+e],['Empate o visita',e+v],['Sin empate',l+v]],
     cero:[['Local sin recibir gol',b[0]],['Visita sin recibir gol',a[0]]],

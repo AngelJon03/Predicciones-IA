@@ -845,3 +845,64 @@ main {container:contenido / inline-size}
 .esc-serie{border-top:1px solid #ffffff14;flex-wrap:wrap}
 .esc-serie strong{color:color-mix(in srgb,var(--accent) 40%,white)}
 @media(max-width:780px){.esc-grid{grid-template-columns:minmax(0,1fr);gap:.75rem}.esc-grid section{padding:.75rem}.esc-fila{font-size:.88rem}}
+
+/* Apariencia 2.4 */
+.muestra.morado{--muestra:#cf9aff}.muestra.naranja{--muestra:#ff995e}.muestra.oro{--muestra:#ffda70}.muestra.negro{--muestra:#000}.muestra.claro{--muestra:#fff}
+.muestra{box-shadow:0 0 0 1px #8894a6;flex:none}
+.ajustes .paletas,.ajustes .densidad{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.65rem),1fr));gap:.35rem;min-width:0}
+.ajustes :is(.paletas,.densidad) label{border:1px solid var(--line);border-radius:.7rem;gap:.42rem;position:relative;padding:.4rem .55rem}
+.ajustes .paletas input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.ajustes label:has(input:checked){background:var(--realce);border-color:var(--accent);font-weight:600}
+.ajustes label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+:root[data-tema=morado]{--accent:#cf9aff;--away:#ff98db;--bg:#100c1c;--panel:#211a32;--side:#1c142d;--line:#483557}
+:root[data-tema=naranja]{--accent:#ff995e;--away:#ffb4bc;--bg:#15100f;--panel:#251b18;--side:#211911;--line:#533934}
+:root[data-tema=oro]{--accent:#ffda70;--away:#e6e8fa;--bg:#11100e;--panel:#211f19;--side:#1c1912;--line:#49402a}
+:root[data-tema=negro]{--accent:#62f5de;--away:#dae1fd;--bg:#000;--panel:#090909;--side:#000;--line:#363636}
+:root:is([data-tema=morado],[data-tema=naranja],[data-tema=oro],[data-tema=negro]){
+ --tinta:#100f14;--pink:var(--accent);--suave:color-mix(in srgb,var(--accent) 58%,white);
+ --realce:color-mix(in srgb,var(--accent) 15%,var(--panel));--borde-tema:color-mix(in srgb,var(--accent) 38%,var(--panel));--velo:color-mix(in srgb,var(--bg) 86%,transparent)
+}
+.barra-app{background:color-mix(in srgb,var(--side) 92%,transparent);backdrop-filter:blur(18px)}
+:is(.panel,.inicio-tarjeta,.live-card,.ficha-pr){box-shadow:0 8px 26px #00000018}
+.ficha-pr{position:relative;overflow:hidden}
+.ficha-pr:before{content:"";position:absolute;inset:0 8% auto;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.72}
+.selector-esc{display:flex;gap:.3rem;width:fit-content;max-width:100%;margin-top:1rem;border:1px solid var(--line);padding:.25rem;border-radius:.8rem;background:var(--bg)}
+.selector-esc button{min-width:0;min-height:44px;padding:.45rem .85rem;border-radius:.58rem;font-weight:600;color:var(--muted)}
+.selector-esc button[aria-pressed=true]{color:var(--tinta);background:var(--accent)}
+.esc-fila:hover{color:var(--suave)}
+.esc-fila i:before{background:linear-gradient(90deg,var(--accent),var(--away));transform-origin:left}
+:root[data-densidad=compacta] .ficha-pr{gap:.55rem;padding:.85rem}
+:root[data-densidad=compacta] .ficha-pr :is(.previo-leyenda,.previo-rachas,.goles-pr,.equipo-pr small){display:none}
+:root[data-densidad=compacta] .equipo-pr{font-size:1.2rem}
+:root[data-densidad=compacta] .equipo-pr+.equipo-pr{margin-top:.32rem}
+:root[data-densidad=compacta] .equipo-pr :is(img,picture){width:26px;height:26px}
+:root[data-densidad=compacta] .terna-pr span{padding:.24rem}
+@media(min-width:1050px){:root[data-densidad=compacta] .rejilla-pr{grid-template-columns:repeat(auto-fit,minmax(16.5rem,1fr))}}
+@media(prefers-reduced-motion:no-preference){
+ .esc-fila i:before{animation:desplegar-dato .38s ease-out backwards}
+ .selector-esc button,.ajustes label,.panel{transition:background-color .20s,color .20s,border-color .20s}
+ .menu-panel[open]{animation:entrada-panel .22s ease-out}
+ @keyframes entrada-panel{from{transform:translateX(-1.5rem);opacity:.2}}
+}
+:root[data-tema=claro]{color-scheme:light;--bg:#edf1f8;--side:#f9fbff;--panel:#fff;--line:#cbd4e3;--accent:#254fc1;--tinta:white;--text:#142039;--muted:#465671;--away:#7d39aa;--pink:#8d3375;--suave:#27468f;--borde-tema:#91a9df;--realce:#e4edff;--velo:#101a34df;--draw:#667895}
+[data-tema=claro] :is(.hero,.inicio-portada,.duel,.hero-foot,.live-score,.cancha,.pitch){--text:white;--muted:#e5ebf5;--suave:#f9fbff;--accent:#98c3ff;--tinta:#101628;color:var(--text)}
+[data-tema=claro] :is(.archivo-marcador,.inicio-tarjeta,.ficha-pr,.live-card,.menu-panel,.filtros-pr,.panel,dialog){--text:#142039;--muted:#465671;--suave:#27468f;--accent:#254fc1;--tinta:white;color:var(--text);background:var(--panel)}
+[data-tema=claro] :is(input:not([type=radio]),select,textarea,.secondary,.boton-menu,.scoreline,.selector-esc,.terna-pr span,.esc-grid section,#buscarGlobal,#diasPr button,.leaguebtn,.boton-dia,.navitem){background:#f5f8ff;color:#162747;border-color:#b9c7db}
+[data-tema=claro] :is(.previo-mercado strong,.esc-serie strong,.pr-vivo,.destacado-pr,.cab-pr strong,.linea-total,.archivo-pie button){color:#25489f}
+[data-tema=claro] :is(.esc-fila i,.terna-pr i){background:#ced8e9}
+[data-tema=claro] :is(#diasPr button[aria-pressed=true],.terna-pr .destacado-pr){background:#e0eaff;border-color:#254fc1;color:#163880}
+[data-tema=claro] :is(.primary,.btn.primary){background:#254fc1;color:white}
+[data-tema=claro] :is(.crumb>span,.archivo-tanteo time,.modalnote,.textbutton,.sub,.ficha-pr .equipo-pr small){color:var(--muted)}
+[data-tema=claro] :is(.ficha-pr,.panel,.menu-panel) .sub{color:#465671}
+[data-tema=claro] .archivo-cab select{background:#f5f8ff;color:#142039}
+[data-tema=claro] :is(.inicio-grid[aria-label] .inicio-tarjeta,.inicio-tarjeta,.archivo-marcador){--muted:#465671;--text:#142039;--suave:#25489f}
+[data-tema=claro] .archivo-pie button:enabled:hover{background:#e0eaff}
+[data-tema=claro] .brand-icon{color:#fff}
+[data-tema=claro] :is(.fallo,.menor,.onair){background:#ffe1e9;color:#8c1439}
+[data-tema=claro] :is(.acierto,.mayor){background:#ddf6ef;color:#095c40}
+[data-tema=claro] .topline{border-color:var(--line)}
+@media(max-width:540px){
+ #archivoResultado{grid-template-columns:1fr minmax(5.8rem,38%) 1fr}
+ .archivo-equipo strong{max-width:100%}
+ .archivo-tanteo time{white-space:normal;line-height:1.3}
+}
