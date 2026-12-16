@@ -1,3 +1,4 @@
+import {pintarEscenarios} from './panel-escenarios.js';
 import {crearCartelera} from './cartelera.js';
 let cartelera;
 import {explorar,carrilLigas} from './explorar.js';
@@ -432,6 +433,7 @@ function pintar(){
   const base=ligaPronostico;
   const {hogar,fuera,pred,muestras,impacto}=calcular(base,local,visita,esc,base.fechaPronostico||partidoAgenda?.inicio||base.hasta);
   pintarContexto(pred);pintarPrevia();
+  pintarEscenarios($('escenariosPartido'),pred,base,local,visita,nombre);
   if(pane==='resumen'){
     cargarExtras();
     const estado=estadosExtras.get(archivoExtras());

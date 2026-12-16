@@ -830,3 +830,18 @@ main {container:contenido / inline-size}
 .previo-chip[data-resultado=D]{background:#55222f;color:#ffc1cc}
 .previo-chip[data-resultado="–"]{background:#ffffff0f;color:var(--suave)}
 .marcador-previo{text-align:center;padding:.45rem;color:#91ffd2;border-radius:.5rem;background:#113f34;font-weight:600}
+
+#escenariosPartido{margin-block:1rem;min-width:0}
+#escenariosPartido h2{font:700 1.55rem 'Barlow Condensed',sans-serif;margin:0 0 .35rem}
+.esc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1rem;font-variant-numeric:tabular-nums}
+.esc-grid+h2{padding-top:1.25rem}
+.esc-grid>div{display:grid;gap:.75rem}
+.esc-grid section{background:#0002;border:1px solid #ffffff17;padding:1rem;border-radius:.9rem;min-width:0}
+.esc-grid h3{font-size:1rem;margin:0 0 .65rem;overflow-wrap:anywhere}
+.esc-fila,.esc-serie{display:flex;align-items:center;justify-content:space-between;gap:.65rem;padding:.55rem 0;font-size:.94rem}
+.esc-fila i{flex:1;height:.42rem;border-radius:.4rem;background:#ffffff19;overflow:hidden}
+.esc-fila i:before{content:"";display:block;height:100%;width:var(--ancho);background:var(--accent);border-radius:inherit}
+.esc-fila strong{min-width:4rem;text-align:right}
+.esc-serie{border-top:1px solid #ffffff14;flex-wrap:wrap}
+.esc-serie strong{color:color-mix(in srgb,var(--accent) 40%,white)}
+@media(max-width:780px){.esc-grid{grid-template-columns:minmax(0,1fr);gap:.75rem}.esc-grid section{padding:.75rem}.esc-fila{font-size:.88rem}}
