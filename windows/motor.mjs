@@ -1,3 +1,5 @@
+import {lectura,cambios,proyeccionPartido,estadoVAR} from '../dist/pulso.js';
+import {revisionesVAR} from '../dist/var.js';
 import {desglose} from '../dist/escenarios.js';
 // Puente de cálculo local. Lee un único JSON por stdin y no abre puertos.
 import {resumenPrevio} from '../dist/resumen-previo.js';
@@ -23,7 +25,10 @@ function agenda(){
       const fin=new Date(ahora);fin.setDate(fin.getDate()+6);fin.setHours(0,0,0,0);
       if(p.fecha>=fin||ahora-p.fecha>7*86400000||esDirecto(p)&&ahora-p.fecha>8*3600000)continue;
       const {liga,...datos}=p;
-      unicos.set(clave(p),{...datos,liga:l.id,clave:clave(p),vivo:esDirecto(p)});
+      const id=clave(p),instante=+ahora;
+      unicos.set(id,{...datos,liga:l.id,clave:id,vivo:esDirecto(p),
+        lectura:lectura(p,instante),avisos:cambios(req.anteriores?.[id],p,instante),
+        proyeccion:proyeccionPartido(p,l)});
     }
   }
   return [...unicos.values()].sort((a,b)=>a.fecha-b.fecha);
@@ -60,7 +65,9 @@ function analizar(req){
     forma:[hogar.forma,fuera.forma],impacto:modelo.impacto(),historial,hasta:base.hasta};
 }
 // Una sola llamada por grupo de tarjetas visibles.
-if(req.lote){
+if(req.revision){
+  console.log(JSON.stringify(estadoVAR(revisionesVAR(req.revision))));
+}else if(req.lote){
   const salida={};
   for(const partido of req.lote){
     const liga=ligas.find(l=>l.id===partido.liga);

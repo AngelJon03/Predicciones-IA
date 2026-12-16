@@ -41,7 +41,7 @@ def motor(**entrada):
     return json.loads(r.stdout)
 
 
-def agenda():
+def agenda(anteriores=None):
     hoy = datetime.now()
     meses = sorted({(hoy+timedelta(days=d)).strftime('%Y%m') for d in (-8,0,6)})
     def buscar(k):
@@ -58,7 +58,7 @@ def agenda():
         eventos = dict(zip(LIGAS, pool.map(buscar, LIGAS)))
     if all(v is None for v in eventos.values()):
         raise ConnectionError()
-    return eventos, motor(eventos=eventos)
+    return eventos, motor(eventos=eventos,anteriores=anteriores)
 
 
 def analizar(p, eventos, neutral):
@@ -84,6 +84,11 @@ def resumen(p):
         datos = consultar(f"{CODIGOS[p['liga']]}/summary?event={p['id']}")
     except Exception:
         datos = {}
+    if p.get('vivo') and datos:
+        try:
+            datos['revision']=motor(revision={k:datos.get(k) or [] for k in ('keyEvents','commentary')})
+        except (ValueError,OSError,subprocess.SubprocessError):
+            pass
     sede = p.get('sede') or {}
     if sede.get('lat') is None or p['fase']=='final' or not p.get('horaConfirmada'):
         return datos
@@ -163,6 +168,12 @@ def marca(size,color,tinta=WHITE):
 class Vista:
     def __init__(self,w,conectar=True):
         self.w,self.online=w,conectar
+        self.op_avisos=dict(gol=True,fase=True,roja=True,var=True,sonido=False)
+        self.hist_avisos=[]
+        self.revisiones={}
+        self.aviso=''
+        self.aviso_timer=None
+        self.centro=None
         self.compacta=False
         self.grafica=0
         self.animacion=0
@@ -177,6 +188,8 @@ class Vista:
             try:
                 config=json.loads(AJUSTES.read_text('utf8'))
                 if isinstance(config,dict):
+                    if isinstance(config.get('avisos'),dict):
+                        self.op_avisos.update({k:v for k,v in config['avisos'].items() if k in self.op_avisos and isinstance(v,bool)})
                     self.compacta=config.get('compacta') is True
                     self.color=TEMAS.index(config.get('tema'))
             except (OSError,ValueError):
@@ -247,6 +260,7 @@ class Vista:
                 self.estado='Sin actualización · Comprueba tu conexión'
             else:
                 self.eventos,self.datos=res
+                self.notificar([a for p in self.datos if self.seguido(p) for a in p.get('avisos',[])])
                 self.cache.clear()
                 self.generacion+=1
                 n=sum(v is not None for v in self.eventos.values())
@@ -259,8 +273,9 @@ class Vista:
             if self.online:
                 if hasattr(self,'timer'):
                     self.w.after_cancel(self.timer)
-                self.timer=self.w.after(20000 if self.tab==1 or (self.detalle or {}).get('vivo') else 90000,self.cargar)
-        self.tarea(agenda,terminar)
+                self.timer=self.w.after(12000 if self.tab==1 or (self.detalle or {}).get('vivo') else 90000,self.cargar)
+        anteriores={p['clave']:p.get('lectura') for p in self.datos if self.seguido(p)}
+        self.tarea(lambda:agenda(anteriores),terminar)
 
     def tarjetas(self):
         if self.lote or not self.visibles:
@@ -277,6 +292,7 @@ class Vista:
 
     def abrir(self,p,refresco=False):
         if not refresco:
+            self.revisiones.clear()
             self.origen=self.pos
             self.pos=self.seccion=0
             self.resultado=self.info=None
@@ -285,6 +301,12 @@ class Vista:
         turno=self.turno
         def recibir(campo,d):
             if turno==self.turno:
+                if campo=='info' and isinstance(d,dict) and 'revision' in d and self.seguido(p):
+                    rev=d['revision']
+                    k=p['clave']
+                    if rev and k in self.revisiones and self.revisiones[k]!=rev['clave']:
+                        self.notificar([dict(rev,tipo='var',titulo=p['h']['nombre']+' – '+p['a']['nombre'])])
+                    self.revisiones[k]=rev['clave'] if rev else None
                 setattr(self,campo,{} if isinstance(d,Exception) else d)
                 self.repintar()
         self.tarea(lambda:analizar(p,self.eventos.get(p['liga']),self.neutral and p['fase']=='sim'),
@@ -335,14 +357,14 @@ class Vista:
         setattr(self,k,v)
         if k=='grafica' and self.movimiento:
             self.animacion=monotonic()
-        if k in ('color','compacta'):
+        if k in ('color','compacta','op_avisos'):
             self.paleta()
             self.buscar.configure(bg=self.card,fg=self.ink,insertbackground=self.ink)
             self.canvas.configure(bg=self.bg)
             if self.online:
                 try:
                     AJUSTES.parent.mkdir(exist_ok=True,parents=True)
-                    AJUSTES.write_text(json.dumps(dict(tema=TEMAS[self.color],compacta=self.compacta)),encoding='utf8')
+                    AJUSTES.write_text(json.dumps(dict(tema=TEMAS[self.color],compacta=self.compacta,avisos=self.op_avisos)),encoding='utf8')
                 except OSError:
                     messagebox.showwarning('Ajustes','El cambio solo se aplicará durante esta sesión.')
         if k in ('dia','liga','seccion','compacta'):
@@ -379,9 +401,75 @@ class Vista:
         finally:
             m.grab_release()
 
+    def seguido(self,p):
+        if self.w.state()=='iconic':
+            return False
+        if self.detalle:
+            return self.detalle['clave']==p['clave']
+        if self.tab!=1 or self.liga and self.liga!=p['liga']:
+            return False
+        nombres=[p['h']['nombre'],p['a']['nombre'],LIGAS[p['liga']]['nombre']]
+        return self.buscar.get().strip().casefold() in ' '.join(nombres).casefold()
+
+    def notificar(self,eventos):
+        nuevos=[e for e in eventos if self.op_avisos.get(e['tipo'])]
+        if not nuevos:
+            return
+        for e in nuevos:
+            self.aviso='   ·   '.join(filter(None,[e['texto'],e['titulo'],e.get('minuto')]))
+            self.hist_avisos.insert(0,self.aviso)
+        self.hist_avisos=self.hist_avisos[:20]
+        if self.aviso_timer:
+            self.w.after_cancel(self.aviso_timer)
+        self.aviso_timer=self.w.after(6500,self.ocultar_aviso)
+        if self.op_avisos['sonido']:
+            self.w.bell()
+        if self.centro and self.centro.winfo_exists():
+            self.llenar_avisos()
+        self.repintar()
+
+    def ocultar_aviso(self):
+        self.aviso=''
+        self.aviso_timer=None
+        self.repintar()
+
+    def llenar_avisos(self):
+        self.registro.config(state='normal')
+        self.registro.delete('1.0','end')
+        self.registro.insert('end','\n\n'.join(self.hist_avisos) or 'Sin avisos nuevos.')
+        self.registro.config(state='disabled')
+
+    def centro_avisos(self):
+        if self.centro and self.centro.winfo_exists():
+            self.centro.lift()
+            return
+        self.centro=win=tk.Toplevel(self.w)
+        win.title('Cancha Lab | Avisos en vivo')
+        win.config(bg=self.bg,padx=16,pady=14)
+        win.transient(self.w)
+        tk.Label(win,text='Avisos en vivo',bg=self.bg,fg=self.a,font=('Segoe UI',17,'bold')).pack(anchor='w')
+        tk.Label(win,text='Sigue la jornada o abre un partido. El VAR requiere la ficha abierta.\nLa cobertura depende de ESPN. Se conservan los últimos 20 avisos de la sesión.',
+                 justify='left',bg=self.bg,fg=self.grey).pack(anchor='w',pady=8)
+        def alternar(k):
+            self.cambiar('op_avisos',{**self.op_avisos,k:not self.op_avisos[k]})
+        for k,n in [('gol','Goles y correcciones'),('fase','Inicio, descanso y final'),('roja','Expulsiones'),('var','Revisiones VAR'),('sonido','Sonido')]:
+            b=tk.Checkbutton(win,text=n,bg=self.bg,fg=self.ink,selectcolor=self.panel_bg,
+                             command=partial(alternar,k),activebackground=self.card,activeforeground=self.ink)
+            if self.op_avisos[k]:
+                b.select()
+            b.pack(anchor='w')
+        self.registro=tk.Text(win,width=56,height=10,wrap='word',bg=self.panel_bg,fg=self.ink,relief='flat',padx=8,pady=8,font=('Segoe UI',10))
+        self.registro.pack(fill='both',expand=True,pady=10)
+        self.llenar_avisos()
+        def limpiar():
+            self.hist_avisos.clear()
+            self.llenar_avisos()
+            self.ocultar_aviso()
+        tk.Button(win,text='Limpiar avisos',command=limpiar,bg=self.card,fg=self.ink,pady=6).pack(anchor='e')
+
     def navegacion(self):
         self.menu([(t,partial(self.modo,i-1)) for i,t in enumerate(['Inicio']+MODOS)]+[('',None)]+
-                  [('Vista '+('detallada' if self.compacta else 'compacta'),partial(self.cambiar,'compacta',not self.compacta)),('',None)]+
+                  [('Avisos en vivo',self.centro_avisos),('Vista '+('detallada' if self.compacta else 'compacta'),partial(self.cambiar,'compacta',not self.compacta)),('',None)]+
                   [('Tema · '+t+('   ✓' if i==self.color else ''),partial(self.cambiar,'color',i)) for i,t in enumerate(TEMAS)])
 
     def accion(self,e):
@@ -534,6 +622,13 @@ class Vista:
             top=58+int((H-58-alto)*self.pos/self.maximo)
             self.caja(W-8,top,6,alto,'#615a64',None,3)
             self.zona(W-14,58,14,H-58,lambda:self.scroll(int((self.w.winfo_pointery()-self.w.winfo_rooty()-58)/(H-58)*self.maximo)-self.pos))
+        if self.tab==1 or (self.detalle or {}).get('vivo'):
+            self.boton(x+w-370,8,128,'Avisos en vivo',self.centro_avisos,False,41)
+        if self.aviso:
+            self.caja(x,H-73,w,57,self.panel_bg,self.a,12)
+            self.texto(x+18,H-45,self.aviso,16,self.claro,1,lim=w-55)
+            self.texto(x+w-20,H-45,'×',22,self.ink,1,'m')
+            self.zona(x,H-73,w,57,self.ocultar_aviso)
         self.photo=ImageTk.PhotoImage(self.im)
         self.canvas.itemconfig(self.layer,image=self.photo)
         self.tarjetas()
@@ -831,6 +926,19 @@ class Vista:
         if p['fase']=='final':
             filas=[(v['tipo']+' · '+str(v['opcion']),{True:'Acierto',False:'Fallo',None:'Pendiente'}[v['acierto']]) for v in r.get('veredicto',[])]
             return self.panel(x,yy,w,'Balance del pronóstico',filas or [('Sin pronóstico verificable previo al inicio','')])
+        if p.get('proyeccion'):
+            proy=p['proyeccion']
+            self.caja(x,yy,w,196)
+            self.texto(x+20,yy+26,f"Proyección a 90 min · {proy['minuto']}′",22,self.claro,2)
+            self.probas(x+20,yy+48,w-40,dict(porcentajes=proy['actual']))
+            a,b,c=proy['previo']
+            self.texto(x+20,yy+151,f'Antes del partido · Local {a}%    Empate {b}%    Visita {c}%',15,self.ink)
+            self.texto(x+20,yy+177,'Marcador y tiempo restante con el ritmo previo. Sin expulsiones ni tiempo añadido.',14,self.grey)
+            yy+=212
+        if d.get('revision'):
+            rev=d['revision']
+            self.texto(x+12,yy+15,rev['texto']+'   '+rev['minuto'],18,self.claro,1)
+            yy+=42
         if not r.get('pred'):
             return self.panel(x,yy,w,'Pronóstico',[('Sin muestra suficiente para estos equipos','')])
         v=r['pred']
@@ -840,7 +948,7 @@ class Vista:
             self.caja(xx,yy,size,208)
             self.caja(xx+21,yy+19,32,32,self.tono,None,9)
             self.icono(xx+37,yy+35,1-i,self.a)
-            self.texto(xx+64,yy+35,t,24,self.ink,2)
+            self.texto(xx+64,yy+35,'Probabilidad previa' if i==0 and p.get('vivo') else t,24,self.ink,2)
             self.texto(xx+22,yy+68,sub,15,self.grey)
         self.probas(x+20,yy+94,size-40,r)
         for i,k in enumerate('ha'):

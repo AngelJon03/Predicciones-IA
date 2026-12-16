@@ -1,0 +1,35 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {lectura,cambios,proyectar,estadoVAR} from '../dist/pulso.js';
+import {desde_tasas} from '../dist/modelo/predicciones.js';
+const p={fase:'juego',reloj:"60'",corre:true,h:{id:'1',nombre:'A',marcador:'1'},a:{id:'2',nombre:'B',marcador:'0'},totales:[3,2,0]};
+const pred=desde_tasas(1.4,1.2);
+test('No duplica el marcador inicial ni emite alertas con datos viejos',()=>{
+  assert.deepEqual(cambios(null,p),[]);
+  const antes=lectura(p,10);
+  assert.deepEqual(cambios(antes,p,11),[]);
+  assert.deepEqual(cambios(antes,{...p,fase:'final'},120011),[]);
+  assert.deepEqual(cambios(antes,{...p,fase:'final',vigente:false},11),[]);
+});
+test('Distingue penal, corrección y expulsión',()=>{
+  const b={...p,a:{...p.a,marcador:'1'},goles:[{clase:'Penal',equipo:'2',autor:'Beto',minuto:"60'"}],totales:[3,3,1]};
+  const avisos=cambios(lectura(p,10),b,11);
+  assert.match(avisos[0].texto,/penal.*Beto/);
+  assert.equal(avisos[1].tipo,'roja');
+  assert.match(cambios(lectura(b,11),p,12)[0].texto,/Corrección/);
+});
+test('Fases y revisiones',()=>{
+  for(const [a,b] of [['previo','juego'],['juego','descanso'],['descanso','juego'],['juego','final']])
+    assert.equal(cambios(lectura({...p,fase:a},10),{...p,fase:b},11)[0].tipo,'fase');
+  assert.equal(estadoVAR({activa:{instante:10}},400000),null);
+  assert.equal(estadoVAR({decisiones:[{titulo:'Gol anulado'}]}).texto,'Gol anulado');
+});
+test('La ventaja aumenta la probabilidad local y el reparto suma 100',()=>{
+  const r=proyectar(p,pred);
+  assert.ok(r.actual[0]>r.previo[0]);
+  assert.equal(r.actual.reduce((a,b)=>a+b),100);
+  assert.equal(proyectar({...p,reloj:"45+3'"},pred).minuto,45);
+  assert.equal(proyectar({...p,reloj:null,fase:'descanso'},pred).minuto,45);
+  for(const reloj of [null,"90+1'","93'","120'","88:73"])assert.equal(proyectar({...p,reloj},pred),null);
+  assert.equal(proyectar({...p,h:{marcador:null}},pred),null);
+});
