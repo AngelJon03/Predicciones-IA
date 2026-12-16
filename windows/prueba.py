@@ -44,6 +44,9 @@ for ancho,alto in [(820,540),(1210,800)]:
         assert v.resultado is not None
         if i!=2:
             assert len(v.resultado['pred'])==9
+            assert len(v.resultado['escenarios']['marcadores'])==6
+            v.scroll(820)
+            esperar(120)
         for j in (0,1,2):
             v.cambiar('seccion',j)
             v.scroll(250)

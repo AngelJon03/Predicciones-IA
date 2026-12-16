@@ -796,21 +796,55 @@ class Vista:
                ('Más de 2.5 goles',f'{v[7]:.0%}'),('Ambos anotan',f'{v[8]:.0%}')]
         filas.extend((t,f'{n:.0%}') for t,n in zip(['8+ córners','3+ amarillas','1+ roja'],r['extras']) if n is not None)
         yy=self.panel(x,yy+224,w,'Pronóstico prepartido',filas)
+        yy=self.escenarios(x,yy+16,w,r['escenarios'],p)
         if r.get('cuotas'):
             yy=self.panel(x,yy+16,w,'Momios disponibles',[(m['casa']+' · '+m['nombre'],f"{m['cuota']:.2f}") for m in r['cuotas'][:9]])
         return yy
 
+    def escenarios(self,x,y,w,datos,p):
+        self.texto(x,y+20,'Escenarios de partido',25,WHITE,2)
+        self.texto(x,y+50,'A 90 minutos · Local a la izquierda. Las opciones de doble oportunidad se superponen.',15,GREY)
+        ancho=(w-16)//2
+        def bloque(xx,yy,titulo,filas):
+            alto=62+len(filas)*42
+            if yy<self.H and yy+alto>=58:
+                self.caja(xx,yy,ancho,alto)
+                self.texto(xx+18,yy+28,titulo,20,WHITE,2)
+                for i,(etiqueta,valor) in enumerate(filas):
+                    cy=yy+66+i*42
+                    self.texto(xx+18,cy,etiqueta,15,WHITE,1)
+                    self.texto(xx+ancho-18,cy,f'{valor*100:.1f} %',16,WHITE,1,'r')
+                    inicio=xx+165
+                    largo=ancho-249
+                    self.caja(inicio,cy-3,largo,6,LINE,None,3)
+                    if valor>0:
+                        self.caja(inicio,cy-3,max(5,round(largo*valor)),6,self.a,None,3)
+            return yy+alto
+        derecha=x+ancho+16
+        izq=bloque(x,y+72,'Cinco marcadores más probables',datos['marcadores'])
+        der=bloque(derecha,y+72,'Doble oportunidad',datos['doble'])
+        der=bloque(derecha,der+12,'Portería a cero',datos['cero'])
+        y=max(izq,der)+16
+        self.texto(x,y+18,'Evolución de la forma',24,WHITE,2)
+        self.texto(x,y+48,'Últimos 5, 10 y 20 partidos disponibles · Goles a favor y en contra y puntos por partido (3/1/0).',15,GREY)
+        fin=y+72
+        for i,serie in enumerate(datos['forma']):
+            filas=[(f"{r['n']} PJ · {r['v']} V · {r['e']} E · {r['d']} D",
+                    f"{r['gf']}–{r['gc']} goles · {r['puntos']:.2f} pts/PJ") for r in serie]
+            fin=max(fin,self.panel([x,derecha][i],y+72,ancho,p['ha'[i]]['nombre'],filas or [('Sin historial','')]))
+        return fin
+
     def panel(self,x,y,w,t,filas):
         alto=76+len(filas)*39
         self.caja(x,y,w,alto)
-        self.texto(x+22,y+34,t,24,WHITE,2)
+        self.texto(x+22,y+34,t,24,WHITE,2,lim=w-44)
         for j,(a,b) in enumerate(filas):
             yy=y+60+j*39
             if yy+40<58 or yy>self.H:
                 continue
             self.d.line((x+22,yy,x+w-22,yy),LINE)
-            self.texto(x+22,yy+19,a,16,WHITE,0,lim=w-(230 if b else 44))
-            self.texto(x+w-22,yy+19,b,16,{'Acierto':COLORES[2],'Fallo':COLORES[0]}.get(b,self.claro),1,'r',180)
+            self.texto(x+22,yy+19,a,14 if w<500 else 16,WHITE,0,lim=w-(202 if b else 44))
+            self.texto(x+w-22,yy+19,b,14 if w<500 else 16,{'Acierto':COLORES[2],'Fallo':COLORES[0]}.get(b,self.claro),1,'r',180)
         return y+alto
 
     def ficha(self,x,y,w,d):
