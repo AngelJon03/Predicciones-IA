@@ -495,7 +495,8 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
     if(vaciar){datos=[];fallos=[];ultima=null;}
     if(vigente()){consultar(false,true);temporizador=setInterval(()=>{
       const enCurso=modo==='analisis'?cruce?.vigente&&esDirecto(cruce):datos.some(p=>p.vigente&&esDirecto(p));
-      if(!cargando && (enCurso||Date.now()-ultimaConsulta>=60000))consultar(false);
+      const cerca=datos.some(p=>p.fase==='previo'&&Math.abs(p.fecha-Date.now())<=60000);
+      if(!cargando && (enCurso||Date.now()-ultimaConsulta>=(cerca?10000:60000)))consultar(false);
     },5000);}
   }
   function verJornada(vistaFiltro){

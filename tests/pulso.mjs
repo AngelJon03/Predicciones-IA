@@ -33,3 +33,18 @@ test('La ventaja aumenta la probabilidad local y el reparto suma 100',()=>{
   for(const reloj of [null,"90+1'","93'","120'","88:73"])assert.equal(proyectar({...p,reloj},pred),null);
   assert.equal(proyectar({...p,h:{marcador:null}},pred),null);
 });
+
+test('Próximo gol incluye el cierre sin goles y cuenta solo goles futuros',()=>{
+  const r=proyectar(p,desde_tasas(1.5,1.5));
+  assert.deepEqual(r.siguiente,[32,37,31]);
+  assert.equal(r.dosMas,26);
+  assert.deepEqual(proyectar({...p,reloj:"89'"},pred).siguiente,[2,97,1]);
+  assert.deepEqual(proyectar(p,[0,1,0,0,0]).siguiente,[0,100,0]);
+  assert.equal(proyectar(p,[0,1,0,null,1]),null);
+  assert.equal(proyectar({...p,vigente:false},pred),null);
+  for(let n=1;n<90;n++){
+    const z=proyectar({...p,reloj:String(n)},pred);
+    assert.equal(z.siguiente.reduce((a,b)=>a+b),100);
+    assert.ok(z.dosMas<=100-z.siguiente[1]);
+  }
+});

@@ -58,10 +58,17 @@ export function proyectar(p,pred){
   }
   if(minuto>=90)return null;
   const fraccion=1-minuto/90;
-  const local=reparto(pred[3]*fraccion),visita=reparto(pred[4]*fraccion);
+  const x=pred[3],y=pred[4];
+  if(![x,y,x+y].every(v=>Number.isFinite(v)&&v>=0))return null;
+  // Dos procesos Poisson independientes. Se incluye la masa sin más goles.
+  const lambda=(x+y)*fraccion;
+  const sinGol=Math.exp(-lambda),conGol=-Math.expm1(-lambda);
+  const siguiente=lambda?porcentajes([conGol*x/(x+y),sinGol,conGol*y/(x+y)]):[0,100,0];
+  const dosMas=Math.max(0,Math.round(100*(conGol-lambda*sinGol)));
+  const local=reparto(x*fraccion),visita=reparto(y*fraccion);
   const r=[0,0,0];
   local.forEach((x,i)=>visita.forEach((y,j)=>{r[h+i>a+j?0:h+i===a+j?1:2]+=x*y;}));
-  return {previo:porcentajes(pred.slice(0,3)),actual:porcentajes(r),minuto:Math.floor(minuto)};
+  return {previo:porcentajes(pred.slice(0,3)),actual:porcentajes(r),siguiente,dosMas,minuto:Math.floor(minuto)};
 }
 const referencias=new Map();
 export function proyeccionPartido(p,liga){

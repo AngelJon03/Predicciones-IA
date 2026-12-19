@@ -82,8 +82,13 @@ export function crearFuenteJornada(){
       if(!diasFuturos && partido?.liga.id===liga.id)dias.add(diaProveedor(partido.fecha));
       return [...dias].map(dia=>async()=>{
         const clave=liga.id+':'+dia,prev=cache.get(clave);
-        const activa=prev?.eventos.some(e=>e.competitions?.[0]?.status?.type?.state==='in');
-        if(!forzar && prev && !prev.revalidar && ahora-prev.instante<(agenda?55000:diasFuturos?300000:activa?4000:35000))return {...prev,liga,ok:true};
+        const activa=prev?.eventos.some(e=>((e.competitions?.[0]?.status||e.status)?.type?.state==='in'));
+        const proxima=prev&&!activa&&!diasFuturos&&prev.eventos.some(e=>{
+          const delta=Date.parse(e.date)-ahora;
+          return (e.competitions?.[0]?.status||e.status)?.type?.state==='pre'&&delta<=60000&&delta>=-900000;
+        });
+        const ttl=agenda?55000:diasFuturos?300000:activa?4000:proxima?10000:prev?.eventos.length?60000:180000;
+        if(!forzar && prev && !prev.revalidar && ahora-prev.instante<ttl)return {...prev,liga,ok:true};
         try{
           const j=await solicitar(base+(liga.codigo||codigos[liga.id])+'/scoreboard?dates='+dia+(diasFuturos?'&limit=1000':''),signal);
           if(!Array.isArray(j.events) || (diasFuturos && j.events.length>=1000))throw Error('Jornada inválida');

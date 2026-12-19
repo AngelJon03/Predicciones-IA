@@ -90,6 +90,16 @@ export function pintarProyeccion(box,p){
     col.append(nodo('span',t),nodo('b',r.actual[i]+' %'),barra,nodo('small','Antes '+r.previo[i]+' %'));
     fila.append(col);
   }
+  const gol=nodo('div');
+  gol.className='gol-restante';
+  for(const [i,t] of ['Local','Sin más goles','Visita'].entries()){
+    const col=nodo('div'),barra=nodo('i');
+    barra.style.setProperty('--p',r.siguiente[i]+'%');
+    col.append(nodo('span',t),nodo('b',r.siguiente[i]+' %'),barra);
+    gol.append(col);
+  }
   box.replaceChildren(nodo('strong','Proyección a 90 min · '+r.minuto+'′'),fila,
+    nodo('strong','Próximo gol hasta el 90′'),gol,
+    nodo('small','Dos o más goles adicionales · '+r.dosMas+' %'),
     nodo('small','Usa el marcador y el tiempo restante con el ritmo previo. No incluye expulsiones ni tiempo añadido.'));
 }
