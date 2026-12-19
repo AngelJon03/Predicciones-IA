@@ -19,3 +19,4 @@ windows/*.nsi linguist-language=NSIS linguist-detectable=true
 dist/fotos-jugadores.js linguist-generated=true
 docs/lenguajes.svg linguist-generated=true
 dist/cruces-pendientes.html linguist-generated=true
+docs/CanchaLab.html linguist-generated=true

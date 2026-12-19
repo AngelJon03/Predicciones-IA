@@ -138,3 +138,6 @@ tests/test_cuotas_locales.py|Comprueba el registro local de momios.
 tests/test_gemini_cancha.py|Prueba la integración opcional de Gemini en Python.
 tests/var.mjs|Distingue pausas ordinarias de revisiones VAR.
 tests/veredicto.mjs|Prueba el registro anterior al inicio y la evaluación independiente de mercados.
+docs/lector.py|Empaqueta el mapa, las fuentes y las notas en el lector local de código.
+docs/lector.html|Plantilla del lector para buscar una línea y preparar consultas manuales a otra IA.
+docs/notas.txt|Relaciona notas manuales con una línea y la huella de su contenido.

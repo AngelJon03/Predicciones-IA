@@ -1,6 +1,6 @@
 # Mapa del código de Cancha Lab
 
-140 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
+143 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
 
 Generado con `python docs/mapa.py`. Edita las descripciones en [modulos.txt](modulos.txt).
 Los enlaces de dependencias cubren importaciones locales reconocibles en Python y JavaScript/TypeScript. Los símbolos son funciones y clases públicas de nivel superior de Python y exportaciones directas habituales de JS/TS. Las llamadas por procesos, archivos y red se explican en la guía. La ausencia de enlaces no implica que un archivo esté sin uso.
@@ -619,6 +619,17 @@ Salida compilada de predicciones.py. Regenerar con la versión de Transcrypt del
 
 ## docs
 
+### [docs/lector.html](../docs/lector.html)
+
+Plantilla del lector para buscar una línea y preparar consultas manuales a otra IA.
+
+### [docs/lector.py](../docs/lector.py)
+
+Empaqueta el mapa, las fuentes y las notas en el lector local de código.
+
+- Símbolos principales · `notas`, `generar`
+- Importa · [docs/mapa.py](../docs/mapa.py)
+
 ### [docs/lenguajes.py](../docs/lenguajes.py)
 
 Regenera la gráfica de lenguajes del README desde los archivos de Git.
@@ -630,10 +641,15 @@ Regenera la gráfica de lenguajes del README desde los archivos de Git.
 Vincula descripciones, símbolos y dependencias y verifica la documentación de cada entrega.
 
 - Símbolos principales · `git`, `fuente`, `descripciones`, `analizar`, `enlaces`, `generar`, `validar_cambio`
+- Lo importan · [docs/lector.py](../docs/lector.py)
 
 ### [docs/modulos.txt](../docs/modulos.txt)
 
 Fuente editorial del mapa. Cada línea asocia una ruta con su responsabilidad.
+
+### [docs/notas.txt](../docs/notas.txt)
+
+Relaciona notas manuales con una línea y la huella de su contenido.
 
 <a id="grupo-8"></a>
 

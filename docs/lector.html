@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Cancha Lab · Guía del código</title>
+<style>
+*{box-sizing:border-box}body{background:#111118;color:#f7f7fc;font:16px/1.55 system-ui,sans-serif;max-width:1120px;margin:auto;padding:clamp(14px,3vw,36px)}
+header{border-bottom:1px solid #393947;margin-bottom:20px}h1{font-size:clamp(24px,4vw,36px);margin:.2em 0}strong,summary{color:#ff8993}p{margin:.55em 0 1em}
+small,label{color:#c5c5d5}button,input,select,textarea{font:inherit;padding:10px 12px;border:1px solid #515165;border-radius:9px;background:#21212c;color:inherit;min-width:0;max-width:100%}
+select,textarea{width:100%}textarea{font:14px/1.5 monospace}button,summary{cursor:pointer}button:hover{border-color:#ff8993}button.primary{background:#ff8993;color:#190f18;font-weight:700}
+nav,form,.acciones{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:14px 0}label{display:grid;gap:4px}form label:first-child{flex:1;min-width:min(220px,100%)}input[type=number]{width:94px}
+#filas{background:#1b1b25;border-radius:12px;overflow:hidden;margin:16px 0}.fila{padding:12px;display:grid;grid-template-columns:52px 1fr 1fr;gap:10px;border-bottom:1px solid #383849;overflow-wrap:anywhere}
+code{white-space:pre-wrap;font:14px/1.6 monospace;color:#b3dcff}b{font:14px/1.6 monospace;color:#ffabb4}.auto{color:#c6c7d6}aside{padding:14px;border:1px solid #47475d;border-radius:10px;overflow-wrap:anywhere}
+@media(max-width:680px){.fila{grid-template-columns:42px 1fr}.fila span{grid-column:2;font-size:14px}nav button{flex:auto}}
+</style>
+<header><strong>CANCHA LAB · GUÍA LOCAL</strong><h1>De la pantalla al código</h1>
+<p>Elige lo que aparece en tu captura. Busca el texto o la línea y prepara una consulta para tu IA.</p></header>
+<nav id="temas" aria-label="Atajos por pantalla"></nav>
+<label>Archivo del proyecto<select id="archivo"></select></label>
+<p id="rol"></p><details><summary>Archivos relacionados</summary><aside id="rel"></aside></details>
+<form id="buscar"><label>Buscar en este archivo<input id="texto" type="search" placeholder="Ej. siguiente"></label>
+<label>Desde<input id="inicio" type="number" min="1" value="1" required></label>
+<button>Ir</button></form>
+<small id="estado" role="status"></small>
+<div class="acciones"><button id="prev">← Anterior</button><button id="sig">Siguiente →</button><button class="primary" id="ia">Preparar consulta</button></div>
+<section hidden id="consulta"><label>Revisa y completa el mensaje antes de enviarlo. Oculta información privada en la captura y en el código.<textarea rows="10" id="prompt"></textarea></label><button id="copiar">Copiar texto</button> <span id="aviso" role="status"></span></section>
+<small>Las notas de autor explican decisiones. Las pistas automáticas interpretan la sintaxis y pueden equivocarse. El lector no envía datos.</small>
+<div id="filas"></div>
+<script type="application/json" id="datos">@@FUENTES@@</script>
+<script>
+'use strict';
+// Los datos se leen como texto. Nunca se ejecutan los archivos mostrados.
+const archivos=JSON.parse(document.getElementById('datos').textContent);
+const el=id=>document.getElementById(id);
+const lista=el('archivo'), inicio=el('inicio'), campo=el('texto'), paso=24;
+const rutas=Object.keys(archivos).sort();
+for(const ruta of rutas)lista.add(new Option(ruta,ruta));
+// Los atajos apuntan a la implementación y no solo a la pantalla.
+const atajos={'Pronóstico':'predicciones.py','Próximo gol':'dist/pulso.js','En vivo':'dist/directo.js','Alineaciones':'dist/alineaciones.js','Clima':'dist/clima.js','Aciertos':'dist/veredicto.js','Diseño':'dist/estilos.css','Windows':'windows/escritorio.py','Android':'android/src/Cancha.java'};
+for(const [nombre,ruta] of Object.entries(atajos)){
+ const boton=document.createElement('button');
+ boton.textContent=nombre;boton.onclick=()=>abrir(ruta,nombre==='Próximo gol'?47:1);
+ el('temas').append(boton);
+}
+// Da una orientación sintáctica por línea sin suponer lo que el autor quería hacer.
+function pista(ruta,codigo,indice=0){
+ const s=codigo.trim();
+ if(!s)return 'Separación visual entre bloques.';
+ if(ruta==='docs/modulos.txt')return 'Asocia el archivo de la izquierda con su función en el mapa.';
+ if(ruta==='docs/notas.txt')return 'Guarda la ruta, la línea, la huella del texto y la nota del autor.';
+ if(/^(\/\/|\/\*|<!--|# )/.test(s))return 'Comentario o título del bloque.';
+ if(/^[}\])>,;]+$/.test(s))return 'Cierra la expresión, la estructura o el bloque anterior.';
+ if(ruta.endsWith('.css'))return s.includes('{')?'Regla de estilo para '+s.split('{')[0].slice(0,90):'Parte de la hoja de estilos. Revisa el selector y el tamaño de pantalla.';
+ if(s.startsWith('<'))return s.startsWith('</')?'Cierra un elemento del documento.':'Define parte de la estructura o los atributos del documento.';
+ if(/^(import |from |export .* from |require\()/.test(s))return 'Conecta con otro módulo. Revisa la sección de archivos relacionados.';
+ if(/^(?:export )?(?:async )?(?:def|class|function|func|fn)\s/.test(s))return 'Declara una función, método o clase. Su firma indica los parámetros.';
+ if(/^(?:else )?(if|elif|unless)\b/.test(s))return 'Comprueba una condición antes de ejecutar la acción asociada.';
+ if(/^(else|case|switch)\b/.test(s))return 'Selecciona una rama alternativa según el caso.';
+ if(/^(for|while)\b/.test(s))return 'Repite el bloque para recorrer elementos o mientras se cumpla una condición.';
+ if(/^return\b/.test(s))return 'Finaliza esta llamada y entrega el resultado indicado al código que la invocó.';
+ if(/^(except|catch|finally|try)\b/.test(s))return 'Controla fallos o la limpieza al terminar el bloque.';
+ if(/^(throw|raise)\b/.test(s))return 'Interrumpe la ejecución normal indicando un error.';
+ if(/^(assert|test)\b/.test(s))return 'Define una prueba o comprueba que el comportamiento esperado se cumple.';
+ const dato=s.match(/^["']?([\w.-]+)["']?\s*:\s*/);
+ if(dato)return 'Entrada de datos o configuración. Clave '+dato[1]+'.';
+ if(s.includes('addEventListener('))return 'Conecta un evento de la interfaz con su controlador.';
+ if(/\.textContent\s*=/.test(s))return 'Actualiza el texto visible del elemento.';
+ const asigna=s.match(/^(?:export )?(?:(?:let|var|const) )?([\w.$]+)\s*([+*/-]?=)(?![=>])/);
+ if(asigna)return 'Asigna o actualiza '+asigna[1]+(s.includes('=>')?' mediante una función.':'.');
+ const llamada=s.match(/^([\w.$]+)\s*\(/);
+ if(llamada)return 'Llamada o firma de '+llamada[1]+'. Revisa argumentos y efectos del bloque.';
+ if(s.startsWith('.'))return 'Continúa una cadena de operaciones sobre el valor anterior.';
+ if(/^(await|async)\b/.test(s))return 'Operación asíncrona. Comprueba cuándo se obtiene el resultado y qué sucede si falla.';
+ if(/^(break|continue)\b/.test(s))return 'Modifica el recorrido del bucle o la selección actual.';
+ if(/^(export|module)\b/.test(s))return 'Expone una parte del módulo a otros archivos.';
+ if(ruta.endsWith('.sql'))return 'Expresión de la consulta local de momios. Comprueba las columnas y filtros asociados.';
+ if(ruta.endsWith('.yml'))return 'Parte de un paso o parámetro de GitHub Actions. La sangría define a qué tarea pertenece.';
+ if(s.includes('=>'))return 'Define una operación en línea. Revisa dónde se invoca y qué valores recibe.';
+ const tokens=s.match(/[a-zA-Z_$][\w$]*/g)||[];
+ return 'Fragmento de expresión'+(tokens.length?' con '+tokens.slice(0,3).join(', '):'')+'. Consulta las líneas '+Math.max(1,indice-2)+'–'+Math.min(archivos[ruta].lineas.length,indice+2)+' para leer la operación completa.';
+}
+// Cambiar de archivo invalida el fragmento de la consulta anterior.
+function abrir(ruta,n=1){
+ lista.value=ruta;campo.value='';inicio.max=archivos[ruta].lineas.length;
+ el('rol').textContent=archivos[ruta].rol;
+ const usan=rutas.filter(r=>archivos[r].deps.includes(ruta));
+ el('rel').textContent='Importa · '+(archivos[ruta].deps.join(', ')||'Sin enlaces detectados')+' — Lo importan · '+(usan.join(', ')||'Sin enlaces detectados');
+ mostrar(n);
+}
+// Limita el DOM y la consulta a una página, incluso en catálogos de miles de entradas.
+function mostrar(n){
+ const ruta=lista.value,f=archivos[ruta],total=f.lineas.length;
+ n=Math.min(total,Math.max(1,Math.floor(+n||1)));inicio.value=n;
+ const fin=Math.min(n+paso-1,total);
+ el('estado').textContent='Líneas '+n+'–'+fin+' de '+total+' · '+rutas.length+' archivos';
+ el('prev').disabled=n===1;el('sig').disabled=fin===total;
+ el('consulta').hidden=true;el('filas').replaceChildren();
+ for(let i=n;i<=fin;i++){
+  const linea=f.lineas[i-1],fila=document.createElement('div');
+  fila.className='fila';
+  const numero=document.createElement('b'),codigo=document.createElement('code'),nota=document.createElement('span');
+  numero.textContent=i;codigo.textContent=linea;
+  nota.className=f.notas[i]?'autor':'auto';
+  nota.textContent=f.notas[i]?'Autor · '+f.notas[i]:'Auto · '+pista(ruta,linea,i);
+  fila.append(numero,codigo,nota);el('filas').append(fila);
+ }
+ // Vincula el fragmento a una declaración cercana sin inferir el alcance exacto.
+ const declaracion=f.lineas.slice(0,n).reverse().find(t=>/^\s*(?:export )?(?:async )?(?:def|class|function|fn|func)\s+/.test(t));
+ const bloque=f.lineas.slice(n-1,fin).map((s,i)=>(n+i)+' │ '+s+(f.notas[n+i]?'  ⟵ '+f.notas[n+i]:'')).join('\n');
+ el('ia').onclick=()=>{
+  el('consulta').hidden=false;el('aviso').textContent='';
+  el('prompt').value=['Ayúdame con Cancha Lab de Angel Alejandro Torales. Estoy aprendiendo y haré los cambios manualmente.',
+   'Plataforma y versión [rellenar]. Qué hice [rellenar]. Qué veo en la captura [rellenar]. Qué esperaba [rellenar].',
+   'La web y el WebView Android usan dist. Windows dibuja con Tk y Pillow y consulta el motor Node. El modelo Python se compila con Transcrypt.',
+   ruta+' · '+f.rol,el('rel').textContent,
+   declaracion?'Declaración previa más cercana (verifica el alcance) · '+declaracion.trim():'',
+   'Código con números de referencia y notas tras ⟵. No incluyas números ni notas al devolver código.',
+   bloque,'Distingue hechos de hipótesis. Si falta contexto pide la ruta o función exacta. Indica archivo, texto a buscar, bloque a sustituir y código sin recortes. Explica cada línea modificada, los efectos en otras plataformas, prueba y reversión. Respeta AGENTS.md. No solicites claves.'].join('\n\n');
+ };
+}
+lista.onchange=()=>abrir(lista.value);
+el('prev').onclick=()=>mostrar(+inicio.value-paso);
+el('sig').onclick=()=>mostrar(+inicio.value+paso);
+el('buscar').onsubmit=e=>{
+ e.preventDefault();
+ const q=campo.value.trim().toLowerCase(),l=archivos[lista.value].lineas;
+ if(!q)return mostrar(inicio.value);
+ const coincide=s=>s.toLowerCase().includes(q);
+ let i=l.findIndex((s,j)=>j>=+inicio.value-1&&coincide(s));
+ if(i<0)i=l.findIndex(coincide);
+ if(i<0){el('estado').textContent='Sin coincidencias en este archivo.';return;}
+ mostrar(i+1);
+};
+// El portapapeles puede estar bloqueado en archivos locales. Conserva la selección manual.
+el('copiar').onclick=async()=>{
+ const caja=el('prompt');caja.select();
+ try{await navigator.clipboard.writeText(caja.value);el('aviso').textContent='Copiado';}
+ catch{el('aviso').textContent='Texto seleccionado. Usa la opción Copiar del dispositivo.';}
+};
+abrir('dist/pulso.js',47);
+</script>
+</html>

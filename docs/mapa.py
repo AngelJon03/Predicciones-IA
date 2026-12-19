@@ -22,7 +22,9 @@ def git(*args):
 
 def fuente(ruta):
     """Distingue configuración ejecutable de entradas y recursos deportivos."""
-    if ruta == 'docs/modulos.txt':
+    if ruta == 'docs/CanchaLab.html':
+        return False  # Salida del lector. Incluirla haría que se copiara a sí misma.
+    if ruta in ('docs/modulos.txt', 'docs/notas.txt'):
         return True
     if ruta.startswith(('dist/data/', 'fuentes/')) and ruta.endswith('.json'):
         return False

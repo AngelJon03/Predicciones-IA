@@ -10,6 +10,10 @@
 
 **Para continuar el desarrollo** · [Guía para personas e IA](AGENTS.md) · [Arquitectura](docs/CONTEXTO.md) · [Mapa del código](docs/MAPA.md) · [Bitácora](docs/bitacora/)
 
+## ¿Quieres continuar con Gemini u otra IA?
+
+Abre [la guía para trabajar con capturas](docs/ayuda/README.md) o [descarga el lector de código](docs/CanchaLab.html) con la flecha **Download raw file**. Ábrelo en tu navegador, elige la pantalla y pulsa **Preparar consulta**. Copia el fragmento revisado y adjunta tu captura. Funciona sin Codex ni clave de API. Las notas de autor y las pistas automáticas se distinguen en cada línea.
+
 ![Portada de Cancha Lab con los resultados recientes de la Liga MX](docs/portada.png)
 
 ## Próximo gol en vivo · 2.6.0

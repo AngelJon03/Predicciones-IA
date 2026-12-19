@@ -1,0 +1,116 @@
+predicciones.py|1|5d711d9f6c1d|Identifica la fuente Python del módulo generado con Transcrypt.
+predicciones.py|4|7e7220a48e3f|Combina estadísticas de dos rivales con factores multiplicativos para estimar goles de un equipo.
+predicciones.py|5|1c32888f32bd|Promedia el ataque propio y los goles que concede el rival.
+predicciones.py|6|1615b5d600a2|Convierte la forma reciente en un ajuste de hasta ±12 % si la forma está entre −1 y 1.
+predicciones.py|7|f6e744d722ef|Multiplica los ajustes y acota la media entre 0.08 y 8 para evitar extremos.
+predicciones.py|10|41b9486cf39f|Recibe la media esperada y construye la distribución de goles de un equipo.
+predicciones.py|11|dfbef0dfac4a|Explica por qué se puede omitir el factor exponencial común al normalizar.
+predicciones.py|12|91dc38b51699|Asigna al caso de cero goles un peso inicial de uno. Todavía no es una probabilidad.
+predicciones.py|13|03c708139bee|Considera de uno a 31 goles además del caso cero.
+predicciones.py|14|26982caaaf15|Obtiene cada peso a partir del anterior, sin calcular factoriales.
+predicciones.py|15|638828cfdf4f|Suma los pesos para normalizar el conjunto.
+predicciones.py|16|8ca3a29cdca8|Devuelve una lista donde el índice representa goles y el valor su probabilidad.
+predicciones.py|19|8eb647831c82|Entrada del cálculo base con los dos equipos, el historial y la opción de sede neutral.
+predicciones.py|20|a180dc03797e|Define el orden de los seis campos de cada equipo. Cambiarlo afecta a todos los consumidores.
+predicciones.py|21|98a5a60a2d81|Las victorias y derrotas se leen desde el lado local.
+predicciones.py|22|0aed392a9d9b|Especifica las nueve posiciones del resultado que reciben los clientes.
+predicciones.py|23|b6d267efe80a|Termina la descripción del formato de datos de analizar.
+predicciones.py|24|738da85a445b|Usa 1.35 goles como referencia cuando hay pocos partidos.
+predicciones.py|25|85bc329f8e2e|El índice elige goles a favor o en contra de un equipo.
+predicciones.py|26|335472048952|Añade el equivalente a tres partidos de referencia para suavizar muestras pequeñas.
+predicciones.py|28|0cea22e1f3a9|Separa victorias, empates y derrotas del historial directo.
+predicciones.py|29|58b5d735543d|Atenúa el balance de victorias con cinco partidos de margen. Sin antecedentes da cero.
+predicciones.py|30|1946789a961f|Para el local combina goles propios a favor con goles en contra del visitante y forma local.
+predicciones.py|31|30d384fddfc4|Aplica un factor de 1.05 salvo en sede neutral, más plantilla, ritmo y sesgo histórico.
+predicciones.py|32|e2b4bd82ab8c|Para la visita invierte las funciones de ataque y defensa.
+predicciones.py|33|08dc12c53185|Reduce la tasa visitante un 5 % salvo en sede neutral e invierte el sesgo histórico.
+predicciones.py|34|3e9e786d70ad|Transforma las dos medias obtenidas en mercados y marcador.
+predicciones.py|37|98bd242328ad|Entrada reutilizable cuando ya se conocen las dos tasas. No vuelve a calcular la forma.
+predicciones.py|38|9ee5546d6c09|Fija el horizonte del cálculo en los 90 minutos reglamentarios.
+predicciones.py|39|f39121efbbc9|Construye una distribución de goles independiente por equipo.
+predicciones.py|40|ad1c3aad67c9|Reserva acumuladores para victoria local, empate y victoria visitante en ese orden.
+predicciones.py|41|7cb025b0fc11|Inicializa la búsqueda del marcador individual más probable.
+predicciones.py|42|b63271c33820|Reserva los acumuladores de más de 2.5 goles y ambos anotan.
+predicciones.py|43|018b2be7a53c|Recorre cada posible número de goles locales.
+predicciones.py|44|f2228a2b3483|Lo combina con cada posible número de goles visitantes.
+predicciones.py|45|f2207a7b2c63|Supone independencia al multiplicar las dos probabilidades.
+predicciones.py|46|909212567e14|Selecciona los marcadores con tres goles o más.
+predicciones.py|47|11f0002d8e57|Añade su probabilidad al mercado de más de 2.5 goles.
+predicciones.py|48|95ccc5c4d6cb|Exige al menos un gol de cada lado.
+predicciones.py|49|5b286255b206|Acumula la probabilidad de ambos anotan.
+predicciones.py|50|3747e36b4672|Clasifica el marcador en las posiciones 0 local, 1 empate o 2 visitante.
+predicciones.py|51|e6d4cda592ea|Suma al resultado correspondiente el peso de ese marcador concreto.
+predicciones.py|52|c6c178cc2d11|Solo sustituye el marcador más probable si el peso es estrictamente mayor.
+predicciones.py|53|d1823f80a698|Guarda probabilidad y tantos de la mejor combinación encontrada.
+predicciones.py|54|27c62074f806|Añade las dos tasas, el marcador y los dos mercados a los tres resultados.
+predicciones.py|55|ee69eb20b4de|Devuelve las nueve posiciones. El marcador más probable puede diferir del ganador agregado.
+dist/pulso.js|1|b001ba4f9339|Trae la distribución de goles de la versión compilada del modelo Python.
+dist/pulso.js|2|ac5cecb2d497|Convierte probabilidades a enteros que suman 100.
+dist/pulso.js|3|64dcc784d5c7|Obtiene la previsión anterior al partido para que el marcador actual no la reescriba.
+dist/pulso.js|5|89b5002f2d6f|Solo acepta dígitos. Un dato ausente se conserva como desconocido y el cero es válido.
+dist/pulso.js|6|5e63a988563c|Define las categorías configurables de avisos.
+dist/pulso.js|7|a8d94cf929ad|Activa los avisos visuales por defecto y deja el sonido apagado.
+dist/pulso.js|8|a6c22a7ab656|Identifica el gol por equipo, minuto y autor para comparar lecturas.
+dist/pulso.js|9|709a96023b47|Recibe el partido y la hora de consulta y crea una instantánea.
+dist/pulso.js|10|f52612ec50ac|Conserva marcadores, fase, identificadores de goles, total de rojas y momento de lectura.
+dist/pulso.js|12|bfc2bbd3225f|Compara dos lecturas del mismo encuentro para avisar solo de novedades.
+dist/pulso.js|13|74cc4b42d10a|Empieza sin avisos y normaliza la lectura actual.
+dist/pulso.js|14|8432453045ef|Descarta primeras lecturas, datos desactualizados, intervalos de más de dos minutos y retrocesos del reloj.
+dist/pulso.js|15|00015ea4e32b|Evita avisos de fases ajenas al directo o posteriores a un final ya registrado.
+dist/pulso.js|16|c90ff71b5b1f|Forma el título con los dos clubes y usa una raya si falta el tanteo.
+dist/pulso.js|17|8011b22ce9fb|Adjunta categoría, texto y reloj o etiqueta a cada aviso.
+dist/pulso.js|18|a12576cfecee|Solo anuncia una transición si la fase cambió.
+dist/pulso.js|19|2f3c99ee1ce8|Distingue el inicio del encuentro de una reanudación.
+dist/pulso.js|20|7aa5a7cef1c8|Señala el regreso del descanso.
+dist/pulso.js|21|0f721aee101c|Anuncia el medio tiempo.
+dist/pulso.js|23|1ad4c6ed898a|Exige los cuatro valores de marcador antes de calcular variaciones.
+dist/pulso.js|24|ba6cb8290eb3|Resta las lecturas para identificar qué lado anotó.
+dist/pulso.js|25|47fe74f4eb6d|Trata una reducción como corrección, sin atribuirla automáticamente al VAR.
+dist/pulso.js|26|d76b7c788cf5|Si solo aumentó un gol intenta identificarlo.
+dist/pulso.js|27|84d5d52d175e|Elige al equipo beneficiado por el cambio.
+dist/pulso.js|28|049b5ab16d28|Filtra los goles asociados a ese identificador de equipo.
+dist/pulso.js|29|bda67bfc08e2|Excluye los goles presentes en la lectura anterior.
+dist/pulso.js|30|956bdc0bc834|Atribuye autor únicamente cuando el recuento coincide y hay una sola novedad.
+dist/pulso.js|31|2f0c77012ef9|Muestra penal o autogol si está especificado y omite el nombre si falta.
+dist/pulso.js|32|df7d7a2a2573|Ante varios goles juntos anuncia el nuevo tanteo sin adivinar la secuencia.
+dist/pulso.js|34|bfe91920d7a7|Avisa de una expulsión solo si ambos totales son conocidos y el actual aumentó.
+dist/pulso.js|35|f8b52a6c4722|Comunica el final después de los posibles goles del último intervalo.
+dist/pulso.js|36|918e17c02661|Devuelve los avisos para que cada cliente elija cómo presentarlos.
+dist/pulso.js|39|3250393cbebe|Selecciona la revisión o decisión arbitral que corresponde mostrar.
+dist/pulso.js|40|b551530471b9|Busca una revisión marcada como activa por la fuente.
+dist/pulso.js|41|ef6daabe32ac|Si hay hora válida, deja de tratarla como activa a los seis minutos.
+dist/pulso.js|42|10e3648b4e83|Si ya no hay revisión activa, toma la primera decisión disponible.
+dist/pulso.js|43|7b5694b00cfc|Forma una clave de deduplicación y conserva el minuto. Sin evento devuelve null.
+dist/pulso.js|46|e570fe90ee99|Documenta que el cálculo no cubre prórroga ni tandas.
+dist/pulso.js|47|5892988e1e23|Recibe el partido normalizado y el vector de pronóstico anterior al inicio.
+dist/pulso.js|48|8a2a2e899f7e|Lee ambos marcadores como enteros, manteniendo el cero.
+dist/pulso.js|49|82d5775cb6c9|Oculta la proyección si faltan valores esenciales, hay tanda o los datos caducaron.
+dist/pulso.js|50|a5f6c15d3fc1|En el descanso toma 45 minutos como tiempo consumido.
+dist/pulso.js|51|75b36282b98d|Fuera del descanso necesita analizar el reloj.
+dist/pulso.js|52|57ca1223617d|Exige juego activo con un reloj utilizable.
+dist/pulso.js|53|0471b659fd91|Reconoce minuto simple, segundos y añadido mediante una expresión regular.
+dist/pulso.js|54|663f355b7af3|Rechaza un formato de reloj desconocido.
+dist/pulso.js|55|1d6034649d4c|Convierte el grupo principal en minutos.
+dist/pulso.js|56|8e1f0a35d36e|Convierte segundos válidos a una fracción de minuto.
+dist/pulso.js|57|033d671b1bb8|Solo admite añadido al 45 y lo trata como descanso a efectos del tiempo restante.
+dist/pulso.js|59|745042583c6c|Detiene las proyecciones al llegar al minuto 90.
+dist/pulso.js|60|40a2dbdb5d62|Calcula la proporción de partido pendiente. Al 60 queda un tercio.
+dist/pulso.js|61|f9f5a3740ecf|Recupera los goles esperados de local y visita de las posiciones 3 y 4.
+dist/pulso.js|62|2f5d9de602a6|Evita tasas negativas, infinitas o ausentes.
+dist/pulso.js|63|6f20f110b918|Declara el supuesto de independencia entre las dos tasas.
+dist/pulso.js|64|20779a5d222e|Calcula cuántos goles adicionales se esperan al mantener el ritmo previo.
+dist/pulso.js|65|2e92e3402b16|Calcula la probabilidad de cero goles adicionales y su complemento con precisión para tasas pequeñas.
+dist/pulso.js|66|55f033b0572b|Reparte la opción de gol entre ambos clubes según sus tasas. Sin tasa asigna 100 % a ningún gol.
+dist/pulso.js|67|4283845aef42|Resta la probabilidad de exactamente un gol a la de al menos uno para estimar dos o más.
+dist/pulso.js|68|93f603cd2d62|Construye las distribuciones de goles adicionales por separado.
+dist/pulso.js|69|b5fc70c78ca0|Prepara tres acumuladores para el resultado final.
+dist/pulso.js|70|2dc27f421435|Suma los goles potenciales a los actuales y agrupa los pesos en local, empate o visita.
+dist/pulso.js|71|ab39f5758ac5|Entrega los porcentajes previos y actuales, el siguiente gol, los dos adicionales y el minuto.
+dist/pulso.js|73|40bece2864d7|Mantiene en memoria una referencia previa por encuentro para evitar cálculos repetidos.
+dist/pulso.js|74|b5da0c602f2c|Adaptador común de la vista web y del motor de Windows.
+dist/pulso.js|75|68a3d65ff783|Omite encuentros fuera de juego o descanso y datos marcados como obsoletos.
+dist/pulso.js|76|6dd6f8ce8d60|La clave combina competición, encuentro, clubes e inicio para separar referencias.
+dist/pulso.js|77|09888b9c97dd|Solo pide un resumen previo cuando falta la clave.
+dist/pulso.js|78|b30f8e68174d|Vacía la memoria de referencias al alcanzar 200 entradas.
+dist/pulso.js|79|e5ac68786bea|Guarda la predicción previa asociada al encuentro.
+dist/pulso.js|81|58df6f624a13|Recalcula con el reloj y marcador nuevos reutilizando el pronóstico previo.

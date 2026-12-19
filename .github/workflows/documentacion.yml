@@ -27,3 +27,4 @@ jobs:
           else
             python docs/mapa.py --check --base "$BASE"
           fi
+          python docs/lector.py --check

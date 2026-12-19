@@ -22,3 +22,7 @@ Estas instrucciones se aplican a todo el repositorio. Documenta en español cada
 3. Añade las fuentes al índice y ejecuta `python docs/mapa.py` y `python docs/lenguajes.py`. Revisa y añade los resultados y la ficha. Ejecuta las pruebas indicadas en [CONTRIBUTING](CONTRIBUTING.md).
 4. Tras confirmar los cambios ejecuta `python docs/mapa.py --check --base SHA_INICIAL` sustituyendo SHA_INICIAL por el commit anterior a la tarea. Revisa el resultado de Actions. El mapa y la bitácora son parte de la entrega.
 5. Para cambios de producto coordina web, APK y EXE según el README. Distingue compilado, probado y publicado. Para documentación sola conserva la versión vigente. Incluye enlaces al repositorio, publicación y web.
+
+## Entrega manual a otra IA
+
+Consulta la [guía de capturas](docs/ayuda/README.md). Documenta cada línea cambiada de lógica relevante en su contexto. Para notas específicas usa `docs/notas.txt` y revisa las huellas tras mover líneas. Mantén fuera del lector secretos y archivos privados. Tras regenerar el mapa ejecuta `python docs/lector.py` y `python docs/lector.py --check`. Incluye `docs/CanchaLab.html` en la entrega. Es una copia generada para lectura local y queda fuera de `dist/`.

@@ -35,3 +35,7 @@ La web se publica por Sites. Un push por sí solo no actualiza las instalaciones
 ## Mantenimiento de esta guía
 
 El mapa se deriva de las rutas rastreadas por Git y de [modulos.txt](modulos.txt). El verificador compara las rutas modificadas con las fichas fechadas editadas en el mismo envío. Agrupa recursos gráficos, CSV, fuentes tipográficas y datos deportivos fuera del mapa. Describe cambios de esos recursos en la ficha de su productor. La comprobación automática detecta omisiones estructurales. La exactitud de las explicaciones y los enlaces indirectos requieren revisión humana.
+
+## Entrega manual a otra IA
+
+Consulta la [guía de capturas](ayuda/README.md). Documenta cada línea cambiada de lógica relevante en su contexto. Para notas específicas usa `docs/notas.txt` y revisa las huellas tras mover líneas. Mantén fuera del lector secretos y archivos privados. Tras regenerar el mapa ejecuta `python docs/lector.py` y `python docs/lector.py --check`. Incluye `docs/CanchaLab.html` en la entrega. Es una copia generada para lectura local y queda fuera de `dist/`.

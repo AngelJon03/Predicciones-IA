@@ -29,3 +29,7 @@ Describe el problema, el cambio y las pruebas en tu pull request. Deja fuera cla
 Sigue [AGENTS.md](AGENTS.md). Crea una ficha fechada en [la bitácora](docs/bitacora/) con [esta plantilla](docs/PLANTILLA.md). Explica la finalidad, las funciones afectadas, las dependencias y cómo comprobar o revertir el cambio. Para una optimización registra la medición o reconoce si falta medir.
 
 Mantén una línea por fuente en `docs/modulos.txt`, con ruta y descripción separadas por `|`. Tras añadir las fuentes al índice, ejecuta `python docs/mapa.py` y confirma también `docs/MAPA.md`. Después del commit ejecuta `python docs/mapa.py --check --base SHA_INICIAL`, reemplazando el último argumento por la revisión anterior a la tarea. GitHub Actions comprueba los envíos a main y las solicitudes de incorporación.
+
+## Entrega manual a otra IA
+
+Consulta la [guía de capturas](docs/ayuda/README.md). Documenta cada línea cambiada de lógica relevante en su contexto. Para notas específicas usa `docs/notas.txt` y revisa las huellas tras mover líneas. Mantén fuera del lector secretos y archivos privados. Tras regenerar el mapa ejecuta `python docs/lector.py` y `python docs/lector.py --check`. Incluye `docs/CanchaLab.html` en la entrega. Es una copia generada para lectura local y queda fuera de `dist/`.
