@@ -71,3 +71,24 @@ test('El marcador limita los finales y las correcciones reabren mercados',()=>{
   assert.equal(jugar(3,0).mas,'Ya ocurrió');
   assert.equal(proyectar(p,[0,1,0,0,0]).cierre.marcadores.length,1);
 });
+
+test('Cada gol hipotético equivale a recalcular con ese marcador sin mutar el partido',()=>{
+  for(const reloj of ["1'","45+2'","63:30","89:59"])for(const h of [0,1,3])for(const a of [0,1,2]){
+    const partido={...p,reloj,h:{marcador:String(h)},a:{marcador:String(a)}};
+    const copia=structuredClone(partido);
+    const r=proyectar(partido,pred);
+    assert.deepEqual(r.impacto[0].valores,r.actual);
+    for(const [i,l,v] of [[1,h+1,a],[2,h,a+1]]){
+      const esperado=proyectar({...partido,h:{marcador:l},a:{marcador:v}},pred);
+      assert.equal(r.impacto[i].marcador,l+'–'+v);
+      assert.deepEqual(r.impacto[i].valores,esperado.actual);
+      assert.equal(r.impacto[i].valores.reduce((x,y)=>x+y),100);
+    }
+    assert.deepEqual(partido,copia);
+  }
+});
+
+test('Un gol de visita empata el 1–0 si ya no se esperan más goles',()=>{
+  const r=proyectar(p,[0,1,0,0,0]);
+  assert.deepEqual(r.impacto.map(f=>f.valores),[[100,0,0],[100,0,0],[0,100,0]]);
+});

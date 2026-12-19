@@ -43,3 +43,7 @@ Consulta la [guía de capturas](ayuda/README.md). Documenta cada línea cambiada
 ## Desde 2.7.0 · Marcadores al 90′
 
 En `dist/pulso.js`, `proyectar` entrega `cierre` con marcadores, ambos y mas. Se calcula al recorrer los posibles tantos restantes. Web y Android leen el objeto en `dist/avisos.js` y Windows en `windows/escritorio.py` por medio de `windows/motor.mjs`. El panel es provisional y no altera el registro previo ni el veredicto final.
+
+## Desde 2.8.0 · Impacto de un gol
+
+La función proyectar en `dist/pulso.js` agrega impacto con tres filas de lado, marcador y valores. Durante la misma pasada por los marcadores posibles, clasifica cada peso según la diferencia original y la diferencia desplazada en un tanto a cada lado. `dist/avisos.js` y `windows/escritorio.py` presentan la comparación sin crear eventos. Para reproducirla usa `node --test tests/pulso.mjs`.

@@ -113,9 +113,29 @@ export function pintarProyeccion(box,p){
     fila.append(nodo('span',nombre),nodo('strong',dato));
     mercados.append(fila);
   }
+  // Tabla semántica para comparar el mismo minuto sin generar eventos ficticios.
+  const tabla=nodo('table');
+  tabla.className='impacto-gol';
+  tabla.append(nodo('caption','¿Qué pasa si marca ahora?'));
+  const cabecera=tabla.createTHead().insertRow();
+  for(const titulo of ['Escenario','Local','Empate','Visita']){
+    const celda=nodo('th',titulo);
+    celda.scope='col';cabecera.append(celda);
+  }
+  const cuerpo=tabla.createTBody();
+  for(const caso of r.impacto){
+    const fila=cuerpo.insertRow(),titulo=nodo('th',caso.lado);
+    titulo.scope='row';titulo.append(nodo('span',caso.marcador));fila.append(titulo);
+    for(const valor of caso.valores){
+      const celda=fila.insertCell();
+      celda.textContent=valor+' %';
+      if(valor===Math.max(...caso.valores))celda.className='destacado';
+    }
+  }
   box.replaceChildren(nodo('strong','Proyección a 90 min · '+r.minuto+'′'),fila,
     nodo('strong','Próximo gol hasta el 90′'),gol,
     nodo('small','Dos o más goles adicionales · '+r.dosMas+' %'),
     nodo('strong','Marcadores probables al 90′'),cierre,mercados,
+    tabla,nodo('small','Simulación al mismo minuto. Cada fila estima el resultado al 90′.'),
     nodo('small','Usa el marcador y el tiempo restante con el ritmo previo. No incluye expulsiones ni tiempo añadido.'));
 }

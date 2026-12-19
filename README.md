@@ -16,6 +16,12 @@ Abre [la guía para trabajar con capturas](docs/ayuda/README.md) o [descarga el 
 
 ![Portada de Cancha Lab con los resultados recientes de la Liga MX](docs/portada.png)
 
+## ¿Qué pasa si marca ahora? · 2.8.0
+
+En **En vivo**, bajo los marcadores probables, compara el resultado actual con dos hipótesis al mismo minuto. Una fila añade un gol al local y otra al visitante. Las columnas muestran quién ganaría o si empatarían al minuto 90. El fondo destaca la probabilidad mayor de cada fila, incluidos empates por redondeo.
+
+Si van 1–0, las filas simulan 2–0 y 1–1. Las tres estimaciones conservan el ritmo previo y el tiempo restante. No estiman cuándo ocurrirá un gol ni generan avisos o aciertos. Los porcentajes son enteros redondeados. Un 0 % puede representar una probabilidad pequeña.
+
 ## Marcadores probables en vivo · 2.7.0
 
 En **En vivo**, debajo de «Próximo gol», verás hasta tres marcadores posibles al minuto 90, en orden local–visitante. Cada porcentaje corresponde a un marcador exacto. Pueden sumar menos del 100 % porque hay otros resultados posibles.

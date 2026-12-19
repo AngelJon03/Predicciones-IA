@@ -958,7 +958,7 @@ class Vista:
             return self.panel(x,yy,w,'Balance del pronóstico',filas or [('Sin pronóstico verificable previo al inicio','')])
         if p.get('proyeccion'):
             proy=p['proyeccion']
-            self.caja(x,yy,w,486)
+            self.caja(x,yy,w,666)
             self.texto(x+20,yy+26,f"Proyección a 90 min · {proy['minuto']}′",22,self.claro,2)
             self.probas(x+20,yy+48,w-40,dict(porcentajes=proy['actual']))
             a,b,c=proy['previo']
@@ -977,8 +977,23 @@ class Vista:
                 self.texto(izq+ancho-14,yy+370,final['probabilidad'],16,self.ink,1,'r')
             self.texto(x+20,yy+426,'Ambos anotan · '+cierre['ambos'],16,self.ink,1)
             self.texto(x+w-20,yy+426,'Más de 2.5 goles · '+cierre['mas'],16,self.ink,1,'r')
-            self.texto(x+20,yy+458,'Ritmo previo, marcador y tiempo restante. Sin expulsiones ni añadido.',14,self.grey)
-            yy+=502
+            # Comparación de escenarios recibidos por JSON, sin tocar el marcador real.
+            self.texto(x+20,yy+464,'¿Qué pasa si marca ahora?',20,self.claro,2)
+            self.texto(x+w-20,yy+464,'Simulación al mismo minuto · Resultado al 90′',14,self.grey,0,'r')
+            paso=(w-260)//3
+            for i,nombre in enumerate(('Local','Empate','Visita')):
+                self.texto(x+240+i*paso+paso//2,yy+493,nombre,14,self.grey,1,'m')
+            for j,caso in enumerate(proy['impacto']):
+                alto=yy+522+j*37
+                self.texto(x+20,alto,caso['lado'],15,self.ink,1)
+                self.texto(x+205,alto,caso['marcador'],17,self.claro,2,'r')
+                for i,valor in enumerate(caso['valores']):
+                    izq=x+240+i*paso
+                    lider=valor==max(caso['valores'])
+                    self.caja(izq,alto-16,paso-4,32,self.tono if lider else self.card,None,6)
+                    self.texto(izq+paso//2,alto,str(valor)+' %',16,self.claro if lider else self.ink,1,'m')
+            self.texto(x+20,yy+638,'Ritmo previo, marcador y tiempo restante. Sin expulsiones ni añadido.',14,self.grey)
+            yy+=682
         if d.get('revision'):
             rev=d['revision']
             self.texto(x+12,yy+15,rev['texto']+'   '+rev['minuto'],18,self.claro,1)

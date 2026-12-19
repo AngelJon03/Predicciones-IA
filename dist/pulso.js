@@ -69,10 +69,15 @@ export function proyectar(p,pred){
   const r=[0,0,0];
   // Reutiliza el recorrido 1X2. Solo conserva las tres combinaciones de mayor peso.
   const finales=[];
+  // Sin cambiar el reloj, desplaza el margen un gol en cada sentido.
+  const siLocal=[0,0,0],siVisita=[0,0,0];
   let ambos=0,mas=0;
   local.forEach((pl,i)=>visita.forEach((pv,j)=>{
     const peso=pl*pv, casa=h+i, fuera=a+j;
     r[casa>fuera?0:casa===fuera?1:2]+=peso;
+    const margen=casa-fuera;
+    siLocal[margen>=0?0:margen===-1?1:2]+=peso;
+    siVisita[margen>1?0:margen===1?1:2]+=peso;
     if(casa>0&&fuera>0)ambos+=peso;
     if(casa+fuera>=3)mas+=peso;
     if(!peso||finales.length===3&&peso<=finales[2].peso)return;
@@ -87,7 +92,14 @@ export function proyectar(p,pred){
     ambos:h&&a?'Ya ocurrió':etiqueta(ambos),
     mas:h+a>=3?'Ya ocurrió':etiqueta(mas)
   };
-  return {previo:porcentajes(pred.slice(0,3)),actual:porcentajes(r),siguiente,dosMas,cierre,minuto:Math.floor(minuto)};
+  // Datos separados del registro real. Cada fila distribuye su propio 100 %.
+  const actual=porcentajes(r);
+  const impacto=[
+    {lado:'Actual',marcador:h+'–'+a,valores:actual},
+    {lado:'Si marca local',marcador:(h+1)+'–'+a,valores:porcentajes(siLocal)},
+    {lado:'Si marca visita',marcador:h+'–'+(a+1),valores:porcentajes(siVisita)}
+  ];
+  return {previo:porcentajes(pred.slice(0,3)),actual,siguiente,dosMas,cierre,impacto,minuto:Math.floor(minuto)};
 }
 const referencias=new Map();
 export function proyeccionPartido(p,liga){

@@ -104,33 +104,32 @@ dist/pulso.js|66|55f033b0572b|Reparte la opción de gol entre ambos clubes segú
 dist/pulso.js|67|4283845aef42|Resta la probabilidad de exactamente un gol a la de al menos uno para estimar dos o más.
 dist/pulso.js|68|93f603cd2d62|Construye las distribuciones de goles adicionales por separado.
 dist/pulso.js|69|b5fc70c78ca0|Prepara tres acumuladores para el resultado final.
-dist/pulso.js|92|40bece2864d7|Mantiene en memoria una referencia previa por encuentro para evitar cálculos repetidos.
-dist/pulso.js|93|b5da0c602f2c|Adaptador común de la vista web y del motor de Windows.
-dist/pulso.js|94|68a3d65ff783|Omite encuentros fuera de juego o descanso y datos marcados como obsoletos.
-dist/pulso.js|95|6dd6f8ce8d60|La clave combina competición, encuentro, clubes e inicio para separar referencias.
-dist/pulso.js|96|09888b9c97dd|Solo pide un resumen previo cuando falta la clave.
-dist/pulso.js|97|b30f8e68174d|Vacía la memoria de referencias al alcanzar 200 entradas.
-dist/pulso.js|98|e5ac68786bea|Guarda la predicción previa asociada al encuentro.
-dist/pulso.js|100|58df6f624a13|Recalcula con el reloj y marcador nuevos reutilizando el pronóstico previo.
+dist/pulso.js|104|40bece2864d7|Mantiene en memoria una referencia previa por encuentro para evitar cálculos repetidos.
+dist/pulso.js|105|b5da0c602f2c|Adaptador común de la vista web y del motor de Windows.
+dist/pulso.js|106|68a3d65ff783|Omite encuentros fuera de juego o descanso y datos marcados como obsoletos.
+dist/pulso.js|107|6dd6f8ce8d60|La clave combina competición, encuentro, clubes e inicio para separar referencias.
+dist/pulso.js|108|09888b9c97dd|Solo pide un resumen previo cuando falta la clave.
+dist/pulso.js|109|b30f8e68174d|Vacía la memoria de referencias al alcanzar 200 entradas.
+dist/pulso.js|110|e5ac68786bea|Guarda la predicción previa asociada al encuentro.
+dist/pulso.js|112|58df6f624a13|Recalcula con el reloj y marcador nuevos reutilizando el pronóstico previo.
 dist/pulso.js|70|51a4152e21c8|Explica por qué basta una única pasada para todos los resultados.
 dist/pulso.js|71|8694c3454bdf|Prepara una lista ordenada de hasta tres marcadores finales.
-dist/pulso.js|72|4dce8faf98d1|Inicializa los acumuladores para ambos anotan y tres o más goles.
-dist/pulso.js|73|321892d84d7a|Cruza los goles restantes locales con los visitantes.
-dist/pulso.js|74|bfb90ce48fdd|Calcula la probabilidad conjunta y suma los goles ya anotados a cada lado.
-dist/pulso.js|75|72e67a7cba78|Conserva la suma original de probabilidades para local, empate y visita.
-dist/pulso.js|76|a3515d0fbc19|Ambos anotan si los dos terminan con al menos un gol.
-dist/pulso.js|77|3184211759e5|Más de 2.5 se cumple desde el tercer gol total del encuentro.
-dist/pulso.js|78|3ff4ac885a5a|Excluye un candidato sin peso o que no puede entrar al podio, después de acumular su aporte.
-dist/pulso.js|79|729f032f453b|Busca la primera probabilidad inferior y conserva el orden en empates.
-dist/pulso.js|80|60e364881f3c|Inserta el candidato por probabilidad descendente, o al final si no supera a ninguno.
-dist/pulso.js|81|b7780ad7560c|Retira el cuarto lugar para evitar ordenar toda la matriz de resultados.
-dist/pulso.js|83|e0775e00e1b9|Diferencia el evento observado de la estimación, aunque el porcentaje sea muy alto.
-dist/pulso.js|84|97b32139ca7c|Expresa los extremos con desigualdades para no prometer certeza por redondeo.
-dist/pulso.js|85|e03407a820db|Crea el objeto común de cierre de partido.
-dist/pulso.js|86|ec42d3b562ad|Entrega los marcadores local–visita con su peso real sin repartir el resto entre los tres.
-dist/pulso.js|87|9e21868e56d7|Comprueba los goles actuales de ambos equipos para indicar que ya se cumplió.
-dist/pulso.js|88|b81f200310bd|Un tercer gol en el marcador actual cumple el umbral. Una corrección lo puede revertir.
-dist/pulso.js|90|5b8c7bacc121|Devuelve el cierre junto a la proyección original sin sobrescribir la previa.
+dist/pulso.js|74|4dce8faf98d1|Inicializa los acumuladores para ambos anotan y tres o más goles.
+dist/pulso.js|75|321892d84d7a|Cruza los goles restantes locales con los visitantes.
+dist/pulso.js|76|bfb90ce48fdd|Calcula la probabilidad conjunta y suma los goles ya anotados a cada lado.
+dist/pulso.js|77|72e67a7cba78|Conserva la suma original de probabilidades para local, empate y visita.
+dist/pulso.js|81|a3515d0fbc19|Ambos anotan si los dos terminan con al menos un gol.
+dist/pulso.js|82|3184211759e5|Más de 2.5 se cumple desde el tercer gol total del encuentro.
+dist/pulso.js|83|3ff4ac885a5a|Excluye un candidato sin peso o que no puede entrar al podio, después de acumular su aporte.
+dist/pulso.js|84|729f032f453b|Busca la primera probabilidad inferior y conserva el orden en empates.
+dist/pulso.js|85|60e364881f3c|Inserta el candidato por probabilidad descendente, o al final si no supera a ninguno.
+dist/pulso.js|86|b7780ad7560c|Retira el cuarto lugar para evitar ordenar toda la matriz de resultados.
+dist/pulso.js|88|e0775e00e1b9|Diferencia el evento observado de la estimación, aunque el porcentaje sea muy alto.
+dist/pulso.js|89|97b32139ca7c|Expresa los extremos con desigualdades para no prometer certeza por redondeo.
+dist/pulso.js|90|e03407a820db|Crea el objeto común de cierre de partido.
+dist/pulso.js|91|ec42d3b562ad|Entrega los marcadores local–visita con su peso real sin repartir el resto entre los tres.
+dist/pulso.js|92|9e21868e56d7|Comprueba los goles actuales de ambos equipos para indicar que ya se cumplió.
+dist/pulso.js|93|b81f200310bd|Un tercer gol en el marcador actual cumple el umbral. Una corrección lo puede revertir.
 dist/avisos.js|102|3f54a38fc947|Prepara el contenedor de marcadores probables.
 dist/avisos.js|103|4e1673a5d88f|Aplica el diseño adaptable de tarjetas.
 dist/avisos.js|104|6118dee3251a|Recorre las opciones en el orden calculado por pulso.js.
@@ -153,5 +152,44 @@ windows/escritorio.py|976|16d6b6a9ff11|Imprime los goles en orden local y visita
 windows/escritorio.py|977|77ede252ae87|Alinea la probabilidad a la derecha de cada tarjeta.
 windows/escritorio.py|978|e816d113121e|Indica el estado de ambos anotan según el marcador actual.
 windows/escritorio.py|979|e905be6d26aa|Muestra el umbral de tres goles totales.
-windows/escritorio.py|980|5a4c62dff643|Aclara las limitaciones del modelo.
-windows/escritorio.py|981|0c46e9daa646|Reserva altura para que el siguiente panel no se superponga.
+dist/pulso.js|73|bae8ebc183f9|Inicializa dos distribuciones de victoria local, empate y visita para goles hipotéticos.
+dist/pulso.js|78|61f14f811395|Calcula la diferencia final local menos visita antes del gol supuesto.
+dist/pulso.js|79|f1e9af3d6cae|Con un gol local, el empate previo pasa a victoria y perder por uno pasa a empate.
+dist/pulso.js|80|30773fa9b69d|Con un gol visitante, ganar por uno pasa a empate y solo queda victoria local desde dos de ventaja.
+dist/pulso.js|96|d8e145675734|Redondea una sola vez las probabilidades del estado observado.
+dist/pulso.js|97|2ad9a8e05d7b|Agrupa las tres filas sin introducir goles en la lectura real.
+dist/pulso.js|98|8414ad9dfcc7|Conserva la situación actual como referencia.
+dist/pulso.js|99|0cf6c7aebf5b|Añade un tanto al local solo para la etiqueta y usa la distribución local hipotética.
+dist/pulso.js|100|eac8fa993d71|Añade un tanto a la visita solo para la etiqueta y usa la segunda distribución.
+dist/pulso.js|102|7ecfaa90fa5b|Entrega la comparación junto al resto de proyecciones al mismo minuto.
+dist/avisos.js|117|9f81e8c92fb6|Crea una tabla de escenarios independiente de los avisos.
+dist/avisos.js|118|8e71a364dc6e|Activa las reglas adaptables de estilos.css.
+dist/avisos.js|119|4a6e5ccb586f|Identifica la hipótesis mediante el título accesible de la tabla.
+dist/avisos.js|120|dbc53268c17d|Construye la cabecera de resultados.
+dist/avisos.js|121|305c63fdc87f|Respeta el orden de probabilidades del motor.
+dist/avisos.js|122|9687bb71f082|Crea la celda de cabecera.
+dist/avisos.js|123|176ee4bd0266|Identifica la columna para los lectores de pantalla.
+dist/avisos.js|125|60ca382cecd9|Abre el grupo de resultados de la simulación.
+dist/avisos.js|126|7dbb92185ad3|Usa las tres filas calculadas en pulso.js.
+dist/avisos.js|127|e74493e57e38|Genera una fila con su escenario como encabezado.
+dist/avisos.js|128|25883ab263ee|Muestra el marcador correspondiente separado del oficial.
+dist/avisos.js|129|14eb2af54f90|Recorre local, empate y visitante.
+dist/avisos.js|130|5bf17ce6ee68|Reserva una celda por desenlace.
+dist/avisos.js|131|6c44807d4986|Presenta el porcentaje redondeado.
+dist/avisos.js|132|8b4412ae8df5|Resalta todos los máximos si hay empate en el porcentaje.
+windows/escritorio.py|981|ab4844c3b803|Titula el comparador nativo de goles hipotéticos.
+windows/escritorio.py|982|b833c88b40d9|Aclara que el cambio se aplica al mismo instante y se evalúa al 90.
+windows/escritorio.py|983|412a1d4ae607|Reserva espacio para la descripción y divide el resto en tres columnas.
+windows/escritorio.py|984|3784e0e0f578|Conserva el mismo orden de columnas que la web.
+windows/escritorio.py|985|228d64863e8e|Centra los encabezados sobre la tabla.
+windows/escritorio.py|986|72c383e6b394|Lee los escenarios calculados en el motor de Node.
+windows/escritorio.py|987|5abefa763a14|Separa verticalmente las tres filas.
+windows/escritorio.py|988|73caf02c26cc|Escribe el lado que marcaría.
+windows/escritorio.py|989|3726db78a50a|Alinea el tanteo supuesto antes de los porcentajes.
+windows/escritorio.py|990|9956f93efdaa|Recorre cada resultado posible.
+windows/escritorio.py|991|20a5bd38cb01|Calcula el inicio de su columna.
+windows/escritorio.py|992|7bc82d950f15|Identifica los porcentajes máximos incluyendo empates.
+windows/escritorio.py|993|a07020dc910e|Resalta los máximos con el tema de la aplicación.
+windows/escritorio.py|994|36f21628bea6|Coloca el porcentaje en el centro de la celda.
+windows/escritorio.py|995|1e232641727e|Aclara los límites de la proyección.
+windows/escritorio.py|996|1dd151ada196|Avanza el dibujo y reserva espacio para el siguiente panel.
