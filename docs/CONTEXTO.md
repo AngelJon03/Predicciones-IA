@@ -47,3 +47,7 @@ En `dist/pulso.js`, `proyectar` entrega `cierre` con marcadores, ambos y mas. Se
 ## Desde 2.8.0 · Impacto de un gol
 
 La función proyectar en `dist/pulso.js` agrega impacto con tres filas de lado, marcador y valores. Durante la misma pasada por los marcadores posibles, clasifica cada peso según la diferencia original y la diferencia desplazada en un tanto a cada lado. `dist/avisos.js` y `windows/escritorio.py` presentan la comparación sin crear eventos. Para reproducirla usa `node --test tests/pulso.mjs`.
+
+## Desde 2.9.0 · Intervalos de gol
+
+En `dist/pulso.js`, la función interna tramo calcula la probabilidad de al menos un gol como uno menos exp(−tasa × minutos / 90). La suma de tasas supone procesos independientes. El arreglo tramos contiene título y valores en orden local, visita y alguno. En `dist/avisos.js` y `windows/escritorio.py` se consumen las mismas etiquetas. Al probar, revisar 79:59, 80:00, 89:59, descanso y reloj ausente. En `android/navegacion.py` se permite un solo reintento del botón anterior al abrir el simulador si el control sigue visible.

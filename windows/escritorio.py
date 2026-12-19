@@ -958,7 +958,8 @@ class Vista:
             return self.panel(x,yy,w,'Balance del pronóstico',filas or [('Sin pronóstico verificable previo al inicio','')])
         if p.get('proyeccion'):
             proy=p['proyeccion']
-            self.caja(x,yy,w,666)
+            extra=90+34*len(proy['tramos'])
+            self.caja(x,yy,w,666+extra)
             self.texto(x+20,yy+26,f"Proyección a 90 min · {proy['minuto']}′",22,self.claro,2)
             self.probas(x+20,yy+48,w-40,dict(porcentajes=proy['actual']))
             a,b,c=proy['previo']
@@ -992,8 +993,20 @@ class Vista:
                     lider=valor==max(caso['valores'])
                     self.caja(izq,alto-16,paso-4,32,self.tono if lider else self.card,None,6)
                     self.texto(izq+paso//2,alto,str(valor)+' %',16,self.claro if lider else self.ink,1,'m')
-            self.texto(x+20,yy+638,'Ritmo previo, marcador y tiempo restante. Sin expulsiones ni añadido.',14,self.grey)
-            yy+=682
+            # El motor omite la ventana corta cuando ya coincide con el tiempo restante.
+            self.texto(x+20,yy+638,'¿Habrá otro gol?',20,self.claro,2)
+            for i,nombre in enumerate(('Local','Visita','Alguno')):
+                self.texto(x+240+i*paso+paso//2,yy+638,nombre,14,self.grey,1,'m')
+            for j,tramo in enumerate(proy['tramos']):
+                alto=yy+674+j*34
+                self.texto(x+20,alto,tramo['titulo'],15,self.ink,1)
+                for i,valor in enumerate(tramo['valores']):
+                    izq=x+240+i*paso
+                    self.caja(izq,alto-15,paso-4,30,self.tono if i==2 else self.card,None,6)
+                    self.texto(izq+paso//2,alto,valor,16,self.claro if i==2 else self.ink,1,'m')
+            self.texto(x+20,yy+610+extra,'Al menos un gol más. Ambos pueden marcar, así que los porcentajes no se suman.',14,self.grey)
+            self.texto(x+20,yy+638+extra,'Ritmo previo, marcador y tiempo restante. Sin expulsiones ni añadido.',14,self.grey)
+            yy+=682+extra
         if d.get('revision'):
             rev=d['revision']
             self.texto(x+12,yy+15,rev['texto']+'   '+rev['minuto'],18,self.claro,1)

@@ -16,6 +16,12 @@ Abre [la guía para trabajar con capturas](docs/ayuda/README.md) o [descarga el 
 
 ![Portada de Cancha Lab con los resultados recientes de la Liga MX](docs/portada.png)
 
+## ¿Habrá otro gol? · 2.9.0
+
+En **En vivo**, debajo del comparador, consulta la probabilidad de al menos un gol adicional del local, de la visita o de cualquiera de los dos. Compara los próximos diez minutos de juego con el tiempo restante hasta el 90. A partir del minuto 80 solo aparece el plazo restante. En el descanso se calcula desde el 45.
+
+Las columnas no se suman porque ambos equipos podrían marcar. «Alguno» cuenta esa posibilidad una sola vez. Las cifras usan las tasas previas a ritmo constante. No incorporan expulsiones, cambios tácticos, tiempo añadido ni prórroga. El cálculo requiere un marcador y un reloj válidos o un descanso confirmado.
+
 ## ¿Qué pasa si marca ahora? · 2.8.0
 
 En **En vivo**, bajo los marcadores probables, compara el resultado actual con dos hipótesis al mismo minuto. Una fila añade un gol al local y otra al visitante. Las columnas muestran quién ganaría o si empatarían al minuto 90. El fondo destaca la probabilidad mayor de cada fila, incluidos empates por redondeo.

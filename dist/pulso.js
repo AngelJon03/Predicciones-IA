@@ -99,7 +99,15 @@ export function proyectar(p,pred){
     {lado:'Si marca local',marcador:(h+1)+'–'+a,valores:porcentajes(siLocal)},
     {lado:'Si marca visita',marcador:h+'–'+(a+1),valores:porcentajes(siVisita)}
   ];
-  return {previo:porcentajes(pred.slice(0,3)),actual,siguiente,dosMas,cierre,impacto,minuto:Math.floor(minuto)};
+  // P(al menos un gol) por intervalo de juego. Ambos equipos pueden anotar.
+  function tramo(titulo,duracion){
+    const valores=[x,y,x+y].map(tasa=>tasa===0?'0 %':etiqueta(-Math.expm1(-tasa*duracion/90)));
+    return {titulo,valores};
+  }
+  const tramos=[];
+  if(minuto<80)tramos.push(tramo('Próx. 10 min',10));
+  tramos.push(tramo('Hasta el 90′',90-minuto));
+  return {previo:porcentajes(pred.slice(0,3)),actual,siguiente,dosMas,cierre,impacto,tramos,minuto:Math.floor(minuto)};
 }
 const referencias=new Map();
 export function proyeccionPartido(p,liga){

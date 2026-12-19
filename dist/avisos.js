@@ -132,10 +132,25 @@ export function pintarProyeccion(box,p){
       if(valor===Math.max(...caso.valores))celda.className='destacado';
     }
   }
+  // Ventanas acumuladas del motor. Las columnas no son alternativas excluyentes.
+  const ventanas=nodo('table');
+  ventanas.className='impacto-gol tramos-gol';
+  ventanas.append(nodo('caption','¿Habrá otro gol?'));
+  const titulos=ventanas.createTHead().insertRow();
+  for(const texto of ['Tiempo de juego','Local','Visita','Alguno']){
+    const th=nodo('th',texto);th.scope='col';titulos.append(th);
+  }
+  const filas=ventanas.createTBody();
+  for(const tramo of r.tramos){
+    const fila=filas.insertRow(),th=nodo('th',tramo.titulo);
+    th.scope='row';fila.append(th);
+    for(const valor of tramo.valores)fila.insertCell().textContent=valor;
+  }
   box.replaceChildren(nodo('strong','Proyección a 90 min · '+r.minuto+'′'),fila,
     nodo('strong','Próximo gol hasta el 90′'),gol,
     nodo('small','Dos o más goles adicionales · '+r.dosMas+' %'),
     nodo('strong','Marcadores probables al 90′'),cierre,mercados,
     tabla,nodo('small','Simulación al mismo minuto. Cada fila estima el resultado al 90′.'),
+    ventanas,nodo('small','Al menos un gol más. Ambos equipos pueden marcar, así que los porcentajes no se suman.'),
     nodo('small','Usa el marcador y el tiempo restante con el ritmo previo. No incluye expulsiones ni tiempo añadido.'));
 }

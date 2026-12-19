@@ -31,7 +31,7 @@ dist/cartelera.js|Filtra encuentros programados para seleccionar un pronóstico.
 dist/directo.js|Orquesta consultas, filtros, tarjetas y actualización de la vista en vivo.
 dist/jornada.js|Convierte eventos de ESPN en partidos, elimina duplicados y reutiliza respuestas por liga y fecha.
 dist/avisos.js|Presenta el registro de alertas y las probabilidades durante el partido.
-dist/pulso.js|Compara lecturas sucesivas y calcula el resultado, próximo gol, marcadores, mercados e impacto de un gol al minuto 90.
+dist/pulso.js|Compara lecturas sucesivas y calcula el resultado, próximo gol, marcadores, mercados, intervalos e impacto de un gol al minuto 90.
 dist/posicion-vivo.js|Conserva la posición de lectura al actualizar el contenido.
 dist/goles.js|Interpreta goles, autoría y asistencias y los coloca junto al marcador.
 dist/var.js|Identifica revisiones y decisiones arbitrales en los eventos publicados.
@@ -127,7 +127,7 @@ tests/momento.mjs|Comprueba orientación de tiros y eliminación de acciones rep
 tests/parte.mjs|Verifica fecha de corte, sede y resumen previo.
 tests/pronostico-personal.mjs|Valida las elecciones del usuario y umbrales de goles.
 tests/pronosticos.mjs|Comprueba cobertura de cruces y coherencia de los goles.
-tests/pulso.mjs|Prueba alertas, cambios de marcador, reloj, próximo gol, cierre e hipótesis de gol en vivo.
+tests/pulso.mjs|Prueba alertas, cambios de marcador, reloj, próximo gol, cierre, intervalos e hipótesis de gol en vivo.
 tests/resumen-previo.mjs|Comprueba la asociación de cada opción con su probabilidad.
 tests/seguimiento.mjs|Prueba el formato y las fechas de exportación del calendario.
 tests/television.mjs|Verifica la correspondencia entre encuentro, región y señal.

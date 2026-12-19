@@ -92,3 +92,19 @@ test('Un gol de visita empata el 1–0 si ya no se esperan más goles',()=>{
   const r=proyectar(p,[0,1,0,0,0]);
   assert.deepEqual(r.impacto.map(f=>f.valores),[[100,0,0],[100,0,0],[0,100,0]]);
 });
+
+test('Los intervalos cuentan goles nuevos de uno u otro equipo sin sumar porcentajes',()=>{
+  const tasas=desde_tasas(1.5,1.5);
+  const r=proyectar(p,tasas).tramos;
+  assert.deepEqual(r.map(t=>t.valores),[['15 %','15 %','28 %'],['39 %','39 %','63 %']]);
+  assert.deepEqual(proyectar({...p,h:{marcador:3}},tasas).tramos,r);
+  assert.deepEqual(proyectar(p,[0,1,0,0,0]).tramos[0].valores,['0 %','0 %','0 %']);
+});
+
+test('El intervalo se recorta al 90 y el descanso se cuenta desde el 45',()=>{
+  assert.equal(proyectar({...p,reloj:'79:59'},pred).tramos.length,2);
+  assert.deepEqual(proyectar({...p,reloj:"80'"},pred).tramos.map(t=>t.titulo),['Hasta el 90′']);
+  assert.deepEqual(proyectar({...p,reloj:'89:59'},pred).tramos[0].valores,['<1 %','<1 %','<1 %']);
+  assert.deepEqual(proyectar({...p,fase:'descanso'},pred).tramos,proyectar({...p,reloj:"45'"},pred).tramos);
+  assert.equal(proyectar({...p,reloj:"90'"},pred),null);
+});
