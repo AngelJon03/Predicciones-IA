@@ -10,6 +10,12 @@
 
 ![Portada de Cancha Lab con los resultados recientes de la Liga MX](docs/portada.png)
 
+## Próximo gol en vivo · 2.6.0
+
+En **En vivo**, busca la proyección a 90 minutos. En Windows abre la ficha del partido. Las tres opciones del próximo gol suman 100 %. «Sin más goles» significa que el marcador se mantiene hasta el minuto 90. «Dos o más goles adicionales» solo cuenta lo que queda por jugar.
+
+El cálculo usa los goles esperados antes del partido y el tiempo restante con un modelo de Poisson de ritmo constante. No incorpora expulsiones, cambios tácticos, tiempo añadido ni prórroga. Se oculta si faltan datos esenciales. Las ligas sin actividad se consultan con menos frecuencia. Pulsa **Actualizar** para renovar la jornada al momento.
+
 ## Un mensaje de Angel Alejandro Torales
 
 ¡Hola! Soy **Angel Alejandro Torales**, autor de Cancha Lab. Este es mi primer repositorio en GitHub. Empecé con una idea sencilla. Cuando veo un partido, me gusta comparar lo que espero que pase con lo que dicen los números. Quería tener a la mano el historial, los goles esperados y el marcador en vivo, incluso desde el celular.

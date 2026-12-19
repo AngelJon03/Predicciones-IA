@@ -113,3 +113,19 @@ test('agenda reúne en juego y cinco días locales sin duplicar ni ofrecer final
   const r=await crearFuenteJornada()([liga],hoy,new AbortController().signal,{diasFuturos:5,agenda:true});
   assert.deepEqual(r.datos.map(p=>p.id),['1','2','3']);
 });
+
+test('Refresca una liga activa sin descargar de nuevo las jornadas vacías',async t=>{
+  const ligas=[liga,{...liga,id:'laliga'}], llamadas=[];
+  t.mock.method(globalThis,'fetch',async url=>{
+    llamadas.push(url);
+    return {ok:true,json:async()=>({events:url.includes('eng.1/')?[evento()]:[]})};
+  });
+  const leer=crearFuenteJornada(),signal=new AbortController().signal;
+  await leer(ligas,ahora,signal);
+  llamadas.length=0;
+  await leer(ligas,new Date(+ahora+65000),signal);
+  assert.ok(llamadas.length);
+  assert.ok(llamadas.every(url=>url.includes('eng.1/')||!fechasConsulta(ahora).includes(url.split('=')[1])));
+  await leer(ligas,new Date(+ahora+66000),signal,{forzar:true});
+  assert.ok(llamadas.some(url=>url.includes('esp.1/')));
+});

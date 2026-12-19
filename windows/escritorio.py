@@ -41,17 +41,46 @@ def motor(**entrada):
     return json.loads(r.stdout)
 
 
-def agenda(anteriores=None):
+def vigencia_mes(eventos, ahora):
+    """Segundos de reutilización. Las jornadas activas siempre consultan la red."""
+    for e in eventos:
+        c=(e.get('competitions') or [{}])[0]
+        tipo=(c.get('status') or e.get('status') or {}).get('type') or {}
+        if tipo.get('state')=='in':
+            return 0
+        if tipo.get('state')=='pre':
+            try:
+                inicio=datetime.fromisoformat(e['date'].replace('Z','+00:00')).timestamp()
+            except (ValueError,KeyError,AttributeError):
+                return 0
+            if -900 <= inicio-ahora <= 90:
+                return 0
+    return 60 if eventos else 180
+
+
+def agenda(anteriores=None, cache=None, forzar=False):
     hoy = datetime.now()
     meses = sorted({(hoy+timedelta(days=d)).strftime('%Y%m') for d in (-8,0,6)})
+    if cache is None:
+        cache={}
+    for clave in list(cache):
+        if clave[1] not in meses:
+            del cache[clave]
     def buscar(k):
         filas = []
         for mes in meses:
             try:
-                eventos = consultar(f'{CODIGOS[k]}/scoreboard?dates={mes}&limit=1000')['events']
+                clave=(k,mes)
+                vence,eventos=cache.get(clave,(0,None))
+                if forzar or monotonic()>=vence:
+                    eventos=consultar(f'{CODIGOS[k]}/scoreboard?dates={mes}&limit=1000')['events']
+                    if not isinstance(eventos,list) or len(eventos)>=1000:
+                        raise ValueError('Agenda incompleta')
+                    cache[clave]=(monotonic()+vigencia_mes(eventos,datetime.now().timestamp()),eventos)
                 filas.extend({n:e[n] for n in ('id','date','competitions','season','status','seasonType') if n in e}
                              for e in eventos)
             except Exception:
+                cache.pop((k,mes),None)
                 return None
         return filas
     with ThreadPoolExecutor(6) as pool:
@@ -214,6 +243,7 @@ class Vista:
             w.bind('<'+tecla+'>',lambda e,d=mov:self.scroll(d))
         w.bind('<Escape>',lambda e:self.volver())
         w.bind('<Key-slash>',lambda e:self.buscador() if e.widget!=self.buscar else None)
+        self.cache_meses={}
         self.cola,self.datos,self.eventos=Queue(),[],{}
         self.cargando,self.turno=False,0
         self.tab,self.detalle,self.seccion=-1,None,0
@@ -249,7 +279,7 @@ class Vista:
             fn,d = self.cola.get()
             fn(d)
 
-    def cargar(self):
+    def cargar(self,forzar=True):
         if self.cargando:
             return
         self.cargando=True
@@ -273,9 +303,9 @@ class Vista:
             if self.online:
                 if hasattr(self,'timer'):
                     self.w.after_cancel(self.timer)
-                self.timer=self.w.after(12000 if self.tab==1 or (self.detalle or {}).get('vivo') else 90000,self.cargar)
+                self.timer=self.w.after(12000 if self.tab==1 or (self.detalle or {}).get('vivo') else 90000,partial(self.cargar,False))
         anteriores={p['clave']:p.get('lectura') for p in self.datos if self.seguido(p)}
-        self.tarea(lambda:agenda(anteriores),terminar)
+        self.tarea(lambda:agenda(anteriores,self.cache_meses,forzar),terminar)
 
     def tarjetas(self):
         if self.lote or not self.visibles:
@@ -843,14 +873,14 @@ class Vista:
         self.boton(x+18,y+h-55,w-36,'Ver pronóstico' if self.tab==0 else 'Ver partido',fn,True,39)
         self.zona(x,y,w,h,fn)
 
-    def probas(self,x,y,w,r):
+    def probas(self,x,y,w,r,etiquetas=('Local','Empate','Visita')):
         size=(w+6)//3-6
         for i,n in enumerate(r['porcentajes']):
             xx=x+i*(size+6)
             top=n==max(r['porcentajes'])
             c=self.claro if top else self.ink
             self.caja(xx,y,size,85,self.tono if top else self.panel_bg,mezcla(self.line,self.a,.33) if top else self.line)
-            self.texto(xx+size//2,y+21,['Local','Empate','Visita'][i],15,self.claro if top else self.grey,0,'m')
+            self.texto(xx+size//2,y+21,etiquetas[i],15,self.claro if top else self.grey,0,'m')
             self.texto(xx+size//2,y+50,str(n)+'%',24,c,2,'m')
             self.caja(xx+10,y+71,size-20,5,self.line,None,2)
             if n:
@@ -928,13 +958,16 @@ class Vista:
             return self.panel(x,yy,w,'Balance del pronóstico',filas or [('Sin pronóstico verificable previo al inicio','')])
         if p.get('proyeccion'):
             proy=p['proyeccion']
-            self.caja(x,yy,w,196)
+            self.caja(x,yy,w,340)
             self.texto(x+20,yy+26,f"Proyección a 90 min · {proy['minuto']}′",22,self.claro,2)
             self.probas(x+20,yy+48,w-40,dict(porcentajes=proy['actual']))
             a,b,c=proy['previo']
             self.texto(x+20,yy+151,f'Antes del partido · Local {a}%    Empate {b}%    Visita {c}%',15,self.ink)
-            self.texto(x+20,yy+177,'Marcador y tiempo restante con el ritmo previo. Sin expulsiones ni tiempo añadido.',14,self.grey)
-            yy+=212
+            self.texto(x+20,yy+185,'Próximo gol hasta el 90′',20,self.claro,2)
+            self.probas(x+20,yy+206,w-40,dict(porcentajes=proy['siguiente']),('Local','Sin más goles','Visita'))
+            self.texto(x+w-20,yy+185,f"Dos o más goles adicionales · {proy['dosMas']}%",15,self.ink,1,'r')
+            self.texto(x+20,yy+314,'Ritmo previo, marcador y tiempo restante. Sin expulsiones ni añadido.',14,self.grey)
+            yy+=356
         if d.get('revision'):
             rev=d['revision']
             self.texto(x+12,yy+15,rev['texto']+'   '+rev['minuto'],18,self.claro,1)
