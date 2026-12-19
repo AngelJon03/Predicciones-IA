@@ -48,3 +48,26 @@ test('Próximo gol incluye el cierre sin goles y cuenta solo goles futuros',()=>
     assert.ok(z.dosMas<=100-z.siguiente[1]);
   }
 });
+
+test('Marcadores finales con tasas simétricas y sin normalizar el top tres',()=>{
+  const z=proyectar({...p,h:{marcador:'0'}},desde_tasas(1.5,1.5)).cierre;
+  assert.deepEqual(z.marcadores.map(f=>f.probabilidad),['37 %','18 %','18 %']);
+  assert.equal(z.marcadores[0].resultado,'0–0');
+  assert.equal(z.ambos,'15 %');
+  assert.equal(z.mas,'8 %');
+});
+
+test('El marcador limita los finales y las correcciones reabren mercados',()=>{
+  const jugar=(h,a)=>proyectar({...p,h:{marcador:h},a:{marcador:a}},pred).cierre;
+  const fin=jugar(2,1);
+  assert.equal(fin.ambos,'Ya ocurrió');
+  assert.equal(fin.mas,'Ya ocurrió');
+  for(const f of fin.marcadores){
+    const [h,a]=f.resultado.split('–').map(Number);
+    assert.ok(h>=2&&a>=1);
+  }
+  assert.notEqual(jugar(1,1).mas,'Ya ocurrió');
+  assert.notEqual(jugar(3,0).ambos,'Ya ocurrió');
+  assert.equal(jugar(3,0).mas,'Ya ocurrió');
+  assert.equal(proyectar(p,[0,1,0,0,0]).cierre.marcadores.length,1);
+});

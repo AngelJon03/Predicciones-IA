@@ -509,7 +509,7 @@ Normaliza y guarda las elecciones del usuario por partido.
 
 ### [dist/pulso.js](../dist/pulso.js)
 
-Compara lecturas sucesivas y calcula el resultado y el próximo gol hasta el minuto 90.
+Compara lecturas sucesivas y calcula el resultado, próximo gol, marcadores y mercados al minuto 90.
 
 - Símbolos principales · `opcionesAvisos`, `predeterminados`, `lectura`, `cambios`, `estadoVAR`, `proyectar`, `proyeccionPartido`
 - Importa · [dist/modelo/predicciones.js](../dist/modelo/predicciones.js), [dist/partidos.js](../dist/partidos.js), [dist/resumen-previo.js](../dist/resumen-previo.js)
@@ -840,7 +840,7 @@ Comprueba cobertura de cruces y coherencia de los goles.
 
 ### [tests/pulso.mjs](../tests/pulso.mjs)
 
-Prueba alertas, cambios de marcador, reloj y próximo gol.
+Prueba alertas, cambios de marcador, reloj, próximo gol y cierre en vivo.
 
 - Importa · [dist/modelo/predicciones.js](../dist/modelo/predicciones.js), [dist/pulso.js](../dist/pulso.js)
 

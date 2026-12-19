@@ -958,7 +958,7 @@ class Vista:
             return self.panel(x,yy,w,'Balance del pronóstico',filas or [('Sin pronóstico verificable previo al inicio','')])
         if p.get('proyeccion'):
             proy=p['proyeccion']
-            self.caja(x,yy,w,340)
+            self.caja(x,yy,w,486)
             self.texto(x+20,yy+26,f"Proyección a 90 min · {proy['minuto']}′",22,self.claro,2)
             self.probas(x+20,yy+48,w-40,dict(porcentajes=proy['actual']))
             a,b,c=proy['previo']
@@ -966,8 +966,19 @@ class Vista:
             self.texto(x+20,yy+185,'Próximo gol hasta el 90′',20,self.claro,2)
             self.probas(x+20,yy+206,w-40,dict(porcentajes=proy['siguiente']),('Local','Sin más goles','Visita'))
             self.texto(x+w-20,yy+185,f"Dos o más goles adicionales · {proy['dosMas']}%",15,self.ink,1,'r')
-            self.texto(x+20,yy+314,'Ritmo previo, marcador y tiempo restante. Sin expulsiones ni añadido.',14,self.grey)
-            yy+=356
+            # Reutiliza el orden y las etiquetas de pulso.js sin recalcular probabilidades.
+            cierre=proy['cierre']
+            self.texto(x+20,yy+318,'Marcadores probables al 90′',20,self.claro,2)
+            ancho=(w-52)//3
+            for indice,final in enumerate(cierre['marcadores']):
+                izq=x+20+indice*(ancho+6)
+                self.caja(izq,yy+340,ancho,60,self.tono if not indice else self.panel_bg,self.a if not indice else self.line)
+                self.texto(izq+14,yy+370,final['resultado'],23,self.claro,2)
+                self.texto(izq+ancho-14,yy+370,final['probabilidad'],16,self.ink,1,'r')
+            self.texto(x+20,yy+426,'Ambos anotan · '+cierre['ambos'],16,self.ink,1)
+            self.texto(x+w-20,yy+426,'Más de 2.5 goles · '+cierre['mas'],16,self.ink,1,'r')
+            self.texto(x+20,yy+458,'Ritmo previo, marcador y tiempo restante. Sin expulsiones ni añadido.',14,self.grey)
+            yy+=502
         if d.get('revision'):
             rev=d['revision']
             self.texto(x+12,yy+15,rev['texto']+'   '+rev['minuto'],18,self.claro,1)

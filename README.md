@@ -16,7 +16,13 @@ Abre [la guía para trabajar con capturas](docs/ayuda/README.md) o [descarga el 
 
 ![Portada de Cancha Lab con los resultados recientes de la Liga MX](docs/portada.png)
 
-## Próximo gol en vivo · 2.6.0
+## Marcadores probables en vivo · 2.7.0
+
+En **En vivo**, debajo de «Próximo gol», verás hasta tres marcadores posibles al minuto 90, en orden local–visitante. Cada porcentaje corresponde a un marcador exacto. Pueden sumar menos del 100 % porque hay otros resultados posibles.
+
+**Ambos anotan** y **Más de 2.5 goles** cuentan todo el partido, incluidos los goles que ya se marcaron. «Ya ocurrió» refleja el marcador recibido y puede cambiar si se corrige un gol. El balance definitivo se evalúa aparte al terminar. La proyección conserva el ritmo del pronóstico previo, sin ajuste por expulsiones ni tiempo añadido.
+
+## Próximo gol en vivo
 
 En **En vivo**, busca la proyección a 90 minutos. En Windows abre la ficha del partido. Las tres opciones del próximo gol suman 100 %. «Sin más goles» significa que el marcador se mantiene hasta el minuto 90. «Dos o más goles adicionales» solo cuenta lo que queda por jugar.
 

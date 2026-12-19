@@ -98,8 +98,24 @@ export function pintarProyeccion(box,p){
     col.append(nodo('span',t),nodo('b',r.siguiente[i]+' %'),barra);
     gol.append(col);
   }
+  // El motor entrega los mismos textos a Windows, Android y web.
+  const cierre=nodo('div');
+  cierre.className='finales-vivo';
+  for(const f of r.cierre.marcadores){
+    const tarjeta=nodo('div');
+    tarjeta.append(nodo('b',f.resultado),nodo('span',f.probabilidad));
+    cierre.append(tarjeta);
+  }
+  const mercados=nodo('div');
+  mercados.className='mercados-vivo';
+  for(const [nombre,dato] of [['Ambos anotan',r.cierre.ambos],['Más de 2.5 goles',r.cierre.mas]]){
+    const fila=nodo('div');
+    fila.append(nodo('span',nombre),nodo('strong',dato));
+    mercados.append(fila);
+  }
   box.replaceChildren(nodo('strong','Proyección a 90 min · '+r.minuto+'′'),fila,
     nodo('strong','Próximo gol hasta el 90′'),gol,
     nodo('small','Dos o más goles adicionales · '+r.dosMas+' %'),
+    nodo('strong','Marcadores probables al 90′'),cierre,mercados,
     nodo('small','Usa el marcador y el tiempo restante con el ritmo previo. No incluye expulsiones ni tiempo añadido.'));
 }

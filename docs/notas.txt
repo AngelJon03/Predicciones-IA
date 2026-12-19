@@ -104,13 +104,54 @@ dist/pulso.js|66|55f033b0572b|Reparte la opción de gol entre ambos clubes segú
 dist/pulso.js|67|4283845aef42|Resta la probabilidad de exactamente un gol a la de al menos uno para estimar dos o más.
 dist/pulso.js|68|93f603cd2d62|Construye las distribuciones de goles adicionales por separado.
 dist/pulso.js|69|b5fc70c78ca0|Prepara tres acumuladores para el resultado final.
-dist/pulso.js|70|2dc27f421435|Suma los goles potenciales a los actuales y agrupa los pesos en local, empate o visita.
-dist/pulso.js|71|ab39f5758ac5|Entrega los porcentajes previos y actuales, el siguiente gol, los dos adicionales y el minuto.
-dist/pulso.js|73|40bece2864d7|Mantiene en memoria una referencia previa por encuentro para evitar cálculos repetidos.
-dist/pulso.js|74|b5da0c602f2c|Adaptador común de la vista web y del motor de Windows.
-dist/pulso.js|75|68a3d65ff783|Omite encuentros fuera de juego o descanso y datos marcados como obsoletos.
-dist/pulso.js|76|6dd6f8ce8d60|La clave combina competición, encuentro, clubes e inicio para separar referencias.
-dist/pulso.js|77|09888b9c97dd|Solo pide un resumen previo cuando falta la clave.
-dist/pulso.js|78|b30f8e68174d|Vacía la memoria de referencias al alcanzar 200 entradas.
-dist/pulso.js|79|e5ac68786bea|Guarda la predicción previa asociada al encuentro.
-dist/pulso.js|81|58df6f624a13|Recalcula con el reloj y marcador nuevos reutilizando el pronóstico previo.
+dist/pulso.js|92|40bece2864d7|Mantiene en memoria una referencia previa por encuentro para evitar cálculos repetidos.
+dist/pulso.js|93|b5da0c602f2c|Adaptador común de la vista web y del motor de Windows.
+dist/pulso.js|94|68a3d65ff783|Omite encuentros fuera de juego o descanso y datos marcados como obsoletos.
+dist/pulso.js|95|6dd6f8ce8d60|La clave combina competición, encuentro, clubes e inicio para separar referencias.
+dist/pulso.js|96|09888b9c97dd|Solo pide un resumen previo cuando falta la clave.
+dist/pulso.js|97|b30f8e68174d|Vacía la memoria de referencias al alcanzar 200 entradas.
+dist/pulso.js|98|e5ac68786bea|Guarda la predicción previa asociada al encuentro.
+dist/pulso.js|100|58df6f624a13|Recalcula con el reloj y marcador nuevos reutilizando el pronóstico previo.
+dist/pulso.js|70|51a4152e21c8|Explica por qué basta una única pasada para todos los resultados.
+dist/pulso.js|71|8694c3454bdf|Prepara una lista ordenada de hasta tres marcadores finales.
+dist/pulso.js|72|4dce8faf98d1|Inicializa los acumuladores para ambos anotan y tres o más goles.
+dist/pulso.js|73|321892d84d7a|Cruza los goles restantes locales con los visitantes.
+dist/pulso.js|74|bfb90ce48fdd|Calcula la probabilidad conjunta y suma los goles ya anotados a cada lado.
+dist/pulso.js|75|72e67a7cba78|Conserva la suma original de probabilidades para local, empate y visita.
+dist/pulso.js|76|a3515d0fbc19|Ambos anotan si los dos terminan con al menos un gol.
+dist/pulso.js|77|3184211759e5|Más de 2.5 se cumple desde el tercer gol total del encuentro.
+dist/pulso.js|78|3ff4ac885a5a|Excluye un candidato sin peso o que no puede entrar al podio, después de acumular su aporte.
+dist/pulso.js|79|729f032f453b|Busca la primera probabilidad inferior y conserva el orden en empates.
+dist/pulso.js|80|60e364881f3c|Inserta el candidato por probabilidad descendente, o al final si no supera a ninguno.
+dist/pulso.js|81|b7780ad7560c|Retira el cuarto lugar para evitar ordenar toda la matriz de resultados.
+dist/pulso.js|83|e0775e00e1b9|Diferencia el evento observado de la estimación, aunque el porcentaje sea muy alto.
+dist/pulso.js|84|97b32139ca7c|Expresa los extremos con desigualdades para no prometer certeza por redondeo.
+dist/pulso.js|85|e03407a820db|Crea el objeto común de cierre de partido.
+dist/pulso.js|86|ec42d3b562ad|Entrega los marcadores local–visita con su peso real sin repartir el resto entre los tres.
+dist/pulso.js|87|9e21868e56d7|Comprueba los goles actuales de ambos equipos para indicar que ya se cumplió.
+dist/pulso.js|88|b81f200310bd|Un tercer gol en el marcador actual cumple el umbral. Una corrección lo puede revertir.
+dist/pulso.js|90|5b8c7bacc121|Devuelve el cierre junto a la proyección original sin sobrescribir la previa.
+dist/avisos.js|102|3f54a38fc947|Prepara el contenedor de marcadores probables.
+dist/avisos.js|103|4e1673a5d88f|Aplica el diseño adaptable de tarjetas.
+dist/avisos.js|104|6118dee3251a|Recorre las opciones en el orden calculado por pulso.js.
+dist/avisos.js|105|845fa72dcb6a|Crea una tarjeta por combinación de goles.
+dist/avisos.js|106|a8fa967319f1|Presenta marcador y probabilidad como texto.
+dist/avisos.js|107|45ce5a382a26|Incorpora la tarjeta al conjunto.
+dist/avisos.js|109|ec09e1f21fb8|Crea la sección de mercados durante el partido.
+dist/avisos.js|110|e8c49efe0cac|Asigna la distribución en dos columnas.
+dist/avisos.js|111|4503a0a4b46f|Relaciona ambos mercados con las etiquetas ya calculadas.
+dist/avisos.js|112|c66b6f5f0447|Agrupa el nombre y el estado de un mercado.
+dist/avisos.js|113|8e692ce1d520|Destaca la probabilidad o el estado observado.
+dist/avisos.js|114|b9bdb14bb945|Añade el mercado al panel.
+windows/escritorio.py|970|c702ce99acc9|Lee los valores recibidos del motor compartido de Node.
+windows/escritorio.py|971|5ab948727227|Dibuja la cabecera del bloque de marcadores finales.
+windows/escritorio.py|972|f3bf1c1be580|Divide la superficie disponible en tres columnas iguales.
+windows/escritorio.py|973|fab88492b02f|Recorre los marcadores en el mismo orden que en la web.
+windows/escritorio.py|974|9bac51ce748a|Calcula el extremo izquierdo de la tarjeta con separación entre posiciones.
+windows/escritorio.py|975|2978e241f09b|Resalta el marcador con mayor peso en el tema seleccionado.
+windows/escritorio.py|976|16d6b6a9ff11|Imprime los goles en orden local y visitante.
+windows/escritorio.py|977|77ede252ae87|Alinea la probabilidad a la derecha de cada tarjeta.
+windows/escritorio.py|978|e816d113121e|Indica el estado de ambos anotan según el marcador actual.
+windows/escritorio.py|979|e905be6d26aa|Muestra el umbral de tres goles totales.
+windows/escritorio.py|980|5a4c62dff643|Aclara las limitaciones del modelo.
+windows/escritorio.py|981|0c46e9daa646|Reserva altura para que el siguiente panel no se superponga.

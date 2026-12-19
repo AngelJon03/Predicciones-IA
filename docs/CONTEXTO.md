@@ -39,3 +39,7 @@ El mapa se deriva de las rutas rastreadas por Git y de [modulos.txt](modulos.txt
 ## Entrega manual a otra IA
 
 Consulta la [guía de capturas](ayuda/README.md). Documenta cada línea cambiada de lógica relevante en su contexto. Para notas específicas usa `docs/notas.txt` y revisa las huellas tras mover líneas. Mantén fuera del lector secretos y archivos privados. Tras regenerar el mapa ejecuta `python docs/lector.py` y `python docs/lector.py --check`. Incluye `docs/CanchaLab.html` en la entrega. Es una copia generada para lectura local y queda fuera de `dist/`.
+
+## Desde 2.7.0 · Marcadores al 90′
+
+En `dist/pulso.js`, `proyectar` entrega `cierre` con marcadores, ambos y mas. Se calcula al recorrer los posibles tantos restantes. Web y Android leen el objeto en `dist/avisos.js` y Windows en `windows/escritorio.py` por medio de `windows/motor.mjs`. El panel es provisional y no altera el registro previo ni el veredicto final.

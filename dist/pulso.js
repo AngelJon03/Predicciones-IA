@@ -67,8 +67,27 @@ export function proyectar(p,pred){
   const dosMas=Math.max(0,Math.round(100*(conGol-lambda*sinGol)));
   const local=reparto(x*fraccion),visita=reparto(y*fraccion);
   const r=[0,0,0];
-  local.forEach((x,i)=>visita.forEach((y,j)=>{r[h+i>a+j?0:h+i===a+j?1:2]+=x*y;}));
-  return {previo:porcentajes(pred.slice(0,3)),actual:porcentajes(r),siguiente,dosMas,minuto:Math.floor(minuto)};
+  // Reutiliza el recorrido 1X2. Solo conserva las tres combinaciones de mayor peso.
+  const finales=[];
+  let ambos=0,mas=0;
+  local.forEach((pl,i)=>visita.forEach((pv,j)=>{
+    const peso=pl*pv, casa=h+i, fuera=a+j;
+    r[casa>fuera?0:casa===fuera?1:2]+=peso;
+    if(casa>0&&fuera>0)ambos+=peso;
+    if(casa+fuera>=3)mas+=peso;
+    if(!peso||finales.length===3&&peso<=finales[2].peso)return;
+    const posicion=finales.findIndex(f=>peso>f.peso);
+    finales.splice(posicion<0?finales.length:posicion,0,{casa,fuera,peso});
+    if(finales.length>3)finales.pop();
+  }));
+  // Una probabilidad redondeada nunca implica que el evento ya ocurrió.
+  const etiqueta=v=>v<0.01?'<1 %':v>0.99?'>99 %':Math.round(v*100)+' %';
+  const cierre={
+    marcadores:finales.map(f=>({resultado:f.casa+'–'+f.fuera,probabilidad:etiqueta(f.peso)})),
+    ambos:h&&a?'Ya ocurrió':etiqueta(ambos),
+    mas:h+a>=3?'Ya ocurrió':etiqueta(mas)
+  };
+  return {previo:porcentajes(pred.slice(0,3)),actual:porcentajes(r),siguiente,dosMas,cierre,minuto:Math.floor(minuto)};
 }
 const referencias=new Map();
 export function proyeccionPartido(p,liga){
