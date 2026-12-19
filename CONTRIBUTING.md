@@ -23,3 +23,9 @@ Tras añadir tus archivos al índice con Git, ejecuta `python docs/lenguajes.py`
 ## Enviar una propuesta
 
 Describe el problema, el cambio y las pruebas en tu pull request. Deja fuera claves, archivos de configuración privados y bases de datos locales. Revisa el [código de conducta](CODE_OF_CONDUCT.md) antes de participar.
+
+## Documentar cada entrega
+
+Sigue [AGENTS.md](AGENTS.md). Crea una ficha fechada en [la bitácora](docs/bitacora/) con [esta plantilla](docs/PLANTILLA.md). Explica la finalidad, las funciones afectadas, las dependencias y cómo comprobar o revertir el cambio. Para una optimización registra la medición o reconoce si falta medir.
+
+Mantén una línea por fuente en `docs/modulos.txt`, con ruta y descripción separadas por `|`. Tras añadir las fuentes al índice, ejecuta `python docs/mapa.py` y confirma también `docs/MAPA.md`. Después del commit ejecuta `python docs/mapa.py --check --base SHA_INICIAL`, reemplazando el último argumento por la revisión anterior a la tarea. GitHub Actions comprueba los envíos a main y las solicitudes de incorporación.

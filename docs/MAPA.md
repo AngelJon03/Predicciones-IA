@@ -1,0 +1,935 @@
+# Mapa del código de Cancha Lab
+
+140 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
+
+Generado con `python docs/mapa.py`. Edita las descripciones en [modulos.txt](modulos.txt).
+Los enlaces de dependencias cubren importaciones locales reconocibles en Python y JavaScript/TypeScript. Los símbolos son funciones y clases públicas de nivel superior de Python y exportaciones directas habituales de JS/TS. Las llamadas por procesos, archivos y red se explican en la guía. La ausencia de enlaces no implica que un archivo esté sin uso.
+
+[Raíz](#grupo-0) · [.github/workflows](#grupo-1) · [.openai](#grupo-2) · [android](#grupo-3) · [android/src](#grupo-4) · [dist](#grupo-5) · [dist/modelo](#grupo-6) · [docs](#grupo-7) · [laboratorio](#grupo-8) · [packages/modelo](#grupo-9) · [tests](#grupo-10) · [windows](#grupo-11)
+
+<a id="grupo-0"></a>
+
+## Raíz
+
+### [.gitattributes](../.gitattributes)
+
+Indica a GitHub cómo clasificar las fuentes y el código generado por Transcrypt.
+
+### [.gitignore](../.gitignore)
+
+Excluye del control de versiones archivos locales y productos de compilación.
+
+### [Iniciar Cancha Lab.bat](../Iniciar%20Cancha%20Lab.bat)
+
+Inicia la aplicación local de Python en Windows.
+
+### [actualizar_competiciones.py](../actualizar_competiciones.py)
+
+Actualiza los cinco torneos UEFA y femeniles de competiciones.json.
+
+- Símbolos principales · `guardar_json`, `dia_partido`, `sedes`, `catalogo_actual`, `escudo`, `datos_mercado`, `anuales_liga_f`, `construir`, `actualizar`
+- Importa · [actualizar_enfrentamientos.py](../actualizar_enfrentamientos.py), [fuentes_competiciones.py](../fuentes_competiciones.py), [ocasiones.py](../ocasiones.py)
+- Lo importan · [actualizar_ligas_nuevas.py](../actualizar_ligas_nuevas.py)
+
+### [actualizar_datos.py](../actualizar_datos.py)
+
+Descarga resultados finalizados para el catálogo inicial de ligas.
+
+- Símbolos principales · `descargar`, `leer_liga`, `actualizar`
+- Importa · [escudos.py](../escudos.py), [ocasiones.py](../ocasiones.py)
+- Lo importan · [actualizar_enfrentamientos.py](../actualizar_enfrentamientos.py), [actualizar_estadisticas.py](../actualizar_estadisticas.py)
+
+### [actualizar_enfrentamientos.py](../actualizar_enfrentamientos.py)
+
+Reconstruye los cruces directos de los clubes seleccionables.
+
+- Símbolos principales · `escribir`, `descargar`, `compactar_evento`, `calendario`, `csv_filas`, `fecha_fd`, `id_par`, `Archivo`, `cache_fd`, `datos_fd`, `clubes_pendientes`, `completar_espn`, `exportar`, `actualizar_h2h`
+- Importa · [actualizar_datos.py](../actualizar_datos.py), [amistosos.py](../amistosos.py), [cobertura.py](../cobertura.py)
+- Lo importan · [actualizar_competiciones.py](../actualizar_competiciones.py), [actualizar_ligas_nuevas.py](../actualizar_ligas_nuevas.py), [fuentes_competiciones.py](../fuentes_competiciones.py)
+
+### [actualizar_estadisticas.py](../actualizar_estadisticas.py)
+
+Prepara las muestras históricas de córners y tarjetas.
+
+- Símbolos principales · `descargar`, `entero`, `total`, `europa`, `america`, `actualizar`
+- Importa · [actualizar_datos.py](../actualizar_datos.py), [escudos.py](../escudos.py)
+- Lo importan · [actualizar_ligas_nuevas.py](../actualizar_ligas_nuevas.py)
+
+### [actualizar_fotos_jugadores.py](../actualizar_fotos_jugadores.py)
+
+Vincula convocatorias de ESPN y fichas de FotMob por encuentro.
+
+- Símbolos principales · `descargar`, `guardar`, `normalizar`, `identidad`, `plantilla`, `identificar_por_nacimiento`, `firma`, `ejecutar`
+
+### [actualizar_ligas_nuevas.py](../actualizar_ligas_nuevas.py)
+
+Actualiza ligas-nuevas.json con Arabia Saudita y Turquía.
+
+- Símbolos principales · `construir`, `actualizar`
+- Importa · [actualizar_competiciones.py](../actualizar_competiciones.py), [actualizar_enfrentamientos.py](../actualizar_enfrentamientos.py), [actualizar_estadisticas.py](../actualizar_estadisticas.py), [fuentes_competiciones.py](../fuentes_competiciones.py), [ocasiones.py](../ocasiones.py)
+
+### [actualizar_tecnicos.py](../actualizar_tecnicos.py)
+
+Coteja entrenadores de FotMob con los eventos de ESPN.
+
+- Símbolos principales · `descargar`, `foto`, `plantilla`, `extraer`, `actualizar`
+
+### [amistosos.py](../amistosos.py)
+
+Recupera amistosos finalizados de clubes identificados en ESPN.
+
+- Símbolos principales · `cargar_amistosos`
+- Lo importan · [actualizar_enfrentamientos.py](../actualizar_enfrentamientos.py)
+
+### [app.py](../app.py)
+
+Sirve dist y las rutas locales de cuotas y Gemini. No se ejecuta en el alojamiento estático.
+
+- Símbolos principales · `CanchaHandler`, `probar_gemini`, `cerrar_local`, `SalidaSilenciosa`
+- Importa · [cuotas_locales.py](../cuotas_locales.py), [gemini_cancha.py](../gemini_cancha.py), [informe_local.py](../informe_local.py)
+
+### [cobertura.py](../cobertura.py)
+
+Audita la cobertura de los primeros equipos y el origen de cada resultado.
+
+- Símbolos principales · `origen`, `cargar_referencias`, `verificar_carreras`, `prueba_sofa`, `auditar`, `motivo`, `link`, `informe`
+- Lo importan · [actualizar_enfrentamientos.py](../actualizar_enfrentamientos.py)
+
+### [cuotas_locales.py](../cuotas_locales.py)
+
+Registra observaciones de momios en SQLite para consultar su evolución local.
+
+- Símbolos principales · `consultar`, `compactar`, `Historial`, `Recolector`
+- Lo importan · [app.py](../app.py), [informe_local.py](../informe_local.py), [laboratorio/comprobar.py](../laboratorio/comprobar.py), [tests/test_cuotas_locales.py](../tests/test_cuotas_locales.py), [windows/escritorio.py](../windows/escritorio.py)
+
+### [escudos.py](../escudos.py)
+
+Mantiene la identidad de clubes al preparar sus escudos.
+
+- Símbolos principales · `normalizar`, `actualizar_escudos`
+- Lo importan · [actualizar_datos.py](../actualizar_datos.py), [actualizar_estadisticas.py](../actualizar_estadisticas.py)
+
+### [evaluar_modelo.mjs](../evaluar_modelo.mjs)
+
+Contrasta pronósticos con resultados históricos para medir el error por competición.
+
+- Importa · [dist/fuerzas.js](../dist/fuerzas.js), [dist/modelo/predicciones.js](../dist/modelo/predicciones.js)
+
+### [fuentes_competiciones.py](../fuentes_competiciones.py)
+
+Adaptadores de resultados para los torneos adicionales.
+
+- Símbolos principales · `json_cache`, `anual`, `calendario_club`, `periodo_final`, `seleccionados`, `mexico_femenil`
+- Importa · [actualizar_enfrentamientos.py](../actualizar_enfrentamientos.py)
+- Lo importan · [actualizar_competiciones.py](../actualizar_competiciones.py), [actualizar_ligas_nuevas.py](../actualizar_ligas_nuevas.py)
+
+### [gemini_cancha.py](../gemini_cancha.py)
+
+Prepara y procesa la consulta opcional de Gemini desde Python.
+
+- Símbolos principales · `AnalisisGemini`
+- Lo importan · [app.py](../app.py), [tests/test_gemini_cancha.py](../tests/test_gemini_cancha.py)
+
+### [informe_local.py](../informe_local.py)
+
+Resume observaciones locales y permite consultar la jornada bajo demanda.
+
+- Símbolos principales · `historial_por_liga`, `jornada`
+- Importa · [cuotas_locales.py](../cuotas_locales.py)
+- Lo importan · [app.py](../app.py)
+
+### [ocasiones.py](../ocasiones.py)
+
+Extrae indicadores de ocasiones observadas en partidos terminados.
+
+- Símbolos principales · `pareja`, `football_data`, `espn`, `clave`
+- Lo importan · [actualizar_competiciones.py](../actualizar_competiciones.py), [actualizar_datos.py](../actualizar_datos.py), [actualizar_ligas_nuevas.py](../actualizar_ligas_nuevas.py)
+
+### [predicciones.py](../predicciones.py)
+
+Calcula la distribución de goles y los resultados. Es la fuente del módulo Transcrypt.
+
+- Símbolos principales · `tasa_goles`, `reparto`, `analizar`, `desde_tasas`
+
+### [preparar_retratos_tecnicos.py](../preparar_retratos_tecnicos.py)
+
+Prepara los recursos de imagen de los entrenadores.
+
+- Símbolos principales · `preparar`
+
+<a id="grupo-1"></a>
+
+## .github/workflows
+
+### [.github/workflows/android-exportar.yml](../.github/workflows/android-exportar.yml)
+
+Prepara la transferencia del artefacto para la firma privada.
+
+### [.github/workflows/android-publicar.yml](../.github/workflows/android-publicar.yml)
+
+Adjunta la APK firmada y su suma al borrador de la versión.
+
+### [.github/workflows/android.yml](../.github/workflows/android.yml)
+
+Compila y prueba en emulador la APK sin firmar.
+
+### [.github/workflows/documentacion.yml](../.github/workflows/documentacion.yml)
+
+Detecta código sin entrada en el mapa o sin ficha de cambios en el envío.
+
+### [.github/workflows/laboratorio.yml](../.github/workflows/laboratorio.yml)
+
+Ejecuta la validación del catálogo y del modelo.
+
+### [.github/workflows/paquete.yml](../.github/workflows/paquete.yml)
+
+Prueba y distribuye el motor JavaScript en el registro de GitHub.
+
+### [.github/workflows/pronosticos.yml](../.github/workflows/pronosticos.yml)
+
+Programa el registro de previsiones en la rama pronosticos-publicos.
+
+### [.github/workflows/publicar.yml](../.github/workflows/publicar.yml)
+
+Comprueba los dos binarios, sus sumas y la firma de Android antes de publicar.
+
+### [.github/workflows/windows.yml](../.github/workflows/windows.yml)
+
+Construye, instala, prueba y adjunta el ejecutable de Windows.
+
+<a id="grupo-2"></a>
+
+## .openai
+
+### [.openai/hosting.json](../.openai/hosting.json)
+
+Configura Sites para servir dist como raíz estática.
+
+<a id="grupo-3"></a>
+
+## android
+
+### [android/AndroidManifest.xml](../android/AndroidManifest.xml)
+
+Define versión, compatibilidad, permisos y actividad de Android.
+
+### [android/build.py](../android/build.py)
+
+Empaqueta recursos web y código Android en la APK sin firmar.
+
+- Símbolos principales · `run`
+
+### [android/navegacion.py](../android/navegacion.py)
+
+Comprueba las pantallas mediante textos y coordenadas del emulador.
+
+- Símbolos principales · `adb`, `tocar`
+
+### [android/probar.sh](../android/probar.sh)
+
+Ejecuta las comprobaciones de la APK mediante Android Debug Bridge.
+
+<a id="grupo-4"></a>
+
+## android/src
+
+### [android/src/Cancha.java](../android/src/Cancha.java)
+
+Aloja la interfaz de dist en WebView y gestiona la navegación nativa.
+
+<a id="grupo-5"></a>
+
+## dist
+
+### [dist/aciertos.js](../dist/aciertos.js)
+
+Guarda la agenda de previsiones y presenta aciertos y fallos.
+
+- Símbolos principales · `guardarAgenda`, `pintarAciertos`
+- Importa · [dist/ficha-partido.js](../dist/ficha-partido.js), [dist/veredicto.js](../dist/veredicto.js)
+- Lo importan · [dist/cartelera.js](../dist/cartelera.js), [dist/directo.js](../dist/directo.js)
+
+### [dist/alineaciones.js](../dist/alineaciones.js)
+
+Distribuye titulares por línea y reconstruye cambios y tarjetas de la ficha.
+
+- Símbolos principales · `jugadorFicha`, `lineasTitulares`, `jugadasESPN`, `cambiosESPN`, `onceEnJuego`, `retrato`, `fichaJugador`, `pintarCancha`
+- Importa · [dist/catalogo-retratos.js](../dist/catalogo-retratos.js), [dist/femenil.js](../dist/femenil.js), [dist/fotos-jugadores.js](../dist/fotos-jugadores.js), [dist/retratos.js](../dist/retratos.js)
+- Lo importan · [dist/ficha-partido.js](../dist/ficha-partido.js), [dist/parte.js](../dist/parte.js), [tests/alineaciones.mjs](../tests/alineaciones.mjs)
+
+### [dist/app.js](../dist/app.js)
+
+Conecta el catálogo, la navegación y las vistas del análisis.
+
+- Importa · [dist/cartelera.js](../dist/cartelera.js), [dist/contexto.js](../dist/contexto.js), [dist/cuotas.js](../dist/cuotas.js), [dist/directo.js](../dist/directo.js), [dist/escudos-locales.js](../dist/escudos-locales.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/explorar.js](../dist/explorar.js), [dist/ficha-partido.js](../dist/ficha-partido.js), [dist/fuerzas.js](../dist/fuerzas.js), [dist/historial.js](../dist/historial.js), [dist/horario-historico.js](../dist/horario-historico.js), [dist/logos-ligas.js](../dist/logos-ligas.js), [dist/marcadores.js](../dist/marcadores.js), [dist/menu.js](../dist/menu.js), [dist/panel-escenarios.js](../dist/panel-escenarios.js), [dist/parte.js](../dist/parte.js), [dist/partidos.js](../dist/partidos.js), [dist/pronostico-personal.js](../dist/pronostico-personal.js), [dist/recomendaciones.js](../dist/recomendaciones.js), [dist/rendimiento.js](../dist/rendimiento.js), [dist/tendencias.js](../dist/tendencias.js)
+
+### [dist/avisos.js](../dist/avisos.js)
+
+Presenta el registro de alertas y las probabilidades durante el partido.
+
+- Símbolos principales · `iniciarAvisos`, `pintarProyeccion`
+- Importa · [dist/pulso.js](../dist/pulso.js)
+- Lo importan · [dist/directo.js](../dist/directo.js)
+
+### [dist/cartelera.js](../dist/cartelera.js)
+
+Filtra encuentros programados para seleccionar un pronóstico.
+
+- Símbolos principales · `coincide`, `crearCartelera`
+- Importa · [dist/aciertos.js](../dist/aciertos.js), [dist/explorar.js](../dist/explorar.js), [dist/jornada.js](../dist/jornada.js), [dist/logos-ligas.js](../dist/logos-ligas.js), [dist/partidos.js](../dist/partidos.js), [dist/resumen-previo.js](../dist/resumen-previo.js), [dist/seguimiento.js](../dist/seguimiento.js)
+- Lo importan · [dist/app.js](../dist/app.js), [tests/cartelera.mjs](../tests/cartelera.mjs)
+
+### [dist/catalogo-retratos.js](../dist/catalogo-retratos.js)
+
+Relaciona cuerpos técnicos, retratos locales e identificadores de FotMob.
+
+- Símbolos principales · `cuerposTecnicos`, `fotosLocales`, `idsFotMob`
+- Lo importan · [dist/alineaciones.js](../dist/alineaciones.js), [dist/ficha-partido.js](../dist/ficha-partido.js)
+
+### [dist/clima.js](../dist/clima.js)
+
+Consulta el tiempo asociado a la sede y al momento del partido.
+
+- Símbolos principales · `crearConsultaClima`
+- Lo importan · [dist/ficha-partido.js](../dist/ficha-partido.js), [tests/clima.mjs](../tests/clima.mjs)
+
+### [dist/contexto.js](../dist/contexto.js)
+
+Recorta datos previos y aporta clasificación y contexto de eliminatorias.
+
+- Símbolos principales · `datosPrevios`, `tablaEquipos`, `emparejar`, `margenVuelta`, `crearConsultaContexto`
+- Importa · [dist/fuerzas.js](../dist/fuerzas.js), [dist/historial.js](../dist/historial.js), [dist/jornada.js](../dist/jornada.js), [dist/modelo/predicciones.js](../dist/modelo/predicciones.js), [dist/sede.js](../dist/sede.js)
+- Lo importan · [dist/app.js](../dist/app.js), [tests/modelo-contextual.mjs](../tests/modelo-contextual.mjs), [windows/motor.mjs](../windows/motor.mjs)
+
+### [dist/coordenadas-estadios.js](../dist/coordenadas-estadios.js)
+
+Mapa de coordenadas para localizar estadios en la consulta de clima.
+
+- Símbolos principales · `coordenadasEstadios`
+- Lo importan · [dist/sede.js](../dist/sede.js)
+
+### [dist/cruces-pendientes.html](../dist/cruces-pendientes.html)
+
+Informe de cruces con historial incompleto para consultar la cobertura.
+
+### [dist/cuenta-regresiva.js](../dist/cuenta-regresiva.js)
+
+Actualiza el tiempo que falta para el inicio programado.
+
+- Símbolos principales · `textoCuentaRegresiva`, `montarCuentaRegresiva`
+- Lo importan · [dist/directo.js](../dist/directo.js), [dist/ficha-partido.js](../dist/ficha-partido.js), [tests/alineaciones.mjs](../tests/alineaciones.mjs)
+
+### [dist/cuotas.js](../dist/cuotas.js)
+
+Interpreta mercados de ESPN y convierte formatos de momios.
+
+- Símbolos principales · `convertirMomio`, `mercadosESPN`, `iniciarCuotas`
+- Lo importan · [dist/app.js](../dist/app.js), [tests/cuotas.mjs](../tests/cuotas.mjs), [windows/motor.mjs](../windows/motor.mjs)
+
+### [dist/directo.js](../dist/directo.js)
+
+Orquesta consultas, filtros, tarjetas y actualización de la vista en vivo.
+
+- Símbolos principales · `ladoMayor`, `agregarEstadistica`, `crearDirecto`
+- Importa · [dist/aciertos.js](../dist/aciertos.js), [dist/avisos.js](../dist/avisos.js), [dist/cuenta-regresiva.js](../dist/cuenta-regresiva.js), [dist/explorar.js](../dist/explorar.js), [dist/ficha-partido.js](../dist/ficha-partido.js), [dist/goles.js](../dist/goles.js), [dist/horario-historico.js](../dist/horario-historico.js), [dist/jornada.js](../dist/jornada.js), [dist/logos-ligas.js](../dist/logos-ligas.js), [dist/momento.js](../dist/momento.js), [dist/partidos.js](../dist/partidos.js), [dist/posicion-vivo.js](../dist/posicion-vivo.js), [dist/seguimiento.js](../dist/seguimiento.js), [dist/television.js](../dist/television.js), [dist/var.js](../dist/var.js)
+- Lo importan · [dist/app.js](../dist/app.js), [tests/estadisticas-vivo.mjs](../tests/estadisticas-vivo.mjs), [tests/pronosticos.mjs](../tests/pronosticos.mjs)
+
+### [dist/escenarios.js](../dist/escenarios.js)
+
+Desglosa escenarios y forma de ambos equipos para comparar alternativas.
+
+- Símbolos principales · `desglose`, `porcentajeEscenario`, `filaForma`
+- Importa · [dist/modelo/predicciones.js](../dist/modelo/predicciones.js)
+- Lo importan · [dist/panel-escenarios.js](../dist/panel-escenarios.js), [tests/apariencia.mjs](../tests/apariencia.mjs), [tests/escenarios.mjs](../tests/escenarios.mjs), [windows/motor.mjs](../windows/motor.mjs)
+
+### [dist/escudos-locales.js](../dist/escudos-locales.js)
+
+Relaciona clubes con los escudos incluidos en la aplicación.
+
+- Símbolos principales · `escudosLocales`
+- Lo importan · [dist/app.js](../dist/app.js)
+
+### [dist/estilos.css](../dist/estilos.css)
+
+Define temas, distribución adaptable, estados de partido y animaciones.
+
+### [dist/estimaciones.js](../dist/estimaciones.js)
+
+Calcula umbrales de goles y usa muestras de tarjetas y córners.
+
+- Símbolos principales · `probabilidadGoles`, `muestra`, `nivel`, `crearEstimaciones`
+- Importa · [dist/modelo/predicciones.js](../dist/modelo/predicciones.js)
+- Lo importan · [dist/app.js](../dist/app.js), [dist/veredicto.js](../dist/veredicto.js), [tests/pronosticos.mjs](../tests/pronosticos.mjs), [windows/motor.mjs](../windows/motor.mjs)
+
+### [dist/explorar.js](../dist/explorar.js)
+
+Indexa nombres y alias para buscar equipos y explorar ligas.
+
+- Símbolos principales · `aliasClub`, `indiceCatalogo`, `coincidencias`, `explorar`, `carrilLigas`
+- Importa · [dist/logos-ligas.js](../dist/logos-ligas.js), [dist/partidos.js](../dist/partidos.js)
+- Lo importan · [dist/app.js](../dist/app.js), [dist/cartelera.js](../dist/cartelera.js), [dist/directo.js](../dist/directo.js), [tests/explorar.mjs](../tests/explorar.mjs)
+
+### [dist/femenil.js](../dist/femenil.js)
+
+Ofrece referencias de entrenadores y retratos para las competiciones femeniles.
+
+- Símbolos principales · `tecnicosFemenil`, `retratosFemenil`
+- Lo importan · [dist/alineaciones.js](../dist/alineaciones.js)
+
+### [dist/ficha-partido.js](../dist/ficha-partido.js)
+
+Presenta la sede, clima, personal y alineaciones del partido.
+
+- Símbolos principales · `consultarParte`, `fechaEncuentro`, `mostrarFichaPartido`
+- Importa · [dist/alineaciones.js](../dist/alineaciones.js), [dist/catalogo-retratos.js](../dist/catalogo-retratos.js), [dist/clima.js](../dist/clima.js), [dist/cuenta-regresiva.js](../dist/cuenta-regresiva.js), [dist/fotos-estadios.js](../dist/fotos-estadios.js), [dist/parte.js](../dist/parte.js), [dist/posicion-vivo.js](../dist/posicion-vivo.js)
+- Lo importan · [dist/aciertos.js](../dist/aciertos.js), [dist/app.js](../dist/app.js), [dist/directo.js](../dist/directo.js)
+
+### [dist/fotos-estadios.js](../dist/fotos-estadios.js)
+
+Muestra la fotografía del estadio con los créditos disponibles.
+
+- Símbolos principales · `mostrarFotoEstadio`
+- Lo importan · [dist/ficha-partido.js](../dist/ficha-partido.js)
+
+### [dist/fotos-jugadores.js](../dist/fotos-jugadores.js)
+
+Índice de imágenes para identificar jugadores en las fichas.
+
+- Símbolos principales · `fotosJugadores`
+- Lo importan · [dist/alineaciones.js](../dist/alineaciones.js)
+
+### [dist/fuerzas.js](../dist/fuerzas.js)
+
+Estima las fuerzas de los rivales con la información histórica disponible.
+
+- Símbolos principales · `crearFuerzas`, `clavePartido`, `fuerzasLiga`
+- Lo importan · [dist/app.js](../dist/app.js), [dist/contexto.js](../dist/contexto.js), [dist/partidos.js](../dist/partidos.js), [evaluar_modelo.mjs](../evaluar_modelo.mjs), [laboratorio/muestras.mjs](../laboratorio/muestras.mjs), [tests/forma.mjs](../tests/forma.mjs), [tests/modelo-contextual.mjs](../tests/modelo-contextual.mjs)
+
+### [dist/goles.js](../dist/goles.js)
+
+Interpreta goles, autoría y asistencias y los coloca junto al marcador.
+
+- Símbolos principales · `golesPartido`, `pintarGoles`
+- Lo importan · [dist/directo.js](../dist/directo.js), [dist/jornada.js](../dist/jornada.js), [dist/parte.js](../dist/parte.js), [tests/goles.mjs](../tests/goles.mjs)
+
+### [dist/historial.js](../dist/historial.js)
+
+Separa enfrentamientos directos de los partidos recientes de cada club.
+
+- Símbolos principales · `idClub`, `claveCruce`, `crearHistorial`, `ultimosDelEquipo`
+- Lo importan · [dist/app.js](../dist/app.js), [dist/contexto.js](../dist/contexto.js), [tests/competiciones.mjs](../tests/competiciones.mjs), [tests/historial.mjs](../tests/historial.mjs), [windows/motor.mjs](../windows/motor.mjs)
+
+### [dist/horario-historico.js](../dist/horario-historico.js)
+
+Completa el horario de inicio para encuentros anteriores.
+
+- Símbolos principales · `escribirHorario`, `silbatazo`, `completarHorario`
+- Importa · [dist/jornada.js](../dist/jornada.js), [dist/sede.js](../dist/sede.js)
+- Lo importan · [dist/app.js](../dist/app.js), [dist/directo.js](../dist/directo.js)
+
+### [dist/index.html](../dist/index.html)
+
+Estructura las vistas y carga el punto de entrada de la web y Android.
+
+### [dist/jornada.js](../dist/jornada.js)
+
+Convierte eventos de ESPN en partidos, elimina duplicados y reutiliza respuestas por liga y fecha.
+
+- Símbolos principales · `codigos`, `hora`, `esDirecto`, `fechasConsulta`, `consultarFicha`, `normalizarPartido`, `buscarCruce`, `crearFuenteJornada`
+- Importa · [dist/goles.js](../dist/goles.js), [dist/sede.js](../dist/sede.js), [dist/veredicto.js](../dist/veredicto.js)
+- Lo importan · [dist/cartelera.js](../dist/cartelera.js), [dist/contexto.js](../dist/contexto.js), [dist/directo.js](../dist/directo.js), [dist/horario-historico.js](../dist/horario-historico.js), [dist/parte.js](../dist/parte.js), [laboratorio/registrar.mjs](../laboratorio/registrar.mjs), [tests/jornada.mjs](../tests/jornada.mjs), [windows/motor.mjs](../windows/motor.mjs)
+
+### [dist/logos-ligas.js](../dist/logos-ligas.js)
+
+Resuelve la identidad visual de cada competición.
+
+- Símbolos principales · `logoLiga`
+- Lo importan · [dist/app.js](../dist/app.js), [dist/cartelera.js](../dist/cartelera.js), [dist/directo.js](../dist/directo.js), [dist/explorar.js](../dist/explorar.js), [dist/rendimiento.js](../dist/rendimiento.js), [dist/tendencias.js](../dist/tendencias.js)
+
+### [dist/marcadores.js](../dist/marcadores.js)
+
+Selecciona marcadores probables de la distribución de goles.
+
+- Símbolos principales · `marcadoresProbables`
+- Importa · [dist/modelo/predicciones.js](../dist/modelo/predicciones.js)
+- Lo importan · [dist/app.js](../dist/app.js)
+
+### [dist/menu.js](../dist/menu.js)
+
+Gestiona la navegación y las preferencias visuales.
+
+- Símbolos principales · `iniciarMenu`
+- Lo importan · [dist/app.js](../dist/app.js)
+
+### [dist/momento.js](../dist/momento.js)
+
+Resume las acciones recientes para mostrar la actividad en el campo.
+
+- Símbolos principales · `leerMomento`, `pintarMomento`
+- Importa · [dist/posicion-vivo.js](../dist/posicion-vivo.js)
+- Lo importan · [dist/directo.js](../dist/directo.js), [dist/parte.js](../dist/parte.js), [tests/momento.mjs](../tests/momento.mjs)
+
+### [dist/panel-escenarios.js](../dist/panel-escenarios.js)
+
+Dibuja el desglose de escenarios en la interfaz.
+
+- Símbolos principales · `pintarEscenarios`
+- Importa · [dist/escenarios.js](../dist/escenarios.js)
+- Lo importan · [dist/app.js](../dist/app.js)
+
+### [dist/parte.js](../dist/parte.js)
+
+Combina detalles de ESPN, bajas y forma previa para la ficha.
+
+- Símbolos principales · `resumenEquipoPrevia`, `crearConsultaParte`
+- Importa · [dist/alineaciones.js](../dist/alineaciones.js), [dist/goles.js](../dist/goles.js), [dist/jornada.js](../dist/jornada.js), [dist/momento.js](../dist/momento.js), [dist/sede.js](../dist/sede.js), [dist/var.js](../dist/var.js)
+- Lo importan · [dist/app.js](../dist/app.js), [dist/ficha-partido.js](../dist/ficha-partido.js), [tests/parte.mjs](../tests/parte.mjs)
+
+### [dist/partidos.js](../dist/partidos.js)
+
+Integra fuerzas, configuración del escenario y cálculo de probabilidades.
+
+- Símbolos principales · `plantillas`, `tacticas`, `inicial`, `nombre`, `formNames`, `resumenEquipo`, `calcular`, `porcentajes`, `sofaValida`
+- Importa · [dist/fuerzas.js](../dist/fuerzas.js), [dist/modelo/predicciones.js](../dist/modelo/predicciones.js)
+- Lo importan · [dist/app.js](../dist/app.js), [dist/cartelera.js](../dist/cartelera.js), [dist/directo.js](../dist/directo.js), [dist/explorar.js](../dist/explorar.js), [dist/pulso.js](../dist/pulso.js), [dist/resumen-previo.js](../dist/resumen-previo.js), [dist/veredicto.js](../dist/veredicto.js), [tests/competiciones.mjs](../tests/competiciones.mjs), [tests/forma.mjs](../tests/forma.mjs), [tests/pronosticos.mjs](../tests/pronosticos.mjs), [tests/resumen-previo.mjs](../tests/resumen-previo.mjs), [windows/motor.mjs](../windows/motor.mjs)
+
+### [dist/posicion-vivo.js](../dist/posicion-vivo.js)
+
+Conserva la posición de lectura al actualizar el contenido.
+
+- Símbolos principales · `conservarPosicion`
+- Lo importan · [dist/directo.js](../dist/directo.js), [dist/ficha-partido.js](../dist/ficha-partido.js), [dist/momento.js](../dist/momento.js), [dist/var.js](../dist/var.js)
+
+### [dist/pronostico-personal.js](../dist/pronostico-personal.js)
+
+Normaliza y guarda las elecciones del usuario por partido.
+
+- Símbolos principales · `normalizarPronostico`, `clavePronostico`, `iniciarPronosticoPersonal`
+- Lo importan · [dist/app.js](../dist/app.js), [tests/pronostico-personal.mjs](../tests/pronostico-personal.mjs)
+
+### [dist/pulso.js](../dist/pulso.js)
+
+Compara lecturas sucesivas y calcula el resultado y el próximo gol hasta el minuto 90.
+
+- Símbolos principales · `opcionesAvisos`, `predeterminados`, `lectura`, `cambios`, `estadoVAR`, `proyectar`, `proyeccionPartido`
+- Importa · [dist/modelo/predicciones.js](../dist/modelo/predicciones.js), [dist/partidos.js](../dist/partidos.js), [dist/resumen-previo.js](../dist/resumen-previo.js)
+- Lo importan · [dist/avisos.js](../dist/avisos.js), [tests/pulso.mjs](../tests/pulso.mjs), [windows/motor.mjs](../windows/motor.mjs)
+
+### [dist/recomendaciones.js](../dist/recomendaciones.js)
+
+Genera sugerencias de ligas para la interfaz.
+
+- Símbolos principales · `recomendacionesLigas`
+- Lo importan · [dist/app.js](../dist/app.js), [tests/pronostico-personal.mjs](../tests/pronostico-personal.mjs)
+
+### [dist/rendimiento.js](../dist/rendimiento.js)
+
+Muestra el informe histórico de evaluación por liga.
+
+- Símbolos principales · `mostrar`
+- Importa · [dist/logos-ligas.js](../dist/logos-ligas.js)
+- Lo importan · [dist/app.js](../dist/app.js)
+
+### [dist/resumen-previo.js](../dist/resumen-previo.js)
+
+Reúne la predicción previa y sus mercados para las vistas y el registro.
+
+- Símbolos principales · `mercadosPrevios`, `resumenPrevio`
+- Importa · [dist/partidos.js](../dist/partidos.js)
+- Lo importan · [dist/cartelera.js](../dist/cartelera.js), [dist/pulso.js](../dist/pulso.js), [tests/resumen-previo.mjs](../tests/resumen-previo.mjs), [windows/motor.mjs](../windows/motor.mjs)
+
+### [dist/retratos.js](../dist/retratos.js)
+
+Relaciona identificadores de ESPN con retratos locales contrastados.
+
+- Símbolos principales · `retratos`
+- Lo importan · [dist/alineaciones.js](../dist/alineaciones.js)
+
+### [dist/sede.js](../dist/sede.js)
+
+Normaliza el estadio y distingue la fecha de una hora de inicio confirmada.
+
+- Símbolos principales · `normalizarSede`, `horaDeInicio`
+- Importa · [dist/coordenadas-estadios.js](../dist/coordenadas-estadios.js)
+- Lo importan · [dist/contexto.js](../dist/contexto.js), [dist/horario-historico.js](../dist/horario-historico.js), [dist/jornada.js](../dist/jornada.js), [dist/parte.js](../dist/parte.js)
+
+### [dist/seguimiento.js](../dist/seguimiento.js)
+
+Gestiona equipos favoritos y calendario.
+
+- Símbolos principales · `favoritos`, `guardarFavoritos`, `calendario`
+- Lo importan · [dist/cartelera.js](../dist/cartelera.js), [dist/directo.js](../dist/directo.js), [tests/seguimiento.mjs](../tests/seguimiento.mjs)
+
+### [dist/television.js](../dist/television.js)
+
+Busca señales asociadas a un encuentro y gestiona el reproductor.
+
+- Símbolos principales · `programacion`, `buscarSenal`, `idYouTube`, `cerrarVideo`, `crearTV`
+- Lo importan · [dist/directo.js](../dist/directo.js), [tests/television.mjs](../tests/television.mjs)
+
+### [dist/tendencias.js](../dist/tendencias.js)
+
+Calcula y compara frecuencias observadas en las competiciones.
+
+- Símbolos principales · `indicadores`, `medirTendencia`, `iniciarTendencias`
+- Importa · [dist/logos-ligas.js](../dist/logos-ligas.js)
+- Lo importan · [dist/app.js](../dist/app.js), [tests/tendencias.mjs](../tests/tendencias.mjs)
+
+### [dist/var.js](../dist/var.js)
+
+Identifica revisiones y decisiones arbitrales en los eventos publicados.
+
+- Símbolos principales · `revisionesVAR`, `mostrarVAR`
+- Importa · [dist/posicion-vivo.js](../dist/posicion-vivo.js)
+- Lo importan · [dist/directo.js](../dist/directo.js), [dist/parte.js](../dist/parte.js), [tests/var.mjs](../tests/var.mjs), [windows/motor.mjs](../windows/motor.mjs)
+
+### [dist/veredicto.js](../dist/veredicto.js)
+
+Registra previsiones válidas y las evalúa con resultados y totales finales.
+
+- Símbolos principales · `clave`, `valido`, `registrar`, `final90`, `totales`, `evaluar`
+- Importa · [dist/estimaciones.js](../dist/estimaciones.js), [dist/partidos.js](../dist/partidos.js)
+- Lo importan · [dist/aciertos.js](../dist/aciertos.js), [dist/jornada.js](../dist/jornada.js), [laboratorio/registrar.mjs](../laboratorio/registrar.mjs), [tests/veredicto.mjs](../tests/veredicto.mjs), [windows/motor.mjs](../windows/motor.mjs)
+
+<a id="grupo-6"></a>
+
+## dist/modelo
+
+### [dist/modelo/copy.js](../dist/modelo/copy.js)
+
+Dependencia de copia de objetos del entorno Transcrypt.
+
+- Lo importan · [dist/modelo/org.transcrypt.__runtime__.js](../dist/modelo/org.transcrypt.__runtime__.js)
+
+### [dist/modelo/org.transcrypt.__runtime__.js](../dist/modelo/org.transcrypt.__runtime__.js)
+
+Soporte de ejecución de Transcrypt para el modelo compilado.
+
+- Importa · [dist/modelo/copy.js](../dist/modelo/copy.js)
+- Lo importan · [dist/modelo/predicciones.js](../dist/modelo/predicciones.js)
+
+### [dist/modelo/predicciones.js](../dist/modelo/predicciones.js)
+
+Salida compilada de predicciones.py. Regenerar con la versión de Transcrypt del README.
+
+- Importa · [dist/modelo/org.transcrypt.__runtime__.js](../dist/modelo/org.transcrypt.__runtime__.js)
+- Lo importan · [dist/contexto.js](../dist/contexto.js), [dist/escenarios.js](../dist/escenarios.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/marcadores.js](../dist/marcadores.js), [dist/partidos.js](../dist/partidos.js), [dist/pulso.js](../dist/pulso.js), [evaluar_modelo.mjs](../evaluar_modelo.mjs), [tests/apariencia.mjs](../tests/apariencia.mjs), [tests/escenarios.mjs](../tests/escenarios.mjs), [tests/modelo-contextual.mjs](../tests/modelo-contextual.mjs), [tests/pulso.mjs](../tests/pulso.mjs)
+
+<a id="grupo-7"></a>
+
+## docs
+
+### [docs/lenguajes.py](../docs/lenguajes.py)
+
+Regenera la gráfica de lenguajes del README desde los archivos de Git.
+
+- Símbolos principales · `git`, `grafica`
+
+### [docs/mapa.py](../docs/mapa.py)
+
+Vincula descripciones, símbolos y dependencias y verifica la documentación de cada entrega.
+
+- Símbolos principales · `git`, `fuente`, `descripciones`, `analizar`, `enlaces`, `generar`, `validar_cambio`
+
+### [docs/modulos.txt](../docs/modulos.txt)
+
+Fuente editorial del mapa. Cada línea asocia una ruta con su responsabilidad.
+
+<a id="grupo-8"></a>
+
+## laboratorio
+
+### [laboratorio/Verificar-Instalador.ps1](../laboratorio/Verificar-Instalador.ps1)
+
+Comprueba la integridad del instalador de Windows.
+
+### [laboratorio/ajustar_forma.py](../laboratorio/ajustar_forma.py)
+
+Ajusta la contribución de la forma reciente mediante Poisson con penalización L2.
+
+- Símbolos principales · `ajustar`, `evaluar`
+
+### [laboratorio/catalogo.ts](../laboratorio/catalogo.ts)
+
+Valida fechas, identidades, marcadores y duplicados internos.
+
+### [laboratorio/comprobar.py](../laboratorio/comprobar.py)
+
+Prueba el informe SQL en una base temporal independiente del usuario.
+
+- Importa · [cuotas_locales.py](../cuotas_locales.py)
+
+### [laboratorio/forma-modelo.mjs](../laboratorio/forma-modelo.mjs)
+
+Calcula señales de forma con fuerzas previas al inicio.
+
+- Símbolos principales · `crearForma`, `variables`
+- Lo importan · [laboratorio/muestras.mjs](../laboratorio/muestras.mjs)
+
+### [laboratorio/informe.sh](../laboratorio/informe.sh)
+
+Coordina la regeneración del informe de evaluación.
+
+### [laboratorio/jornada.go](../laboratorio/jornada.go)
+
+Consulta la jornada de ESPN desde la terminal.
+
+### [laboratorio/jornada_test.go](../laboratorio/jornada_test.go)
+
+Comprueba el lector de jornadas de Go.
+
+### [laboratorio/momios.sql](../laboratorio/momios.sql)
+
+Consulta las observaciones de cuotas para elaborar el informe.
+
+### [laboratorio/muestras.mjs](../laboratorio/muestras.mjs)
+
+Genera muestras cronológicas sin incorporar resultados del mismo día.
+
+- Importa · [dist/fuerzas.js](../dist/fuerzas.js), [laboratorio/forma-modelo.mjs](../laboratorio/forma-modelo.mjs)
+
+### [laboratorio/registrar.mjs](../laboratorio/registrar.mjs)
+
+Registra pronósticos públicos previos para su evaluación posterior.
+
+- Importa · [dist/jornada.js](../dist/jornada.js), [dist/veredicto.js](../dist/veredicto.js)
+
+### [laboratorio/rendimiento.R](../laboratorio/rendimiento.R)
+
+Compara predicciones y resultados mediante métricas de error.
+
+### [laboratorio/verificar.rs](../laboratorio/verificar.rs)
+
+Recalcula probabilidades por separado para detectar discrepancias matemáticas.
+
+<a id="grupo-9"></a>
+
+## packages/modelo
+
+### [packages/modelo/package.json](../packages/modelo/package.json)
+
+Identifica y versiona el motor publicado en GitHub Packages.
+
+<a id="grupo-10"></a>
+
+## tests
+
+### [tests/alineaciones.mjs](../tests/alineaciones.mjs)
+
+Comprueba posiciones, formación y sustituciones.
+
+- Importa · [dist/alineaciones.js](../dist/alineaciones.js), [dist/cuenta-regresiva.js](../dist/cuenta-regresiva.js)
+
+### [tests/apariencia.mjs](../tests/apariencia.mjs)
+
+Comprueba el reparto de goles con tasas extremas y equilibradas.
+
+- Importa · [dist/escenarios.js](../dist/escenarios.js), [dist/modelo/predicciones.js](../dist/modelo/predicciones.js)
+
+### [tests/cartelera.mjs](../tests/cartelera.mjs)
+
+Prueba el filtro de competición, alias y favoritos.
+
+- Importa · [dist/cartelera.js](../dist/cartelera.js)
+
+### [tests/clima.mjs](../tests/clima.mjs)
+
+Prueba la hora UTC, la selección del lugar y la conservación del cero.
+
+- Importa · [dist/clima.js](../dist/clima.js)
+
+### [tests/competiciones.mjs](../tests/competiciones.mjs)
+
+Valida la separación de torneos e identidades de equipo.
+
+- Importa · [dist/historial.js](../dist/historial.js), [dist/partidos.js](../dist/partidos.js)
+
+### [tests/cuotas.mjs](../tests/cuotas.mjs)
+
+Prueba formatos de momios y descarte de precios inválidos.
+
+- Importa · [dist/cuotas.js](../dist/cuotas.js)
+
+### [tests/escenarios.mjs](../tests/escenarios.mjs)
+
+Valida los escenarios de marcador a 90 minutos.
+
+- Importa · [dist/escenarios.js](../dist/escenarios.js), [dist/modelo/predicciones.js](../dist/modelo/predicciones.js)
+
+### [tests/estadisticas-vivo.mjs](../tests/estadisticas-vivo.mjs)
+
+Prueba el resaltado del valor mayor por estadística.
+
+- Importa · [dist/directo.js](../dist/directo.js)
+
+### [tests/explorar.mjs](../tests/explorar.mjs)
+
+Valida búsquedas con alias, tildes y competiciones.
+
+- Importa · [dist/explorar.js](../dist/explorar.js)
+
+### [tests/forma.mjs](../tests/forma.mjs)
+
+Comprueba la sintaxis y la forma reciente del modelo.
+
+- Importa · [dist/fuerzas.js](../dist/fuerzas.js), [dist/partidos.js](../dist/partidos.js)
+
+### [tests/goles.mjs](../tests/goles.mjs)
+
+Valida autores, asistencias, tiempo añadido y exclusión de tandas.
+
+- Importa · [dist/goles.js](../dist/goles.js)
+
+### [tests/historial.mjs](../tests/historial.mjs)
+
+Comprueba cruces en ambas sedes y forma independiente.
+
+- Importa · [dist/historial.js](../dist/historial.js)
+
+### [tests/jornada.mjs](../tests/jornada.mjs)
+
+Valida identidades, fechas, filtros, caché y fallos de ESPN.
+
+- Importa · [dist/jornada.js](../dist/jornada.js)
+
+### [tests/modelo-contextual.mjs](../tests/modelo-contextual.mjs)
+
+Prueba las condiciones para usar la ida en una eliminatoria.
+
+- Importa · [dist/contexto.js](../dist/contexto.js), [dist/fuerzas.js](../dist/fuerzas.js), [dist/modelo/predicciones.js](../dist/modelo/predicciones.js)
+
+### [tests/momento.mjs](../tests/momento.mjs)
+
+Comprueba orientación de tiros y eliminación de acciones repetidas.
+
+- Importa · [dist/momento.js](../dist/momento.js)
+
+### [tests/parte.mjs](../tests/parte.mjs)
+
+Verifica fecha de corte, sede y resumen previo.
+
+- Importa · [dist/parte.js](../dist/parte.js)
+
+### [tests/pronostico-personal.mjs](../tests/pronostico-personal.mjs)
+
+Valida las elecciones del usuario y umbrales de goles.
+
+- Importa · [dist/pronostico-personal.js](../dist/pronostico-personal.js), [dist/recomendaciones.js](../dist/recomendaciones.js)
+
+### [tests/pronosticos.mjs](../tests/pronosticos.mjs)
+
+Comprueba cobertura de cruces y coherencia de los goles.
+
+- Importa · [dist/directo.js](../dist/directo.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/partidos.js](../dist/partidos.js)
+
+### [tests/pulso.mjs](../tests/pulso.mjs)
+
+Prueba alertas, cambios de marcador, reloj y próximo gol.
+
+- Importa · [dist/modelo/predicciones.js](../dist/modelo/predicciones.js), [dist/pulso.js](../dist/pulso.js)
+
+### [tests/resumen-previo.mjs](../tests/resumen-previo.mjs)
+
+Comprueba la asociación de cada opción con su probabilidad.
+
+- Importa · [dist/partidos.js](../dist/partidos.js), [dist/resumen-previo.js](../dist/resumen-previo.js)
+
+### [tests/seguimiento.mjs](../tests/seguimiento.mjs)
+
+Prueba el formato y las fechas de exportación del calendario.
+
+- Importa · [dist/seguimiento.js](../dist/seguimiento.js)
+
+### [tests/television.mjs](../tests/television.mjs)
+
+Verifica la correspondencia entre encuentro, región y señal.
+
+- Importa · [dist/television.js](../dist/television.js)
+
+### [tests/tendencias.mjs](../tests/tendencias.mjs)
+
+Prueba los denominadores, duplicados y valores desconocidos.
+
+- Importa · [dist/tendencias.js](../dist/tendencias.js)
+
+### [tests/test_actualizador.py](../tests/test_actualizador.py)
+
+Prueba selección de versión, cancelación y verificación de descargas.
+
+- Símbolos principales · `release`, `Actualizador`
+- Importa · [windows/actualizador.py](../windows/actualizador.py)
+
+### [tests/test_agenda_cache.py](../tests/test_agenda_cache.py)
+
+Prueba la prioridad de jornadas y la renovación forzada en Windows.
+
+- Símbolos principales · `AgendaCache`
+- Importa · [windows/escritorio.py](../windows/escritorio.py)
+
+### [tests/test_cuotas_locales.py](../tests/test_cuotas_locales.py)
+
+Comprueba el registro local de momios.
+
+- Símbolos principales · `PruebasHistorial`
+- Importa · [cuotas_locales.py](../cuotas_locales.py)
+
+### [tests/test_gemini_cancha.py](../tests/test_gemini_cancha.py)
+
+Prueba la integración opcional de Gemini en Python.
+
+- Símbolos principales · `PruebasGemini`
+- Importa · [gemini_cancha.py](../gemini_cancha.py)
+
+### [tests/var.mjs](../tests/var.mjs)
+
+Distingue pausas ordinarias de revisiones VAR.
+
+- Importa · [dist/var.js](../dist/var.js)
+
+### [tests/veredicto.mjs](../tests/veredicto.mjs)
+
+Prueba el registro anterior al inicio y la evaluación independiente de mercados.
+
+- Importa · [dist/veredicto.js](../dist/veredicto.js)
+
+<a id="grupo-11"></a>
+
+## windows
+
+### [windows/actualizador.py](../windows/actualizador.py)
+
+Consulta la última versión y comprueba la descarga antes de iniciar el cliente.
+
+- Símbolos principales · `version`, `candidato`, `abrir`, `consultar`, `comprobar`, `descargar`, `aviso`, `descarga_con_ventana`, `permitir_inicio`
+- Lo importan · [tests/test_actualizador.py](../tests/test_actualizador.py), [windows/escritorio.py](../windows/escritorio.py)
+
+### [windows/build.py](../windows/build.py)
+
+Prepara el ejecutable y el instalador de Windows.
+
+- Símbolos principales · `copiar`
+
+### [windows/escritorio.py](../windows/escritorio.py)
+
+Interfaz nativa Tk y Pillow, caché mensual, consultas y comunicación con Node.
+
+- Símbolos principales · `motor`, `vigencia_mes`, `agenda`, `analizar`, `fecha`, `resumen`, `local`, `dia`, `mezcla`, `fuente`, `logo`, `estadio`, `marca`, `Vista`
+- Importa · [cuotas_locales.py](../cuotas_locales.py), [windows/actualizador.py](../windows/actualizador.py)
+- Lo importan · [tests/test_agenda_cache.py](../tests/test_agenda_cache.py), [windows/prueba.py](../windows/prueba.py)
+
+### [windows/motor.mjs](../windows/motor.mjs)
+
+Recibe JSON por entrada estándar y devuelve cálculos compartidos con la web.
+
+- Importa · [dist/contexto.js](../dist/contexto.js), [dist/cuotas.js](../dist/cuotas.js), [dist/escenarios.js](../dist/escenarios.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/historial.js](../dist/historial.js), [dist/jornada.js](../dist/jornada.js), [dist/partidos.js](../dist/partidos.js), [dist/pulso.js](../dist/pulso.js), [dist/resumen-previo.js](../dist/resumen-previo.js), [dist/var.js](../dist/var.js), [dist/veredicto.js](../dist/veredicto.js)
+
+### [windows/prueba.py](../windows/prueba.py)
+
+Ejercita el motor y la ventana de Windows con eventos de prueba.
+
+- Símbolos principales · `evento`, `esperar`
+- Importa · [windows/escritorio.py](../windows/escritorio.py)
+
+### [windows/setup.nsi](../windows/setup.nsi)
+
+Instrucciones de NSIS para instalar y desinstalar el cliente.

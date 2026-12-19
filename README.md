@@ -8,6 +8,8 @@
 
 **[Abrir Cancha Lab ↗](https://cancha-lab.saltycairn33.chatgpt.site/)** · **[Descargar para Windows](https://github.com/AngelJon03/Predicciones-IA/releases/latest/download/CanchaLab-Setup-x64.exe)** · **[Descargar Android](https://github.com/AngelJon03/Predicciones-IA/releases/latest/download/CanchaLab.apk)** · [Todas las versiones](https://github.com/AngelJon03/Predicciones-IA/releases)
 
+**Para continuar el desarrollo** · [Guía para personas e IA](AGENTS.md) · [Arquitectura](docs/CONTEXTO.md) · [Mapa del código](docs/MAPA.md) · [Bitácora](docs/bitacora/)
+
 ![Portada de Cancha Lab con los resultados recientes de la Liga MX](docs/portada.png)
 
 ## Próximo gol en vivo · 2.6.0

@@ -1,0 +1,37 @@
+# Retomar Cancha Lab sin el chat
+
+Cancha Lab es el proyecto de Angel Alejandro Torales en [AngelJon03/Predicciones-IA](https://github.com/AngelJon03/Predicciones-IA). Analiza fútbol varonil y femenil en español. La base de esta guía es [v2.6.0](https://github.com/AngelJon03/Predicciones-IA/releases/tag/v2.6.0), con 18 competiciones. Para saber qué cambió después, consulta [la bitácora](bitacora/), el historial de Git y [la publicación vigente](https://github.com/AngelJon03/Predicciones-IA/releases/latest).
+
+**Empieza por [AGENTS.md](../AGENTS.md)**. Busca el nombre del archivo en [MAPA.md](MAPA.md). Cada entrada enlaza con su fuente y, cuando es detectable, con los módulos que la importan. Usa `git log -p -- ruta` para consultar el cambio exacto y `git blame -L 10,30 -- ruta` para rastrear un tramo de líneas. El historial de Git conserva las líneas aun cuando cambie su numeración.
+
+## Qué se ejecuta en cada plataforma
+
+| Entrada | Recorrido | Dónde comprobar |
+|---|---|---|
+| Web pública | Sites sirve `dist/` según `.openai/hosting.json`. `index.html` carga la interfaz de `app.js` y `estilos.css`. Esta carpeta contiene fuentes editables. | [Web](https://cancha-lab.saltycairn33.chatgpt.site/) y herramientas del navegador |
+| Web local | `python app.py --abrir --sin-cuotas` sirve la interfaz. Python también dispone de rutas locales para informes, cuotas y Gemini según configuración. | [Ejecución local](../README.md#ejecutarlo-desde-el-código-fuente) |
+| Android | `android/build.py` empaqueta la web. `Cancha.java` la abre dentro de WebView. Para distribuir archivos web nuevos hay que recompilar y firmar. | [Instrucciones Android](../android/README.md) |
+| Windows | `windows/escritorio.py` dibuja con Tk y Pillow. Ejecuta Node con `windows/motor.mjs` por JSON en entrada y salida estándar. Cambiar CSS no cambia esta ventana. | `python windows/prueba.py` con interfaz gráfica, Pillow y Node. Después comprobar el instalador en Windows. |
+| Biblioteca | El flujo de Packages copia los módulos del cálculo al paquete npm de GitHub. | [Motor](../packages/modelo/README.md) |
+
+Los clientes consultan fuentes externas. Una web estática o una APK no arrancan el servidor de Python. Las preferencias locales y registros de una instalación pueden diferir de los de otra. Nunca pongas claves en `dist/`, Android ni documentación.
+
+## Cómo seguir un partido por el código
+
+1. **Catálogo y datos.** `dist/data/ligas.json` contiene las once ligas iniciales, `competiciones.json` añade cinco torneos y `ligas-nuevas.json` añade Arabia Saudita y Turquía. Sus productores son `actualizar_datos.py`, `actualizar_competiciones.py` y `actualizar_ligas_nuevas.py`. Consulta opciones con `--help` antes de regenerar. Revisar identidad, categoría, temporada y fecha local del partido.
+2. **Forma y cara a cara.** `historial.js` separa los partidos recientes de cada club de los cruces de ambos. `dist/data/h2h/` contiene archivos por torneo y CSV de cobertura y pendientes. `fuentes/` conserva referencias y verificaciones. Una muestra incompleta no prueba que jamás se hayan enfrentado.
+3. **Antes del inicio.** `cartelera.js` ofrece partidos y `contexto.js` recorta información previa. `partidos.js` combina el escenario con `fuerzas.js` y el modelo de goles. Edita [predicciones.py](../predicciones.py) y sigue [la regeneración con Transcrypt](../README.md#forma-reciente-y-validación-cronológica). `estimaciones.js` usa las muestras de `estadisticas*.json`. Evita incorporar al entrenamiento el resultado que intentas anticipar.
+4. **Actualización.** `jornada.js` interpreta los eventos de ESPN. `directo.js` controla el refresco web. Windows usa `agenda` y `vigencia_mes` en escritorio.py. Ambos distinguen jornadas activas de inactivas. Revisar relojes, medianoche, cambios de mes y respuestas fallidas. La frecuencia de consulta no garantiza la frescura del proveedor.
+5. **Ejemplo de gol.** Con 0–0 y después 1–0, `pulso.js` compara lecturas y `avisos.js` muestra el cambio. Windows recibe los avisos por el motor. Repetir el 1–0 no debe duplicar el aviso. `proyectar` usa tasas previas y tiempo restante hasta el 90. Incluye la opción de ningún gol más. No incorpora tiempo añadido ni expulsiones. Ver [pruebas del pulso](../tests/pulso.mjs).
+6. **Ficha.** `parte.js` reúne eventos y disponibilidad. `ficha-partido.js` presenta sede, clima y alineaciones. Los archivos de autoridades, técnicos y fotos en `dist/data/` complementan la consulta. Los CSV de revisión y cobertura ayudan a rastrear faltantes. Un árbitro, una baja o una foto sin confirmar deben quedar identificados como tales.
+7. **Evaluación.** `laboratorio/registrar.mjs` guarda previsiones previas en `previas.json` de la rama `pronosticos-publicos`. `veredicto.js` evalúa cada mercado y `aciertos.js` lo presenta. Un resultado sin información previa comprobable no cuenta como acierto. `rendimiento.json` es el informe histórico por competición. [Laboratorio y métricas](../laboratorio/README.md).
+
+## Validación y publicación
+
+Desde la raíz, usa Python 3.10 o posterior con Pillow para las pruebas del cliente y Node 24. Consulta [CONTRIBUTING](../CONTRIBUTING.md). Para un fallo en vivo prueba una secuencia controlada y verifica por separado la fuente externa. Identifica en la ficha qué se pudo comprobar en un dispositivo, qué se simuló y qué queda sin verificar.
+
+La web se publica por Sites. Un push por sí solo no actualiza las instalaciones. Para una versión de producto revisa el [proceso de entrega conjunta](../README.md#publicar-una-versión-común), [Actions](https://github.com/AngelJon03/Predicciones-IA/actions) y los cuatro archivos de la publicación. La firma de Android debe mantener la identidad de la instalación. Nunca regeneres una clave para sustituir una que falta.
+
+## Mantenimiento de esta guía
+
+El mapa se deriva de las rutas rastreadas por Git y de [modulos.txt](modulos.txt). El verificador compara las rutas modificadas con las fichas fechadas editadas en el mismo envío. Agrupa recursos gráficos, CSV, fuentes tipográficas y datos deportivos fuera del mapa. Describe cambios de esos recursos en la ficha de su productor. La comprobación automática detecta omisiones estructurales. La exactitud de las explicaciones y los enlaces indirectos requieren revisión humana.

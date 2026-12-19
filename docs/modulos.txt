@@ -1,0 +1,140 @@
+.gitattributes|Indica a GitHub cómo clasificar las fuentes y el código generado por Transcrypt.
+.gitignore|Excluye del control de versiones archivos locales y productos de compilación.
+.openai/hosting.json|Configura Sites para servir dist como raíz estática.
+Iniciar Cancha Lab.bat|Inicia la aplicación local de Python en Windows.
+app.py|Sirve dist y las rutas locales de cuotas y Gemini. No se ejecuta en el alojamiento estático.
+predicciones.py|Calcula la distribución de goles y los resultados. Es la fuente del módulo Transcrypt.
+cuotas_locales.py|Registra observaciones de momios en SQLite para consultar su evolución local.
+gemini_cancha.py|Prepara y procesa la consulta opcional de Gemini desde Python.
+informe_local.py|Resume observaciones locales y permite consultar la jornada bajo demanda.
+evaluar_modelo.mjs|Contrasta pronósticos con resultados históricos para medir el error por competición.
+actualizar_datos.py|Descarga resultados finalizados para el catálogo inicial de ligas.
+actualizar_competiciones.py|Actualiza los cinco torneos UEFA y femeniles de competiciones.json.
+actualizar_ligas_nuevas.py|Actualiza ligas-nuevas.json con Arabia Saudita y Turquía.
+actualizar_enfrentamientos.py|Reconstruye los cruces directos de los clubes seleccionables.
+actualizar_estadisticas.py|Prepara las muestras históricas de córners y tarjetas.
+actualizar_tecnicos.py|Coteja entrenadores de FotMob con los eventos de ESPN.
+actualizar_fotos_jugadores.py|Vincula convocatorias de ESPN y fichas de FotMob por encuentro.
+amistosos.py|Recupera amistosos finalizados de clubes identificados en ESPN.
+cobertura.py|Audita la cobertura de los primeros equipos y el origen de cada resultado.
+escudos.py|Mantiene la identidad de clubes al preparar sus escudos.
+fuentes_competiciones.py|Adaptadores de resultados para los torneos adicionales.
+ocasiones.py|Extrae indicadores de ocasiones observadas en partidos terminados.
+preparar_retratos_tecnicos.py|Prepara los recursos de imagen de los entrenadores.
+dist/index.html|Estructura las vistas y carga el punto de entrada de la web y Android.
+dist/estilos.css|Define temas, distribución adaptable, estados de partido y animaciones.
+dist/cruces-pendientes.html|Informe de cruces con historial incompleto para consultar la cobertura.
+dist/app.js|Conecta el catálogo, la navegación y las vistas del análisis.
+dist/menu.js|Gestiona la navegación y las preferencias visuales.
+dist/explorar.js|Indexa nombres y alias para buscar equipos y explorar ligas.
+dist/cartelera.js|Filtra encuentros programados para seleccionar un pronóstico.
+dist/directo.js|Orquesta consultas, filtros, tarjetas y actualización de la vista en vivo.
+dist/jornada.js|Convierte eventos de ESPN en partidos, elimina duplicados y reutiliza respuestas por liga y fecha.
+dist/avisos.js|Presenta el registro de alertas y las probabilidades durante el partido.
+dist/pulso.js|Compara lecturas sucesivas y calcula el resultado y el próximo gol hasta el minuto 90.
+dist/posicion-vivo.js|Conserva la posición de lectura al actualizar el contenido.
+dist/goles.js|Interpreta goles, autoría y asistencias y los coloca junto al marcador.
+dist/var.js|Identifica revisiones y decisiones arbitrales en los eventos publicados.
+dist/momento.js|Resume las acciones recientes para mostrar la actividad en el campo.
+dist/television.js|Busca señales asociadas a un encuentro y gestiona el reproductor.
+dist/alineaciones.js|Distribuye titulares por línea y reconstruye cambios y tarjetas de la ficha.
+dist/ficha-partido.js|Presenta la sede, clima, personal y alineaciones del partido.
+dist/parte.js|Combina detalles de ESPN, bajas y forma previa para la ficha.
+dist/sede.js|Normaliza el estadio y distingue la fecha de una hora de inicio confirmada.
+dist/clima.js|Consulta el tiempo asociado a la sede y al momento del partido.
+dist/coordenadas-estadios.js|Mapa de coordenadas para localizar estadios en la consulta de clima.
+dist/fotos-estadios.js|Muestra la fotografía del estadio con los créditos disponibles.
+dist/cuenta-regresiva.js|Actualiza el tiempo que falta para el inicio programado.
+dist/horario-historico.js|Completa el horario de inicio para encuentros anteriores.
+dist/logos-ligas.js|Resuelve la identidad visual de cada competición.
+dist/escudos-locales.js|Relaciona clubes con los escudos incluidos en la aplicación.
+dist/catalogo-retratos.js|Relaciona cuerpos técnicos, retratos locales e identificadores de FotMob.
+dist/femenil.js|Ofrece referencias de entrenadores y retratos para las competiciones femeniles.
+dist/fotos-jugadores.js|Índice de imágenes para identificar jugadores en las fichas.
+dist/retratos.js|Relaciona identificadores de ESPN con retratos locales contrastados.
+dist/partidos.js|Integra fuerzas, configuración del escenario y cálculo de probabilidades.
+dist/fuerzas.js|Estima las fuerzas de los rivales con la información histórica disponible.
+dist/contexto.js|Recorta datos previos y aporta clasificación y contexto de eliminatorias.
+dist/historial.js|Separa enfrentamientos directos de los partidos recientes de cada club.
+dist/resumen-previo.js|Reúne la predicción previa y sus mercados para las vistas y el registro.
+dist/estimaciones.js|Calcula umbrales de goles y usa muestras de tarjetas y córners.
+dist/marcadores.js|Selecciona marcadores probables de la distribución de goles.
+dist/escenarios.js|Desglosa escenarios y forma de ambos equipos para comparar alternativas.
+dist/panel-escenarios.js|Dibuja el desglose de escenarios en la interfaz.
+dist/pronostico-personal.js|Normaliza y guarda las elecciones del usuario por partido.
+dist/seguimiento.js|Gestiona equipos favoritos y calendario.
+dist/cuotas.js|Interpreta mercados de ESPN y convierte formatos de momios.
+dist/veredicto.js|Registra previsiones válidas y las evalúa con resultados y totales finales.
+dist/aciertos.js|Guarda la agenda de previsiones y presenta aciertos y fallos.
+dist/rendimiento.js|Muestra el informe histórico de evaluación por liga.
+dist/recomendaciones.js|Genera sugerencias de ligas para la interfaz.
+dist/tendencias.js|Calcula y compara frecuencias observadas en las competiciones.
+dist/modelo/predicciones.js|Salida compilada de predicciones.py. Regenerar con la versión de Transcrypt del README.
+dist/modelo/org.transcrypt.__runtime__.js|Soporte de ejecución de Transcrypt para el modelo compilado.
+dist/modelo/copy.js|Dependencia de copia de objetos del entorno Transcrypt.
+windows/escritorio.py|Interfaz nativa Tk y Pillow, caché mensual, consultas y comunicación con Node.
+windows/motor.mjs|Recibe JSON por entrada estándar y devuelve cálculos compartidos con la web.
+windows/actualizador.py|Consulta la última versión y comprueba la descarga antes de iniciar el cliente.
+windows/build.py|Prepara el ejecutable y el instalador de Windows.
+windows/setup.nsi|Instrucciones de NSIS para instalar y desinstalar el cliente.
+windows/prueba.py|Ejercita el motor y la ventana de Windows con eventos de prueba.
+android/AndroidManifest.xml|Define versión, compatibilidad, permisos y actividad de Android.
+android/src/Cancha.java|Aloja la interfaz de dist en WebView y gestiona la navegación nativa.
+android/build.py|Empaqueta recursos web y código Android en la APK sin firmar.
+android/navegacion.py|Comprueba las pantallas mediante textos y coordenadas del emulador.
+android/probar.sh|Ejecuta las comprobaciones de la APK mediante Android Debug Bridge.
+packages/modelo/package.json|Identifica y versiona el motor publicado en GitHub Packages.
+laboratorio/comprobar.py|Prueba el informe SQL en una base temporal independiente del usuario.
+laboratorio/momios.sql|Consulta las observaciones de cuotas para elaborar el informe.
+laboratorio/ajustar_forma.py|Ajusta la contribución de la forma reciente mediante Poisson con penalización L2.
+laboratorio/forma-modelo.mjs|Calcula señales de forma con fuerzas previas al inicio.
+laboratorio/muestras.mjs|Genera muestras cronológicas sin incorporar resultados del mismo día.
+laboratorio/registrar.mjs|Registra pronósticos públicos previos para su evaluación posterior.
+laboratorio/catalogo.ts|Valida fechas, identidades, marcadores y duplicados internos.
+laboratorio/verificar.rs|Recalcula probabilidades por separado para detectar discrepancias matemáticas.
+laboratorio/rendimiento.R|Compara predicciones y resultados mediante métricas de error.
+laboratorio/informe.sh|Coordina la regeneración del informe de evaluación.
+laboratorio/jornada.go|Consulta la jornada de ESPN desde la terminal.
+laboratorio/jornada_test.go|Comprueba el lector de jornadas de Go.
+laboratorio/Verificar-Instalador.ps1|Comprueba la integridad del instalador de Windows.
+docs/lenguajes.py|Regenera la gráfica de lenguajes del README desde los archivos de Git.
+docs/mapa.py|Vincula descripciones, símbolos y dependencias y verifica la documentación de cada entrega.
+docs/modulos.txt|Fuente editorial del mapa. Cada línea asocia una ruta con su responsabilidad.
+.github/workflows/android.yml|Compila y prueba en emulador la APK sin firmar.
+.github/workflows/android-exportar.yml|Prepara la transferencia del artefacto para la firma privada.
+.github/workflows/android-publicar.yml|Adjunta la APK firmada y su suma al borrador de la versión.
+.github/workflows/windows.yml|Construye, instala, prueba y adjunta el ejecutable de Windows.
+.github/workflows/publicar.yml|Comprueba los dos binarios, sus sumas y la firma de Android antes de publicar.
+.github/workflows/paquete.yml|Prueba y distribuye el motor JavaScript en el registro de GitHub.
+.github/workflows/laboratorio.yml|Ejecuta la validación del catálogo y del modelo.
+.github/workflows/pronosticos.yml|Programa el registro de previsiones en la rama pronosticos-publicos.
+.github/workflows/documentacion.yml|Detecta código sin entrada en el mapa o sin ficha de cambios en el envío.
+tests/alineaciones.mjs|Comprueba posiciones, formación y sustituciones.
+tests/apariencia.mjs|Comprueba el reparto de goles con tasas extremas y equilibradas.
+tests/cartelera.mjs|Prueba el filtro de competición, alias y favoritos.
+tests/clima.mjs|Prueba la hora UTC, la selección del lugar y la conservación del cero.
+tests/competiciones.mjs|Valida la separación de torneos e identidades de equipo.
+tests/cuotas.mjs|Prueba formatos de momios y descarte de precios inválidos.
+tests/escenarios.mjs|Valida los escenarios de marcador a 90 minutos.
+tests/estadisticas-vivo.mjs|Prueba el resaltado del valor mayor por estadística.
+tests/explorar.mjs|Valida búsquedas con alias, tildes y competiciones.
+tests/forma.mjs|Comprueba la sintaxis y la forma reciente del modelo.
+tests/goles.mjs|Valida autores, asistencias, tiempo añadido y exclusión de tandas.
+tests/historial.mjs|Comprueba cruces en ambas sedes y forma independiente.
+tests/jornada.mjs|Valida identidades, fechas, filtros, caché y fallos de ESPN.
+tests/modelo-contextual.mjs|Prueba las condiciones para usar la ida en una eliminatoria.
+tests/momento.mjs|Comprueba orientación de tiros y eliminación de acciones repetidas.
+tests/parte.mjs|Verifica fecha de corte, sede y resumen previo.
+tests/pronostico-personal.mjs|Valida las elecciones del usuario y umbrales de goles.
+tests/pronosticos.mjs|Comprueba cobertura de cruces y coherencia de los goles.
+tests/pulso.mjs|Prueba alertas, cambios de marcador, reloj y próximo gol.
+tests/resumen-previo.mjs|Comprueba la asociación de cada opción con su probabilidad.
+tests/seguimiento.mjs|Prueba el formato y las fechas de exportación del calendario.
+tests/television.mjs|Verifica la correspondencia entre encuentro, región y señal.
+tests/tendencias.mjs|Prueba los denominadores, duplicados y valores desconocidos.
+tests/test_actualizador.py|Prueba selección de versión, cancelación y verificación de descargas.
+tests/test_agenda_cache.py|Prueba la prioridad de jornadas y la renovación forzada en Windows.
+tests/test_cuotas_locales.py|Comprueba el registro local de momios.
+tests/test_gemini_cancha.py|Prueba la integración opcional de Gemini en Python.
+tests/var.mjs|Distingue pausas ordinarias de revisiones VAR.
+tests/veredicto.mjs|Prueba el registro anterior al inicio y la evaluación independiente de mercados.
