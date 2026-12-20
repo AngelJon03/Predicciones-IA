@@ -76,7 +76,7 @@ export function crearCartelera(ligas,crest,analizar,ver){
         fila.append(dato);
       }
       const linea=nodo('div','goles-pr');
-      for(const [titulo,valor] of [['Marcador probable',pred[5]+' – '+pred[6]],['Goles esperados',(pred[3]+pred[4]).toFixed(2)]]){
+      for(const [titulo,valor] of [['Marcador proyectado',posible.central.join(' – ')],['Goles esperados',(pred[3]+pred[4]).toFixed(2)]]){
         const bloque=nodo('div','');
         bloque.append(nodo('small','',titulo),nodo('b','',valor));
         linea.append(bloque);

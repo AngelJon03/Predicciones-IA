@@ -1,4 +1,4 @@
-import {analizar, desde_tasas} from './modelo/predicciones.js';
+import {analizar, desde_tasas, reparto} from './modelo/predicciones.js';
 import {fuerzasLiga} from './fuerzas.js';
 
 export const plantillas = {habitual:['Sin ajuste',1], titulares:['Titulares habituales',1], mixta:['Rotación parcial',0.93], suplentes:['Mayoría suplente',0.83]};
@@ -75,4 +75,13 @@ export function lecturaPrevia(pred,muestras){
   const comparacion=orden.slice(0,2).map(o=>o.nombre+' '+o.valor+' %').join(' · ');
   const base=muestras?'Partidos usados · Local '+muestras[0]+' · Visita '+muestras[1]:'Estadísticas manuales';
   return {lider,comparacion,margen,base};
+}
+
+// Una mediana por equipo minimiza la distancia absoluta esperada en goles.
+// Mantener intactos pred[5..6] permite consultar también la moda exacta.
+export function marcadorCentral(pred){
+  return pred.slice(3,5).map(media=>{
+    let acumulada=0;
+    return reparto(media).findIndex(p=>(acumulada+=p)>=0.5);
+  });
 }

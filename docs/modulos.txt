@@ -146,3 +146,6 @@ dist/radar.js|Muestra el radar prepartido y gestiona la comparación decimal man
 dist/temporada.js|Identifica el torneo mexicano por fecha y detecta el cierre de la vuelta de la final.
 dist/portada.js|Selecciona finales de tres días dando variedad a las competiciones en portada.
 tests/portada.mjs|Comprueba límites de semestre, final, clubes anteriores y orden de resultados.
+dist/picks.js|Ordena tres mercados previos por probabilidad y antecedentes y calcula su intersección condicionada al marcador.
+tests/picks.mjs|Prueba mediana, selección de picks, combinaciones, muestras y contexto de tabla y eliminatorias.
+laboratorio/centrales.mjs|Compara el error absoluto de mediana y moda por año sobre la salida progresiva del evaluador.

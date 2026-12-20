@@ -62,3 +62,6 @@ La guía técnica anterior está en [GUIA.md](GUIA.md). El laboratorio compara 3
 
 ## 3.2.0 · Liga MX y portada
 El torneo de un evento depende de su inicio en Ciudad de México. El menú puede anunciar el siguiente durante el receso. La selección de resultados se comparte entre web, Android y el puente de Windows. Consulta [la ficha](bitacora/2026-12-20-portada-320.md) para límites de cobertura y pruebas.
+
+## 3.3.0 · Proyección y picks
+La predicción cruda conserva la moda en las posiciones 5 y 6. La portada de pronósticos y el detalle muestran la mediana por equipo. Desde esta versión el registro nuevo guarda esa proyección para evaluar lo mostrado en la agenda. No recalcular registros antiguos. Ver [la ficha](bitacora/2026-12-20-picks-330.md) para reproducir la comparación y entender las combinaciones.

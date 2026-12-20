@@ -1,4 +1,5 @@
 """Cliente nativo. Red y cálculo fuera del hilo de Tk."""
+import textwrap
 import json
 from datetime import datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor
@@ -98,7 +99,15 @@ def analizar(p, eventos, neutral):
                 registro = json.load(r).get(p['clave'])
         except Exception:
             pass
-    return motor(partido=p, eventos=eventos or [], registro=registro, neutral=neutral)
+    # Solo el detalle previo necesita la tabla. Una caída de ESPN no impide el pronóstico.
+    tabla=None
+    if p['fase']=='previo':
+        try:
+            with urlopen('https://site.api.espn.com/apis/v2/sports/soccer/'+CODIGOS[p['liga']]+'/standings',timeout=3) as r:
+                tabla=json.load(r)
+        except (OSError,ValueError,KeyError):
+            pass
+    return motor(partido=p, eventos=eventos or [], registro=registro, neutral=neutral,tabla=tabla)
 
 
 def fecha(p):
@@ -862,7 +871,7 @@ class Vista:
                 self.probas(x+18,y+161,w-36,r)
                 v=r['pred']
                 if not self.compacta:
-                    for i,(t,num) in enumerate([('Marcador probable',f'{v[5]} – {v[6]}'),('Goles esperados',f'{v[3]+v[4]:.2f}')]):
+                    for i,(t,num) in enumerate([('Marcador proyectado',' – '.join(map(str,r['central']))),('Goles esperados',f'{v[3]+v[4]:.2f}')]):
                         cx=x+w*(1+2*i)//4
                         self.texto(cx,y+271,t,14,self.grey,0,'m')
                         self.texto(cx,y+295,num,21,self.ink,2,'m')
@@ -1052,7 +1061,9 @@ class Vista:
                 color={'V':COLORES[2],'D':COLORES[0]}.get(l,self.grey)
                 self.caja(cx,row-14,26,28,mezcla(self.panel_bg,color,.21),None,5)
                 self.texto(cx+13,row,l,14,color,1,'m')
-        filas=[('Marcador probable',f'{v[5]} – {v[6]}'),('Goles esperados',f'{v[3]:.2f} / {v[4]:.2f}'),
+        informe=r['informe']
+        filas=[('Marcador proyectado',' – '.join(map(str,informe['central']))),
+               ('Probabilidad de ese marcador',f"{informe['exacta']:.1%}"),('Goles esperados',f'{v[3]:.2f} / {v[4]:.2f}'),
                ('Más de 2.5 goles',f'{v[7]:.0%}'),('Ambos anotan',f'{v[8]:.0%}')]
         filas.extend((t,f'{n:.0%}') for t,n in zip(['8+ córners','3+ amarillas','1+ roja'],r['extras']) if n is not None)
         # Usa la clasificación redondeada del motor sin mezclarla con el resultado en vivo.
@@ -1063,6 +1074,16 @@ class Vista:
         self.texto(x+20,yy+278,lectura['base'],15,self.ink)
         self.texto(x+20,yy+301,'Margen entre las dos primeras opciones en puntos porcentuales.',14,self.grey)
         yy=self.panel(x,yy+334,w,'Pronóstico prepartido',filas)
+        filas=[]
+        for n,pick in enumerate(informe['picks'],1):
+            filas.append((str(n)+' · '+pick['titulo'],f"{pick['p']:.1%}"))
+            filas.extend([(pick['motivo'],''),(pick['muestra'],'')])
+        if informe['conjunta'] is not None:
+            filas.append((informe['combinacion']+' · sin garantía de acierto',f"{informe['conjunta']:.1%}"))
+        filas.extend((t,'') for t in informe['amplitud']+informe['notas'])
+        # Ajustar las razones antes de medir el alto para que no se corten en pantallas estrechas.
+        lineas=[(linea,b) for a,b in filas for linea in ([a] if b else textwrap.wrap(a,max(28,(w-58)//10)))]
+        yy=self.panel(x,yy+16,w,'Tres picks previos · 90 minutos',lineas)
         yy=self.escenarios(x,yy+16,w,r['escenarios'],p)
         if p['fase']=='sim' or 'radar' in r:
             for lectura in r.get('radar',[]):

@@ -1,6 +1,7 @@
 import {crearFuenteJornada} from './jornada.js';
 import {vigenteMX,torneoMX} from './temporada.js';
 import {destacados} from './portada.js';
+import {informePicks} from './picks.js';
 import {pintarEscenarios} from './panel-escenarios.js';
 import {crearCartelera} from './cartelera.js';
 let cartelera;
@@ -393,6 +394,26 @@ function restaurarRuta(){
   pintar();
 }
 let entradaGemini=null, claveGemini='';
+// Renderiza texto sin HTML de terceros. Solo se calcula para el detalle abierto.
+function pintarPicks(informe){
+  const root=$('picks');
+  const texto=(tag,t)=>{const n=document.createElement(tag);n.textContent=t;return n;};
+  const lista=document.createElement('ol');
+  for(const [i,r] of informe.picks.entries()){
+    const item=document.createElement('li');
+    item.append(texto('small','0'+(i+1)+' · '+r.grupo),texto('b',(100*r.p).toFixed(1)+' %'),
+      texto('h3',r.titulo),texto('p',r.motivo),texto('span',r.muestra));
+    lista.append(item);
+  }
+  const conjunta=texto('div',informe.conjunta===null?'Usa estas opciones por separado.':
+    informe.combinacion+' · '+(informe.conjunta*100).toFixed(1)+' % de cumplirse en el mismo partido.');
+  conjunta.className='conjunta';
+  root.replaceChildren(texto('h2','Tres picks previos · 90 minutos'),texto('p','Ordenados por probabilidad y antecedentes disponibles. Hasta cinco partidos por club, sin repetir cruces. Sin garantía de acierto.'),
+    lista,conjunta,...informe.notas.map(t=>texto('p',t)));
+  $('score').textContent=informe.central.join(' – ');
+  $('detalleCentral').textContent='Mediana de goles por equipo · '+(informe.exacta*100).toFixed(1)+' % de que termine exactamente así.';
+  $('goleadas').textContent=informe.amplitud.join('   /   ');
+}
 function pintarMarcadores(pred){
   const formatear=new Intl.NumberFormat('es-MX',{style:'percent',maximumFractionDigits:1});
   $('marcadoresProbables').replaceChildren(...marcadoresProbables(pred[3],pred[4]).map(m=>{
@@ -473,7 +494,11 @@ function pintar(){
     const cambio=p=>p===0?'sin cambio':(p>0?'+':'−')+Math.abs(p)+' pp';
     diferencia.textContent='Frente al escenario base: local '+cambio(porcent[0]-baseP[0])+', empate '+cambio(porcent[1]-baseP[1])+', visita '+cambio(porcent[2]-baseP[2])+'.';
   }
-  $('probbar').innerHTML=porcent.map(n=>'<b style="flex:'+n+'"></b>').join('');$('score').textContent=pred[5]+' – '+pred[6];pintarMarcadores(pred);
+  $('probbar').innerHTML=porcent.map(n=>'<b style="flex:'+n+'"></b>').join('');
+  const contextoPicks=partidoAgenda&&partidoAgenda.id!==contexto?.encuentro?.id?null:contexto;
+  pintarPicks(informePicks(pred,base.partidos,local,visita,{neutral:esc.neutral,manual:!!esc.manual,
+    ids:[idClub(liga,local),idClub(liga,visita)],contexto:contextoPicks}));
+  pintarMarcadores(pred);
   const variaciones=impacto?.();
   const tendencia=(equipo,datos,i)=>{
     const fila=formaRow(equipo,datos),r=variaciones?.[i];
@@ -546,7 +571,7 @@ function metodologia(){
     '<h3>2. Leer el contexto</h3><p>La tabla muestra los puntos en juego y una ida confirmada permite calcular qué margen necesita el equipo en la vuelta. Una rotación o un cambio táctico solo modifican el escenario si los eliges en el simulador.</p>'+
     '<h3>3. Sumar marcadores</h3><p>Con una distribución de Poisson para cada equipo estimamos la probabilidad de cada marcador a 90 minutos. Sumamos el 1–0, 2–0, 2–1 y los demás triunfos locales para calcular la victoria local. Hacemos lo mismo con los empates y las victorias visitantes.</p>'+
     '<div class="model-example"><strong>En tu escenario actual</strong><p>'+casa+' tiene una media estimada de '+num(pred[3])+' goles y '+fuera+' de '+num(pred[4])+'. El reparto es '+gana+' % para '+casa+', '+empata+' % de empate y '+pierde+' % para '+fuera+'. El marcador individual más probable es '+pred[5]+'–'+pred[6]+'.</p></div>'+
-    '<h3>Datos y alcance</h3><p>'+(liga.fuente?escapeHTML(liga.alcance||liga.nombre)+' Fuente: '+escapeHTML(liga.fuente):'Los marcadores de liga provienen de <a href="https://www.football-data.co.uk/data.php" target="_blank" rel="noopener">Football-Data.co.uk</a>')+'. El modelo supone que los goles de ambos equipos son independientes. En 4,905 partidos de 2026, el resultado más probable acertó el 52.25 % frente al 51.87 % anterior. El marcador exacto se acertó en el 11.95 %. Son resultados históricos de 18 competiciones, con diferencias por liga. La prueba cubre el modo automático, sin ajustes manuales. Puedes consultar convocatorias en SofaScore y ajustar el escenario a mano.</p></div>');
+    '<h3>Datos y alcance</h3><p>'+(liga.fuente?escapeHTML(liga.alcance||liga.nombre)+' Fuente: '+escapeHTML(liga.fuente):'Los marcadores de liga provienen de <a href="https://www.football-data.co.uk/data.php" target="_blank" rel="noopener">Football-Data.co.uk</a>')+'. El modelo supone que los goles de ambos equipos son independientes. En 4,905 partidos de 2026, el resultado más probable acertó el 52.46 %. La proyección central acertó el marcador exacto en el 11.72 %. Son resultados históricos de 18 competiciones, con diferencias por liga. La prueba cubre el modo automático, sin ajustes manuales. Puedes consultar convocatorias en SofaScore y ajustar el escenario a mano.</p></div>');
 }
 function editarEscenario(){
  const etiqueta=(text,id,html)=>'<label>'+escapeHTML(text)+'<select id="'+id+'">'+html+'</select></label>';

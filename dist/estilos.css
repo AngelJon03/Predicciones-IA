@@ -986,3 +986,15 @@ main {container:contenido / inline-size}
   #archivoResultado>*{animation:entradaResultado .32s ease-out}
   @keyframes entradaResultado{from{opacity:.35;transform:translateX(5px)}}
 }
+
+/* Picks del detalle. Las cifras usan el color del tema y tabulación estable. */
+#goleadas{font-weight:650;margin:.8rem 0;color:var(--suave,var(--text));line-height:1.5}
+.picks ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;list-style:none;padding:0;margin:16px 0}
+.picks li{display:grid;grid-template-columns:1fr auto;align-items:baseline;grid-template-rows:auto auto 1fr auto;gap:10px;padding:16px;border-radius:14px;background:var(--bg);border:1px solid var(--line);overflow-wrap:anywhere}
+.picks li small{font-size:.8rem;font-weight:650;text-transform:uppercase;letter-spacing:.05em}
+.picks li b{font:700 1.65rem var(--display);color:var(--suave,var(--text));font-variant-numeric:tabular-nums}
+.picks li :is(h3,p,span){grid-column:1/-1;margin:0}
+.picks h3{font-size:1.1rem;line-height:1.25}
+.picks p,.picks li span{color:var(--muted);line-height:1.5;font-size:.93rem}
+.picks li span{border-top:1px solid var(--line);padding-top:10px}
+.picks .conjunta{border-inline-start:3px solid var(--pink);background:var(--bg);padding:14px;font-weight:650;border-radius:6px}

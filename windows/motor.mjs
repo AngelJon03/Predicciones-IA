@@ -8,7 +8,8 @@ import {resumenPrevio} from '../dist/resumen-previo.js';
 import {readFileSync} from 'node:fs';
 import {calcular,lecturaPrevia,inicial,nombre,porcentajes} from '../dist/partidos.js';
 import {normalizarPartido,esDirecto} from '../dist/jornada.js';
-import {datosPrevios} from '../dist/contexto.js';
+import {informePicks} from '../dist/picks.js';
+import {datosPrevios,emparejar,tablaEquipos} from '../dist/contexto.js';
 import {claveCruce,idClub} from '../dist/historial.js';
 import {clave,evaluar} from '../dist/veredicto.js';
 import {mercadosESPN,revisarESPN,revisarMercado} from '../dist/cuotas.js';
@@ -53,6 +54,10 @@ function analizar(req){
   }
   const modelo=calcular(base,h,v,opciones);
   const {pred,hogar,fuera,muestras}=modelo;
+  const clubes=[String(p.h.id),String(p.a.id)];
+  const encuentro=p.fase==='previo'?emparejar(req.eventos||[],clubes,l.id,ahora,String(p.id)):null;
+  const contexto=encuentro&&String(encuentro.id)===String(p.id)?{encuentro,tabla:tablaEquipos(req.tabla,clubes,l.id,ahora)}:null;
+  resultado.informe=informePicks(pred,base.partidos,h,v,{neutral:opciones.neutral,contexto,ids:clubes});
   // No confrontar momios en vivo con un modelo de prepartido.
   if(p.fase==='previo'&&new Date(p.fecha)>ahora&&p.vigente!==false)resultado.radar=revisarESPN(p.cuotas,pred);
   const archivo=['saudi-pro','super-lig'].includes(l.id)?'estadisticas-nuevas':l.grupo?'estadisticas-competiciones':'estadisticas';

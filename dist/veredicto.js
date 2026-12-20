@@ -1,4 +1,4 @@
-import {calcular,inicial} from './partidos.js';
+import {calcular,inicial,marcadorCentral} from './partidos.js';
 import {muestra,probabilidadGoles} from './estimaciones.js';
 
 export const clave=p=>[p.liga.id,p.id,p.h.id,p.a.id].join(':');
@@ -21,7 +21,7 @@ export function registrar(p,ahora,extras={}){
     const s=muestra(filas,h,a,false,i+3);
     return s.suficiente?(1+s.valores.filter(v=>v>=n).length)/(s.n+2):null;
   });
-  return {clave:clave(p),creado:ahora,inicio:+p.fecha,pred:pred.slice(0,9),mercados};
+  return {clave:clave(p),creado:ahora,inicio:+p.fecha,pred:[...pred.slice(0,5),...marcadorCentral(pred),...pred.slice(7,9)],mercados};
 }
 
 function entero(v){

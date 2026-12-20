@@ -93,7 +93,7 @@ export function emparejar(eventos, ids, liga, ahora, idPreferido=null) {
     .sort((a,b)=>Number(b.id===idPreferido)-Number(a.id===idPreferido)||orden(a)-orden(b)||a.fecha-b.fecha)[0];
   if(!cruce)return null;
   const fechaModelo=fechaLiga(cruce.fecha,liga);
-  const info={id:cruce.id, cuotas:cruce.cuotas,consultado:ahora, inicio:cruce.inicio, horaConfirmada:cruce.horaConfirmada, sede:cruce.sede, estado:cruce.estado.state, fecha:fechaModelo, local:cruce.equipos[0], vuelta:cruce.pierna===2, ida:null};
+  const info={ronda:cruce.fase,pierna:cruce.pierna,id:cruce.id, cuotas:cruce.cuotas,consultado:ahora, inicio:cruce.inicio, horaConfirmada:cruce.horaConfirmada, sede:cruce.sede, estado:cruce.estado.state, fecha:fechaModelo, local:cruce.equipos[0], vuelta:cruce.pierna===2, ida:null};
   if(!info.vuelta||!cruce.fase||!cruce.temporada)return info;
   const idas=validos.filter(e=>e.pierna===1&&e.temporada===cruce.temporada&&e.fase===cruce.fase&&
     e.fecha<cruce.fecha&&cruce.fecha-e.fecha<=42*dia&&e.estado.completed&&estadosFinales.has(e.estado.name)&&
