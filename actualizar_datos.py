@@ -23,7 +23,7 @@ LIGAS = [
     ('argentina', 'Liga Profesional de Fútbol', 'Argentina', 'ar', 'ARG', 'argentina/liga-profesional-de-futbol/155'),
     ('eredivisie', 'Eredivisie', 'Países Bajos', 'nl', 'N1', 'netherlands/eredivisie/37'),
     ('primeira', 'Primeira Liga', 'Portugal', 'pt', 'P1', 'portugal/liga-portugal-betclic/238'),
-    ('liga-mx', 'Liga MX · Apertura', 'México', 'mx', 'MEX', 'mexico/liga-mx-apertura/11621#id:96191'),
+    ('liga-mx', 'Liga MX', 'México', 'mx', 'MEX', 'mexico/liga-mx-apertura/11621#id:96191'),
     ('mls', 'MLS', 'Estados Unidos', 'us', 'USA', 'usa/mls/242'),
 ]
 
@@ -50,9 +50,7 @@ def leer_liga(config, hasta):
             if not hasta - timedelta(days=950) <= fecha <= hasta:
                 continue
             temporada = fila['Season'] if americano else url.split('/')[-2]
-            # En MEX.csv, AAAA/AAAA+1 agrupa Apertura y Clausura.
-            if codigo == 'MEX' and fecha.year != int(temporada.split('/')[0]):
-                continue
+            # MEX.csv agrupa ambos torneos. Conservar los dos para no perder enero a junio.
             planteles.setdefault(temporada, set()).update((local, visita))
             if (medidas := football_data(fila)) is not None:
                 ocasiones[clave_partido(fecha.isoformat(), local, visita)] = medidas

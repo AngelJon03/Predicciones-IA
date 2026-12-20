@@ -101,7 +101,7 @@ class Recolector(Thread):
         c = e['competitions'][0]
         if c['status']['type']['state'] != 'pre' or c.get('timeValid') is False:
             return
-        if liga == 'liga-mx' and 'apertura' not in e.get('season', {}).get('slug', '').lower():
+        if liga == 'liga-mx' and not any(t in e.get('season', {}).get('slug', '').lower() for t in ('apertura','clausura')):
             return
         inicio = datetime.fromisoformat(e['date'].replace('Z', '+00:00')).timestamp()
         faltan = inicio - time()

@@ -1,3 +1,4 @@
+import {eventoMX,torneoMX} from './temporada.js';
 import {normalizarSede,horaDeInicio} from './sede.js';
 import {codigos} from './jornada.js';
 import {reparto} from './modelo/predicciones.js';
@@ -28,7 +29,7 @@ export function datosPrevios(liga, fecha, eventos=[], ahora=new Date()) {
   for(const e of eventos){
     const c=e.competitions?.[0], st=c?.status?.type;
     if(!st?.completed||!estadosFinales.has(st.name)||!e.date||c.status.period>2)continue;
-    if(liga.id==='liga-mx'&&!/apertura/i.test(e.season?.slug))continue;
+    if(liga.id==='liga-mx'&&!eventoMX(e))continue;
     const inicio=new Date(e.date);
     if(!Number.isFinite(+inicio)||inicio>=ahora)continue;
     const d=fechaLiga(inicio,liga.id);
@@ -58,7 +59,7 @@ export function tablaEquipos(datos, ids, liga, ahora) {
   const grupos=(datos.children || []).flatMap(g=>[g,...(g.children || [])]);
   return ids.map(id=>{
     const gruposValidos=grupos.filter(g=>g.standings?.entries?.some(e=>String(e.team?.id)===id)
-      && (liga!=='liga-mx' || /apertura/i.test(g.name)));
+      && (liga!=='liga-mx' || g.name?.toLowerCase().includes(torneoMX(ahora).toLowerCase())));
     if(gruposValidos.length!==1) return null;
     const grupo=gruposValidos[0];
     const filas=grupo.standings.entries.map(e=>{
@@ -77,7 +78,7 @@ export function emparejar(eventos, ids, liga, ahora, idPreferido=null) {
   const validos=[];
   for(const e of new Map(eventos.map(e=>[e.id,e])).values()){
     const c=e.competitions?.[0], st=c?.status?.type;
-    if(!st || !e.season || !e.id || (liga==='liga-mx'&&!/apertura/i.test(e.season.slug)))continue;
+    if(!st || !e.season || !e.id || (liga==='liga-mx'&&!eventoMX(e)))continue;
     const lados=['home','away'].map(s=>c.competitors?.find(t=>t.homeAway===s));
     if(!lados.every(t=>t?.team?.id))continue;
     const equipos=lados.map(t=>String(t.team.id));

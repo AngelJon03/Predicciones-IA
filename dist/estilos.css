@@ -978,3 +978,11 @@ main {container:contenido / inline-size}
 .revision :is(th,td):first-child{text-align:left}
 .revision td:first-child{background:linear-gradient(var(--pink),var(--pink)) bottom left/var(--nivel) 2px no-repeat}
 @media(max-width:480px){.revision{grid-template-columns:1fr;padding:8px}.radar form{gap:6px}}
+
+/* La animación solo afecta al marcador, sin alterar la posición del documento. */
+.archivo-tanteo small{max-width:16ch;color:#ffbec7;font-weight:600;text-align:center;line-height:1.2}
+#pausaArchivo{padding:0 .4rem;font-size:.85rem}
+@media(prefers-reduced-motion:no-preference){
+  #archivoResultado>*{animation:entradaResultado .32s ease-out}
+  @keyframes entradaResultado{from{opacity:.35;transform:translateX(5px)}}
+}

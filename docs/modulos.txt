@@ -143,3 +143,6 @@ docs/lector.html|Plantilla del lector para buscar una línea y preparar consulta
 docs/notas.txt|Relaciona notas manuales con una línea y la huella de su contenido.
 laboratorio/seleccionar.mjs|Contrasta 30 configuraciones de memoria con la referencia sobre partidos de 2025.
 dist/radar.js|Muestra el radar prepartido y gestiona la comparación decimal manual en web y Android.
+dist/temporada.js|Identifica el torneo mexicano por fecha y detecta el cierre de la vuelta de la final.
+dist/portada.js|Selecciona finales de tres días dando variedad a las competiciones en portada.
+tests/portada.mjs|Comprueba límites de semestre, final, clubes anteriores y orden de resultados.

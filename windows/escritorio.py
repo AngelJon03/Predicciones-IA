@@ -87,7 +87,7 @@ def agenda(anteriores=None, cache=None, forzar=False):
         eventos = dict(zip(LIGAS, pool.map(buscar, LIGAS)))
     if all(v is None for v in eventos.values()):
         raise ConnectionError()
-    return eventos, motor(eventos=eventos,anteriores=anteriores)
+    return eventos, motor(eventos=eventos,anteriores=anteriores,portada=True)
 
 
 def analizar(p, eventos, neutral):
@@ -248,7 +248,9 @@ class Vista:
         self.cargando,self.turno=False,0
         self.tab,self.detalle,self.seccion=-1,None,0
         self.pos,self.maximo,self.pendiente=0,0,False
-        self.liga,self.portada,self.indice=None,'liga-mx',0
+        self.liga,self.portada,self.indice=None,None,0
+        self.rotando,self.orden=self.movimiento,[]
+        w.after(5000,self.rotar_portada)
         self.dia,self.acciones,self.cache,self.lote=None,[],{},False
         self.simliga='premier'
         self.club=[0,1]
@@ -289,7 +291,9 @@ class Vista:
             if isinstance(res,Exception):
                 self.estado='Sin actualización · Comprueba tu conexión'
             else:
-                self.eventos,self.datos=res
+                self.eventos,lote=res
+                self.datos,self.orden=lote['datos'],lote['orden']
+                LIGAS['liga-mx']['nombre']='Liga MX · '+lote['torneo']
                 self.notificar([a for p in self.datos if self.seguido(p) for a in p.get('avisos',[])])
                 self.cache.clear()
                 self.generacion+=1
@@ -664,6 +668,20 @@ class Vista:
     def ligas(self,campo):
         return [(l['nombre'],partial(self.cambiar,campo,k)) for k,l in LIGAS.items()]
 
+    def recientes(self):
+        """Usa el orden compartido del motor y conserva la selección manual por liga."""
+        por_clave={p['clave']:p for p in self.datos}
+        if self.portada:
+            return [p for p in reversed(self.datos) if p['liga']==self.portada and p['fase']=='final']
+        return [por_clave[k] for k in self.orden if k in por_clave] or [p for p in reversed(self.datos) if p['fase']=='final'][:18]
+
+    def rotar_portada(self):
+        """Avanza cada cinco segundos en inicio sin nuevas solicitudes ni cambios de scroll."""
+        if self.tab==-1 and not self.detalle and self.rotando and self.w.winfo_viewable() and len(self.recientes())>1:
+            self.indice+=1
+            self.repintar()
+        self.w.after(5000,self.rotar_portada)
+
     def inicio(self,x,y,w):
         self.fondo(x,y,w,424)
         pad=48 if w>=990 else 24
@@ -682,8 +700,11 @@ class Vista:
         self.caja(bx,y+71,ancho,303,self.panel_bg,mezcla(self.line,self.a,.4),14)
         self.d.line((bx+12,y+72,bx+ancho-12,y+72),self.a,3)
         self.texto(bx+20,y+102,'Resultados recientes',23,self.ink,2)
-        self.selector(bx+20,y+124,ancho-40,LIGAS[self.portada]['nombre'],self.ligas('portada'))
-        finals=[p for p in reversed(self.datos) if p['liga']==self.portada and p['fase']=='final']
+        opciones=[('Todas las ligas',partial(self.cambiar,'portada',None))]+self.ligas('portada')
+        self.selector(bx+20,y+124,ancho-40,LIGAS[self.portada]['nombre'] if self.portada else 'Todas las ligas',opciones)
+        finals=self.recientes()
+        if len(finals)>1:
+            self.boton(bx+ancho-106,y+82,90,'Pausar' if self.rotando else 'Reanudar',partial(self.cambiar,'rotando',not self.rotando),False,36)
         centro=bx+ancho//2
         if finals:
             p=finals[self.indice%len(finals)]
@@ -691,7 +712,8 @@ class Vista:
                 self.escudo(p,k,cx,y+228,50)
                 self.texto(cx,y+272,p[k]['nombre'],18,self.ink,2,'m',ancho//3-6)
             self.texto(centro,y+223,self.marcador(p),39,self.ink,3,'m')
-            self.texto(centro,y+293,fecha(p),14,self.grey,0,'m')
+            torneo=LIGAS[p['liga']]['nombre'] if p['liga']!='liga-mx' else 'Liga MX'
+            self.texto(centro,y+299,torneo+' · '+fecha(p),14,self.grey,0,'m',ancho-18)
             self.texto(centro,y+347,'Analizar cruce',16,self.claro,1,'m')
             self.zona(bx+50,y+180,ancho-100,190,partial(self.abrir,p))
             for i,cx in [(-1,bx+31),(1,bx+ancho-31)]:
@@ -703,7 +725,7 @@ class Vista:
         self.d.line((bx,y+319,bx+ancho,y+319),self.line)
         self.texto(x,y+467,'Resultados por liga',23,self.ink,2)
         keys=list(LIGAS)
-        idx=keys.index(self.portada)
+        idx=keys.index(self.portada) if self.portada else 0
         for i,cx in [(-1,x+w-92),(1,x+w-43)]:
             self.boton(cx,y+444,43,'‹' if i<0 else '›',partial(self.cambiar,'portada',keys[(idx+i)%len(keys)]))
         cols=min(7,w//155)

@@ -11,7 +11,7 @@ export function recomendacionesLigas(ligas) {
   const goles=medias.filter(x=>x!==mx).sort((a,b)=>b.goles-a.goles)[0];
   const empates=medias.filter(x=>x!==mx&&x!==goles).sort((a,b)=>b.empates-a.empates)[0];
   return [
-    ...(mx?[{id:mx.liga.id,nombre:mx.liga.nombre,criterio:'Fútbol mexicano',dato:'Consulta la forma y el historial de los equipos del Apertura.'}]:[]),
+    ...(mx?[{id:mx.liga.id,nombre:mx.liga.nombre,criterio:'Fútbol mexicano',dato:'Consulta la forma y el historial de los equipos de Liga MX.'}]:[]),
     ...(goles?[{id:goles.liga.id,nombre:goles.liga.nombre,criterio:'Para estudiar goles',dato:
       goles.goles.toLocaleString('es-MX',{maximumFractionDigits:2})+' goles por partido en sus últimos '+goles.partidos+' resultados del catálogo.'}]:[]),
     ...(empates?[{id:empates.liga.id,nombre:empates.liga.nombre,criterio:'Para estudiar empates',dato:

@@ -1,6 +1,6 @@
 # Mapa del código de Cancha Lab
 
-145 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
+148 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
 
 Generado con `python docs/mapa.py`. Edita las descripciones en [modulos.txt](modulos.txt).
 Los enlaces de dependencias cubren importaciones locales reconocibles en Python y JavaScript/TypeScript. Los símbolos son funciones y clases públicas de nivel superior de Python y exportaciones directas habituales de JS/TS. Las llamadas por procesos, archivos y red se explican en la guía. La ausencia de enlaces no implica que un archivo esté sin uso.
@@ -261,7 +261,7 @@ Distribuye titulares por línea y reconstruye cambios y tarjetas de la ficha.
 
 Conecta el catálogo, la navegación y las vistas del análisis.
 
-- Importa · [dist/cartelera.js](../dist/cartelera.js), [dist/contexto.js](../dist/contexto.js), [dist/cuotas.js](../dist/cuotas.js), [dist/directo.js](../dist/directo.js), [dist/escudos-locales.js](../dist/escudos-locales.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/explorar.js](../dist/explorar.js), [dist/ficha-partido.js](../dist/ficha-partido.js), [dist/fuerzas.js](../dist/fuerzas.js), [dist/historial.js](../dist/historial.js), [dist/horario-historico.js](../dist/horario-historico.js), [dist/logos-ligas.js](../dist/logos-ligas.js), [dist/marcadores.js](../dist/marcadores.js), [dist/menu.js](../dist/menu.js), [dist/panel-escenarios.js](../dist/panel-escenarios.js), [dist/parte.js](../dist/parte.js), [dist/partidos.js](../dist/partidos.js), [dist/pronostico-personal.js](../dist/pronostico-personal.js), [dist/radar.js](../dist/radar.js), [dist/recomendaciones.js](../dist/recomendaciones.js), [dist/rendimiento.js](../dist/rendimiento.js), [dist/tendencias.js](../dist/tendencias.js)
+- Importa · [dist/cartelera.js](../dist/cartelera.js), [dist/contexto.js](../dist/contexto.js), [dist/cuotas.js](../dist/cuotas.js), [dist/directo.js](../dist/directo.js), [dist/escudos-locales.js](../dist/escudos-locales.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/explorar.js](../dist/explorar.js), [dist/ficha-partido.js](../dist/ficha-partido.js), [dist/fuerzas.js](../dist/fuerzas.js), [dist/historial.js](../dist/historial.js), [dist/horario-historico.js](../dist/horario-historico.js), [dist/jornada.js](../dist/jornada.js), [dist/logos-ligas.js](../dist/logos-ligas.js), [dist/marcadores.js](../dist/marcadores.js), [dist/menu.js](../dist/menu.js), [dist/panel-escenarios.js](../dist/panel-escenarios.js), [dist/parte.js](../dist/parte.js), [dist/partidos.js](../dist/partidos.js), [dist/portada.js](../dist/portada.js), [dist/pronostico-personal.js](../dist/pronostico-personal.js), [dist/radar.js](../dist/radar.js), [dist/recomendaciones.js](../dist/recomendaciones.js), [dist/rendimiento.js](../dist/rendimiento.js), [dist/temporada.js](../dist/temporada.js), [dist/tendencias.js](../dist/tendencias.js)
 
 ### [dist/avisos.js](../dist/avisos.js)
 
@@ -298,7 +298,7 @@ Consulta el tiempo asociado a la sede y al momento del partido.
 Recorta datos previos y aporta clasificación y contexto de eliminatorias.
 
 - Símbolos principales · `datosPrevios`, `tablaEquipos`, `emparejar`, `margenVuelta`, `crearConsultaContexto`
-- Importa · [dist/fuerzas.js](../dist/fuerzas.js), [dist/historial.js](../dist/historial.js), [dist/jornada.js](../dist/jornada.js), [dist/modelo/predicciones.js](../dist/modelo/predicciones.js), [dist/sede.js](../dist/sede.js)
+- Importa · [dist/fuerzas.js](../dist/fuerzas.js), [dist/historial.js](../dist/historial.js), [dist/jornada.js](../dist/jornada.js), [dist/modelo/predicciones.js](../dist/modelo/predicciones.js), [dist/sede.js](../dist/sede.js), [dist/temporada.js](../dist/temporada.js)
 - Lo importan · [dist/app.js](../dist/app.js), [tests/modelo-contextual.mjs](../tests/modelo-contextual.mjs), [windows/motor.mjs](../windows/motor.mjs)
 
 ### [dist/coordenadas-estadios.js](../dist/coordenadas-estadios.js)
@@ -436,8 +436,8 @@ Estructura las vistas y carga el punto de entrada de la web y Android.
 Convierte eventos de ESPN en partidos, elimina duplicados y reutiliza respuestas por liga y fecha.
 
 - Símbolos principales · `codigos`, `hora`, `esDirecto`, `fechasConsulta`, `consultarFicha`, `normalizarPartido`, `buscarCruce`, `crearFuenteJornada`
-- Importa · [dist/goles.js](../dist/goles.js), [dist/sede.js](../dist/sede.js), [dist/veredicto.js](../dist/veredicto.js)
-- Lo importan · [dist/cartelera.js](../dist/cartelera.js), [dist/contexto.js](../dist/contexto.js), [dist/directo.js](../dist/directo.js), [dist/horario-historico.js](../dist/horario-historico.js), [dist/parte.js](../dist/parte.js), [laboratorio/registrar.mjs](../laboratorio/registrar.mjs), [tests/jornada.mjs](../tests/jornada.mjs), [windows/motor.mjs](../windows/motor.mjs)
+- Importa · [dist/goles.js](../dist/goles.js), [dist/sede.js](../dist/sede.js), [dist/temporada.js](../dist/temporada.js), [dist/veredicto.js](../dist/veredicto.js)
+- Lo importan · [dist/app.js](../dist/app.js), [dist/cartelera.js](../dist/cartelera.js), [dist/contexto.js](../dist/contexto.js), [dist/directo.js](../dist/directo.js), [dist/horario-historico.js](../dist/horario-historico.js), [dist/parte.js](../dist/parte.js), [laboratorio/registrar.mjs](../laboratorio/registrar.mjs), [tests/jornada.mjs](../tests/jornada.mjs), [tests/portada.mjs](../tests/portada.mjs), [windows/motor.mjs](../windows/motor.mjs)
 
 ### [dist/logos-ligas.js](../dist/logos-ligas.js)
 
@@ -492,6 +492,13 @@ Integra fuerzas, configuración del escenario y cálculo de probabilidades.
 - Símbolos principales · `plantillas`, `tacticas`, `inicial`, `nombre`, `formNames`, `resumenEquipo`, `calcular`, `porcentajes`, `sofaValida`, `lecturaPrevia`
 - Importa · [dist/fuerzas.js](../dist/fuerzas.js), [dist/modelo/predicciones.js](../dist/modelo/predicciones.js)
 - Lo importan · [dist/app.js](../dist/app.js), [dist/cartelera.js](../dist/cartelera.js), [dist/directo.js](../dist/directo.js), [dist/explorar.js](../dist/explorar.js), [dist/pulso.js](../dist/pulso.js), [dist/resumen-previo.js](../dist/resumen-previo.js), [dist/veredicto.js](../dist/veredicto.js), [tests/competiciones.mjs](../tests/competiciones.mjs), [tests/forma.mjs](../tests/forma.mjs), [tests/pronosticos.mjs](../tests/pronosticos.mjs), [tests/resumen-previo.mjs](../tests/resumen-previo.mjs), [windows/motor.mjs](../windows/motor.mjs)
+
+### [dist/portada.js](../dist/portada.js)
+
+Selecciona finales de tres días dando variedad a las competiciones en portada.
+
+- Símbolos principales · `destacados`
+- Lo importan · [dist/app.js](../dist/app.js), [tests/portada.mjs](../tests/portada.mjs), [windows/motor.mjs](../windows/motor.mjs)
 
 ### [dist/posicion-vivo.js](../dist/posicion-vivo.js)
 
@@ -574,6 +581,13 @@ Busca señales asociadas a un encuentro y gestiona el reproductor.
 
 - Símbolos principales · `programacion`, `buscarSenal`, `idYouTube`, `cerrarVideo`, `crearTV`
 - Lo importan · [dist/directo.js](../dist/directo.js), [tests/television.mjs](../tests/television.mjs)
+
+### [dist/temporada.js](../dist/temporada.js)
+
+Identifica el torneo mexicano por fecha y detecta el cierre de la vuelta de la final.
+
+- Símbolos principales · `torneoMX`, `vigenteMX`, `eventoMX`
+- Lo importan · [dist/app.js](../dist/app.js), [dist/contexto.js](../dist/contexto.js), [dist/jornada.js](../dist/jornada.js), [tests/portada.mjs](../tests/portada.mjs), [windows/motor.mjs](../windows/motor.mjs)
 
 ### [dist/tendencias.js](../dist/tendencias.js)
 
@@ -840,6 +854,12 @@ Verifica fecha de corte, sede y resumen previo.
 
 - Importa · [dist/parte.js](../dist/parte.js)
 
+### [tests/portada.mjs](../tests/portada.mjs)
+
+Comprueba límites de semestre, final, clubes anteriores y orden de resultados.
+
+- Importa · [dist/jornada.js](../dist/jornada.js), [dist/portada.js](../dist/portada.js), [dist/temporada.js](../dist/temporada.js)
+
 ### [tests/pronostico-personal.mjs](../tests/pronostico-personal.mjs)
 
 Valida las elecciones del usuario y umbrales de goles.
@@ -951,7 +971,7 @@ Interfaz nativa Tk y Pillow, caché mensual, consultas y comunicación con Node.
 
 Recibe JSON por entrada estándar y devuelve cálculos compartidos con la web.
 
-- Importa · [dist/contexto.js](../dist/contexto.js), [dist/cuotas.js](../dist/cuotas.js), [dist/escenarios.js](../dist/escenarios.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/historial.js](../dist/historial.js), [dist/jornada.js](../dist/jornada.js), [dist/partidos.js](../dist/partidos.js), [dist/pulso.js](../dist/pulso.js), [dist/resumen-previo.js](../dist/resumen-previo.js), [dist/var.js](../dist/var.js), [dist/veredicto.js](../dist/veredicto.js)
+- Importa · [dist/contexto.js](../dist/contexto.js), [dist/cuotas.js](../dist/cuotas.js), [dist/escenarios.js](../dist/escenarios.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/historial.js](../dist/historial.js), [dist/jornada.js](../dist/jornada.js), [dist/partidos.js](../dist/partidos.js), [dist/portada.js](../dist/portada.js), [dist/pulso.js](../dist/pulso.js), [dist/resumen-previo.js](../dist/resumen-previo.js), [dist/temporada.js](../dist/temporada.js), [dist/var.js](../dist/var.js), [dist/veredicto.js](../dist/veredicto.js)
 
 ### [windows/prueba.py](../windows/prueba.py)
 

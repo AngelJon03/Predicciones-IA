@@ -1,3 +1,5 @@
+import {vigenteMX} from '../dist/temporada.js';
+import {destacados} from '../dist/portada.js';
 import {lectura,cambios,proyeccionPartido,estadoVAR} from '../dist/pulso.js';
 import {revisionesVAR} from '../dist/var.js';
 import {desglose} from '../dist/escenarios.js';
@@ -67,7 +69,12 @@ function analizar(req){
     forma:[hogar.forma,fuera.forma],impacto:modelo.impacto(),historial,hasta:base.hasta};
 }
 // Una sola llamada por grupo de tarjetas visibles.
-if(req.precios){
+if(req.portada){
+  // Enviar claves en vez de duplicar las fichas de partido en el puente con Tk.
+  const datos=agenda();
+  const orden=destacados(datos.map(p=>({...p,liga:{id:p.liga}})),ahora).map(p=>p.clave);
+  console.log(JSON.stringify({datos,orden,torneo:vigenteMX(ahora,req.eventos['liga-mx']||[])}));
+}else if(req.precios){
   console.log(JSON.stringify(revisarMercado(req.precios,req.pred,['Local','Empate','Visita'])));
 }else if(req.revision){
   console.log(JSON.stringify(estadoVAR(revisionesVAR(req.revision))));

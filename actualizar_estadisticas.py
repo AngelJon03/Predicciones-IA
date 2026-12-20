@@ -78,7 +78,7 @@ def america(liga, cache):
                 continue
             if c['status']['type']['name'] != 'STATUS_FULL_TIME':
                 continue
-            if liga['id']=='liga-mx' and 'apertura' not in e['seasonType']['name'].lower():
+            if liga['id']=='liga-mx' and not any(t in e['seasonType']['name'].lower() for t in ('apertura','clausura')):
                 continue
             lados = {t['homeAway']:str(t['team']['id']) for t in c['competitors']}
             if not all(x in nombres for x in lados.values()) or ident not in lados.values():

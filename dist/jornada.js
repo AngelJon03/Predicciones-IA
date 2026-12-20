@@ -1,3 +1,4 @@
+import {eventoMX,torneoMX,vigenteMX} from './temporada.js';
 import {final90,totales} from './veredicto.js';
 import {golesPartido} from './goles.js';
 import {normalizarSede,horaDeInicio} from './sede.js';
@@ -39,7 +40,7 @@ function lado(t,liga){
 export function normalizarPartido(e,liga,ahora,conservarId=null,diasFuturos=0){
   const c=e?.competitions?.[0],st=c?.status||e?.status;
   if(!c||!st?.type||!e.id)return null;
-  if(liga.id==='liga-mx'&&!/apertura/i.test([e.season?.slug,e.seasonType?.name,e.season?.name].join(' ')))return null;
+  if(liga.id==='liga-mx'&&!eventoMX(e))return null;
   const fecha=new Date(e.date),estado=st.type.state,id=String(e.id);
   if(!Number.isFinite(fecha.getTime()))return null;
   const enCurso=estado==='in' && ahora>=fecha && ahora-fecha<8*3600000;
@@ -50,6 +51,7 @@ export function normalizarPartido(e,liga,ahora,conservarId=null,diasFuturos=0){
   const a=lado(c.competitors?.find(t=>t.homeAway==='away'),liga);
   if(!h||!a)return null;
   const tipo=st.type.name, horario=horaDeInicio(c,e);
+  if(liga.id==='liga-mx')liga={...liga,nombre:'Liga MX · '+torneoMX(fecha)};
   let fase='sin-confirmar',etiqueta='Estado por confirmar';
   if(incidencias[tipo]){fase='incidencia';etiqueta=incidencias[tipo];}
   else if(estado==='in'){
@@ -130,6 +132,8 @@ export function crearFuenteJornada(){
       }
     }
     for(const [k,v] of cache)if(ahora-v.instante>36*3600000)cache.delete(k);
-    return {datos:[...unicos.values()],ultima,fallos:[...new Set(respuestas.filter(r=>r&&!r.ok).map(r=>r.liga.nombre))]};
+    // Reutilizar el calendario descargado para detectar el cierre sin otra petición.
+    const torneo=vigenteMX(ahora,respuestas.flatMap(r=>r?.liga.id==='liga-mx'?r.eventos:[]));
+    return {torneo,datos:[...unicos.values()],ultima,fallos:[...new Set(respuestas.filter(r=>r&&!r.ok).map(r=>r.liga.nombre))]};
   };
 }

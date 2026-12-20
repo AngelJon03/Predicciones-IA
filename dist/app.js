@@ -1,3 +1,6 @@
+import {crearFuenteJornada} from './jornada.js';
+import {vigenteMX,torneoMX} from './temporada.js';
+import {destacados} from './portada.js';
 import {pintarEscenarios} from './panel-escenarios.js';
 import {crearCartelera} from './cartelera.js';
 let cartelera;
@@ -566,24 +569,31 @@ function editarEscenario(){
   esc=nuevo;modal.close();pintar();mensaje('Escenario aplicado. Probabilidades recalculadas.');
  };
 }
+// Rotar el contenido local no dispara consultas. La portada renueva su lote cada cinco minutos.
 function iniciarResultados(){
-  const selector=$('archivoLiga'),panel=$('archivoMarcador');
-  const disponibles=new Map();
+  const selector=$('archivoLiga'),panel=$('archivoMarcador'),pausa=$('pausaArchivo');
+  const leer=crearFuenteJornada(),archivos=new Map(),control=matchMedia('(prefers-reduced-motion: reduce)');
+  let indice=0,pausado=control.matches,lista=[],datos=[],ultima=0,cargando=false,timer;
+  selector.add(new Option('Todas las ligas',''));
   for(const torneo of ligas){
-    const recientes=torneo.partidos.filter(([,local,visita,golesLocal,golesVisita])=>
-      local&&visita&&Number.isInteger(golesLocal)&&golesLocal>=0&&Number.isInteger(golesVisita)&&golesVisita>=0
-    ).slice().sort((a,b)=>b[0].localeCompare(a[0])).slice(0,5);
-    if(!recientes.length)continue;
-    disponibles.set(torneo.id,{torneo,recientes});
-    const opcion=document.createElement('option');opcion.value=torneo.id;opcion.textContent=torneo.nombre;
-    selector.append(opcion);
+    const filas=torneo.partidos.filter(f=>f[1]&&f[2]&&[f[3],f[4]].every(x=>Number.isInteger(x)&&x>=0))
+      .slice(-5).reverse().map(f=>({torneo,f,fecha:new Date(f[0]+'T12:00:00')}));
+    archivos.set(torneo.id,filas);
+    selector.add(new Option(torneo.nombre,torneo.id));
   }
-  if(!disponibles.size)return;
-  if(disponibles.has('liga-mx'))selector.value='liga-mx';
-  carrilLigas([...disponibles.values()].map(x=>x.torneo),selector);
+  carrilLigas(ligas,selector);
   const tira=$('carrilLigas');
   for(const [id,dir] of [['ligaIzq',-1],['ligaDer',1]])$(id).onclick=()=>tira.scrollBy({left:dir*tira.clientWidth*.8});
-  let indice=0;
+  // El archivo se identifica expresamente si la jornada no tiene finales disponibles.
+  function elegir(){
+    const id=selector.value,ahora=new Date();
+    const recientes=id?datos.filter(p=>p.liga.id===id):datos;
+    lista=destacados(recientes,ahora).map(p=>({torneo:p.liga,fecha:p.fecha,p,
+      f:[null,p.h.catalogo||p.h.nombre,p.a.catalogo||p.a.nombre,p.h.marcador,p.a.marcador]}));
+    if(!lista.length)lista=id?archivos.get(id):[...archivos.values()].flat().sort((a,b)=>b.fecha-a.fecha).slice(0,18);
+    indice=0;
+    pintarResultado();
+  }
   function equipoArchivo(equipo,torneo){
     const club=document.createElement('div');club.className='archivo-equipo';
     club.innerHTML=crest(equipo,torneo);
@@ -591,22 +601,64 @@ function iniciarResultados(){
     return club;
   }
   function pintarResultado(){
-    const {torneo,recientes}=disponibles.get(selector.value);
-    const [dia,local,visita,a,b]=recientes[indice];
+    panel.hidden=!lista.length;
+    if(!lista.length)return;
+    const {torneo,f,p,fecha}=lista[indice], [dia,local,visita,a,b]=f;
+    $('archivoTitulo').textContent=p?'Resultados recientes':'Archivo de resultados';
     const marcador=document.createElement('div');marcador.className='archivo-tanteo';
-    const fechaPartido=document.createElement('time');completarHorario(fechaPartido,torneo,recientes[indice]);
+    const fechaPartido=document.createElement('time');
+    fechaPartido.dateTime=dia||fecha.toISOString();
+    fechaPartido.textContent=fecha.toLocaleString('es-MX',{day:'numeric',month:'short',...(p?.horaConfirmada?{hour:'2-digit',minute:'2-digit'}:{year:'numeric'})});
     const goles=document.createElement('b');goles.textContent=a+' – '+b;
-    marcador.append(goles,fechaPartido);
+    const liga=document.createElement('small');
+    liga.textContent=torneo.id==='liga-mx'?'Liga MX · '+torneoMX(fecha):torneo.nombre;
+    marcador.append(goles,fechaPartido,liga);
     $('archivoResultado').replaceChildren(equipoArchivo(local,torneo),marcador,equipoArchivo(visita,torneo));
-    $('archivoAnterior').disabled=indice>=recientes.length-1;
-    $('archivoSiguiente').disabled=indice===0;
-    const accion=$('archivoAnalizar');accion.hidden=!(torneo.equipos.includes(local)&&torneo.equipos.includes(visita));
+    $('archivoAnterior').disabled=$('archivoSiguiente').disabled=pausa.disabled=lista.length<2;
+    pausa.textContent=pausado?'Reanudar':'Pausar';
+    const accion=$('archivoAnalizar');accion.hidden=!!(p&&(!p.h.catalogo||!p.a.catalogo))||!(torneo.equipos.includes(local)&&torneo.equipos.includes(visita));
     accion.onclick=()=>cambiar(torneo,local,visita);
+    programar();
   }
-  selector.onchange=()=>{indice=0;pintarResultado();};
-  $('archivoAnterior').onclick=()=>{indice++;pintarResultado();};
-  $('archivoSiguiente').onclick=()=>{indice--;pintarResultado();};
-  pintarResultado();panel.hidden=false;
+  function avanzar(paso){
+    if(!lista.length)return;
+    indice=(indice+paso+lista.length)%lista.length;
+    pintarResultado();
+  }
+  function programar(){
+    clearTimeout(timer);
+    if(!pausado&&lista.length>1&&!document.hidden)timer=setTimeout(()=>{
+      if(vista==='inicio'&&!panel.querySelector('#archivoAnalizar:focus-visible,select:focus-visible'))avanzar(1);
+      else programar();
+    },5000);
+  }
+  // Mantener el resultado a la vista si la persona ya pausó o está usando los controles.
+  async function cargar(){
+    if(cargando||document.hidden||vista!=='inicio'||Date.now()-ultima<300000)return;
+    cargando=true;
+    const aborto=new AbortController(),limite=setTimeout(()=>aborto.abort(),15000);
+    try{
+      const r=await leer(ligas,new Date(),aborto.signal,{diasFuturos:1,historial:true});
+      datos=r.datos;ultima=Date.now();
+      const mx=ligas.find(l=>l.id==='liga-mx');
+      if(mx&&mx.nombre!=='Liga MX · '+r.torneo){
+        const previo=mx.nombre;
+        mx.nombre='Liga MX · '+r.torneo;
+        // Actualiza títulos del catálogo sin tocar etiquetas históricas ni reconstruir controles.
+        for(const el of document.querySelectorAll('option,button[data-liga],#carrilLigas button,#inicioSugeridas strong')){
+          for(const n of el.childNodes)if(n.nodeType===3&&n.data===previo)n.data=mx.nombre;
+        }
+      }
+      if(!pausado||!lista[0]?.p)elegir();
+    }finally{clearTimeout(limite);cargando=false;}
+  }
+  selector.onchange=elegir;
+  $('archivoAnterior').onclick=()=>avanzar(-1);
+  $('archivoSiguiente').onclick=()=>avanzar(1);
+  pausa.onclick=()=>{pausado=!pausado;pintarResultado();};
+  document.addEventListener('visibilitychange',()=>{programar();cargar();});
+  setInterval(cargar,30000);
+  elegir();cargar();
 }
 function pintarRecomendaciones(){
   const lista=recomendacionesLigas(ligas);
@@ -632,6 +684,11 @@ async function iniciar(){
  try{
   const catalogos=await Promise.allSettled(['ligas','ligas-nuevas','competiciones'].map(leerDatos));
   ligas=catalogos.filter(r=>r.status==='fulfilled').flatMap(r=>r.value);
+  const mx=ligas.find(l=>l.id==='liga-mx');
+  if(mx){
+    mx.nombre='Liga MX · '+vigenteMX(new Date());
+    mx.referencia='https://www.espn.com.mx/futbol/liga/_/nombre/mex.1';
+  }
   if(!ligas.length)throw Error('Catálogo no disponible');
   if(catalogos.some(r=>r.status==='rejected'))mensaje('Parte del catálogo no se pudo cargar. Recarga para volver a intentarlo.');
   $('leagueNav').innerHTML=[...gruposCatalogo()].map(([titulo,lista])=>'<section><h3 class="catalog-group">'+escapeHTML(titulo)+'</h3>'+lista.map(l=>'<button class="leaguebtn" data-liga="'+escapeHTML(l.id)+'">'+(logoLiga(l.id)||'<i data-icon="trophy"></i>')+escapeHTML(l.nombre)+'</button>').join('')+'</section>').join('');

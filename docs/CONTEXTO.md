@@ -59,3 +59,6 @@ En `dist/pulso.js`, la función interna tramo calcula la probabilidad de al meno
 ## 3.1.0 · Radar de momios
 
 La guía técnica anterior está en [GUIA.md](GUIA.md). El laboratorio compara 3.0 con 3.1. Consulta [la evaluación](bitacora/2026-12-20-momios-310.md) antes de interpretar resultados anteriores. Para revisar una alerta sigue la ruta `dist/cuotas.js` → `dist/radar.js` o `windows/motor.mjs` → `windows/escritorio.py`. El radar lee la predicción sin modificarla. El repositorio y su historial siguen siendo públicos.
+
+## 3.2.0 · Liga MX y portada
+El torneo de un evento depende de su inicio en Ciudad de México. El menú puede anunciar el siguiente durante el receso. La selección de resultados se comparte entre web, Android y el puente de Windows. Consulta [la ficha](bitacora/2026-12-20-portada-320.md) para límites de cobertura y pruebas.
