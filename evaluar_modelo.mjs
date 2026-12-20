@@ -1,6 +1,6 @@
 // Evaluación progresiva a 90 minutos del mismo motor que utiliza el navegador.
 import {readFileSync} from 'node:fs';
-import {crearFuerzas, clavePartido} from './dist/fuerzas.js';
+import {crearFuerzas, clavePartido, perfil29} from './dist/fuerzas.js';
 import {desde_tasas} from './dist/modelo/predicciones.js';
 
 const competiciones = ['ligas','competiciones','ligas-nuevas'].flatMap(f =>
@@ -22,7 +22,7 @@ function evaluar(s, pred, gl, gv) {
 const total = [acumulado(),acumulado()], informe = {};
 const medias = s => Object.fromEntries(Object.entries(s).map(([k,v])=>[k,k==='n'?v:Number((v/s.n).toFixed(5))]));
 for (const liga of competiciones) {
-  const fuerzas = crearFuerzas(), sumas = [acumulado(),acumulado()];
+  const fuerzas = crearFuerzas(), legado = crearFuerzas(null,perfil29), sumas = [acumulado(),acumulado()];
   for (let i=0; i<liga.partidos.length;) {
     const fecha=liga.partidos[i][0];
     let fin=i+1;
@@ -30,15 +30,20 @@ for (const liga of competiciones) {
     const jornada=liga.partidos.slice(i,fin);
     if(fecha>=inicio) for(const [,h,v,gl,gv] of jornada) {
       const estimacion=fuerzas.estimar(h,v,fecha);
-      const anterior=desde_tasas(...estimacion.original);
+      const anterior=desde_tasas(...legado.estimar(h,v,fecha).goles);
       const nuevo=desde_tasas(...estimacion.goles);
       if(csv) console.log([liga.id,fecha,gl,gv,...nuevo.slice(0,5),...nuevo.slice(7,9)].join(','));
       [anterior,nuevo].forEach((p,k)=>{evaluar(sumas[k],p,gl,gv);evaluar(total[k],p,gl,gv);});
     }
-    for(const p of jornada) fuerzas.actualizar(p,liga.ocasiones?.[clavePartido(p)]);
+    // Ambos perfiles conocen el mismo pasado y aprenden solo al cerrar la fecha.
+    for(const p of jornada){
+      const obs=liga.ocasiones?.[clavePartido(p)];
+      fuerzas.actualizar(p,obs);
+      legado.actualizar(p,obs);
+    }
 
     i=fin;
   }
   informe[liga.id]=sumas.map(medias);
 }
-if(!csv) console.log(JSON.stringify({desde:inicio,hasta:competiciones.map(l=>l.hasta).sort().at(-1),orden:['anterior','nuevo'],total:total.map(medias),competiciones:informe},null,2));
+if(!csv) console.log(JSON.stringify({desde:inicio,hasta:competiciones.map(l=>l.hasta).sort().at(-1),orden:['2.9.0','3.0.0'],total:total.map(medias),competiciones:informe},null,2));

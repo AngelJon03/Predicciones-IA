@@ -1,6 +1,6 @@
 # Mapa del código de Cancha Lab
 
-143 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
+144 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
 
 Generado con `python docs/mapa.py`. Edita las descripciones en [modulos.txt](modulos.txt).
 Los enlaces de dependencias cubren importaciones locales reconocibles en Python y JavaScript/TypeScript. Los símbolos son funciones y clases públicas de nivel superior de Python y exportaciones directas habituales de JS/TS. Las llamadas por procesos, archivos y red se explican en la guía. La ausencia de enlaces no implica que un archivo esté sin uso.
@@ -111,7 +111,7 @@ Mantiene la identidad de clubes al preparar sus escudos.
 
 ### [evaluar_modelo.mjs](../evaluar_modelo.mjs)
 
-Contrasta pronósticos con resultados históricos para medir el error por competición.
+Compara 2.9 y 3.0 por fechas y mide el error por competición.
 
 - Importa · [dist/fuerzas.js](../dist/fuerzas.js), [dist/modelo/predicciones.js](../dist/modelo/predicciones.js)
 
@@ -400,10 +400,10 @@ Muestra la fotografía del estadio con los créditos disponibles.
 
 ### [dist/fuerzas.js](../dist/fuerzas.js)
 
-Estima las fuerzas de los rivales con la información histórica disponible.
+Estima fuerzas de ataque y defensa con perfiles de memoria 2.9 y 3.0.
 
-- Símbolos principales · `crearFuerzas`, `clavePartido`, `fuerzasLiga`
-- Lo importan · [dist/app.js](../dist/app.js), [dist/contexto.js](../dist/contexto.js), [dist/partidos.js](../dist/partidos.js), [evaluar_modelo.mjs](../evaluar_modelo.mjs), [laboratorio/muestras.mjs](../laboratorio/muestras.mjs), [tests/forma.mjs](../tests/forma.mjs), [tests/modelo-contextual.mjs](../tests/modelo-contextual.mjs)
+- Símbolos principales · `perfil29`, `perfil30`, `crearFuerzas`, `clavePartido`, `fuerzasLiga`
+- Lo importan · [dist/app.js](../dist/app.js), [dist/contexto.js](../dist/contexto.js), [dist/partidos.js](../dist/partidos.js), [evaluar_modelo.mjs](../evaluar_modelo.mjs), [laboratorio/muestras.mjs](../laboratorio/muestras.mjs), [laboratorio/seleccionar.mjs](../laboratorio/seleccionar.mjs), [tests/forma.mjs](../tests/forma.mjs), [tests/modelo-contextual.mjs](../tests/modelo-contextual.mjs)
 
 ### [dist/goles.js](../dist/goles.js)
 
@@ -489,7 +489,7 @@ Combina detalles de ESPN, bajas y forma previa para la ficha.
 
 Integra fuerzas, configuración del escenario y cálculo de probabilidades.
 
-- Símbolos principales · `plantillas`, `tacticas`, `inicial`, `nombre`, `formNames`, `resumenEquipo`, `calcular`, `porcentajes`, `sofaValida`
+- Símbolos principales · `plantillas`, `tacticas`, `inicial`, `nombre`, `formNames`, `resumenEquipo`, `calcular`, `porcentajes`, `sofaValida`, `lecturaPrevia`
 - Importa · [dist/fuerzas.js](../dist/fuerzas.js), [dist/modelo/predicciones.js](../dist/modelo/predicciones.js)
 - Lo importan · [dist/app.js](../dist/app.js), [dist/cartelera.js](../dist/cartelera.js), [dist/directo.js](../dist/directo.js), [dist/explorar.js](../dist/explorar.js), [dist/pulso.js](../dist/pulso.js), [dist/resumen-previo.js](../dist/resumen-previo.js), [dist/veredicto.js](../dist/veredicto.js), [tests/competiciones.mjs](../tests/competiciones.mjs), [tests/forma.mjs](../tests/forma.mjs), [tests/pronosticos.mjs](../tests/pronosticos.mjs), [tests/resumen-previo.mjs](../tests/resumen-previo.mjs), [windows/motor.mjs](../windows/motor.mjs)
 
@@ -613,7 +613,7 @@ Soporte de ejecución de Transcrypt para el modelo compilado.
 Salida compilada de predicciones.py. Regenerar con la versión de Transcrypt del README.
 
 - Importa · [dist/modelo/org.transcrypt.__runtime__.js](../dist/modelo/org.transcrypt.__runtime__.js)
-- Lo importan · [dist/contexto.js](../dist/contexto.js), [dist/escenarios.js](../dist/escenarios.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/marcadores.js](../dist/marcadores.js), [dist/partidos.js](../dist/partidos.js), [dist/pulso.js](../dist/pulso.js), [evaluar_modelo.mjs](../evaluar_modelo.mjs), [tests/apariencia.mjs](../tests/apariencia.mjs), [tests/escenarios.mjs](../tests/escenarios.mjs), [tests/modelo-contextual.mjs](../tests/modelo-contextual.mjs), [tests/pulso.mjs](../tests/pulso.mjs)
+- Lo importan · [dist/contexto.js](../dist/contexto.js), [dist/escenarios.js](../dist/escenarios.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/marcadores.js](../dist/marcadores.js), [dist/partidos.js](../dist/partidos.js), [dist/pulso.js](../dist/pulso.js), [evaluar_modelo.mjs](../evaluar_modelo.mjs), [laboratorio/seleccionar.mjs](../laboratorio/seleccionar.mjs), [tests/apariencia.mjs](../tests/apariencia.mjs), [tests/escenarios.mjs](../tests/escenarios.mjs), [tests/modelo-contextual.mjs](../tests/modelo-contextual.mjs), [tests/pulso.mjs](../tests/pulso.mjs)
 
 <a id="grupo-7"></a>
 
@@ -713,6 +713,12 @@ Registra pronósticos públicos previos para su evaluación posterior.
 ### [laboratorio/rendimiento.R](../laboratorio/rendimiento.R)
 
 Compara predicciones y resultados mediante métricas de error.
+
+### [laboratorio/seleccionar.mjs](../laboratorio/seleccionar.mjs)
+
+Contrasta 30 configuraciones de memoria con la referencia sobre partidos de 2025.
+
+- Importa · [dist/fuerzas.js](../dist/fuerzas.js), [dist/modelo/predicciones.js](../dist/modelo/predicciones.js)
 
 ### [laboratorio/verificar.rs](../laboratorio/verificar.rs)
 

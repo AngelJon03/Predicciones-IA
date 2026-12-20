@@ -51,3 +51,7 @@ La función proyectar en `dist/pulso.js` agrega impacto con tres filas de lado, 
 ## Desde 2.9.0 · Intervalos de gol
 
 En `dist/pulso.js`, la función interna tramo calcula la probabilidad de al menos un gol como uno menos exp(−tasa × minutos / 90). La suma de tasas supone procesos independientes. El arreglo tramos contiene título y valores en orden local, visita y alguno. En `dist/avisos.js` y `windows/escritorio.py` se consumen las mismas etiquetas. Al probar, revisar 79:59, 80:00, 89:59, descanso y reloj ausente. En `android/navegacion.py` se permite un solo reintento del botón anterior al abrir el simulador si el control sigue visible.
+
+## 3.0.0 · Memoria y lectura 1X2
+
+`dist/fuerzas.js` mantiene el perfil 2.9 para el laboratorio y usa 3.0 de forma predeterminada. `laboratorio/muestras.mjs` sigue reproduciendo el ajuste original. `laboratorio/seleccionar.mjs` excluye 2026. `evaluar_modelo.mjs` compara dos historiales independientes desde 2026, incorporando resultados tras cada fecha. Revisa las limitaciones del [informe](../README.md#comparación-histórica-con-290). `lecturaPrevia` en `dist/partidos.js` alimenta la vista web y Android y llega a Windows por el puente JSON. No sustituye el registro de pronósticos ya emitidos.

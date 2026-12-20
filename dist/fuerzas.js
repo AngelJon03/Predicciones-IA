@@ -3,12 +3,19 @@ const dia = fecha => Date.parse(fecha.slice(0, 10) + 'T00:00:00Z') / 86400000;
 const acotar = (valor, minimo, maximo) => Math.max(minimo, Math.min(maximo, valor));
 const cache = new WeakMap();
 
-export function crearFuerzas(experimento=null) {
+// El laboratorio conserva el perfil anterior para evaluar los dos en el mismo calendario.
+export const perfil29=Object.freeze({paso:1,memoria:0.984,vida:540});
+export const perfil30=Object.freeze({paso:0.75,memoria:0.997,vida:720});
+
+// Cada instancia tiene historial independiente. El perfil modifica la reacción a un partido,
+// la retención por encuentro y los días de inactividad necesarios para reducir el peso a la mitad.
+export function crearFuerzas(experimento=null,perfil=perfil30) {
+  const ataque=0.055*perfil.paso, defensa=0.045*perfil.paso;
   const clubes = new Map(), recientes=new Map();
   let mediaCasa = 1.50, mediaVisita = 1.20, conversion = 0.32;
   function equipo(nombre, fecha, previo=clubes.get(nombre)) {
     if (!previo) return {ataque:0, defensa:0, partidos:0};
-    const peso = 0.5 ** (Math.max(0, dia(fecha) - previo.dia) / 540);
+    const peso = 0.5 ** (Math.max(0, dia(fecha) - previo.dia) / perfil.vida);
     return {ataque:previo.ataque * peso, defensa:previo.defensa * peso, partidos:previo.partidos};
   }
   function referencia(h,v,neutral=false) {
@@ -63,8 +70,8 @@ export function crearFuerzas(experimento=null) {
     const residualV = acotar((observado(gv, 1) - mv) / Math.sqrt(mv), -2.5, 2.5);
     const guardar = (nombre, a, d) => {
       const t = equipo(nombre, fecha);
-      clubes.set(nombre, {ataque:acotar(0.984 * t.ataque + 0.055 * a, -1.3, 1.3),
-        defensa:acotar(0.984 * t.defensa + 0.045 * d, -1.3, 1.3), partidos:t.partidos + 1, dia:dia(fecha)});
+      clubes.set(nombre, {ataque:acotar(perfil.memoria * t.ataque + ataque * a, -1.3, 1.3),
+        defensa:acotar(perfil.memoria * t.defensa + defensa * d, -1.3, 1.3), partidos:t.partidos + 1, dia:dia(fecha)});
     };
     experimento?.registrar(local,visita,dia(fecha),x,y,mediaCasa,mediaVisita,observado(gl,0),observado(gv,1));
     for(const [i,nombre] of [local,visita].entries()){

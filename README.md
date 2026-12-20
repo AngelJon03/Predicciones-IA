@@ -16,7 +16,28 @@ Abre [la guía para trabajar con capturas](docs/ayuda/README.md) o [descarga el 
 
 ![Portada de Cancha Lab con los resultados recientes de la Liga MX](docs/portada.png)
 
-## ¿Habrá otro gol? · 2.9.0
+## 3.0.0 · Qué tan parejo está el pronóstico
+
+En el análisis previo, la tarjeta muestra las dos opciones más altas y cuántos partidos usa el motor de cada equipo. Si el local tiene 40 % y el empate 38 %, la ventaja es **2 puntos porcentuales**. Es una comparación entre opciones, no una medida de certeza. La entrada manual se identifica aparte.
+
+El nuevo perfil reduce en 25 % el impacto inmediato de un partido sobre las fuerzas de ataque y defensa. Retiene 99.7 % del nivel previo en cada actualización en vez de 98.4 %. El efecto de la inactividad reduce el peso a la mitad en 720 días, frente a 540. Un resultado atípico influye menos. Un cambio real de forma también puede tardar más en reflejarse.
+
+### Comparación histórica con 2.9.0
+
+Elegimos el menor error logarítmico entre 30 variantes y el control con 5,182 partidos de 2025. Ese año también intervino en los coeficientes anteriores y sirve para seleccionar. Mantuvimos fijos esos coeficientes y comparamos después 4,905 encuentros de 2026 hasta el 4 de diciembre. Ambos modelos vieron los mismos partidos anteriores a cada fecha. Es una evaluación retrospectiva, no una prueba en partidos futuros.
+
+| Medida | 2.9.0 | 3.0.0 |
+|---|---:|---:|
+| Local, empate o visita | 2,563 (52.25 %) | 2,566 (52.31 %) |
+| Marcador exacto | 586 (11.95 %) | 566 (11.54 %) |
+| Pérdida logarítmica 1X2 | 0.98969 | 0.98693 |
+| Brier 1X2 | 0.58992 | 0.58793 |
+| Brier de más de 2.5 | 0.23829 | 0.23820 |
+| Brier de ambos anotan | 0.24462 | 0.24434 |
+
+Menor error es mejor. La pérdida logarítmica bajó en 15 competiciones y subió en MLS, Nations League y Liga MX Femenil. Se priorizó el resultado 1X2. La mejora es pequeña y hubo 20 aciertos menos de marcador exacto. No se midieron beneficios de apuestas. Para reproducirlo ejecuta `node laboratorio/seleccionar.mjs` y `node evaluar_modelo.mjs` con Node 24.
+
+## ¿Habrá otro gol?
 
 En **En vivo**, debajo del comparador, consulta la probabilidad de al menos un gol adicional del local, de la visita o de cualquiera de los dos. Compara los próximos diez minutos de juego con el tiempo restante hasta el 90. A partir del minuto 80 solo aparece el plazo restante. En el descanso se calcula desde el 45.
 
@@ -217,6 +238,8 @@ El modelo estima los goles de cada lado según su ataque y la defensa contraria.
 
 **Forma reciente** compara la opción de victoria actual con una simulación en la que solo ese equipo vuelve al nivel previo a sus últimos cinco partidos. Conserva el rival, la sede y las medias actuales de la competición. Los puntos porcentuales de ambos equipos son comparaciones separadas. La simulación describe la evolución del modelo, no prueba causalidad.
 
+### Antecedente histórico de 1.9.1 a 2.0.0
+
 Para elegir la corrección se entrenó con partidos anteriores a 2025 y se compararon variantes en 2025. Dar un peso adicional a bloques de cinco partidos no mejoró la pérdida logarítmica frente a usar las cuatro fuerzas que ya se actualizan después de cada partido. La variante elegida se volvió a ajustar hasta el 31 de diciembre de 2025. El laboratorio usa Node 24, Python, NumPy y SciPy. Ejecuta `python laboratorio/ajustar_forma.py` para reproducir los coeficientes.
 
 Se compararon ambas versiones en 4,905 partidos de 2026 de 18 competiciones, con distintos cortes hasta el 4 de diciembre. Para cada jornada se predicen todos los encuentros antes de incorporar los resultados del día. Los coeficientes se mantienen fijos. Las fuerzas se actualizan con cada jornada terminada. La simulación usa el archivo, sin tablas actuales ni escenarios manuales. Algunos catálogos incluyen preferentemente a participantes actuales, lo que limita la representatividad del historial.
@@ -230,7 +253,7 @@ Se compararon ambas versiones en 4,905 partidos de 2026 de 18 competiciones, con
 | Brier de más de 2.5 goles | 0.23983 | 0.23829 |
 | Brier de ambos anotan | 0.24548 | 0.24462 |
 
-Un valor menor es mejor en las métricas de error. La pérdida logarítmica bajó en 15 de las 18 competiciones. Subió en Brasil, MLS y Liga MX varonil. En esta última se acertaron 63 de 157 resultados frente a 64 anteriormente. La diferencia global es pequeña y puede variar en partidos futuros. Para consultar cada competición, ejecuta `node evaluar_modelo.mjs`.
+Un valor menor es mejor en las métricas de error. La pérdida logarítmica bajó en 15 de las 18 competiciones. Subió en Brasil, MLS y Liga MX varonil. En esta última se acertaron 63 de 157 resultados frente a 64 anteriormente. La diferencia global es pequeña y puede variar en partidos futuros. El evaluador actual compara 2.9.0 con 3.0.0.
 
 El modo **Editar estadísticas de la muestra** mantiene el cálculo anterior con los totales introducidos, forma e historial directo, para poder reproducir los escenarios guardados. Los córners y las tarjetas conservan su estimador de frecuencias.
 

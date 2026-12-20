@@ -65,3 +65,14 @@ export function sofaValida(texto) {
   if (!texto) return true;
   try {const u=new URL(texto);return u.protocol==='https:' && ['sofascore.com','www.sofascore.com','www.sofascore.es','sofascore.es'].includes(u.hostname) && !u.username && !u.password;} catch {return false;}
 }
+
+// Explica el margen visible 1X2. Las muestras son partidos usados, no una medida de certeza.
+export function lecturaPrevia(pred,muestras){
+  const orden=porcentajes(pred.slice(0,3)).map((valor,i)=>({valor,nombre:['Local','Empate','Visita'][i]}))
+    .sort((a,b)=>b.valor-a.valor);
+  const margen=orden[0].valor-orden[1].valor;
+  const lider=margen?orden[0].nombre+' por delante':'Sin ventaja al redondear';
+  const comparacion=orden.slice(0,2).map(o=>o.nombre+' '+o.valor+' %').join(' · ');
+  const base=muestras?'Partidos usados · Local '+muestras[0]+' · Visita '+muestras[1]:'Estadísticas manuales';
+  return {lider,comparacion,margen,base};
+}

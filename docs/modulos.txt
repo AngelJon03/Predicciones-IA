@@ -7,7 +7,7 @@ predicciones.py|Calcula la distribución de goles y los resultados. Es la fuente
 cuotas_locales.py|Registra observaciones de momios en SQLite para consultar su evolución local.
 gemini_cancha.py|Prepara y procesa la consulta opcional de Gemini desde Python.
 informe_local.py|Resume observaciones locales y permite consultar la jornada bajo demanda.
-evaluar_modelo.mjs|Contrasta pronósticos con resultados históricos para medir el error por competición.
+evaluar_modelo.mjs|Compara 2.9 y 3.0 por fechas y mide el error por competición.
 actualizar_datos.py|Descarga resultados finalizados para el catálogo inicial de ligas.
 actualizar_competiciones.py|Actualiza los cinco torneos UEFA y femeniles de competiciones.json.
 actualizar_ligas_nuevas.py|Actualiza ligas-nuevas.json con Arabia Saudita y Turquía.
@@ -53,7 +53,7 @@ dist/femenil.js|Ofrece referencias de entrenadores y retratos para las competici
 dist/fotos-jugadores.js|Índice de imágenes para identificar jugadores en las fichas.
 dist/retratos.js|Relaciona identificadores de ESPN con retratos locales contrastados.
 dist/partidos.js|Integra fuerzas, configuración del escenario y cálculo de probabilidades.
-dist/fuerzas.js|Estima las fuerzas de los rivales con la información histórica disponible.
+dist/fuerzas.js|Estima fuerzas de ataque y defensa con perfiles de memoria 2.9 y 3.0.
 dist/contexto.js|Recorta datos previos y aporta clasificación y contexto de eliminatorias.
 dist/historial.js|Separa enfrentamientos directos de los partidos recientes de cada club.
 dist/resumen-previo.js|Reúne la predicción previa y sus mercados para las vistas y el registro.
@@ -141,3 +141,4 @@ tests/veredicto.mjs|Prueba el registro anterior al inicio y la evaluación indep
 docs/lector.py|Empaqueta el mapa, las fuentes y las notas en el lector local de código.
 docs/lector.html|Plantilla del lector para buscar una línea y preparar consultas manuales a otra IA.
 docs/notas.txt|Relaciona notas manuales con una línea y la huella de su contenido.
+laboratorio/seleccionar.mjs|Contrasta 30 configuraciones de memoria con la referencia sobre partidos de 2025.

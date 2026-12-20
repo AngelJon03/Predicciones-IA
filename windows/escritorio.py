@@ -1035,7 +1035,14 @@ class Vista:
         filas=[('Marcador probable',f'{v[5]} – {v[6]}'),('Goles esperados',f'{v[3]:.2f} / {v[4]:.2f}'),
                ('Más de 2.5 goles',f'{v[7]:.0%}'),('Ambos anotan',f'{v[8]:.0%}')]
         filas.extend((t,f'{n:.0%}') for t,n in zip(['8+ córners','3+ amarillas','1+ roja'],r['extras']) if n is not None)
-        yy=self.panel(x,yy+224,w,'Pronóstico prepartido',filas)
+        # Usa la clasificación redondeada del motor sin mezclarla con el resultado en vivo.
+        lectura=r['lecturaPrevia']
+        self.caja(x,yy+224,w,94,self.tono,self.line)
+        self.texto(x+20,yy+248,lectura['lider']+' · '+str(lectura['margen'])+' pp',19,self.claro,2)
+        self.texto(x+w-20,yy+248,lectura['comparacion'],15,self.ink,1,'r')
+        self.texto(x+20,yy+278,lectura['base'],15,self.ink)
+        self.texto(x+20,yy+301,'Margen entre las dos primeras opciones en puntos porcentuales.',14,self.grey)
+        yy=self.panel(x,yy+334,w,'Pronóstico prepartido',filas)
         yy=self.escenarios(x,yy+16,w,r['escenarios'],p)
         if r.get('cuotas'):
             yy=self.panel(x,yy+16,w,'Momios disponibles',[(m['casa']+' · '+m['nombre'],f"{m['cuota']:.2f}") for m in r['cuotas'][:9]])

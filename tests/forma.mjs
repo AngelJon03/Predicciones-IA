@@ -39,3 +39,28 @@ test('la tabla publicada reproduce los pronósticos cronológicos por competici�
     assert.ok(Math.abs(acierto/100-r.aciertos)<0.000006);
   }
 });
+
+import {lecturaPrevia} from '../dist/partidos.js';
+import {perfil29,perfil30} from '../dist/fuerzas.js';
+test('El perfil 3.0 modera un único resultado aislado y conserva simetría neutral',()=>{
+  const calcularPerfil=perfil=>{
+    const m=crearFuerzas(null,perfil);
+    m.actualizar(['2025-01-01','A','B',6,0]);
+    const d='2025-01-02';
+    const r=m.estimar('A','B',d,true);
+    assert.deepEqual(r.goles,m.estimar('B','A',d,true).goles.reverse());
+    return r.goles[0]-r.goles[1];
+  };
+  assert.ok(calcularPerfil(perfil30)>0);
+  assert.ok(calcularPerfil(perfil30)<calcularPerfil(perfil29));
+});
+test('La lectura compara el mismo redondeo de la interfaz y distingue el escenario manual',()=>{
+  const par=lecturaPrevia([.401,.399,.2],[0,12]);
+  assert.equal(par.margen,0);
+  assert.match(par.lider,/Sin ventaja/);
+  assert.match(par.base,/Local 0/);
+  const v=lecturaPrevia([.1,.35,.55],null);
+  assert.equal(v.margen,20);
+  assert.equal(v.comparacion,'Visita 55 % · Empate 35 %');
+  assert.match(v.base,/manual/);
+});

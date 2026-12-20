@@ -18,7 +18,7 @@ import {crearConsultaContexto, margenVuelta} from './contexto.js';
 import {clavePartido} from './fuerzas.js';
 import {crearEstimaciones} from './estimaciones.js';
 import {crearDirecto} from './directo.js';
-import {calcular, porcentajes, plantillas, tacticas, inicial, nombre, formNames, resumenEquipo, sofaValida} from './partidos.js';
+import {calcular, lecturaPrevia, porcentajes, plantillas, tacticas, inicial, nombre, formNames, resumenEquipo, sofaValida} from './partidos.js';
 const $=id=>document.getElementById(id);
 const icons={
   search:'<circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/>',
@@ -447,6 +447,16 @@ function pintar(){
   const porcent=porcentajes(pred.slice(0,3));
   $('probabilities').innerHTML=porcent.map((n,i)=>'<div><small>'+['Local','Empate','Visita'][i]+'</small><strong class="'+['localColor','drawColor','awayColor'][i]+'">'+n+'<span class="pct">%</span></strong></div>').join('');
   $('alcanceModelo').textContent=esc.manual?'Estimación a 90 minutos · estadísticas manuales':muestras.some(n=>n<5)?'Estimación a 90 minutos · menos de cinco partidos para al menos un equipo':'Estimación a 90 minutos';
+  // Solo se dibuja en el análisis abierto, sin recalcular el modelo de cada tarjeta.
+  const lectura=lecturaPrevia(pred,muestras);
+  const tituloLectura=document.createElement('strong'),brecha=document.createElement('b');
+  tituloLectura.textContent=lectura.lider;
+  brecha.textContent=lectura.margen+' pp';
+  brecha.title='Diferencia en puntos porcentuales entre las dos primeras opciones';
+  const comparacion=document.createElement('span'),origen=document.createElement('small');
+  comparacion.textContent=lectura.comparacion;
+  origen.textContent=lectura.base;
+  $('lecturaPrevia').replaceChildren(tituloLectura,brecha,comparacion,origen);
   const diferencia=$('diferenciaEscenario');
   const escenarioBase=inicial();
   const ajustado=esc.manual||esc.neutral||['lh','lv','th','tv'].some(k=>esc[k]!==escenarioBase[k]);
@@ -525,7 +535,7 @@ function metodologia(){
   const casa=escapeHTML(nombre(local)), fuera=escapeHTML(nombre(visita));
   abrir('Cómo se calcula el pronóstico','<div class="modeltext">'+
     (esc.manual?'<h3>1. Muestra manual</h3><p>Este escenario combina tus totales, el rendimiento reciente y hasta cinco cruces directos. Se añaden tres partidos de referencia para moderar muestras pequeñas.</p>':
-    '<h3>1. Ataque y defensa frente al rival</h3><p>Partimos de los goles habituales de esta competición en casa y fuera. Después de cada partido comparamos lo que generó cada equipo con lo esperado frente a ese rival. Usamos goles esperados (xG) cuando existen, tiros a puerta como segunda opción y goles en todos los casos. Los partidos antiguos pierden peso. También medimos si el equipo limita las ocasiones del rival y cuánto suele generar ese rival. Así una victoria amplia ante una defensa débil no cuenta igual que ante una fuerte. Un recién ascendido empieza cerca del promedio.</p>')+
+    '<h3>1. Ataque y defensa frente al rival</h3><p>Partimos de los goles habituales de esta competición en casa y fuera. Después de cada partido comparamos lo que generó cada equipo con lo esperado frente a ese rival. Usamos goles esperados (xG) cuando existen, tiros a puerta como segunda opción y goles en todos los casos. El modelo 3.0 modera el efecto de un resultado aislado y conserva más historial. La diferencia en puntos porcentuales (pp) compara las dos primeras opciones redondeadas. No mide la fiabilidad. También medimos si el equipo limita las ocasiones del rival y cuánto suele generar ese rival. Así una victoria amplia ante una defensa débil no cuenta igual que ante una fuerte. Un recién ascendido empieza cerca del promedio.</p>')+
     '<h3>2. Leer el contexto</h3><p>La tabla muestra los puntos en juego y una ida confirmada permite calcular qué margen necesita el equipo en la vuelta. Una rotación o un cambio táctico solo modifican el escenario si los eliges en el simulador.</p>'+
     '<h3>3. Sumar marcadores</h3><p>Con una distribución de Poisson para cada equipo estimamos la probabilidad de cada marcador a 90 minutos. Sumamos el 1–0, 2–0, 2–1 y los demás triunfos locales para calcular la victoria local. Hacemos lo mismo con los empates y las victorias visitantes.</p>'+
     '<div class="model-example"><strong>En tu escenario actual</strong><p>'+casa+' tiene una media estimada de '+num(pred[3])+' goles y '+fuera+' de '+num(pred[4])+'. El reparto es '+gana+' % para '+casa+', '+empata+' % de empate y '+pierde+' % para '+fuera+'. El marcador individual más probable es '+pred[5]+'–'+pred[6]+'.</p></div>'+

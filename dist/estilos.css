@@ -956,3 +956,9 @@ main {container:contenido / inline-size}
 .tramos-gol td:last-child{background:color-mix(in srgb,var(--accent) 14%,var(--panel));font-weight:800;color:var(--suave)}
 .tramos-gol th:first-child{width:33%}
 .tramos-gol td{font-variant-numeric:tabular-nums}
+
+/* Lectura del pronóstico prepartido, separada del marcador real. */
+.lectura-previa{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.25rem .6rem;align-items:center;margin:.9rem 0;padding:.9rem;border-radius:.8rem;background:color-mix(in srgb,var(--accent) 7%,var(--panel));border:1px solid var(--line);text-align:left}
+.lectura-previa b{color:var(--suave);font-variant-numeric:tabular-nums}
+.lectura-previa span,.lectura-previa small{grid-column:1/-1;overflow-wrap:anywhere}
+.lectura-previa small{color:var(--muted)}

@@ -227,3 +227,50 @@ windows/escritorio.py|1009|2d47e0fb4761|Desplaza los paneles posteriores según 
 android/navegacion.py|18|14e0c2d5b6a9|Actualiza la posición de los controles después de capturar la imagen del emulador.
 android/navegacion.py|38|a78c38d64e18|Reintenta solo una vez si el destino no apareció y el control anterior sigue habilitado.
 android/navegacion.py|39|797a926c3bc1|Usa las coordenadas nuevas. La prueba sigue exigiendo que aparezca la pantalla de destino.
+dist/fuerzas.js|7|a3efe2b5ddf0|Conserva los parámetros de 2.9 como control histórico y para reconstruir las muestras de entrenamiento.
+dist/fuerzas.js|8|c56a87618775|Reduce el paso al 75 %, conserva el 99.7 % de la fuerza al actualizar y aplica una semivida de 720 días.
+dist/fuerzas.js|12|c5a8d86ac7f2|Crea una memoria de clubes por competición. Por defecto utiliza 3.0.
+dist/fuerzas.js|13|1e306f684824|Calcula una vez cuánto modifica la señal de un partido el ataque y la defensa.
+dist/fuerzas.js|18|a139eb28c0ed|Aplica decaimiento exponencial por días transcurridos sin aumentar la fuerza si las fechas coinciden.
+dist/fuerzas.js|73|9971393ac06d|Actualiza el ataque combinando la memoria anterior con el rendimiento observado frente al esperado.
+dist/fuerzas.js|74|809cb7cfa1bd|Actualiza la defensa con los goles u ocasiones del rival y registra la fecha y el número de partidos.
+dist/partidos.js|70|b2e914a08c93|Recibe la predicción y los tamaños de muestra y prepara el contexto del pronóstico.
+dist/partidos.js|71|3a6ec1141092|Aplica el redondeo común a las tres opciones mostradas en pantalla.
+dist/partidos.js|72|4ff1ae8235f2|Ordena por porcentaje descendente sin modificar el vector del modelo.
+dist/partidos.js|73|b6969d4f9235|Resta la segunda opción a la primera en puntos porcentuales.
+dist/partidos.js|74|2f96417c59b8|Evita declarar un líder cuando los valores visibles coinciden.
+dist/partidos.js|75|23285f648702|Expone ambas alternativas para que se entienda el margen.
+dist/partidos.js|76|94f321a4acaf|Conserva las muestras de cero partidos e identifica la entrada manual.
+dist/partidos.js|77|a0940b83be50|Devuelve textos y margen compartidos por los tres clientes.
+dist/app.js|451|c7005159d028|Solicita al módulo compartido el desglose de la previsión abierta.
+dist/app.js|452|a4d6e0f65f63|Crea las etiquetas del líder y del margen.
+dist/app.js|453|64e310bb0879|Presenta el desenlace con mayor porcentaje o la igualdad.
+dist/app.js|454|4cffe3056d05|Muestra el margen entre las dos opciones principales.
+dist/app.js|455|676f6b397b8d|Explica la unidad de la diferencia.
+dist/app.js|456|ad3e5a5838d3|Reserva elementos para el contraste y el tamaño de la muestra.
+dist/app.js|457|3770956fc13e|Incorpora los dos porcentajes que originan la diferencia.
+dist/app.js|458|0e5148b34582|Indica el historial utilizado o la edición manual.
+dist/app.js|459|f75ef8b31a0f|Reemplaza el panel anterior al cambiar de partido.
+windows/escritorio.py|1039|7c0b4766b6a4|Recibe los textos calculados en Node y evita diferencias de redondeo en Python.
+windows/escritorio.py|1040|a6c9cc78afed|Dibuja el fondo con el tema seleccionado.
+windows/escritorio.py|1041|829078de2bc1|Alinea el líder y el margen a la izquierda.
+windows/escritorio.py|1042|b27aef65e49b|Muestra las dos alternativas más altas en el lado derecho.
+windows/escritorio.py|1043|f1b3ed895534|Informa de la cantidad de partidos por equipo.
+windows/escritorio.py|1044|287dc6e53952|Explica el margen en puntos porcentuales.
+windows/escritorio.py|1045|d20e885daa94|Desplaza la ficha previa para evitar superposiciones.
+laboratorio/seleccionar.mjs|11|31fa25443487|Evalúa un perfil con pérdida logarítmica y una memoria nueva para cada liga.
+laboratorio/seleccionar.mjs|12|68a45287ae70|Inicializa el tamaño de la muestra y la suma de errores.
+laboratorio/seleccionar.mjs|13|12037bfe403a|Recorre las competiciones disponibles.
+laboratorio/seleccionar.mjs|14|d3dac5fe8b63|Aísla el historial de esta competición del resto.
+laboratorio/seleccionar.mjs|15|a6e1ade2aeb2|Agrupa los partidos antes de aprender de los resultados de la fecha.
+laboratorio/seleccionar.mjs|16|3d9c62f09a38|Reserva los resultados de 2026 para la comparación posterior.
+laboratorio/seleccionar.mjs|17|437ab5b62f61|Puntúa solo 2025 y utiliza los años previos para formar el historial.
+laboratorio/seleccionar.mjs|18|277a0f4c02e5|Transforma ambas tasas en probabilidades de resultado.
+laboratorio/seleccionar.mjs|19|3be8214816d3|Penaliza especialmente las respuestas incorrectas con mucha confianza.
+laboratorio/seleccionar.mjs|20|e41360b7a541|Cuenta el encuentro evaluado.
+laboratorio/seleccionar.mjs|22|a604258c06ab|Incorpora los resultados y las ocasiones al terminar la fecha.
+laboratorio/seleccionar.mjs|25|ad4b6932a2b0|Devuelve el error medio para poder ordenar perfiles.
+laboratorio/seleccionar.mjs|27|f0153afc80fb|Usa el modelo 2.9 como referencia.
+laboratorio/seleccionar.mjs|28|102a59c49215|Ensaya cinco velocidades de aprendizaje y tres factores de retención.
+laboratorio/seleccionar.mjs|29|b6ab0928c86e|Prueba dos semividas por combinación.
+laboratorio/seleccionar.mjs|30|d4587a4e61a7|Ordena de menor a mayor pérdida logarítmica.
