@@ -6,10 +6,11 @@ const cache = new WeakMap();
 // El laboratorio conserva el perfil anterior para evaluar los dos en el mismo calendario.
 export const perfil29=Object.freeze({paso:1,memoria:0.984,vida:540});
 export const perfil30=Object.freeze({paso:0.75,memoria:0.997,vida:720});
+export const perfil31=Object.freeze({...perfil30,tiros:0.50,ventana:240});
 
 // Cada instancia tiene historial independiente. El perfil modifica la reacción a un partido,
 // la retención por encuentro y los días de inactividad necesarios para reducir el peso a la mitad.
-export function crearFuerzas(experimento=null,perfil=perfil30) {
+export function crearFuerzas(experimento=null,perfil=perfil31) {
   const ataque=0.055*perfil.paso, defensa=0.045*perfil.paso;
   const clubes = new Map(), recientes=new Map();
   let mediaCasa = 1.50, mediaVisita = 1.20, conversion = 0.32;
@@ -62,7 +63,7 @@ export function crearFuerzas(experimento=null,perfil=perfil30) {
     const [ml, mv] = referencia(x,y).goles;
     const observado = (goles, lado) => {
       if (Number.isFinite(ocasiones?.[lado + 2])) return 0.45 * goles + 0.55 * ocasiones[lado + 2];
-      if (Number.isFinite(ocasiones?.[lado])) return 0.65 * goles + 0.35 * ocasiones[lado] * conversion;
+      if (Number.isFinite(ocasiones?.[lado])) return (1 - (perfil.tiros ?? 0.35)) * goles + (perfil.tiros ?? 0.35) * ocasiones[lado] * conversion;
       return goles;
     };
     // Dividir por la raíz de la media evita que un solo marcador abultado domine el ajuste.
@@ -83,8 +84,8 @@ export function crearFuerzas(experimento=null,perfil=perfil30) {
     }
     guardar(local, residualH, residualV);
     guardar(visita, residualV, residualH);
-    mediaCasa += (gl - mediaCasa) / 160;
-    mediaVisita += (gv - mediaVisita) / 160;
+    mediaCasa += (gl - mediaCasa) / (perfil.ventana ?? 160);
+    mediaVisita += (gv - mediaVisita) / (perfil.ventana ?? 160);
     if (Number.isFinite(ocasiones?.[0]) && Number.isFinite(ocasiones?.[1])) {
       conversion = acotar(conversion + (gl + gv - conversion * (ocasiones[0] + ocasiones[1])) / 600, 0.18, 0.52);
     }

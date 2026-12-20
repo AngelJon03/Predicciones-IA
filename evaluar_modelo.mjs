@@ -1,6 +1,6 @@
 // Evaluación progresiva a 90 minutos del mismo motor que utiliza el navegador.
 import {readFileSync} from 'node:fs';
-import {crearFuerzas, clavePartido, perfil29} from './dist/fuerzas.js';
+import {crearFuerzas, clavePartido, perfil30} from './dist/fuerzas.js';
 import {desde_tasas} from './dist/modelo/predicciones.js';
 
 const competiciones = ['ligas','competiciones','ligas-nuevas'].flatMap(f =>
@@ -22,7 +22,7 @@ function evaluar(s, pred, gl, gv) {
 const total = [acumulado(),acumulado()], informe = {};
 const medias = s => Object.fromEntries(Object.entries(s).map(([k,v])=>[k,k==='n'?v:Number((v/s.n).toFixed(5))]));
 for (const liga of competiciones) {
-  const fuerzas = crearFuerzas(), legado = crearFuerzas(null,perfil29), sumas = [acumulado(),acumulado()];
+  const fuerzas = crearFuerzas(), legado = crearFuerzas(null,perfil30), sumas = [acumulado(),acumulado()];
   for (let i=0; i<liga.partidos.length;) {
     const fecha=liga.partidos[i][0];
     let fin=i+1;
@@ -46,4 +46,4 @@ for (const liga of competiciones) {
   }
   informe[liga.id]=sumas.map(medias);
 }
-if(!csv) console.log(JSON.stringify({desde:inicio,hasta:competiciones.map(l=>l.hasta).sort().at(-1),orden:['2.9.0','3.0.0'],total:total.map(medias),competiciones:informe},null,2));
+if(!csv) console.log(JSON.stringify({desde:inicio,hasta:competiciones.map(l=>l.hasta).sort().at(-1),orden:['3.0.0','3.1.0'],total:total.map(medias),competiciones:informe},null,2));

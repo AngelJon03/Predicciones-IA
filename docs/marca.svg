@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Cancha Lab">
+ <defs><linearGradient id="escudo" x2=".6" y2="1"><stop stop-color="#ff7662"/><stop offset="1" stop-color="#f31a48"/></linearGradient></defs>
+ <rect x="4" y="4" width="248" height="248" rx="60" fill="#141421"/>
+ <path fill="url(#escudo)" d="M29 52 128 22l99 30v65q0 68-99 118Q29 185 29 117Z"/>
+ <path fill="#141421" d="M47 65 128 40l81 25v52q0 56-81 98-81-42-81-98Z"/>
+ <path fill="url(#escudo)" d="M139 74H86L60 99v42l25 25h25l7-27H95l-8-8v-21l10-10h35Z"/>
+ <path fill="white" d="M151 74h27l-17 65h35l-22 27h-48Z"/>
+</svg>

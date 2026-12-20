@@ -9,7 +9,7 @@ import {normalizarPartido,esDirecto} from '../dist/jornada.js';
 import {datosPrevios} from '../dist/contexto.js';
 import {claveCruce,idClub} from '../dist/historial.js';
 import {clave,evaluar} from '../dist/veredicto.js';
-import {mercadosESPN} from '../dist/cuotas.js';
+import {mercadosESPN,revisarESPN,revisarMercado} from '../dist/cuotas.js';
 import {muestra} from '../dist/estimaciones.js';
 
 const leer=f=>JSON.parse(readFileSync(new URL('../dist/data/'+f+'.json',import.meta.url)));
@@ -51,6 +51,8 @@ function analizar(req){
   }
   const modelo=calcular(base,h,v,opciones);
   const {pred,hogar,fuera,muestras}=modelo;
+  // No confrontar momios en vivo con un modelo de prepartido.
+  if(p.fase==='previo'&&new Date(p.fecha)>ahora&&p.vigente!==false)resultado.radar=revisarESPN(p.cuotas,pred);
   const archivo=['saudi-pro','super-lig'].includes(l.id)?'estadisticas-nuevas':l.grupo?'estadisticas-competiciones':'estadisticas';
   const filas=(leer(archivo)[l.id]?.partidos||[]).filter(f=>f[0]<base.fechaPronostico);
   const extras=[8,3,1].map((n,j)=>{
@@ -65,7 +67,9 @@ function analizar(req){
     forma:[hogar.forma,fuera.forma],impacto:modelo.impacto(),historial,hasta:base.hasta};
 }
 // Una sola llamada por grupo de tarjetas visibles.
-if(req.revision){
+if(req.precios){
+  console.log(JSON.stringify(revisarMercado(req.precios,req.pred,['Local','Empate','Visita'])));
+}else if(req.revision){
   console.log(JSON.stringify(estadoVAR(revisionesVAR(req.revision))));
 }else if(req.lote){
   const salida={};

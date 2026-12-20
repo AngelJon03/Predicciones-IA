@@ -9,7 +9,7 @@ import subprocess
 import sys
 from threading import Thread
 import tkinter as tk
-from tkinter import messagebox
+from tkinter import messagebox, simpledialog
 from urllib.request import urlopen
 
 from functools import lru_cache, partial
@@ -636,9 +636,7 @@ class Vista:
             self.d.line((x+14,yy,x+31,yy),self.ink,2)
         self.texto(x+42,28,'Menú',16,self.ink,1)
         self.zona(x,6,94,45,self.navegacion)
-        self.caja(x+110,12,34,33,self.a,None,6)
-        for j in (0,7,14):
-            self.d.line((x+116+j,37,x+124+j,19),self.bg,3)
+        self.sello('marca.png',x+127,28,36)
         im=marca(25,self.a,self.ink)
         self.im.paste(im,(x+155,19),im)
         self.zona(x+100,0,180,56,partial(self.modo,-1))
@@ -1044,9 +1042,35 @@ class Vista:
         self.texto(x+20,yy+301,'Margen entre las dos primeras opciones en puntos porcentuales.',14,self.grey)
         yy=self.panel(x,yy+334,w,'Pronóstico prepartido',filas)
         yy=self.escenarios(x,yy+16,w,r['escenarios'],p)
+        if p['fase']=='sim' or 'radar' in r:
+            for lectura in r.get('radar',[]):
+                filas=[(lectura['detalle'],lectura['estado'])]
+                filas.extend((f["nombre"],f"{f['casa']:.1f}% / {f['modelo']:.1f}%") for f in lectura['filas'])
+                yy=self.panel(x,yy+16,w,lectura['titulo']+' · Casa / modelo',filas)
+            self.boton(x,yy+14,w,'Comparar momios decimales · 1X2',partial(self.comparar_momios,r['pred']))
+            yy+=64
         if r.get('cuotas'):
             yy=self.panel(x,yy+16,w,'Momios disponibles',[(m['casa']+' · '+m['nombre'],f"{m['cuota']:.2f}") for m in r['cuotas'][:9]])
         return yy
+
+    def comparar_momios(self,pred):
+        """Solicita tres precios de un solo corte y presenta el diagnóstico sin persistirlos."""
+        texto=simpledialog.askstring('Radar de momios','Local, empate y visita de la misma casa y hora.\nSepara con espacios. Ejemplo 2.10 3.20 3.50')
+        if texto is None:
+            return
+        try:
+            precios=[float(s.replace(',','.')) for s in texto.split()]
+            if len(precios)!=3 or not all(1<q<=10000 for q in precios):
+                raise ValueError
+        except ValueError:
+            return messagebox.showwarning('Radar de momios','Se requieren tres cuotas decimales mayores que 1 y hasta 10000.')
+        def mostrar(r):
+            """Presenta la respuesta del motor sin bloquear el cálculo de la pantalla."""
+            lineas=[r['detalle'],'Casa sin margen / Modelo']
+            lineas.extend(f"{f['nombre']}   {f['casa']:.1f}% / {f['modelo']:.1f}%" for f in r['filas'])
+            lineas.append('Una alerta no confirma un error ni garantiza ganancias.')
+            messagebox.showinfo(r['estado'],'\n'.join(lineas))
+        self.tarea(lambda:motor(precios=precios,pred=pred[:3]),mostrar)
 
     def escenarios(self,x,y,w,datos,p):
         self.texto(x,y+20,'Escenarios de partido',25,self.ink,2)

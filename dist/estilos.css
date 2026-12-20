@@ -962,3 +962,19 @@ main {container:contenido / inline-size}
 .lectura-previa b{color:var(--suave);font-variant-numeric:tabular-nums}
 .lectura-previa span,.lectura-previa small{grid-column:1/-1;overflow-wrap:anywhere}
 .lectura-previa small{color:var(--muted)}
+
+/* Radar de prepartido. Las barras representan la probabilidad normalizada de la casa. */
+.radar form,.revision{display:grid;gap:10px;margin:16px 0}
+.radar form{grid-template-columns:repeat(3,minmax(0,1fr))}
+.radar label{color:var(--muted);font-size:.86rem}
+.radar input,.radar button{border-radius:10px;padding:10px 6px;min-height:44px;width:100%;border:1px solid var(--line);font:inherit}
+.radar input{margin-top:5px;color:var(--text);background:var(--bg);font-size:16px}
+.radar button{grid-column:1/-1;background:var(--pink);color:var(--tinta,#220811);font-weight:750;cursor:pointer}
+.revision{border:1px solid var(--line);padding:12px;border-radius:14px;grid-template-columns:1fr auto;overflow-wrap:anywhere}
+.revision .atencion{color:var(--suave,var(--pink));text-decoration:underline dotted;text-underline-offset:4px}
+.revision p,.revision table{grid-column:1/-1;font-size:clamp(12px,2.7vw,15px);margin:0}
+.revision table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.revision th,.revision td{text-align:right;padding:9px 1px;border-bottom:1px solid var(--line)}
+.revision :is(th,td):first-child{text-align:left}
+.revision td:first-child{background:linear-gradient(var(--pink),var(--pink)) bottom left/var(--nivel) 2px no-repeat}
+@media(max-width:480px){.revision{grid-template-columns:1fr;padding:8px}.radar form{gap:6px}}

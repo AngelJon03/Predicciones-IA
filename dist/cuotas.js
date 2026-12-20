@@ -1,8 +1,9 @@
 const fecha=new Intl.DateTimeFormat('es-MX',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 const decimal=n=>n.toFixed(2);
 export function convertirMomio(valor){
+  if(typeof valor!=='number'&&(typeof valor!=='string'||!/^[+-]?[0-9]+$/.test(valor.trim())))return null;
   const n=Number(valor);
-  if(!Number.isFinite(n)||Math.abs(n)<100)return null;
+  if(!Number.isSafeInteger(n)||Math.abs(n)<100||Math.abs(n)>999900)return null;
   return n>0?1+n/100:1-100/n;
 }
 
@@ -10,7 +11,7 @@ export function mercadosESPN(datos,local,visita){
   const mercados=[];
   for(const o of Array.isArray(datos)?datos:[]){
     const casa=o?.provider?.name;
-    if(!casa)continue;
+    if(typeof casa!=='string'||!casa.trim())continue;
     function agregar(nombre,actual,apertura){
       const cuota=convertirMomio(actual);
       if(cuota)mercados.push({casa,nombre,cuota,apertura:convertirMomio(apertura)});
@@ -202,4 +203,42 @@ export function iniciarCuotas(panel){
       }
     }
   };
+}
+
+// Solo mercados completos de la misma casa y corte. Quitar el margen de forma
+// proporcional permite comparar distribuciones, no demuestra un precio erróneo.
+export function revisarMercado(precios,probabilidades,etiquetas){
+  const fallo={estado:'Revisar datos',detalle:'Faltan cuotas o hay un valor inválido.',filas:[]};
+  if(!Array.isArray(precios)||![2,3].includes(precios.length)||precios.length!==etiquetas.length||
+    !Array.from(precios).every(q=>Number.isFinite(q)&&q>1&&q<=10000))return fallo;
+  const suma=precios.reduce((s,q)=>s+1/q,0);
+  const margen=(suma-1)*100;
+  const valido=Array.isArray(probabilidades)&&probabilidades.length===precios.length&&
+    Array.from(probabilidades).every(p=>Number.isFinite(p)&&p>=0&&p<=1)&&
+    Math.abs(probabilidades.reduce((a,b)=>a+b,0)-1)<0.001;
+  const filas=precios.map((q,i)=>{
+    const casa=100/q/suma,modelo=valido?100*probabilidades[i]:null;
+    return {nombre:etiquetas[i],casa,modelo,delta:valido?modelo-casa:null};
+  });
+  const mayor=filas.reduce((a,b)=>Math.abs(a.delta)>=Math.abs(b.delta)?a:b);
+  const raro=margen< -0.001||margen>20.001;
+  const estado=raro?'Margen inusual':!valido?'Solo mercado':Math.abs(mayor.delta)>=10?'Diferencia alta':'Sin alerta';
+  const detalle='Margen '+margen.toFixed(1)+' %'+(valido?' · '+mayor.nombre+' '+(mayor.delta>0?'+':'')+mayor.delta.toFixed(1)+' pp':'');
+  return {estado,detalle,filas,margen};
+}
+
+// Recibe una lectura de ESPN. Nunca completa una línea con otra casa o apertura.
+export function revisarESPN(datos,pred){
+  const salida=[];
+  for(const o of Array.isArray(datos)?datos:[]){
+    const m=mercadosESPN([o],'Local','Visita');
+    if(!m.length)continue;
+    const grupos=[['1X2',['Gana Local','Empate','Gana Visita'],pred?.slice(0,3)],
+      ['2.5 goles',['Más de 2.5 goles','Menos de 2.5 goles'],[pred?.[7],1-pred?.[7]]]];
+    for(const [tipo,nombres,probs] of grupos){
+      const precios=nombres.map(n=>m.find(f=>f.nombre===n)?.cuota);
+      if(precios.some(Boolean))salida.push({titulo:m[0].casa+' · '+tipo,...revisarMercado(precios,probs,nombres)});
+    }
+  }
+  return salida;
 }

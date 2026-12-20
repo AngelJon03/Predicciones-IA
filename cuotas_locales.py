@@ -2,6 +2,7 @@
 import json
 import logging
 import sqlite3
+import math
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from datetime import datetime, timedelta, timezone
@@ -34,8 +35,14 @@ def compactar(datos):
     def filtrar(obj):
         if isinstance(obj, dict):
             return {k: filtrar(v) for k, v in obj.items() if k in campos}
-        return obj
-    return [filtrar(o) for o in datos if isinstance(o, dict) and o.get('provider')]
+        # Evita JSON no interoperable y estructuras inesperadas en la caché local.
+        if isinstance(obj, str) or type(obj) is int or (type(obj) is float and math.isfinite(obj)):
+            return obj
+        return None
+    if not isinstance(datos, list):
+        return []
+    return [filtrar(o) for o in datos if isinstance(o, dict) and isinstance(o.get('provider'), dict)
+            and isinstance(o['provider'].get('name'), str) and o['provider']['name'].strip()]
 
 
 class Historial:

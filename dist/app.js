@@ -3,6 +3,7 @@ import {crearCartelera} from './cartelera.js';
 let cartelera;
 import {explorar,carrilLigas} from './explorar.js';
 import {escudosLocales} from './escudos-locales.js';
+import {iniciarRadar} from './radar.js';
 import {iniciarCuotas} from './cuotas.js';
 import {completarHorario} from './horario-historico.js';
 import {iniciarMenu} from './menu.js';
@@ -235,6 +236,8 @@ function formaRow(equipo,datos){return '<div class="formrow"><strong>'+clubConEs
 function filaStat(a,etiqueta,b){return '<div class="statrow"><strong class="localColor">'+escapeHTML(a)+'</strong><span>'+escapeHTML(etiqueta)+'</span><strong class="awayColor">'+escapeHTML(b)+'</strong></div>';}
 const consultarContexto=crearConsultaContexto();
 const cuotas=iniciarCuotas($('cuotas'));
+const radar=iniciarRadar($('radar'));
+let predRadar;
 const pronosticoPersonal=iniciarPronosticoPersonal($('personalForm'));
 let partidoAgenda=null, selloFicha='', bajasPrevias=null;
 let claveContexto='', contexto=null, ligaPronostico=null, intentoContexto=0;
@@ -257,6 +260,7 @@ function pintarPrevia(){
   if(!liga || vista!=='analisis' || pane!=='resumen')return;
   const ids=[idClub(liga,local),idClub(liga,visita)], e=contexto?.encuentro;
   const p=partidoAgenda && (!e || partidoAgenda.id!==e.id || partidoAgenda.consultado>contexto.hora) ? partidoAgenda : e;
+  radar(p,JSON.stringify([liga.id,local,visita,p?.id]),predRadar,(p?.h?.id||p?.local)===ids[1]);
   cuotas.actualizar(p,liga,nombre(local),nombre(visita),(p?.h?.id||p?.local)===ids[1]);
   pronosticoPersonal.elegir({liga:liga.id,local,visita,nombreLocal:nombre(local),nombreVisita:nombre(visita),
     evento:p?.id,fecha:p?fechaEncuentro(p.inicio,p.horaConfirmada):null});
@@ -432,7 +436,7 @@ function pintar(){
   prepararContexto();
   const base=ligaPronostico;
   const {hogar,fuera,pred,muestras,impacto}=calcular(base,local,visita,esc,base.fechaPronostico||partidoAgenda?.inicio||base.hasta);
-  pintarContexto(pred);pintarPrevia();
+  predRadar=pred;pintarContexto(pred);pintarPrevia();
   pintarEscenarios($('escenariosPartido'),pred,base,local,visita,nombre);
   if(pane==='resumen'){
     cargarExtras();

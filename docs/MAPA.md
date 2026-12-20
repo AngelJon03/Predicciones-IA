@@ -1,6 +1,6 @@
 # Mapa del código de Cancha Lab
 
-144 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
+145 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
 
 Generado con `python docs/mapa.py`. Edita las descripciones en [modulos.txt](modulos.txt).
 Los enlaces de dependencias cubren importaciones locales reconocibles en Python y JavaScript/TypeScript. Los símbolos son funciones y clases públicas de nivel superior de Python y exportaciones directas habituales de JS/TS. Las llamadas por procesos, archivos y red se explican en la guía. La ausencia de enlaces no implica que un archivo esté sin uso.
@@ -111,7 +111,7 @@ Mantiene la identidad de clubes al preparar sus escudos.
 
 ### [evaluar_modelo.mjs](../evaluar_modelo.mjs)
 
-Compara 2.9 y 3.0 por fechas y mide el error por competición.
+Compara 3.0 y 3.1 por fechas y mide el error por competición.
 
 - Importa · [dist/fuerzas.js](../dist/fuerzas.js), [dist/modelo/predicciones.js](../dist/modelo/predicciones.js)
 
@@ -261,7 +261,7 @@ Distribuye titulares por línea y reconstruye cambios y tarjetas de la ficha.
 
 Conecta el catálogo, la navegación y las vistas del análisis.
 
-- Importa · [dist/cartelera.js](../dist/cartelera.js), [dist/contexto.js](../dist/contexto.js), [dist/cuotas.js](../dist/cuotas.js), [dist/directo.js](../dist/directo.js), [dist/escudos-locales.js](../dist/escudos-locales.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/explorar.js](../dist/explorar.js), [dist/ficha-partido.js](../dist/ficha-partido.js), [dist/fuerzas.js](../dist/fuerzas.js), [dist/historial.js](../dist/historial.js), [dist/horario-historico.js](../dist/horario-historico.js), [dist/logos-ligas.js](../dist/logos-ligas.js), [dist/marcadores.js](../dist/marcadores.js), [dist/menu.js](../dist/menu.js), [dist/panel-escenarios.js](../dist/panel-escenarios.js), [dist/parte.js](../dist/parte.js), [dist/partidos.js](../dist/partidos.js), [dist/pronostico-personal.js](../dist/pronostico-personal.js), [dist/recomendaciones.js](../dist/recomendaciones.js), [dist/rendimiento.js](../dist/rendimiento.js), [dist/tendencias.js](../dist/tendencias.js)
+- Importa · [dist/cartelera.js](../dist/cartelera.js), [dist/contexto.js](../dist/contexto.js), [dist/cuotas.js](../dist/cuotas.js), [dist/directo.js](../dist/directo.js), [dist/escudos-locales.js](../dist/escudos-locales.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/explorar.js](../dist/explorar.js), [dist/ficha-partido.js](../dist/ficha-partido.js), [dist/fuerzas.js](../dist/fuerzas.js), [dist/historial.js](../dist/historial.js), [dist/horario-historico.js](../dist/horario-historico.js), [dist/logos-ligas.js](../dist/logos-ligas.js), [dist/marcadores.js](../dist/marcadores.js), [dist/menu.js](../dist/menu.js), [dist/panel-escenarios.js](../dist/panel-escenarios.js), [dist/parte.js](../dist/parte.js), [dist/partidos.js](../dist/partidos.js), [dist/pronostico-personal.js](../dist/pronostico-personal.js), [dist/radar.js](../dist/radar.js), [dist/recomendaciones.js](../dist/recomendaciones.js), [dist/rendimiento.js](../dist/rendimiento.js), [dist/tendencias.js](../dist/tendencias.js)
 
 ### [dist/avisos.js](../dist/avisos.js)
 
@@ -321,10 +321,10 @@ Actualiza el tiempo que falta para el inicio programado.
 
 ### [dist/cuotas.js](../dist/cuotas.js)
 
-Interpreta mercados de ESPN y convierte formatos de momios.
+Valida y compara precios de una misma casa con el modelo en los tres clientes.
 
-- Símbolos principales · `convertirMomio`, `mercadosESPN`, `iniciarCuotas`
-- Lo importan · [dist/app.js](../dist/app.js), [tests/cuotas.mjs](../tests/cuotas.mjs), [windows/motor.mjs](../windows/motor.mjs)
+- Símbolos principales · `convertirMomio`, `mercadosESPN`, `iniciarCuotas`, `revisarMercado`, `revisarESPN`
+- Lo importan · [dist/app.js](../dist/app.js), [dist/radar.js](../dist/radar.js), [tests/cuotas.mjs](../tests/cuotas.mjs), [windows/motor.mjs](../windows/motor.mjs)
 
 ### [dist/directo.js](../dist/directo.js)
 
@@ -400,9 +400,9 @@ Muestra la fotografía del estadio con los créditos disponibles.
 
 ### [dist/fuerzas.js](../dist/fuerzas.js)
 
-Estima fuerzas de ataque y defensa con perfiles de memoria 2.9 y 3.0.
+Estima fuerzas de ataque y defensa con perfiles de memoria 2.9, 3.0 y 3.1.
 
-- Símbolos principales · `perfil29`, `perfil30`, `crearFuerzas`, `clavePartido`, `fuerzasLiga`
+- Símbolos principales · `perfil29`, `perfil30`, `perfil31`, `crearFuerzas`, `clavePartido`, `fuerzasLiga`
 - Lo importan · [dist/app.js](../dist/app.js), [dist/contexto.js](../dist/contexto.js), [dist/partidos.js](../dist/partidos.js), [evaluar_modelo.mjs](../evaluar_modelo.mjs), [laboratorio/muestras.mjs](../laboratorio/muestras.mjs), [laboratorio/seleccionar.mjs](../laboratorio/seleccionar.mjs), [tests/forma.mjs](../tests/forma.mjs), [tests/modelo-contextual.mjs](../tests/modelo-contextual.mjs)
 
 ### [dist/goles.js](../dist/goles.js)
@@ -514,6 +514,14 @@ Compara lecturas sucesivas y calcula el resultado, próximo gol, marcadores, mer
 - Símbolos principales · `opcionesAvisos`, `predeterminados`, `lectura`, `cambios`, `estadoVAR`, `proyectar`, `proyeccionPartido`
 - Importa · [dist/modelo/predicciones.js](../dist/modelo/predicciones.js), [dist/partidos.js](../dist/partidos.js), [dist/resumen-previo.js](../dist/resumen-previo.js)
 - Lo importan · [dist/avisos.js](../dist/avisos.js), [tests/pulso.mjs](../tests/pulso.mjs), [windows/motor.mjs](../windows/motor.mjs)
+
+### [dist/radar.js](../dist/radar.js)
+
+Muestra el radar prepartido y gestiona la comparación decimal manual en web y Android.
+
+- Símbolos principales · `iniciarRadar`
+- Importa · [dist/cuotas.js](../dist/cuotas.js)
+- Lo importan · [dist/app.js](../dist/app.js)
 
 ### [dist/recomendaciones.js](../dist/recomendaciones.js)
 
@@ -892,7 +900,7 @@ Prueba la prioridad de jornadas y la renovación forzada en Windows.
 
 Comprueba el registro local de momios.
 
-- Símbolos principales · `PruebasHistorial`
+- Símbolos principales · `PruebasHistorial`, `PruebasFiltro`
 - Importa · [cuotas_locales.py](../cuotas_locales.py)
 
 ### [tests/test_gemini_cancha.py](../tests/test_gemini_cancha.py)

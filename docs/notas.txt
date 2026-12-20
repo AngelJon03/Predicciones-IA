@@ -142,16 +142,16 @@ dist/avisos.js|111|4503a0a4b46f|Relaciona ambos mercados con las etiquetas ya ca
 dist/avisos.js|112|c66b6f5f0447|Agrupa el nombre y el estado de un mercado.
 dist/avisos.js|113|8e692ce1d520|Destaca la probabilidad o el estado observado.
 dist/avisos.js|114|b9bdb14bb945|Añade el mercado al panel.
-windows/escritorio.py|971|c702ce99acc9|Lee los valores recibidos del motor compartido de Node.
-windows/escritorio.py|972|5ab948727227|Dibuja la cabecera del bloque de marcadores finales.
-windows/escritorio.py|973|f3bf1c1be580|Divide la superficie disponible en tres columnas iguales.
-windows/escritorio.py|974|fab88492b02f|Recorre los marcadores en el mismo orden que en la web.
-windows/escritorio.py|975|9bac51ce748a|Calcula el extremo izquierdo de la tarjeta con separación entre posiciones.
-windows/escritorio.py|976|2978e241f09b|Resalta el marcador con mayor peso en el tema seleccionado.
-windows/escritorio.py|977|16d6b6a9ff11|Imprime los goles en orden local y visitante.
-windows/escritorio.py|978|77ede252ae87|Alinea la probabilidad a la derecha de cada tarjeta.
-windows/escritorio.py|979|e816d113121e|Indica el estado de ambos anotan según el marcador actual.
-windows/escritorio.py|980|e905be6d26aa|Muestra el umbral de tres goles totales.
+windows/escritorio.py|969|c702ce99acc9|Lee los valores recibidos del motor compartido de Node.
+windows/escritorio.py|970|5ab948727227|Dibuja la cabecera del bloque de marcadores finales.
+windows/escritorio.py|971|f3bf1c1be580|Divide la superficie disponible en tres columnas iguales.
+windows/escritorio.py|972|fab88492b02f|Recorre los marcadores en el mismo orden que en la web.
+windows/escritorio.py|973|9bac51ce748a|Calcula el extremo izquierdo de la tarjeta con separación entre posiciones.
+windows/escritorio.py|974|2978e241f09b|Resalta el marcador con mayor peso en el tema seleccionado.
+windows/escritorio.py|975|16d6b6a9ff11|Imprime los goles en orden local y visitante.
+windows/escritorio.py|976|77ede252ae87|Alinea la probabilidad a la derecha de cada tarjeta.
+windows/escritorio.py|977|e816d113121e|Indica el estado de ambos anotan según el marcador actual.
+windows/escritorio.py|978|e905be6d26aa|Muestra el umbral de tres goles totales.
 dist/pulso.js|73|bae8ebc183f9|Inicializa dos distribuciones de victoria local, empate y visita para goles hipotéticos.
 dist/pulso.js|78|61f14f811395|Calcula la diferencia final local menos visita antes del gol supuesto.
 dist/pulso.js|79|f1e9af3d6cae|Con un gol local, el empate previo pasa a victoria y perder por uno pasa a empate.
@@ -176,20 +176,20 @@ dist/avisos.js|129|14eb2af54f90|Recorre local, empate y visitante.
 dist/avisos.js|130|5bf17ce6ee68|Reserva una celda por desenlace.
 dist/avisos.js|131|6c44807d4986|Presenta el porcentaje redondeado.
 dist/avisos.js|132|8b4412ae8df5|Resalta todos los máximos si hay empate en el porcentaje.
-windows/escritorio.py|982|ab4844c3b803|Titula el comparador nativo de goles hipotéticos.
-windows/escritorio.py|983|b833c88b40d9|Aclara que el cambio se aplica al mismo instante y se evalúa al 90.
-windows/escritorio.py|984|412a1d4ae607|Reserva espacio para la descripción y divide el resto en tres columnas.
-windows/escritorio.py|985|3784e0e0f578|Conserva el mismo orden de columnas que la web.
-windows/escritorio.py|986|228d64863e8e|Centra los encabezados sobre la tabla.
-windows/escritorio.py|987|72c383e6b394|Lee los escenarios calculados en el motor de Node.
-windows/escritorio.py|988|5abefa763a14|Separa verticalmente las tres filas.
-windows/escritorio.py|989|73caf02c26cc|Escribe el lado que marcaría.
-windows/escritorio.py|990|3726db78a50a|Alinea el tanteo supuesto antes de los porcentajes.
-windows/escritorio.py|991|9956f93efdaa|Recorre cada resultado posible.
-windows/escritorio.py|992|20a5bd38cb01|Calcula el inicio de su columna.
-windows/escritorio.py|993|7bc82d950f15|Identifica los porcentajes máximos incluyendo empates.
-windows/escritorio.py|994|a07020dc910e|Resalta los máximos con el tema de la aplicación.
-windows/escritorio.py|995|36f21628bea6|Coloca el porcentaje en el centro de la celda.
+windows/escritorio.py|980|ab4844c3b803|Titula el comparador nativo de goles hipotéticos.
+windows/escritorio.py|981|b833c88b40d9|Aclara que el cambio se aplica al mismo instante y se evalúa al 90.
+windows/escritorio.py|982|412a1d4ae607|Reserva espacio para la descripción y divide el resto en tres columnas.
+windows/escritorio.py|983|3784e0e0f578|Conserva el mismo orden de columnas que la web.
+windows/escritorio.py|984|228d64863e8e|Centra los encabezados sobre la tabla.
+windows/escritorio.py|985|72c383e6b394|Lee los escenarios calculados en el motor de Node.
+windows/escritorio.py|986|5abefa763a14|Separa verticalmente las tres filas.
+windows/escritorio.py|987|73caf02c26cc|Escribe el lado que marcaría.
+windows/escritorio.py|988|3726db78a50a|Alinea el tanteo supuesto antes de los porcentajes.
+windows/escritorio.py|989|9956f93efdaa|Recorre cada resultado posible.
+windows/escritorio.py|990|20a5bd38cb01|Calcula el inicio de su columna.
+windows/escritorio.py|991|7bc82d950f15|Identifica los porcentajes máximos incluyendo empates.
+windows/escritorio.py|992|a07020dc910e|Resalta los máximos con el tema de la aplicación.
+windows/escritorio.py|993|36f21628bea6|Coloca el porcentaje en el centro de la celda.
 dist/pulso.js|103|e25bb639d119|Recibe un nombre y los minutos de juego del intervalo. Devuelve los tres porcentajes para los clientes.
 dist/pulso.js|104|0a6479958b66|Calcula uno menos la probabilidad de cero goles con la tasa local, visitante y combinada. expm1 reduce el error cerca del 90.
 dist/pulso.js|105|b0684e53a844|Agrupa las cifras en orden local, visita y alguno.
@@ -209,31 +209,31 @@ dist/avisos.js|145|d0cd3ed80518|Crea la fila con su duración como título.
 dist/avisos.js|146|bf6f531f730a|Identifica el encabezado de fila.
 dist/avisos.js|147|71349c5271f7|Imprime los porcentajes como texto para conservar los límites de redondeo.
 dist/avisos.js|154|02cd8775b08b|Explica que ambos equipos pueden marcar en el intervalo y las columnas no se suman.
-windows/escritorio.py|961|052d1cb972a9|Reserva altura según el número de ventanas del motor.
-windows/escritorio.py|962|0be8599f18af|Ajusta el panel al contenido para evitar superponer los elementos siguientes.
-windows/escritorio.py|997|0207c4109130|Identifica el bloque de goles adicionales en la ficha nativa.
-windows/escritorio.py|998|c5ba32603ddf|Mantiene las mismas columnas que el cliente web.
-windows/escritorio.py|999|69004089aa50|Dibuja las etiquetas centradas sobre los valores.
-windows/escritorio.py|1000|9ce942e94540|Presenta los intervalos compartidos sin recalcularlos en Python.
-windows/escritorio.py|1001|c057d46a7645|Separa las filas según el índice.
-windows/escritorio.py|1002|88e248f2483b|Escribe el plazo de la proyección.
-windows/escritorio.py|1003|158302effb24|Recorre local, visita y cualquiera de los dos equipos.
-windows/escritorio.py|1004|20a5bd38cb01|Alinea cada porcentaje con la cabecera.
-windows/escritorio.py|1005|6c62b753e81b|Destaca la probabilidad conjunta con el color del tema.
-windows/escritorio.py|1006|d3c6f34ae0bb|Muestra el valor formateado por el motor.
-windows/escritorio.py|1007|8e99c45df405|Aclara por qué los tres valores no se pueden sumar.
-windows/escritorio.py|1008|330d595461b7|Advierte sobre los límites del ritmo constante.
-windows/escritorio.py|1009|2d47e0fb4761|Desplaza los paneles posteriores según las filas visibles.
+windows/escritorio.py|959|052d1cb972a9|Reserva altura según el número de ventanas del motor.
+windows/escritorio.py|960|0be8599f18af|Ajusta el panel al contenido para evitar superponer los elementos siguientes.
+windows/escritorio.py|995|0207c4109130|Identifica el bloque de goles adicionales en la ficha nativa.
+windows/escritorio.py|996|c5ba32603ddf|Mantiene las mismas columnas que el cliente web.
+windows/escritorio.py|997|69004089aa50|Dibuja las etiquetas centradas sobre los valores.
+windows/escritorio.py|998|9ce942e94540|Presenta los intervalos compartidos sin recalcularlos en Python.
+windows/escritorio.py|999|c057d46a7645|Separa las filas según el índice.
+windows/escritorio.py|1000|88e248f2483b|Escribe el plazo de la proyección.
+windows/escritorio.py|1001|158302effb24|Recorre local, visita y cualquiera de los dos equipos.
+windows/escritorio.py|1002|20a5bd38cb01|Alinea cada porcentaje con la cabecera.
+windows/escritorio.py|1003|6c62b753e81b|Destaca la probabilidad conjunta con el color del tema.
+windows/escritorio.py|1004|d3c6f34ae0bb|Muestra el valor formateado por el motor.
+windows/escritorio.py|1005|8e99c45df405|Aclara por qué los tres valores no se pueden sumar.
+windows/escritorio.py|1006|330d595461b7|Advierte sobre los límites del ritmo constante.
+windows/escritorio.py|1007|2d47e0fb4761|Desplaza los paneles posteriores según las filas visibles.
 android/navegacion.py|18|14e0c2d5b6a9|Actualiza la posición de los controles después de capturar la imagen del emulador.
 android/navegacion.py|38|a78c38d64e18|Reintenta solo una vez si el destino no apareció y el control anterior sigue habilitado.
 android/navegacion.py|39|797a926c3bc1|Usa las coordenadas nuevas. La prueba sigue exigiendo que aparezca la pantalla de destino.
 dist/fuerzas.js|7|a3efe2b5ddf0|Conserva los parámetros de 2.9 como control histórico y para reconstruir las muestras de entrenamiento.
 dist/fuerzas.js|8|c56a87618775|Reduce el paso al 75 %, conserva el 99.7 % de la fuerza al actualizar y aplica una semivida de 720 días.
-dist/fuerzas.js|12|c5a8d86ac7f2|Crea una memoria de clubes por competición. Por defecto utiliza 3.0.
-dist/fuerzas.js|13|1e306f684824|Calcula una vez cuánto modifica la señal de un partido el ataque y la defensa.
-dist/fuerzas.js|18|a139eb28c0ed|Aplica decaimiento exponencial por días transcurridos sin aumentar la fuerza si las fechas coinciden.
-dist/fuerzas.js|73|9971393ac06d|Actualiza el ataque combinando la memoria anterior con el rendimiento observado frente al esperado.
-dist/fuerzas.js|74|809cb7cfa1bd|Actualiza la defensa con los goles u ocasiones del rival y registra la fecha y el número de partidos.
+dist/fuerzas.js|13|9ad3662ec2cb|Crea una memoria de clubes por competición. Por defecto utiliza 3.1.
+dist/fuerzas.js|14|1e306f684824|Calcula una vez cuánto modifica la señal de un partido el ataque y la defensa.
+dist/fuerzas.js|19|a139eb28c0ed|Aplica decaimiento exponencial por días transcurridos sin aumentar la fuerza si las fechas coinciden.
+dist/fuerzas.js|74|9971393ac06d|Actualiza el ataque combinando la memoria anterior con el rendimiento observado frente al esperado.
+dist/fuerzas.js|75|809cb7cfa1bd|Actualiza la defensa con los goles u ocasiones del rival y registra la fecha y el número de partidos.
 dist/partidos.js|70|b2e914a08c93|Recibe la predicción y los tamaños de muestra y prepara el contexto del pronóstico.
 dist/partidos.js|71|3a6ec1141092|Aplica el redondeo común a las tres opciones mostradas en pantalla.
 dist/partidos.js|72|4ff1ae8235f2|Ordena por porcentaje descendente sin modificar el vector del modelo.
@@ -242,22 +242,22 @@ dist/partidos.js|74|2f96417c59b8|Evita declarar un líder cuando los valores vis
 dist/partidos.js|75|23285f648702|Expone ambas alternativas para que se entienda el margen.
 dist/partidos.js|76|94f321a4acaf|Conserva las muestras de cero partidos e identifica la entrada manual.
 dist/partidos.js|77|a0940b83be50|Devuelve textos y margen compartidos por los tres clientes.
-dist/app.js|451|c7005159d028|Solicita al módulo compartido el desglose de la previsión abierta.
-dist/app.js|452|a4d6e0f65f63|Crea las etiquetas del líder y del margen.
-dist/app.js|453|64e310bb0879|Presenta el desenlace con mayor porcentaje o la igualdad.
-dist/app.js|454|4cffe3056d05|Muestra el margen entre las dos opciones principales.
-dist/app.js|455|676f6b397b8d|Explica la unidad de la diferencia.
-dist/app.js|456|ad3e5a5838d3|Reserva elementos para el contraste y el tamaño de la muestra.
-dist/app.js|457|3770956fc13e|Incorpora los dos porcentajes que originan la diferencia.
-dist/app.js|458|0e5148b34582|Indica el historial utilizado o la edición manual.
-dist/app.js|459|f75ef8b31a0f|Reemplaza el panel anterior al cambiar de partido.
-windows/escritorio.py|1039|7c0b4766b6a4|Recibe los textos calculados en Node y evita diferencias de redondeo en Python.
-windows/escritorio.py|1040|a6c9cc78afed|Dibuja el fondo con el tema seleccionado.
-windows/escritorio.py|1041|829078de2bc1|Alinea el líder y el margen a la izquierda.
-windows/escritorio.py|1042|b27aef65e49b|Muestra las dos alternativas más altas en el lado derecho.
-windows/escritorio.py|1043|f1b3ed895534|Informa de la cantidad de partidos por equipo.
-windows/escritorio.py|1044|287dc6e53952|Explica el margen en puntos porcentuales.
-windows/escritorio.py|1045|d20e885daa94|Desplaza la ficha previa para evitar superposiciones.
+dist/app.js|455|c7005159d028|Solicita al módulo compartido el desglose de la previsión abierta.
+dist/app.js|456|a4d6e0f65f63|Crea las etiquetas del líder y del margen.
+dist/app.js|457|64e310bb0879|Presenta el desenlace con mayor porcentaje o la igualdad.
+dist/app.js|458|4cffe3056d05|Muestra el margen entre las dos opciones principales.
+dist/app.js|459|676f6b397b8d|Explica la unidad de la diferencia.
+dist/app.js|460|ad3e5a5838d3|Reserva elementos para el contraste y el tamaño de la muestra.
+dist/app.js|461|3770956fc13e|Incorpora los dos porcentajes que originan la diferencia.
+dist/app.js|462|0e5148b34582|Indica el historial utilizado o la edición manual.
+dist/app.js|463|f75ef8b31a0f|Reemplaza el panel anterior al cambiar de partido.
+windows/escritorio.py|1037|7c0b4766b6a4|Recibe los textos calculados en Node y evita diferencias de redondeo en Python.
+windows/escritorio.py|1038|a6c9cc78afed|Dibuja el fondo con el tema seleccionado.
+windows/escritorio.py|1039|829078de2bc1|Alinea el líder y el margen a la izquierda.
+windows/escritorio.py|1040|b27aef65e49b|Muestra las dos alternativas más altas en el lado derecho.
+windows/escritorio.py|1041|f1b3ed895534|Informa de la cantidad de partidos por equipo.
+windows/escritorio.py|1042|287dc6e53952|Explica el margen en puntos porcentuales.
+windows/escritorio.py|1043|d20e885daa94|Desplaza la ficha previa para evitar superposiciones.
 laboratorio/seleccionar.mjs|11|31fa25443487|Evalúa un perfil con pérdida logarítmica y una memoria nueva para cada liga.
 laboratorio/seleccionar.mjs|12|68a45287ae70|Inicializa el tamaño de la muestra y la suma de errores.
 laboratorio/seleccionar.mjs|13|12037bfe403a|Recorre las competiciones disponibles.
@@ -274,3 +274,18 @@ laboratorio/seleccionar.mjs|27|f0153afc80fb|Usa el modelo 2.9 como referencia.
 laboratorio/seleccionar.mjs|28|102a59c49215|Ensaya cinco velocidades de aprendizaje y tres factores de retención.
 laboratorio/seleccionar.mjs|29|b6ab0928c86e|Prueba dos semividas por combinación.
 laboratorio/seleccionar.mjs|30|d4587a4e61a7|Ordena de menor a mayor pérdida logarítmica.
+dist/fuerzas.js|9|6197e5532bb4|Mantiene la memoria de 3.0 y ajusta tiros a puerta y ritmo de la liga usando el corte de desarrollo.
+dist/fuerzas.js|66|69a343a7db35|Combina goles y tiros solo con una muestra válida. Para los perfiles anteriores respeta el 35 % de tiros.
+dist/fuerzas.js|87|495fd01a133d|Suaviza cambios del promedio local de la competición.
+dist/fuerzas.js|88|f6a7b47923dc|Actualiza la referencia visitante en el mismo horizonte, después de evaluar el partido.
+dist/cuotas.js|210|8f7420b8cafe|Recibe cuotas decimales, probabilidades y rótulos en el mismo orden. No modifica el pronóstico.
+dist/cuotas.js|215|8717d6f96417|Suma las probabilidades implícitas y resta el cien por ciento.
+dist/cuotas.js|220|412c84c084e3|Reparte proporcionalmente el margen antes de contrastar porcentajes.
+dist/cuotas.js|224|ce45ec3e3800|Usa umbrales orientativos con tolerancia al redondeo.
+dist/cuotas.js|231|c6f764e2f40a|Cada elemento del proveedor se analiza de forma independiente.
+dist/radar.js|5|cf3d0e4b31a9|Utiliza texto plano para cualquier dato externo.
+dist/radar.js|12|d1372eb606c9|Presenta cada lectura en una tabla accesible y conserva las probabilidades ausentes.
+dist/radar.js|36|72b02f32666b|Conecta el formulario con el partido de la pantalla sin escribir en el historial.
+dist/radar.js|49|05cccdd44dd5|Oculta la comparación automática al arrancar el juego.
+windows/escritorio.py|1056|1c17d54334a5|Abre la captura manual en Tk y delega los cálculos al mismo motor de la web.
+cuotas_locales.py|39|3bd443853c02|Solo guarda valores escalares compatibles con JSON. Descarta infinitos y listas.

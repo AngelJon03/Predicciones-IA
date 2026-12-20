@@ -20,3 +20,9 @@ class PruebasHistorial(unittest.TestCase):
             self.assertEqual([d['hora'] for d in datos], [1, 3, 5])
             self.assertTrue(datos[-1]['confirmado'])
             self.assertEqual(historial.leer('laliga', '123'), [])
+
+class PruebasFiltro(unittest.TestCase):
+    def test_casa_y_json_validos(self):
+        self.assertEqual(compactar([{'provider':1},{'provider':{'name':' '}}]), [])
+        datos = compactar([{'provider':{'name':'Ejemplo'},'overOdds':float('nan')}])
+        self.assertIsNone(datos[0]['overOdds'])

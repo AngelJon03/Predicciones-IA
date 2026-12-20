@@ -20,7 +20,7 @@ dest = stage/'_internal'
 for folder in ('data','modelo','assets/escudos/mini','assets/ligas'):
     shutil.copytree(root/'dist'/folder,dest/'dist'/folder)
 for file in (root/'dist/assets').iterdir():
-    if file.suffix in ('.ttf','.txt') or file.name=='estadio.webp':
+    if file.suffix in ('.ttf','.txt') or file.name in ('estadio.webp','marca.png'):
         shutil.copy(file,dest/'dist/assets')
 (dest/'dist/package.json').write_text('{"type":"module"}')
 visited = set()
