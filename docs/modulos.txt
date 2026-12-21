@@ -167,3 +167,4 @@ app-flutter/lib/main.dart|Cliente Flutter con FFI de Rust · main.dart
 android-widget/Favorito.kt|Widget Kotlin de equipo favorito · Favorito.kt
 android-widget/res/layout/favorito.xml|Widget Kotlin de equipo favorito · favorito.xml
 android-widget/res/xml/favorito.xml|Widget Kotlin de equipo favorito · favorito.xml
+tools/entrega.sh|Integrar compilaciones y publicación 3.4.0 · entrega.sh

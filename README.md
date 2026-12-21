@@ -14,3 +14,16 @@ Consulta la jornada, compara pronósticos y sigue los partidos en vivo. El radar
 Necesitas internet para consultar la jornada y recibir actualizaciones.
 
 **Angel Alejandro Torales** · Este es mi primer proyecto en GitHub. Lo hice para disfrutar más cada jornada. Espero que te sirva para tus pronósticos y que lo disfrutes tanto como yo.
+
+### Compilar desde la raíz
+
+| Lenguaje | Función | Comando |
+|---|---|---|
+| Python | Referencia y pruebas | `python -m unittest discover -s tests` |
+| Rust | Modelo WASM y biblioteca nativa | `sh core-rust/build.sh && python core-rust/paridad.py` |
+| TypeScript | Interfaz web | `npx -p typescript@5.9.3 tsc -p web && node web/build.mjs` |
+| Go | Actualizador de once ligas | `GOOS=windows GOARCH=amd64 go build -o actualizar.exe tools/actualizador-go/main.go` |
+| Dart | [Cliente Flutter adicional](app-flutter/README.md) | `python app-flutter/build.py` |
+| Kotlin | [Widget del APK principal](android-widget/README.md) | `python android/build.py` |
+
+[Guía de entrega](tools/README.md) · Usa Node 24, Python 3.12 y el objetivo Rust `wasm32-unknown-unknown`. Cancha Lite para Android es una compilación de prueba independiente.

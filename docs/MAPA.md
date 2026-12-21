@@ -1,11 +1,11 @@
 # Mapa del código de Cancha Lab
 
-169 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
+170 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
 
 Generado con `python docs/mapa.py`. Edita las descripciones en [modulos.txt](modulos.txt).
 Los enlaces de dependencias cubren importaciones locales reconocibles en Python y JavaScript/TypeScript. Los símbolos son funciones y clases públicas de nivel superior de Python y exportaciones directas habituales de JS/TS. Las llamadas por procesos, archivos y red se explican en la guía. La ausencia de enlaces no implica que un archivo esté sin uso.
 
-[Raíz](#grupo-0) · [.github/workflows](#grupo-1) · [.openai](#grupo-2) · [android-widget](#grupo-3) · [android-widget/res/layout](#grupo-4) · [android-widget/res/xml](#grupo-5) · [android](#grupo-6) · [android/src](#grupo-7) · [app-flutter](#grupo-8) · [app-flutter/lib](#grupo-9) · [core-rust](#grupo-10) · [dist](#grupo-11) · [dist/modelo](#grupo-12) · [docs](#grupo-13) · [laboratorio](#grupo-14) · [packages/modelo](#grupo-15) · [tests](#grupo-16) · [tools/actualizador-go](#grupo-17) · [web](#grupo-18) · [web/src](#grupo-19) · [windows](#grupo-20)
+[Raíz](#grupo-0) · [.github/workflows](#grupo-1) · [.openai](#grupo-2) · [android-widget](#grupo-3) · [android-widget/res/layout](#grupo-4) · [android-widget/res/xml](#grupo-5) · [android](#grupo-6) · [android/src](#grupo-7) · [app-flutter](#grupo-8) · [app-flutter/lib](#grupo-9) · [core-rust](#grupo-10) · [dist](#grupo-11) · [dist/modelo](#grupo-12) · [docs](#grupo-13) · [laboratorio](#grupo-14) · [packages/modelo](#grupo-15) · [tests](#grupo-16) · [tools/actualizador-go](#grupo-17) · [tools](#grupo-18) · [web](#grupo-19) · [web/src](#grupo-20) · [windows](#grupo-21)
 
 <a id="grupo-0"></a>
 
@@ -1059,6 +1059,14 @@ Actualizador Go para once ligas · main_test.go
 
 <a id="grupo-18"></a>
 
+## tools
+
+### [tools/entrega.sh](../tools/entrega.sh)
+
+Integrar compilaciones y publicación 3.4.0 · entrega.sh
+
+<a id="grupo-19"></a>
+
 ## web
 
 ### [web/build.mjs](../web/build.mjs)
@@ -1069,7 +1077,7 @@ Interfaz TypeScript estricta · build.mjs
 
 Interfaz TypeScript estricta · tsconfig.json
 
-<a id="grupo-19"></a>
+<a id="grupo-20"></a>
 
 ## web/src
 
@@ -1083,7 +1091,7 @@ Interfaz TypeScript estricta · partidos.ts
 
 - Símbolos principales · `plantillas`, `tacticas`, `inicial`, `nombre`, `formNames`, `resumenEquipo`, `calcular`, `porcentajes`, `sofaValida`, `lecturaPrevia`, `marcadorCentral`
 
-<a id="grupo-20"></a>
+<a id="grupo-21"></a>
 
 ## windows
 

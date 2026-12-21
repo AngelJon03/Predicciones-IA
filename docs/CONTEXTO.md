@@ -65,3 +65,6 @@ El torneo de un evento depende de su inicio en Ciudad de México. El menú puede
 
 ## 3.3.0 · Proyección y picks
 La predicción cruda conserva la moda en las posiciones 5 y 6. La portada de pronósticos y el detalle muestran la mediana por equipo. Desde esta versión el registro nuevo guarda esa proyección para evaluar lo mostrado en la agenda. No recalcular registros antiguos. Ver [la ficha](bitacora/2026-12-20-picks-330.md) para reproducir la comparación y entender las combinaciones.
+
+## 3.4.0 · Entrega multilenguaje
+Python sigue siendo la referencia. Las fuentes de app y partidos están en web/src, con salida en dist. El adaptador dist/modelo/predicciones.js carga core.wasm o recurre a respaldo.js. No ejecutar Transcrypt directamente encima del adaptador. Consultar los README de cada módulo y tools/README.md para coordinar las entregas.

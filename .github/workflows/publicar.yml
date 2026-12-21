@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: read
 jobs:
   publicar:
     if: github.ref == 'refs/heads/main'
@@ -13,6 +14,47 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Verificar Python, Rust y la interfaz entregada
+        run: |
+          set -euo pipefail
+          python -m pip install Pillow
+          python -m unittest discover -s tests
+          npx --yes --package typescript@5.9.3 tsc -p web
+          node web/build.mjs
+          git diff --exit-code -- dist/app.js dist/partidos.js
+          python core-rust/paridad.py
+          node --test tests/*.mjs
+          rustup target add wasm32-unknown-unknown
+          sh core-rust/build.sh
+          python core-rust/paridad.py
+          git restore dist/modelo/core.wasm
+      - name: Preparar Go, web y clientes Lite del mismo código
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/componentes"
+          mkdir -p "$out"
+          (cd tools/actualizador-go && go test . && GOOS=windows GOARCH=amd64 go build -trimpath -o "$out/actualizar.exe" .)
+          git archive --format=zip -o "$out/CanchaLab-Web.zip" HEAD .openai/hosting.json dist
+          run=$(gh run list --branch main --workflow lite.yml --status success --limit 1 --json databaseId --jq '.[0].databaseId')
+          test -n "$run"
+          sha=$(gh run view "$run" --json headSha --jq .headSha)
+          if [[ "$sha" != "$GITHUB_SHA" ]]; then
+            gh api "repos/$GITHUB_REPOSITORY/compare/$sha...$GITHUB_SHA" > "$RUNNER_TEMP/cambio.json"
+            jq -e '.status=="ahead" and (.files|length)<300 and all(.files[]; .filename|test("^(app-flutter/|core-rust/|dist/data/|dist/fuerzas.js|.github/workflows/lite.yml)")|not)' "$RUNNER_TEMP/cambio.json"
+          fi
+          for os in ubuntu windows; do gh run download "$run" -n "Lite-$os-latest" -D "$out"; done
+          cd "$out"
+          unzip -tq CanchaLite-Windows.zip
+          unzip -tq CanchaLite-pruebas.apk
+          test -n "$(unzip -Z1 CanchaLite-pruebas.apk | grep libcancha.so)"
+          test -n "$(unzip -Z1 CanchaLite-Windows.zip | grep cancha.dll)"
+          sha256sum actualizar.exe CanchaLab-Web.zip CanchaLite-Windows.zip CanchaLite-pruebas.apk > SHA256-Componentes.txt
       - name: Exigir ambas plataformas, versiones y hashes antes de publicar
         run: |
           set -euo pipefail
@@ -36,4 +78,5 @@ jobs:
             "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging CanchaLab.apk > info
             grep -F "versionName='$v'" info
           )
+          gh release upload "$tag" "$RUNNER_TEMP/componentes/"* --clobber
           gh release edit "$tag" --target "$GITHUB_SHA" --draft=false --latest
