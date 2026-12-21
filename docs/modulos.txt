@@ -153,3 +153,7 @@ core-rust/build.sh|Núcleo Rust y paridad WASM · build.sh
 core-rust/lib.rs|Núcleo Rust y paridad WASM · lib.rs
 core-rust/paridad.py|Núcleo Rust y paridad WASM · paridad.py
 dist/modelo/respaldo.js|Núcleo Rust y paridad WASM · respaldo.js
+web/build.mjs|Interfaz TypeScript estricta · build.mjs
+web/src/app.ts|Interfaz TypeScript estricta · app.ts
+web/src/partidos.ts|Interfaz TypeScript estricta · partidos.ts
+web/tsconfig.json|Interfaz TypeScript estricta · tsconfig.json

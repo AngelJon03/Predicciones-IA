@@ -1,0 +1,1 @@
+{"compilerOptions":{"strict":true,"allowJs":true,"checkJs":false,"module":"ESNext","moduleResolution":"Bundler","target":"ES2022","rootDirs":["src","../dist"],"skipLibCheck":true,"noEmit":true},"include":["src/*.ts"]}

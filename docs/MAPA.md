@@ -1,11 +1,11 @@
 # Mapa del código de Cancha Lab
 
-155 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
+159 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
 
 Generado con `python docs/mapa.py`. Edita las descripciones en [modulos.txt](modulos.txt).
 Los enlaces de dependencias cubren importaciones locales reconocibles en Python y JavaScript/TypeScript. Los símbolos son funciones y clases públicas de nivel superior de Python y exportaciones directas habituales de JS/TS. Las llamadas por procesos, archivos y red se explican en la guía. La ausencia de enlaces no implica que un archivo esté sin uso.
 
-[Raíz](#grupo-0) · [.github/workflows](#grupo-1) · [.openai](#grupo-2) · [android](#grupo-3) · [android/src](#grupo-4) · [core-rust](#grupo-5) · [dist](#grupo-6) · [dist/modelo](#grupo-7) · [docs](#grupo-8) · [laboratorio](#grupo-9) · [packages/modelo](#grupo-10) · [tests](#grupo-11) · [windows](#grupo-12)
+[Raíz](#grupo-0) · [.github/workflows](#grupo-1) · [.openai](#grupo-2) · [android](#grupo-3) · [android/src](#grupo-4) · [core-rust](#grupo-5) · [dist](#grupo-6) · [dist/modelo](#grupo-7) · [docs](#grupo-8) · [laboratorio](#grupo-9) · [packages/modelo](#grupo-10) · [tests](#grupo-11) · [web](#grupo-12) · [web/src](#grupo-13) · [windows](#grupo-14)
 
 <a id="grupo-0"></a>
 
@@ -989,6 +989,32 @@ Prueba el registro anterior al inicio y la evaluación independiente de mercados
 - Importa · [dist/veredicto.js](../dist/veredicto.js)
 
 <a id="grupo-12"></a>
+
+## web
+
+### [web/build.mjs](../web/build.mjs)
+
+Interfaz TypeScript estricta · build.mjs
+
+### [web/tsconfig.json](../web/tsconfig.json)
+
+Interfaz TypeScript estricta · tsconfig.json
+
+<a id="grupo-13"></a>
+
+## web/src
+
+### [web/src/app.ts](../web/src/app.ts)
+
+Interfaz TypeScript estricta · app.ts
+
+### [web/src/partidos.ts](../web/src/partidos.ts)
+
+Interfaz TypeScript estricta · partidos.ts
+
+- Símbolos principales · `plantillas`, `tacticas`, `inicial`, `nombre`, `formNames`, `resumenEquipo`, `calcular`, `porcentajes`, `sofaValida`, `lecturaPrevia`, `marcadorCentral`
+
+<a id="grupo-14"></a>
 
 ## windows
 
