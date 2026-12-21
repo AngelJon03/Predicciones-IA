@@ -1,11 +1,11 @@
 # Mapa del código de Cancha Lab
 
-162 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
+166 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
 
 Generado con `python docs/mapa.py`. Edita las descripciones en [modulos.txt](modulos.txt).
 Los enlaces de dependencias cubren importaciones locales reconocibles en Python y JavaScript/TypeScript. Los símbolos son funciones y clases públicas de nivel superior de Python y exportaciones directas habituales de JS/TS. Las llamadas por procesos, archivos y red se explican en la guía. La ausencia de enlaces no implica que un archivo esté sin uso.
 
-[Raíz](#grupo-0) · [.github/workflows](#grupo-1) · [.openai](#grupo-2) · [android](#grupo-3) · [android/src](#grupo-4) · [core-rust](#grupo-5) · [dist](#grupo-6) · [dist/modelo](#grupo-7) · [docs](#grupo-8) · [laboratorio](#grupo-9) · [packages/modelo](#grupo-10) · [tests](#grupo-11) · [tools/actualizador-go](#grupo-12) · [web](#grupo-13) · [web/src](#grupo-14) · [windows](#grupo-15)
+[Raíz](#grupo-0) · [.github/workflows](#grupo-1) · [.openai](#grupo-2) · [android](#grupo-3) · [android/src](#grupo-4) · [app-flutter](#grupo-5) · [app-flutter/lib](#grupo-6) · [core-rust](#grupo-7) · [dist](#grupo-8) · [dist/modelo](#grupo-9) · [docs](#grupo-10) · [laboratorio](#grupo-11) · [packages/modelo](#grupo-12) · [tests](#grupo-13) · [tools/actualizador-go](#grupo-14) · [web](#grupo-15) · [web/src](#grupo-16) · [windows](#grupo-17)
 
 <a id="grupo-0"></a>
 
@@ -182,6 +182,10 @@ Detecta código sin entrada en el mapa o sin ficha de cambios en el envío.
 
 Ejecuta la validación del catálogo y del modelo.
 
+### [.github/workflows/lite.yml](../.github/workflows/lite.yml)
+
+Cliente Flutter con FFI de Rust · lite.yml
+
 ### [.github/workflows/paquete.yml](../.github/workflows/paquete.yml)
 
 Prueba y distribuye el motor JavaScript en el registro de GitHub.
@@ -240,6 +244,30 @@ Aloja la interfaz de dist en WebView y gestiona la navegación nativa.
 
 <a id="grupo-5"></a>
 
+## app-flutter
+
+### [app-flutter/build.py](../app-flutter/build.py)
+
+Cliente Flutter con FFI de Rust · build.py
+
+- Símbolos principales · `run`
+
+### [app-flutter/catalogo.mjs](../app-flutter/catalogo.mjs)
+
+Cliente Flutter con FFI de Rust · catalogo.mjs
+
+- Importa · [dist/fuerzas.js](../dist/fuerzas.js)
+
+<a id="grupo-6"></a>
+
+## app-flutter/lib
+
+### [app-flutter/lib/main.dart](../app-flutter/lib/main.dart)
+
+Cliente Flutter con FFI de Rust · main.dart
+
+<a id="grupo-7"></a>
+
 ## core-rust
 
 ### [core-rust/build.sh](../core-rust/build.sh)
@@ -256,7 +284,7 @@ Núcleo Rust y paridad WASM · paridad.py
 
 - Importa · [predicciones.py](../predicciones.py)
 
-<a id="grupo-6"></a>
+<a id="grupo-8"></a>
 
 ## dist
 
@@ -422,7 +450,7 @@ Muestra la fotografía del estadio con los créditos disponibles.
 Estima fuerzas de ataque y defensa con perfiles de memoria 2.9, 3.0 y 3.1.
 
 - Símbolos principales · `perfil29`, `perfil30`, `perfil31`, `crearFuerzas`, `clavePartido`, `fuerzasLiga`
-- Lo importan · [dist/app.js](../dist/app.js), [dist/contexto.js](../dist/contexto.js), [dist/partidos.js](../dist/partidos.js), [evaluar_modelo.mjs](../evaluar_modelo.mjs), [laboratorio/muestras.mjs](../laboratorio/muestras.mjs), [laboratorio/seleccionar.mjs](../laboratorio/seleccionar.mjs), [tests/forma.mjs](../tests/forma.mjs), [tests/modelo-contextual.mjs](../tests/modelo-contextual.mjs)
+- Lo importan · [app-flutter/catalogo.mjs](../app-flutter/catalogo.mjs), [dist/app.js](../dist/app.js), [dist/contexto.js](../dist/contexto.js), [dist/partidos.js](../dist/partidos.js), [evaluar_modelo.mjs](../evaluar_modelo.mjs), [laboratorio/muestras.mjs](../laboratorio/muestras.mjs), [laboratorio/seleccionar.mjs](../laboratorio/seleccionar.mjs), [tests/forma.mjs](../tests/forma.mjs), [tests/modelo-contextual.mjs](../tests/modelo-contextual.mjs)
 
 ### [dist/goles.js](../dist/goles.js)
 
@@ -640,7 +668,7 @@ Registra previsiones válidas y las evalúa con resultados y totales finales.
 - Importa · [dist/estimaciones.js](../dist/estimaciones.js), [dist/partidos.js](../dist/partidos.js)
 - Lo importan · [dist/aciertos.js](../dist/aciertos.js), [dist/jornada.js](../dist/jornada.js), [laboratorio/registrar.mjs](../laboratorio/registrar.mjs), [tests/veredicto.mjs](../tests/veredicto.mjs), [windows/motor.mjs](../windows/motor.mjs)
 
-<a id="grupo-7"></a>
+<a id="grupo-9"></a>
 
 ## dist/modelo
 
@@ -671,7 +699,7 @@ Núcleo Rust y paridad WASM · respaldo.js
 - Importa · [dist/modelo/org.transcrypt.__runtime__.js](../dist/modelo/org.transcrypt.__runtime__.js)
 - Lo importan · [dist/modelo/predicciones.js](../dist/modelo/predicciones.js)
 
-<a id="grupo-8"></a>
+<a id="grupo-10"></a>
 
 ## docs
 
@@ -707,7 +735,7 @@ Fuente editorial del mapa. Cada línea asocia una ruta con su responsabilidad.
 
 Relaciona notas manuales con una línea y la huella de su contenido.
 
-<a id="grupo-9"></a>
+<a id="grupo-11"></a>
 
 ## laboratorio
 
@@ -786,7 +814,7 @@ Contrasta 30 configuraciones de memoria con la referencia sobre partidos de 2025
 
 Recalcula probabilidades por separado para detectar discrepancias matemáticas.
 
-<a id="grupo-10"></a>
+<a id="grupo-12"></a>
 
 ## packages/modelo
 
@@ -794,7 +822,7 @@ Recalcula probabilidades por separado para detectar discrepancias matemáticas.
 
 Identifica y versiona el motor publicado en GitHub Packages.
 
-<a id="grupo-11"></a>
+<a id="grupo-13"></a>
 
 ## tests
 
@@ -988,7 +1016,7 @@ Prueba el registro anterior al inicio y la evaluación independiente de mercados
 
 - Importa · [dist/veredicto.js](../dist/veredicto.js)
 
-<a id="grupo-12"></a>
+<a id="grupo-14"></a>
 
 ## tools/actualizador-go
 
@@ -1004,7 +1032,7 @@ Actualizador Go para once ligas · main.go
 
 Actualizador Go para once ligas · main_test.go
 
-<a id="grupo-13"></a>
+<a id="grupo-15"></a>
 
 ## web
 
@@ -1016,7 +1044,7 @@ Interfaz TypeScript estricta · build.mjs
 
 Interfaz TypeScript estricta · tsconfig.json
 
-<a id="grupo-14"></a>
+<a id="grupo-16"></a>
 
 ## web/src
 
@@ -1030,7 +1058,7 @@ Interfaz TypeScript estricta · partidos.ts
 
 - Símbolos principales · `plantillas`, `tacticas`, `inicial`, `nombre`, `formNames`, `resumenEquipo`, `calcular`, `porcentajes`, `sofaValida`, `lecturaPrevia`, `marcadorCentral`
 
-<a id="grupo-15"></a>
+<a id="grupo-17"></a>
 
 ## windows
 

@@ -12,3 +12,5 @@ android/build/
 *.p12
 *.apk
 *.idsig
+app-flutter/build/
+app-flutter/*.zip

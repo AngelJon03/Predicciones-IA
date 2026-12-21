@@ -160,3 +160,7 @@ web/tsconfig.json|Interfaz TypeScript estricta · tsconfig.json
 tools/actualizador-go/go.mod|Actualizador Go para once ligas · go.mod
 tools/actualizador-go/main.go|Actualizador Go para once ligas · main.go
 tools/actualizador-go/main_test.go|Actualizador Go para once ligas · main_test.go
+.github/workflows/lite.yml|Cliente Flutter con FFI de Rust · lite.yml
+app-flutter/build.py|Cliente Flutter con FFI de Rust · build.py
+app-flutter/catalogo.mjs|Cliente Flutter con FFI de Rust · catalogo.mjs
+app-flutter/lib/main.dart|Cliente Flutter con FFI de Rust · main.dart
