@@ -75,6 +75,7 @@ public final class Cancha extends Activity {
                 String tipo=MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext);
                 switch(ext){
                     case "js": tipo="text/javascript";break;
+                    case "wasm": tipo="application/wasm";break;
                     case "css": tipo="text/css";break;
                     case "json": tipo="application/json";break;
                     case "woff2": tipo="font/woff2";break;

@@ -69,7 +69,7 @@ dist/aciertos.js|Guarda la agenda de previsiones y presenta aciertos y fallos.
 dist/rendimiento.js|Muestra el informe histórico de evaluación por liga.
 dist/recomendaciones.js|Genera sugerencias de ligas para la interfaz.
 dist/tendencias.js|Calcula y compara frecuencias observadas en las competiciones.
-dist/modelo/predicciones.js|Salida compilada de predicciones.py. Regenerar con la versión de Transcrypt del README.
+dist/modelo/predicciones.js|Adaptador del núcleo Rust con respaldo de Transcrypt.
 dist/modelo/org.transcrypt.__runtime__.js|Soporte de ejecución de Transcrypt para el modelo compilado.
 dist/modelo/copy.js|Dependencia de copia de objetos del entorno Transcrypt.
 windows/escritorio.py|Interfaz nativa Tk y Pillow, caché mensual, consultas y comunicación con Node.
@@ -149,3 +149,7 @@ tests/portada.mjs|Comprueba límites de semestre, final, clubes anteriores y ord
 dist/picks.js|Ordena tres mercados previos por probabilidad y antecedentes y calcula su intersección condicionada al marcador.
 tests/picks.mjs|Prueba mediana, selección de picks, combinaciones, muestras y contexto de tabla y eliminatorias.
 laboratorio/centrales.mjs|Compara el error absoluto de mediana y moda por año sobre la salida progresiva del evaluador.
+core-rust/build.sh|Núcleo Rust y paridad WASM · build.sh
+core-rust/lib.rs|Núcleo Rust y paridad WASM · lib.rs
+core-rust/paridad.py|Núcleo Rust y paridad WASM · paridad.py
+dist/modelo/respaldo.js|Núcleo Rust y paridad WASM · respaldo.js

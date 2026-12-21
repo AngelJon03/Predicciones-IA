@@ -1,11 +1,11 @@
 # Mapa del código de Cancha Lab
 
-151 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
+155 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
 
 Generado con `python docs/mapa.py`. Edita las descripciones en [modulos.txt](modulos.txt).
 Los enlaces de dependencias cubren importaciones locales reconocibles en Python y JavaScript/TypeScript. Los símbolos son funciones y clases públicas de nivel superior de Python y exportaciones directas habituales de JS/TS. Las llamadas por procesos, archivos y red se explican en la guía. La ausencia de enlaces no implica que un archivo esté sin uso.
 
-[Raíz](#grupo-0) · [.github/workflows](#grupo-1) · [.openai](#grupo-2) · [android](#grupo-3) · [android/src](#grupo-4) · [dist](#grupo-5) · [dist/modelo](#grupo-6) · [docs](#grupo-7) · [laboratorio](#grupo-8) · [packages/modelo](#grupo-9) · [tests](#grupo-10) · [windows](#grupo-11)
+[Raíz](#grupo-0) · [.github/workflows](#grupo-1) · [.openai](#grupo-2) · [android](#grupo-3) · [android/src](#grupo-4) · [core-rust](#grupo-5) · [dist](#grupo-6) · [dist/modelo](#grupo-7) · [docs](#grupo-8) · [laboratorio](#grupo-9) · [packages/modelo](#grupo-10) · [tests](#grupo-11) · [windows](#grupo-12)
 
 <a id="grupo-0"></a>
 
@@ -150,6 +150,7 @@ Extrae indicadores de ocasiones observadas en partidos terminados.
 Calcula la distribución de goles y los resultados. Es la fuente del módulo Transcrypt.
 
 - Símbolos principales · `tasa_goles`, `reparto`, `analizar`, `desde_tasas`
+- Lo importan · [core-rust/paridad.py](../core-rust/paridad.py)
 
 ### [preparar_retratos_tecnicos.py](../preparar_retratos_tecnicos.py)
 
@@ -238,6 +239,24 @@ Ejecuta las comprobaciones de la APK mediante Android Debug Bridge.
 Aloja la interfaz de dist en WebView y gestiona la navegación nativa.
 
 <a id="grupo-5"></a>
+
+## core-rust
+
+### [core-rust/build.sh](../core-rust/build.sh)
+
+Núcleo Rust y paridad WASM · build.sh
+
+### [core-rust/lib.rs](../core-rust/lib.rs)
+
+Núcleo Rust y paridad WASM · lib.rs
+
+### [core-rust/paridad.py](../core-rust/paridad.py)
+
+Núcleo Rust y paridad WASM · paridad.py
+
+- Importa · [predicciones.py](../predicciones.py)
+
+<a id="grupo-6"></a>
 
 ## dist
 
@@ -621,7 +640,7 @@ Registra previsiones válidas y las evalúa con resultados y totales finales.
 - Importa · [dist/estimaciones.js](../dist/estimaciones.js), [dist/partidos.js](../dist/partidos.js)
 - Lo importan · [dist/aciertos.js](../dist/aciertos.js), [dist/jornada.js](../dist/jornada.js), [laboratorio/registrar.mjs](../laboratorio/registrar.mjs), [tests/veredicto.mjs](../tests/veredicto.mjs), [windows/motor.mjs](../windows/motor.mjs)
 
-<a id="grupo-6"></a>
+<a id="grupo-7"></a>
 
 ## dist/modelo
 
@@ -636,16 +655,23 @@ Dependencia de copia de objetos del entorno Transcrypt.
 Soporte de ejecución de Transcrypt para el modelo compilado.
 
 - Importa · [dist/modelo/copy.js](../dist/modelo/copy.js)
-- Lo importan · [dist/modelo/predicciones.js](../dist/modelo/predicciones.js)
+- Lo importan · [dist/modelo/respaldo.js](../dist/modelo/respaldo.js)
 
 ### [dist/modelo/predicciones.js](../dist/modelo/predicciones.js)
 
-Salida compilada de predicciones.py. Regenerar con la versión de Transcrypt del README.
+Adaptador del núcleo Rust con respaldo de Transcrypt.
 
-- Importa · [dist/modelo/org.transcrypt.__runtime__.js](../dist/modelo/org.transcrypt.__runtime__.js)
+- Importa · [dist/modelo/respaldo.js](../dist/modelo/respaldo.js)
 - Lo importan · [dist/contexto.js](../dist/contexto.js), [dist/escenarios.js](../dist/escenarios.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/marcadores.js](../dist/marcadores.js), [dist/partidos.js](../dist/partidos.js), [dist/picks.js](../dist/picks.js), [dist/pulso.js](../dist/pulso.js), [evaluar_modelo.mjs](../evaluar_modelo.mjs), [laboratorio/centrales.mjs](../laboratorio/centrales.mjs), [laboratorio/seleccionar.mjs](../laboratorio/seleccionar.mjs), [tests/apariencia.mjs](../tests/apariencia.mjs), [tests/escenarios.mjs](../tests/escenarios.mjs), [tests/modelo-contextual.mjs](../tests/modelo-contextual.mjs), [tests/picks.mjs](../tests/picks.mjs), [tests/pulso.mjs](../tests/pulso.mjs)
 
-<a id="grupo-7"></a>
+### [dist/modelo/respaldo.js](../dist/modelo/respaldo.js)
+
+Núcleo Rust y paridad WASM · respaldo.js
+
+- Importa · [dist/modelo/org.transcrypt.__runtime__.js](../dist/modelo/org.transcrypt.__runtime__.js)
+- Lo importan · [dist/modelo/predicciones.js](../dist/modelo/predicciones.js)
+
+<a id="grupo-8"></a>
 
 ## docs
 
@@ -681,7 +707,7 @@ Fuente editorial del mapa. Cada línea asocia una ruta con su responsabilidad.
 
 Relaciona notas manuales con una línea y la huella de su contenido.
 
-<a id="grupo-8"></a>
+<a id="grupo-9"></a>
 
 ## laboratorio
 
@@ -760,7 +786,7 @@ Contrasta 30 configuraciones de memoria con la referencia sobre partidos de 2025
 
 Recalcula probabilidades por separado para detectar discrepancias matemáticas.
 
-<a id="grupo-9"></a>
+<a id="grupo-10"></a>
 
 ## packages/modelo
 
@@ -768,7 +794,7 @@ Recalcula probabilidades por separado para detectar discrepancias matemáticas.
 
 Identifica y versiona el motor publicado en GitHub Packages.
 
-<a id="grupo-10"></a>
+<a id="grupo-11"></a>
 
 ## tests
 
@@ -962,7 +988,7 @@ Prueba el registro anterior al inicio y la evaluación independiente de mercados
 
 - Importa · [dist/veredicto.js](../dist/veredicto.js)
 
-<a id="grupo-11"></a>
+<a id="grupo-12"></a>
 
 ## windows
 
