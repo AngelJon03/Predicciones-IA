@@ -157,3 +157,6 @@ web/build.mjs|Interfaz TypeScript estricta · build.mjs
 web/src/app.ts|Interfaz TypeScript estricta · app.ts
 web/src/partidos.ts|Interfaz TypeScript estricta · partidos.ts
 web/tsconfig.json|Interfaz TypeScript estricta · tsconfig.json
+tools/actualizador-go/go.mod|Actualizador Go para once ligas · go.mod
+tools/actualizador-go/main.go|Actualizador Go para once ligas · main.go
+tools/actualizador-go/main_test.go|Actualizador Go para once ligas · main_test.go

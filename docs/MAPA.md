@@ -1,11 +1,11 @@
 # Mapa del código de Cancha Lab
 
-159 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
+162 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
 
 Generado con `python docs/mapa.py`. Edita las descripciones en [modulos.txt](modulos.txt).
 Los enlaces de dependencias cubren importaciones locales reconocibles en Python y JavaScript/TypeScript. Los símbolos son funciones y clases públicas de nivel superior de Python y exportaciones directas habituales de JS/TS. Las llamadas por procesos, archivos y red se explican en la guía. La ausencia de enlaces no implica que un archivo esté sin uso.
 
-[Raíz](#grupo-0) · [.github/workflows](#grupo-1) · [.openai](#grupo-2) · [android](#grupo-3) · [android/src](#grupo-4) · [core-rust](#grupo-5) · [dist](#grupo-6) · [dist/modelo](#grupo-7) · [docs](#grupo-8) · [laboratorio](#grupo-9) · [packages/modelo](#grupo-10) · [tests](#grupo-11) · [web](#grupo-12) · [web/src](#grupo-13) · [windows](#grupo-14)
+[Raíz](#grupo-0) · [.github/workflows](#grupo-1) · [.openai](#grupo-2) · [android](#grupo-3) · [android/src](#grupo-4) · [core-rust](#grupo-5) · [dist](#grupo-6) · [dist/modelo](#grupo-7) · [docs](#grupo-8) · [laboratorio](#grupo-9) · [packages/modelo](#grupo-10) · [tests](#grupo-11) · [tools/actualizador-go](#grupo-12) · [web](#grupo-13) · [web/src](#grupo-14) · [windows](#grupo-15)
 
 <a id="grupo-0"></a>
 
@@ -990,6 +990,22 @@ Prueba el registro anterior al inicio y la evaluación independiente de mercados
 
 <a id="grupo-12"></a>
 
+## tools/actualizador-go
+
+### [tools/actualizador-go/go.mod](../tools/actualizador-go/go.mod)
+
+Actualizador Go para once ligas · go.mod
+
+### [tools/actualizador-go/main.go](../tools/actualizador-go/main.go)
+
+Actualizador Go para once ligas · main.go
+
+### [tools/actualizador-go/main_test.go](../tools/actualizador-go/main_test.go)
+
+Actualizador Go para once ligas · main_test.go
+
+<a id="grupo-13"></a>
+
 ## web
 
 ### [web/build.mjs](../web/build.mjs)
@@ -1000,7 +1016,7 @@ Interfaz TypeScript estricta · build.mjs
 
 Interfaz TypeScript estricta · tsconfig.json
 
-<a id="grupo-13"></a>
+<a id="grupo-14"></a>
 
 ## web/src
 
@@ -1014,7 +1030,7 @@ Interfaz TypeScript estricta · partidos.ts
 
 - Símbolos principales · `plantillas`, `tacticas`, `inicial`, `nombre`, `formNames`, `resumenEquipo`, `calcular`, `porcentajes`, `sofaValida`, `lecturaPrevia`, `marcadorCentral`
 
-<a id="grupo-14"></a>
+<a id="grupo-15"></a>
 
 ## windows
 
