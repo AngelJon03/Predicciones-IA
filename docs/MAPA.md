@@ -1,11 +1,11 @@
 # Mapa del código de Cancha Lab
 
-166 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
+169 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
 
 Generado con `python docs/mapa.py`. Edita las descripciones en [modulos.txt](modulos.txt).
 Los enlaces de dependencias cubren importaciones locales reconocibles en Python y JavaScript/TypeScript. Los símbolos son funciones y clases públicas de nivel superior de Python y exportaciones directas habituales de JS/TS. Las llamadas por procesos, archivos y red se explican en la guía. La ausencia de enlaces no implica que un archivo esté sin uso.
 
-[Raíz](#grupo-0) · [.github/workflows](#grupo-1) · [.openai](#grupo-2) · [android](#grupo-3) · [android/src](#grupo-4) · [app-flutter](#grupo-5) · [app-flutter/lib](#grupo-6) · [core-rust](#grupo-7) · [dist](#grupo-8) · [dist/modelo](#grupo-9) · [docs](#grupo-10) · [laboratorio](#grupo-11) · [packages/modelo](#grupo-12) · [tests](#grupo-13) · [tools/actualizador-go](#grupo-14) · [web](#grupo-15) · [web/src](#grupo-16) · [windows](#grupo-17)
+[Raíz](#grupo-0) · [.github/workflows](#grupo-1) · [.openai](#grupo-2) · [android-widget](#grupo-3) · [android-widget/res/layout](#grupo-4) · [android-widget/res/xml](#grupo-5) · [android](#grupo-6) · [android/src](#grupo-7) · [app-flutter](#grupo-8) · [app-flutter/lib](#grupo-9) · [core-rust](#grupo-10) · [dist](#grupo-11) · [dist/modelo](#grupo-12) · [docs](#grupo-13) · [laboratorio](#grupo-14) · [packages/modelo](#grupo-15) · [tests](#grupo-16) · [tools/actualizador-go](#grupo-17) · [web](#grupo-18) · [web/src](#grupo-19) · [windows](#grupo-20)
 
 <a id="grupo-0"></a>
 
@@ -100,7 +100,7 @@ Audita la cobertura de los primeros equipos y el origen de cada resultado.
 Registra observaciones de momios en SQLite para consultar su evolución local.
 
 - Símbolos principales · `consultar`, `compactar`, `Historial`, `Recolector`
-- Lo importan · [app.py](../app.py), [informe_local.py](../informe_local.py), [laboratorio/comprobar.py](../laboratorio/comprobar.py), [tests/test_cuotas_locales.py](../tests/test_cuotas_locales.py), [windows/escritorio.py](../windows/escritorio.py)
+- Lo importan · [android/build.py](../android/build.py), [app.py](../app.py), [informe_local.py](../informe_local.py), [laboratorio/comprobar.py](../laboratorio/comprobar.py), [tests/test_cuotas_locales.py](../tests/test_cuotas_locales.py), [windows/escritorio.py](../windows/escritorio.py)
 
 ### [escudos.py](../escudos.py)
 
@@ -212,6 +212,30 @@ Configura Sites para servir dist como raíz estática.
 
 <a id="grupo-3"></a>
 
+## android-widget
+
+### [android-widget/Favorito.kt](../android-widget/Favorito.kt)
+
+Widget Kotlin de equipo favorito · Favorito.kt
+
+<a id="grupo-4"></a>
+
+## android-widget/res/layout
+
+### [android-widget/res/layout/favorito.xml](../android-widget/res/layout/favorito.xml)
+
+Widget Kotlin de equipo favorito · favorito.xml
+
+<a id="grupo-5"></a>
+
+## android-widget/res/xml
+
+### [android-widget/res/xml/favorito.xml](../android-widget/res/xml/favorito.xml)
+
+Widget Kotlin de equipo favorito · favorito.xml
+
+<a id="grupo-6"></a>
+
 ## android
 
 ### [android/AndroidManifest.xml](../android/AndroidManifest.xml)
@@ -223,6 +247,7 @@ Define versión, compatibilidad, permisos y actividad de Android.
 Empaqueta recursos web y código Android en la APK sin firmar.
 
 - Símbolos principales · `run`
+- Importa · [cuotas_locales.py](../cuotas_locales.py)
 
 ### [android/navegacion.py](../android/navegacion.py)
 
@@ -234,7 +259,7 @@ Comprueba las pantallas mediante textos y coordenadas del emulador.
 
 Ejecuta las comprobaciones de la APK mediante Android Debug Bridge.
 
-<a id="grupo-4"></a>
+<a id="grupo-7"></a>
 
 ## android/src
 
@@ -242,7 +267,7 @@ Ejecuta las comprobaciones de la APK mediante Android Debug Bridge.
 
 Aloja la interfaz de dist en WebView y gestiona la navegación nativa.
 
-<a id="grupo-5"></a>
+<a id="grupo-8"></a>
 
 ## app-flutter
 
@@ -258,7 +283,7 @@ Cliente Flutter con FFI de Rust · catalogo.mjs
 
 - Importa · [dist/fuerzas.js](../dist/fuerzas.js)
 
-<a id="grupo-6"></a>
+<a id="grupo-9"></a>
 
 ## app-flutter/lib
 
@@ -266,7 +291,7 @@ Cliente Flutter con FFI de Rust · catalogo.mjs
 
 Cliente Flutter con FFI de Rust · main.dart
 
-<a id="grupo-7"></a>
+<a id="grupo-10"></a>
 
 ## core-rust
 
@@ -284,7 +309,7 @@ Núcleo Rust y paridad WASM · paridad.py
 
 - Importa · [predicciones.py](../predicciones.py)
 
-<a id="grupo-8"></a>
+<a id="grupo-11"></a>
 
 ## dist
 
@@ -668,7 +693,7 @@ Registra previsiones válidas y las evalúa con resultados y totales finales.
 - Importa · [dist/estimaciones.js](../dist/estimaciones.js), [dist/partidos.js](../dist/partidos.js)
 - Lo importan · [dist/aciertos.js](../dist/aciertos.js), [dist/jornada.js](../dist/jornada.js), [laboratorio/registrar.mjs](../laboratorio/registrar.mjs), [tests/veredicto.mjs](../tests/veredicto.mjs), [windows/motor.mjs](../windows/motor.mjs)
 
-<a id="grupo-9"></a>
+<a id="grupo-12"></a>
 
 ## dist/modelo
 
@@ -699,7 +724,7 @@ Núcleo Rust y paridad WASM · respaldo.js
 - Importa · [dist/modelo/org.transcrypt.__runtime__.js](../dist/modelo/org.transcrypt.__runtime__.js)
 - Lo importan · [dist/modelo/predicciones.js](../dist/modelo/predicciones.js)
 
-<a id="grupo-10"></a>
+<a id="grupo-13"></a>
 
 ## docs
 
@@ -735,7 +760,7 @@ Fuente editorial del mapa. Cada línea asocia una ruta con su responsabilidad.
 
 Relaciona notas manuales con una línea y la huella de su contenido.
 
-<a id="grupo-11"></a>
+<a id="grupo-14"></a>
 
 ## laboratorio
 
@@ -814,7 +839,7 @@ Contrasta 30 configuraciones de memoria con la referencia sobre partidos de 2025
 
 Recalcula probabilidades por separado para detectar discrepancias matemáticas.
 
-<a id="grupo-12"></a>
+<a id="grupo-15"></a>
 
 ## packages/modelo
 
@@ -822,7 +847,7 @@ Recalcula probabilidades por separado para detectar discrepancias matemáticas.
 
 Identifica y versiona el motor publicado en GitHub Packages.
 
-<a id="grupo-13"></a>
+<a id="grupo-16"></a>
 
 ## tests
 
@@ -1016,7 +1041,7 @@ Prueba el registro anterior al inicio y la evaluación independiente de mercados
 
 - Importa · [dist/veredicto.js](../dist/veredicto.js)
 
-<a id="grupo-14"></a>
+<a id="grupo-17"></a>
 
 ## tools/actualizador-go
 
@@ -1032,7 +1057,7 @@ Actualizador Go para once ligas · main.go
 
 Actualizador Go para once ligas · main_test.go
 
-<a id="grupo-15"></a>
+<a id="grupo-18"></a>
 
 ## web
 
@@ -1044,7 +1069,7 @@ Interfaz TypeScript estricta · build.mjs
 
 Interfaz TypeScript estricta · tsconfig.json
 
-<a id="grupo-16"></a>
+<a id="grupo-19"></a>
 
 ## web/src
 
@@ -1058,7 +1083,7 @@ Interfaz TypeScript estricta · partidos.ts
 
 - Símbolos principales · `plantillas`, `tacticas`, `inicial`, `nombre`, `formNames`, `resumenEquipo`, `calcular`, `porcentajes`, `sofaValida`, `lecturaPrevia`, `marcadorCentral`
 
-<a id="grupo-17"></a>
+<a id="grupo-20"></a>
 
 ## windows
 

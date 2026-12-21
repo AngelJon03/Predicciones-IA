@@ -5,6 +5,8 @@ cd android/build
 keytool -genkeypair -keystore prueba.p12 -alias prueba -storepass android -keypass android -keyalg RSA -dname CN=prueba -validity 3
 "$ANDROID_HOME/build-tools/36.0.0/apksigner" sign --ks prueba.p12 --ks-pass pass:android --out prueba.apk sin-firma.apk
 adb install prueba.apk
+adb shell dumpsys package com.angeljon03.canchalab > paquete.txt
+grep -F "Favorito" paquete.txt
 adb shell am start -W -n com.angeljon03.canchalab/.Cancha
 sleep 12
 for intento in {1..5}; do

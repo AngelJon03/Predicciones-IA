@@ -1,6 +1,7 @@
 """Empaqueta el catálogo local con JDK 17 y el SDK oficial de Android."""
 import os
 import shutil
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -40,12 +41,28 @@ with tempfile.TemporaryDirectory(dir=out) as tmp:
     app.write_text(js,encoding='utf-8')
     classes=work/'classes'
     classes.mkdir()
-    run('aapt2','compile','--dir',base/'res','-o',work/'resources.zip')
+    widget=base.parent/'android-widget'
+    sys.path.insert(0,str(base.parent))
+    from cuotas_locales import CODIGOS
+    opciones=[]
+    for file in ('ligas','ligas-nuevas','competiciones'):
+        for liga in json.loads((web/'data'/f'{file}.json').read_text(encoding='utf8')):
+            for nombre in liga['equipos']:
+                ident=liga.get('ids',{}).get(nombre) or Path(liga.get('escudos',{}).get(nombre,'')).stem
+                if str(ident).isdigit():
+                    torneo='Liga MX' if liga['id']=='liga-mx' else liga['nombre']
+                    opciones.append(dict(id=str(ident),nombre=nombre+' · '+torneo,codigo=CODIGOS[liga['id']]))
+    (work/'assets/favoritos.json').write_text(json.dumps(sorted(opciones,key=lambda o:o['nombre'])),encoding='utf8')
+    shutil.copytree(base/'res',work/'res')
+    shutil.copytree(widget/'res',work/'res',dirs_exist_ok=True)
+    run('aapt2','compile','--dir',work/'res','-o',work/'resources.zip')
     run('aapt2','link','-I',api,'--manifest',base/'AndroidManifest.xml','-A',work/'assets',
-        '-o',work/'app.apk',work/'resources.zip')
-    run('javac','-encoding','UTF-8','-source','8','-target','8','-classpath',api,'-d',classes,base/'src/Cancha.java')
+        '--java',work/'java','-o',work/'app.apk',work/'resources.zip')
+    run('javac','-encoding','UTF-8','-source','8','-target','8','-classpath',api,'-d',classes,base/'src/Cancha.java',*list((work/'java').rglob('R.java')))
+    run('kotlinc',widget/'Favorito.kt','-classpath',os.pathsep.join(map(str,[api,classes])),
+        '-jvm-target','1.8','-include-runtime','-d',work/'widget.jar')
     run('jar','cf',work/'clases.jar','-C',classes,'.')
-    run('d8','--lib',api,'--min-api','29','--output',work,work/'clases.jar')
+    run('d8','--lib',api,'--min-api','29','--output',work,work/'clases.jar',work/'widget.jar')
     run('jar','uf',work/'app.apk','-C',work,'classes.dex')
     run('zipalign','-f','-p','4',work/'app.apk','sin-firma.apk')
     if os.environ.get('CANCHA_KEYSTORE'):

@@ -164,3 +164,6 @@ tools/actualizador-go/main_test.go|Actualizador Go para once ligas · main_test.
 app-flutter/build.py|Cliente Flutter con FFI de Rust · build.py
 app-flutter/catalogo.mjs|Cliente Flutter con FFI de Rust · catalogo.mjs
 app-flutter/lib/main.dart|Cliente Flutter con FFI de Rust · main.dart
+android-widget/Favorito.kt|Widget Kotlin de equipo favorito · Favorito.kt
+android-widget/res/layout/favorito.xml|Widget Kotlin de equipo favorito · favorito.xml
+android-widget/res/xml/favorito.xml|Widget Kotlin de equipo favorito · favorito.xml

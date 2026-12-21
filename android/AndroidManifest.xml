@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.angeljon03.canchalab" android:versionCode="30300" android:versionName="3.3.0">
+    package="com.angeljon03.canchalab" android:versionCode="30400" android:versionName="3.4.0">
     <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="36"/>
     <uses-permission android:name="android.permission.INTERNET"/>
     <application android:label="Cancha Lab" android:icon="@drawable/icono"
@@ -14,5 +14,12 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+        <activity android:name=".ElegirFavorito" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_CONFIGURE"/></intent-filter>
+        </activity>
+        <receiver android:name=".Favorito" android:exported="false" android:label="Cancha Lab · Favorito">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/favorito"/>
+        </receiver>
     </application>
 </manifest>
