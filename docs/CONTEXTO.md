@@ -71,3 +71,7 @@ Python sigue siendo la referencia. Las fuentes de app y partidos están en web/s
 
 ### Contraste 3.7
 Web y APK llaman a `dist/contraste.js` desde `web/src/app.ts` al desplegar Comparar modelos. Windows recibe las mismas filas desde `windows/motor.mjs`. El análisis solo usa la base filtrada por fecha de la ficha. El experimento no alimenta picks, momios ni archivos de aciertos. Consulta [la evaluación por fecha](../laboratorio/contraste/README.md). Las variantes Lite mantienen el motor base.
+
+### Entorno automático 3.8
+La web y APK combinan los eventos de `dist/contexto.js` y la agenda de cada equipo de ESPN al mostrar la ficha. `dist/carga.js` filtra partidos finalizados y calcula distancias entre sedes. Open-Meteo aporta clima, elevación del terreno y geocodificación. Windows usa el mismo módulo y clima por una consulta separada de Node en segundo plano. Sin datos no se sustituye por cero. Los calendarios pueden omitir partidos. Sin claves, sujeto a los límites y condiciones de cada proveedor. Los clientes experimentales Lite conservan su simulador sin red.
+Ejecutar `node --test tests/carga.mjs` y `node laboratorio/descanso.mjs` desde la raíz. [Prueba de descanso](../laboratorio/descanso.md). El modelo de predicción no cambia.

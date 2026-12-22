@@ -173,3 +173,6 @@ laboratorio/calibracion/calibrar.cpp|Mide la calibración histórica por deciles
 dist/contraste.js|Compara Elo, Dixon-Coles y su combinación por fecha sin alterar la estimación de referencia.
 tests/contraste.mjs|Prueba localía, inactividad, separación temporal, corrección de marcadores y caché.
 laboratorio/contraste/evaluar.mjs|Reproduce cada competición y mide Brier, pérdida logarítmica y aciertos sobre idénticos encuentros.
+dist/carga.js|Consulta calendarios ESPN y geolocalización Open-Meteo para comparar carga, intervalos y sedes en tres clientes.
+tests/carga.mjs|Comprueba ventanas de tiempo, calendarios parciales, deduplicación, distancias y clima.
+laboratorio/descanso.mjs|Evalúa un ajuste por días entre partidos sin modificar el pronóstico oficial.

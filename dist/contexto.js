@@ -143,6 +143,6 @@ export function crearConsultaContexto(solicitar=fetch) {
     const eventos=validos.flatMap(r=>r.value.events);
     const encuentro=emparejar(eventos,ids,liga.id,ahora,idPreferido);
     return {tabla:tabla.status==='fulfilled'?tablaEquipos(tabla.value,ids,liga.id,ahora):[],
-      encuentro,base:datosPrevios(liga,encuentro?.fecha,eventos,ahora),completo:validos.length===meses.length,hora:ahora};
+      encuentro,eventos,base:datosPrevios(liga,encuentro?.fecha,eventos,ahora),completo:validos.length===meses.length,hora:ahora};
   };
 }

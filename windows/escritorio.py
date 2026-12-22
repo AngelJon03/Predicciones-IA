@@ -127,20 +127,6 @@ def resumen(p):
             datos['revision']=motor(revision={k:datos.get(k) or [] for k in ('keyEvents','commentary')})
         except (ValueError,OSError,subprocess.SubprocessError):
             pass
-    sede = p.get('sede') or {}
-    if sede.get('lat') is None or p['fase']=='final' or not p.get('horaConfirmada'):
-        return datos
-    try:
-        url = (f"https://api.open-meteo.com/v1/forecast?latitude={sede['lat']}&longitude={sede['lon']}"
-               "&hourly=temperature_2m,precipitation_probability&timezone=GMT&forecast_days=8")
-        with urlopen(url,timeout=4) as r:
-            horas = json.load(r)['hourly']
-        momento = datetime.now(timezone.utc) if p['vivo'] else datetime.fromisoformat(p['fecha'])
-        i = horas['time'].index(momento.strftime('%Y-%m-%dT%H:00'))
-        datos['clima'] = (f"Open-Meteo   ·   {horas['temperature_2m'][i]:.0f} °C"
-                          f"   ·   Lluvia {horas['precipitation_probability'][i]:.0f}%")
-    except Exception:
-        pass
     return datos
 
 
@@ -339,6 +325,7 @@ class Vista:
     def abrir(self,p,refresco=False):
         if not refresco:
             self.margen_elegido=None
+            self.entorno={}
             self.revisiones.clear()
             self.origen=self.pos
             self.pos=self.seccion=0
@@ -360,6 +347,21 @@ class Vista:
                    partial(recibir,'resultado'))
         if self.online and p.get('id'):
             self.tarea(lambda:resumen(p),partial(recibir,'info'))
+            # La vista conserva el último dato durante cinco minutos. Un resultado
+            # tardío solo pertenece al encuentro que originó la consulta.
+            clave=(p['clave'],p.get('inicio'),p.get('fase'),str(p.get('sede')))
+            if p.get('horaConfirmada') and p['fase']!='final' and (
+                getattr(self,'clave_entorno',None)!=clave or monotonic()>=self.vence_entorno or not refresco):
+                self.clave_entorno=clave
+                self.vence_entorno=monotonic()+300
+                def entorno_listo(valor):
+                    if self.clave_entorno==clave and self.detalle and self.detalle.get('clave')==clave[0]:
+                        self.entorno=valor if isinstance(valor,dict) else {}
+                        if not self.entorno:
+                            self.vence_entorno=monotonic()+60
+                        self.repintar()
+                eventos=self.eventos.get(p['liga']) or []
+                self.tarea(lambda:motor(entorno=p,eventos=eventos),entorno_listo)
         self.repintar()
 
     def guardar(self):
@@ -1010,7 +1012,7 @@ class Vista:
         self.texto(x+20,y+255,p['etiqueta'].upper(),13,('#09654b' if self.luz else COLORES[2]) if p.get('vivo') else self.claro,1)
         sede=' · '.join(filter(None,[(p.get('sede') or {}).get(k) for k in ('estadio','ciudad')]))
         self.texto(x+20,y+281,sede or p['h']['nombre']+' vs. '+p['a']['nombre'],22,self.ink,2,lim=w-215)
-        self.texto(x+20,y+310,d.get('clima') or self.estado,14,self.grey,lim=w-210)
+        self.texto(x+20,y+310,getattr(self,'entorno',{}).get('clima') or self.estado,14,self.grey,lim=w-210)
         self.boton(x+w-170,y+262,150,'Otros partidos' if p['clave'] else 'Ajustar',self.volver,True)
         self.d.line((x,y+392,x+w,y+392),self.line)
         for i,t in enumerate(['Resumen','Estadísticas','Cara a cara']):
@@ -1031,6 +1033,22 @@ class Vista:
         if p['fase']=='final':
             filas=[(v['tipo']+' · '+str(v['opcion']),{True:'Acierto',False:'Fallo',None:'Pendiente'}[v['acierto']]) for v in r.get('veredicto',[])]
             return self.panel(x,yy,w,'Balance del pronóstico',filas or [('Sin pronóstico verificable previo al inicio','')])
+        datos=getattr(self,'entorno',{})
+        if datos and p.get('id'):
+            filas=[('Local / Visita','')]
+            for i,(k,a,b) in enumerate(datos['filas']):
+                if i==0:
+                    a+= ' *' if datos['corto'][0] else ''
+                    b+= ' *' if datos['corto'][1] else ''
+                filas.append((k,a+' / '+b))
+            if any(datos['corto']):
+                filas.append(('* Intervalo corto entre inicios (menos de 72 h).',''))
+            if datos['ambiente']:
+                filas.append((' · '.join(datos['ambiente']),''))
+            filas.append(('ESPN · Open-Meteo · Línea recta entre sedes (≈ ciudad).',''))
+            if datos['parcial']:
+                filas.append(('Cobertura parcial del calendario.',''))
+            yy=self.panel(x,yy,w,'Descanso y desplazamiento',filas)+16
         if p.get('proyeccion'):
             proy=p['proyeccion']
             extra=90+34*len(proy['tramos'])

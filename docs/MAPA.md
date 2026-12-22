@@ -1,6 +1,6 @@
 # Mapa del código de Cancha Lab
 
-175 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
+178 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
 
 Generado con `python docs/mapa.py`. Edita las descripciones en [modulos.txt](modulos.txt).
 Los enlaces de dependencias cubren importaciones locales reconocibles en Python y JavaScript/TypeScript. Los símbolos son funciones y clases públicas de nivel superior de Python y exportaciones directas habituales de JS/TS. Las llamadas por procesos, archivos y red se explican en la guía. La ausencia de enlaces no implica que un archivo esté sin uso.
@@ -343,6 +343,14 @@ Presenta el registro de alertas y las probabilidades durante el partido.
 - Importa · [dist/pulso.js](../dist/pulso.js)
 - Lo importan · [dist/directo.js](../dist/directo.js)
 
+### [dist/carga.js](../dist/carga.js)
+
+Consulta calendarios ESPN y geolocalización Open-Meteo para comparar carga, intervalos y sedes en tres clientes.
+
+- Símbolos principales · `distancia`, `historialCarga`, `crearCarga`, `filasCarga`, `notaCarga`
+- Importa · [dist/clima.js](../dist/clima.js), [dist/sede.js](../dist/sede.js)
+- Lo importan · [dist/ficha-partido.js](../dist/ficha-partido.js), [tests/carga.mjs](../tests/carga.mjs), [windows/motor.mjs](../windows/motor.mjs)
+
 ### [dist/cartelera.js](../dist/cartelera.js)
 
 Filtra encuentros programados para seleccionar un pronóstico.
@@ -362,8 +370,8 @@ Relaciona cuerpos técnicos, retratos locales e identificadores de FotMob.
 
 Consulta el tiempo asociado a la sede y al momento del partido.
 
-- Símbolos principales · `crearConsultaClima`
-- Lo importan · [dist/ficha-partido.js](../dist/ficha-partido.js), [tests/clima.mjs](../tests/clima.mjs)
+- Símbolos principales · `punto`, `localizar`, `crearConsultaClima`, `entorno`
+- Lo importan · [dist/carga.js](../dist/carga.js), [dist/ficha-partido.js](../dist/ficha-partido.js), [tests/carga.mjs](../tests/carga.mjs), [tests/clima.mjs](../tests/clima.mjs), [windows/motor.mjs](../windows/motor.mjs)
 
 ### [dist/contexto.js](../dist/contexto.js)
 
@@ -379,7 +387,7 @@ Compara Elo, Dixon-Coles y su combinación por fecha sin alterar la estimación 
 
 - Símbolos principales · `corregir`, `crearContraste`, `recorrer`, `contraste`
 - Importa · [dist/fuerzas.js](../dist/fuerzas.js), [dist/modelo/predicciones.js](../dist/modelo/predicciones.js)
-- Lo importan · [dist/app.js](../dist/app.js), [laboratorio/contraste/evaluar.mjs](../laboratorio/contraste/evaluar.mjs), [tests/contraste.mjs](../tests/contraste.mjs), [windows/motor.mjs](../windows/motor.mjs)
+- Lo importan · [dist/app.js](../dist/app.js), [laboratorio/contraste/evaluar.mjs](../laboratorio/contraste/evaluar.mjs), [laboratorio/descanso.mjs](../laboratorio/descanso.mjs), [tests/contraste.mjs](../tests/contraste.mjs), [windows/motor.mjs](../windows/motor.mjs)
 
 ### [dist/coordenadas-estadios.js](../dist/coordenadas-estadios.js)
 
@@ -460,8 +468,8 @@ Ofrece referencias de entrenadores y retratos para las competiciones femeniles.
 
 Presenta la sede, clima, personal y alineaciones del partido.
 
-- Símbolos principales · `consultarParte`, `fechaEncuentro`, `mostrarFichaPartido`
-- Importa · [dist/alineaciones.js](../dist/alineaciones.js), [dist/catalogo-retratos.js](../dist/catalogo-retratos.js), [dist/clima.js](../dist/clima.js), [dist/cuenta-regresiva.js](../dist/cuenta-regresiva.js), [dist/fotos-estadios.js](../dist/fotos-estadios.js), [dist/parte.js](../dist/parte.js), [dist/posicion-vivo.js](../dist/posicion-vivo.js)
+- Símbolos principales · `consultarParte`, `fechaEncuentro`, `mostrarFichaPartido`, `dibujarCarga`
+- Importa · [dist/alineaciones.js](../dist/alineaciones.js), [dist/carga.js](../dist/carga.js), [dist/catalogo-retratos.js](../dist/catalogo-retratos.js), [dist/clima.js](../dist/clima.js), [dist/cuenta-regresiva.js](../dist/cuenta-regresiva.js), [dist/fotos-estadios.js](../dist/fotos-estadios.js), [dist/parte.js](../dist/parte.js), [dist/posicion-vivo.js](../dist/posicion-vivo.js)
 - Lo importan · [dist/aciertos.js](../dist/aciertos.js), [dist/app.js](../dist/app.js), [dist/directo.js](../dist/directo.js)
 
 ### [dist/fotos-estadios.js](../dist/fotos-estadios.js)
@@ -654,7 +662,7 @@ Normaliza el estadio y distingue la fecha de una hora de inicio confirmada.
 
 - Símbolos principales · `normalizarSede`, `horaDeInicio`
 - Importa · [dist/coordenadas-estadios.js](../dist/coordenadas-estadios.js)
-- Lo importan · [dist/contexto.js](../dist/contexto.js), [dist/horario-historico.js](../dist/horario-historico.js), [dist/jornada.js](../dist/jornada.js), [dist/parte.js](../dist/parte.js)
+- Lo importan · [dist/carga.js](../dist/carga.js), [dist/contexto.js](../dist/contexto.js), [dist/horario-historico.js](../dist/horario-historico.js), [dist/jornada.js](../dist/jornada.js), [dist/parte.js](../dist/parte.js)
 
 ### [dist/seguimiento.js](../dist/seguimiento.js)
 
@@ -723,7 +731,7 @@ Soporte de ejecución de Transcrypt para el modelo compilado.
 Adaptador del núcleo Rust con respaldo de Transcrypt.
 
 - Importa · [dist/modelo/respaldo.js](../dist/modelo/respaldo.js)
-- Lo importan · [dist/contexto.js](../dist/contexto.js), [dist/contraste.js](../dist/contraste.js), [dist/escenarios.js](../dist/escenarios.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/marcadores.js](../dist/marcadores.js), [dist/partidos.js](../dist/partidos.js), [dist/picks.js](../dist/picks.js), [dist/pulso.js](../dist/pulso.js), [evaluar_modelo.mjs](../evaluar_modelo.mjs), [laboratorio/centrales.mjs](../laboratorio/centrales.mjs), [laboratorio/seleccionar.mjs](../laboratorio/seleccionar.mjs), [tests/apariencia.mjs](../tests/apariencia.mjs), [tests/contraste.mjs](../tests/contraste.mjs), [tests/escenarios.mjs](../tests/escenarios.mjs), [tests/margenes.mjs](../tests/margenes.mjs), [tests/modelo-contextual.mjs](../tests/modelo-contextual.mjs), [tests/picks.mjs](../tests/picks.mjs), [tests/pulso.mjs](../tests/pulso.mjs)
+- Lo importan · [dist/contexto.js](../dist/contexto.js), [dist/contraste.js](../dist/contraste.js), [dist/escenarios.js](../dist/escenarios.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/marcadores.js](../dist/marcadores.js), [dist/partidos.js](../dist/partidos.js), [dist/picks.js](../dist/picks.js), [dist/pulso.js](../dist/pulso.js), [evaluar_modelo.mjs](../evaluar_modelo.mjs), [laboratorio/centrales.mjs](../laboratorio/centrales.mjs), [laboratorio/descanso.mjs](../laboratorio/descanso.mjs), [laboratorio/seleccionar.mjs](../laboratorio/seleccionar.mjs), [tests/apariencia.mjs](../tests/apariencia.mjs), [tests/contraste.mjs](../tests/contraste.mjs), [tests/escenarios.mjs](../tests/escenarios.mjs), [tests/margenes.mjs](../tests/margenes.mjs), [tests/modelo-contextual.mjs](../tests/modelo-contextual.mjs), [tests/picks.mjs](../tests/picks.mjs), [tests/pulso.mjs](../tests/pulso.mjs)
 
 ### [dist/modelo/respaldo.js](../dist/modelo/respaldo.js)
 
@@ -797,6 +805,12 @@ Compara el error absoluto de mediana y moda por año sobre la salida progresiva 
 Prueba el informe SQL en una base temporal independiente del usuario.
 
 - Importa · [cuotas_locales.py](../cuotas_locales.py)
+
+### [laboratorio/descanso.mjs](../laboratorio/descanso.mjs)
+
+Evalúa un ajuste por días entre partidos sin modificar el pronóstico oficial.
+
+- Importa · [dist/contraste.js](../dist/contraste.js), [dist/modelo/predicciones.js](../dist/modelo/predicciones.js)
 
 ### [laboratorio/forma-modelo.mjs](../laboratorio/forma-modelo.mjs)
 
@@ -888,6 +902,12 @@ Comprueba posiciones, formación y sustituciones.
 Comprueba el reparto de goles con tasas extremas y equilibradas.
 
 - Importa · [dist/escenarios.js](../dist/escenarios.js), [dist/modelo/predicciones.js](../dist/modelo/predicciones.js)
+
+### [tests/carga.mjs](../tests/carga.mjs)
+
+Comprueba ventanas de tiempo, calendarios parciales, deduplicación, distancias y clima.
+
+- Importa · [dist/carga.js](../dist/carga.js), [dist/clima.js](../dist/clima.js)
 
 ### [tests/cartelera.mjs](../tests/cartelera.mjs)
 
@@ -1158,7 +1178,7 @@ Interfaz nativa Tk y Pillow, caché mensual, consultas y comunicación con Node.
 
 Recibe JSON por entrada estándar y devuelve cálculos compartidos con la web.
 
-- Importa · [dist/contexto.js](../dist/contexto.js), [dist/contraste.js](../dist/contraste.js), [dist/cuotas.js](../dist/cuotas.js), [dist/escenarios.js](../dist/escenarios.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/historial.js](../dist/historial.js), [dist/jornada.js](../dist/jornada.js), [dist/partidos.js](../dist/partidos.js), [dist/picks.js](../dist/picks.js), [dist/portada.js](../dist/portada.js), [dist/pulso.js](../dist/pulso.js), [dist/resumen-previo.js](../dist/resumen-previo.js), [dist/temporada.js](../dist/temporada.js), [dist/var.js](../dist/var.js), [dist/veredicto.js](../dist/veredicto.js)
+- Importa · [dist/carga.js](../dist/carga.js), [dist/clima.js](../dist/clima.js), [dist/contexto.js](../dist/contexto.js), [dist/contraste.js](../dist/contraste.js), [dist/cuotas.js](../dist/cuotas.js), [dist/escenarios.js](../dist/escenarios.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/historial.js](../dist/historial.js), [dist/jornada.js](../dist/jornada.js), [dist/partidos.js](../dist/partidos.js), [dist/picks.js](../dist/picks.js), [dist/portada.js](../dist/portada.js), [dist/pulso.js](../dist/pulso.js), [dist/resumen-previo.js](../dist/resumen-previo.js), [dist/temporada.js](../dist/temporada.js), [dist/var.js](../dist/var.js), [dist/veredicto.js](../dist/veredicto.js)
 
 ### [windows/prueba.py](../windows/prueba.py)
 

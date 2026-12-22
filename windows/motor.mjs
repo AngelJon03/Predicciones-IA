@@ -1,3 +1,5 @@
+import {crearCarga,filasCarga} from '../dist/carga.js';
+import {crearConsultaClima,entorno} from '../dist/clima.js';
 import {contraste} from '../dist/contraste.js';
 import {vigenteMX} from '../dist/temporada.js';
 import {destacados} from '../dist/portada.js';
@@ -76,7 +78,20 @@ function analizar(req){
     forma:[hogar.forma,fuera.forma],impacto:modelo.impacto(),historial,hasta:base.hasta};
 }
 // Una sola llamada por grupo de tarjetas visibles.
-if(req.portada){
+if(req.entorno){
+  // Consulta independiente del cálculo base para no bloquear los pronósticos.
+  const p=req.entorno, ids=[p.h.id,p.a.id], inicio=p.inicio||p.fecha;
+  const [datos,tiempo]=await Promise.all([
+    crearCarga()({id:p.id,ids,inicio,sede:p.sede,eventos:req.eventos||[]}),
+    crearConsultaClima()(p.sede,inicio,{enVivo:p.vivo})
+  ]);
+  const clima=[tiempo.condicion,Number.isFinite(tiempo.temperatura)?tiempo.temperatura+' °C':null,
+    Number.isFinite(tiempo.lluvia)?'Lluvia '+tiempo.lluvia+' %':null,
+    Number.isFinite(tiempo.precipitacion)?tiempo.precipitacion+' mm':null,
+    Number.isFinite(tiempo.viento)?'Viento '+tiempo.viento+' km/h':null].filter(Boolean).join(' · ');
+  console.log(JSON.stringify({filas:filasCarga(datos),clima,ambiente:entorno(tiempo),
+    parcial:datos.some(x=>!x||x.parcial),corto:datos.map(x=>Boolean(x?.corto))}));
+}else if(req.portada){
   // Enviar claves en vez de duplicar las fichas de partido en el puente con Tk.
   const datos=agenda();
   const orden=destacados(datos.map(p=>({...p,liga:{id:p.liga}})),ahora).map(p=>p.clave);

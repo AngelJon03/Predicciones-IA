@@ -2,10 +2,12 @@ import {cuerposTecnicos} from './catalogo-retratos.js';
 import {fichaJugador,pintarCancha,retrato,onceEnJuego} from './alineaciones.js';
 import {montarCuentaRegresiva} from './cuenta-regresiva.js';
 import {mostrarFotoEstadio} from './fotos-estadios.js';
-import {crearConsultaClima} from './clima.js';
+import {crearCarga,filasCarga,notaCarga} from './carga.js';
+import {crearConsultaClima,entorno} from './clima.js';
 import {crearConsultaParte} from './parte.js';
 import {conservarPosicion} from './posicion-vivo.js';
 
+const consultarCarga=crearCarga();
 const consultarClima=crearConsultaClima();
 export const consultarParte=crearConsultaParte();
 const fichas=new WeakMap();
@@ -158,6 +160,27 @@ export function mostrarFichaPartido(root,partido,alParte){
   }
   clima.previousElementSibling.textContent=etiquetaClima;
 
+  // En agenda solo se pide la carga del directo visible. La previa ampliada la
+  // recibe automáticamente. No se repite la petición con cada segundo de juego.
+  function cargarRitmo(ubicacion){
+    if(partido.estado==='post'||(!enJuego&&partido.cuentaEnTarjeta)||!ids?.length)return;
+    const key=JSON.stringify([inicio,horaConfirmada,ids,ubicacion,partido.eventos?.length,Math.floor(Date.now()/600000)]);
+    if(key===ficha.ritmo)return;
+    ficha.ritmo=key;
+    if(!ficha.carga){
+      ficha.carga=document.createElement('section');
+      ficha.carga.className='carga-clubes';
+      foto.after(ficha.carga);
+    }
+    if(!horaConfirmada){ficha.carga.textContent='Carga reciente · Hora por confirmar';return;}
+    if(!ficha.carga.childElementCount)ficha.carga.textContent='Consultando los calendarios…';
+    const nombres=partido.nombres||[partido.h?.nombre||'Local',partido.a?.nombre||'Visita'];
+    consultarCarga({id,ids,inicio,sede:ubicacion,eventos:partido.eventos}).catch(()=>[null,null]).then(datos=>{
+      if(root.firstChild!==lista||ficha.ritmo!==key)return;
+      conservarPosicion(()=>dibujarCarga(ficha.carga,datos,nombres));
+    });
+  }
+  cargarRitmo(sede);
   function cargarFoto(ubicacion){
     if(!ubicacion?.id||ubicacion.id===ficha.idFoto)return;
     ficha.idFoto=ubicacion.id;
@@ -195,6 +218,9 @@ export function mostrarFichaPartido(root,partido,alParte){
         if(temp&&r.condicion){
           const condicion=document.createElement('span');condicion.className='condicion-clima';condicion.textContent=r.condicion;nodos.push(condicion);
         }
+        for(const texto of entorno(r)){
+          const dato=document.createElement('span');dato.className='entorno-dato';dato.textContent=texto;nodos.push(dato);
+        }
         for(const nodo of Array.from(clima.childNodes))if(nodo!==detalles)nodo.remove();
         clima.prepend(...nodos);
         if(!detalles.parentNode)clima.append(detalles);
@@ -231,6 +257,7 @@ export function mostrarFichaPartido(root,partido,alParte){
       for(const [campo,valor] of Object.entries(r.sede||{}))if(ubicada[campo]==null||ubicada[campo]==='')ubicada[campo]=valor;
       conservarPosicion(()=>{lugar.textContent=textoSede(ubicada);});
       cargarClima(ubicada);
+      cargarRitmo(ubicada);
     }else conservarPosicion(()=>{lugar.textContent=textoSede(sede);});
 
     conservarPosicion(()=>{
@@ -313,4 +340,32 @@ export function mostrarFichaPartido(root,partido,alParte){
     });
     alParte?.({bajas:ids.map(()=>'Bajas: no verificado.')});
   });
+}
+
+// Render de texto seguro. Los nombres y sedes proceden de proveedores externos.
+export function dibujarCarga(root,datos,nombres){
+  const titulo=document.createElement('h3');
+  titulo.textContent='Descanso y desplazamiento';
+  root.replaceChildren(titulo);
+  if(!datos.some(Boolean)){
+    root.append('Sin partidos recientes verificados en ESPN.');
+    return;
+  }
+  const tabla=document.createElement('table');
+  const cab=tabla.createTHead().insertRow();
+  for(const t of ['Carga reciente',...nombres]){
+    const th=document.createElement('th');th.scope='col';th.textContent=t;cab.append(th);
+  }
+  const cuerpo=tabla.createTBody();
+  for(const [i,[nombre,...valores]] of filasCarga(datos).entries()){
+    const fila=cuerpo.insertRow(),th=document.createElement('th');
+    th.scope='row';th.textContent=nombre;fila.append(th);
+    valores.forEach((v,j)=>{
+      const td=fila.insertCell();td.textContent=v;
+      if(i===0&&datos[j]?.corto){td.className='poco-descanso';td.append(' · corto');}
+    });
+  }
+  const nota=document.createElement('small');
+  nota.textContent=notaCarga+(datos.some(x=>!x||x.parcial)?' Cobertura parcial.':'');
+  root.append(tabla,nota);
 }

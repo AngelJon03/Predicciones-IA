@@ -1072,3 +1072,13 @@ main {container:contenido / inline-size}
 #contraste :is(td,th){border-bottom:1px solid var(--line);padding:10px 1px;text-align:right}
 #contraste th:first-child{text-align:left}
 #contraste .mayor{font-weight:700;background:color-mix(in srgb,var(--accent) 14%,transparent)}
+
+/* Resumen automático de calendario. Mantiene nombres largos dentro de su columna. */
+.carga-clubes{margin-block:1rem;padding:clamp(.5rem,2vw,1rem);border:1px solid var(--line);border-radius:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 7%,transparent),transparent)}
+.carga-clubes h3{font:700 1.3rem var(--display);margin:0 0 .55rem}
+.carga-clubes table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:clamp(.8rem,2vw,.94rem);font-variant-numeric:tabular-nums}
+.carga-clubes :is(th,td){overflow-wrap:anywhere;text-align:center;padding:.55rem .15rem;border-bottom:1px solid var(--line)}
+.carga-clubes th:first-child{text-align:left;width:36%;color:var(--muted)}
+.carga-clubes small{display:block;line-height:1.45;color:var(--muted);margin-top:.7rem}
+.carga-clubes .poco-descanso{background:color-mix(in srgb,#ff9a19 19%,transparent);font-weight:bold}
+.ficha-clima .entorno-dato{display:block;font-size:.85rem;color:var(--text);line-height:1.5}

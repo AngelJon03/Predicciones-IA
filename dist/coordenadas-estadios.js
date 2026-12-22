@@ -1,5 +1,7 @@
 // Coordenadas del recinto cotejadas con la ficha del encuentro en FotMob. Cada fila incluye la fuente geográfica.
 export const coordenadasEstadios={
+  '135':[51.39833,-0.08556], // https://en.wikipedia.org/wiki/Selhurst_Park
+  '2267':[51.55500,-0.10833], // https://en.wikipedia.org/wiki/Emirates_Stadium
   '23':[51.542778,5.066944], // https://en.wikipedia.org/wiki/Koning_Willem_II_Stadion
   '26':[45.478056,9.123889], // https://en.wikipedia.org/wiki/San_Siro
   '55':[39.944167,-0.103611], // https://en.wikipedia.org/wiki/Estadio_de_la_Cerámica
