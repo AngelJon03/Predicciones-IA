@@ -89,3 +89,25 @@ export function marcadorCentral(pred         ){
     return reparto(media).findIndex((p       )=>(acumulada+=p)>=0.5);
   });
 }
+
+// Agrupa la misma distribución de goles del modelo por diferencia a 90 minutos.
+// Solo se calcula al abrir un análisis. Conserva la probabilidad absoluta de cada
+// marcador, incluso cuando el usuario selecciona un grupo muy poco frecuente.
+export function margenes(pred         ){
+  const local         =reparto(pred[3]), visita         =reparto(pred[4]);
+  const grupos=['Local 2+','Local 1','Empate','Visita 1','Visita 2+'].map((nombre,i)=>({
+    nombre, etiqueta:['Local por dos o más','Local por uno','Empate','Visita por uno','Visita por dos o más'][i],
+    p:0, ejemplos:[]
+  }));
+  for(const [h,a] of local.entries()) for(const [v,b] of visita.entries()){
+    const grupo=grupos[Math.max(0,Math.min(4,2+v-h))], p=a*b;
+    grupo.p+=p;
+    // Solo retenemos los tres máximos por columna, sin ordenar 1024 celdas.
+    if(p>0 && (grupo.ejemplos.length<3 || p>grupo.ejemplos[2].p)){
+      grupo.ejemplos.push({resultado:h+'–'+v,p});
+      grupo.ejemplos.sort((x,y)=>y.p-x.p);
+      if(grupo.ejemplos.length>3)grupo.ejemplos.pop();
+    }
+  }
+  return grupos;
+}

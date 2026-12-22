@@ -1,6 +1,6 @@
 # Mapa del código de Cancha Lab
 
-170 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
+171 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
 
 Generado con `python docs/mapa.py`. Edita las descripciones en [modulos.txt](modulos.txt).
 Los enlaces de dependencias cubren importaciones locales reconocibles en Python y JavaScript/TypeScript. Los símbolos son funciones y clases públicas de nivel superior de Python y exportaciones directas habituales de JS/TS. Las llamadas por procesos, archivos y red se explican en la guía. La ausencia de enlaces no implica que un archivo esté sin uso.
@@ -561,9 +561,9 @@ Combina detalles de ESPN, bajas y forma previa para la ficha.
 
 Integra fuerzas, configuración del escenario y cálculo de probabilidades.
 
-- Símbolos principales · `plantillas`, `tacticas`, `inicial`, `nombre`, `formNames`, `resumenEquipo`, `calcular`, `porcentajes`, `sofaValida`, `lecturaPrevia`, `marcadorCentral`
+- Símbolos principales · `plantillas`, `tacticas`, `inicial`, `nombre`, `formNames`, `resumenEquipo`, `calcular`, `porcentajes`, `sofaValida`, `lecturaPrevia`, `marcadorCentral`, `margenes`
 - Importa · [dist/fuerzas.js](../dist/fuerzas.js), [dist/modelo/predicciones.js](../dist/modelo/predicciones.js)
-- Lo importan · [dist/app.js](../dist/app.js), [dist/cartelera.js](../dist/cartelera.js), [dist/directo.js](../dist/directo.js), [dist/explorar.js](../dist/explorar.js), [dist/picks.js](../dist/picks.js), [dist/pulso.js](../dist/pulso.js), [dist/resumen-previo.js](../dist/resumen-previo.js), [dist/veredicto.js](../dist/veredicto.js), [laboratorio/centrales.mjs](../laboratorio/centrales.mjs), [tests/competiciones.mjs](../tests/competiciones.mjs), [tests/forma.mjs](../tests/forma.mjs), [tests/picks.mjs](../tests/picks.mjs), [tests/pronosticos.mjs](../tests/pronosticos.mjs), [tests/resumen-previo.mjs](../tests/resumen-previo.mjs), [windows/motor.mjs](../windows/motor.mjs)
+- Lo importan · [dist/app.js](../dist/app.js), [dist/cartelera.js](../dist/cartelera.js), [dist/directo.js](../dist/directo.js), [dist/explorar.js](../dist/explorar.js), [dist/picks.js](../dist/picks.js), [dist/pulso.js](../dist/pulso.js), [dist/resumen-previo.js](../dist/resumen-previo.js), [dist/veredicto.js](../dist/veredicto.js), [laboratorio/centrales.mjs](../laboratorio/centrales.mjs), [tests/competiciones.mjs](../tests/competiciones.mjs), [tests/forma.mjs](../tests/forma.mjs), [tests/margenes.mjs](../tests/margenes.mjs), [tests/picks.mjs](../tests/picks.mjs), [tests/pronosticos.mjs](../tests/pronosticos.mjs), [tests/resumen-previo.mjs](../tests/resumen-previo.mjs), [windows/motor.mjs](../windows/motor.mjs)
 
 ### [dist/picks.js](../dist/picks.js)
 
@@ -715,7 +715,7 @@ Soporte de ejecución de Transcrypt para el modelo compilado.
 Adaptador del núcleo Rust con respaldo de Transcrypt.
 
 - Importa · [dist/modelo/respaldo.js](../dist/modelo/respaldo.js)
-- Lo importan · [dist/contexto.js](../dist/contexto.js), [dist/escenarios.js](../dist/escenarios.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/marcadores.js](../dist/marcadores.js), [dist/partidos.js](../dist/partidos.js), [dist/picks.js](../dist/picks.js), [dist/pulso.js](../dist/pulso.js), [evaluar_modelo.mjs](../evaluar_modelo.mjs), [laboratorio/centrales.mjs](../laboratorio/centrales.mjs), [laboratorio/seleccionar.mjs](../laboratorio/seleccionar.mjs), [tests/apariencia.mjs](../tests/apariencia.mjs), [tests/escenarios.mjs](../tests/escenarios.mjs), [tests/modelo-contextual.mjs](../tests/modelo-contextual.mjs), [tests/picks.mjs](../tests/picks.mjs), [tests/pulso.mjs](../tests/pulso.mjs)
+- Lo importan · [dist/contexto.js](../dist/contexto.js), [dist/escenarios.js](../dist/escenarios.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/marcadores.js](../dist/marcadores.js), [dist/partidos.js](../dist/partidos.js), [dist/picks.js](../dist/picks.js), [dist/pulso.js](../dist/pulso.js), [evaluar_modelo.mjs](../evaluar_modelo.mjs), [laboratorio/centrales.mjs](../laboratorio/centrales.mjs), [laboratorio/seleccionar.mjs](../laboratorio/seleccionar.mjs), [tests/apariencia.mjs](../tests/apariencia.mjs), [tests/escenarios.mjs](../tests/escenarios.mjs), [tests/margenes.mjs](../tests/margenes.mjs), [tests/modelo-contextual.mjs](../tests/modelo-contextual.mjs), [tests/picks.mjs](../tests/picks.mjs), [tests/pulso.mjs](../tests/pulso.mjs)
 
 ### [dist/modelo/respaldo.js](../dist/modelo/respaldo.js)
 
@@ -929,6 +929,12 @@ Valida identidades, fechas, filtros, caché y fallos de ESPN.
 
 - Importa · [dist/jornada.js](../dist/jornada.js)
 
+### [tests/margenes.mjs](../tests/margenes.mjs)
+
+Comprueba que los grupos de marcadores conservan las probabilidades de victoria, empate y derrota.
+
+- Importa · [dist/modelo/predicciones.js](../dist/modelo/predicciones.js), [dist/partidos.js](../dist/partidos.js)
+
 ### [tests/modelo-contextual.mjs](../tests/modelo-contextual.mjs)
 
 Prueba las condiciones para usar la ida en una eliminatoria.
@@ -1089,7 +1095,7 @@ Interfaz TypeScript estricta · app.ts
 
 Interfaz TypeScript estricta · partidos.ts
 
-- Símbolos principales · `plantillas`, `tacticas`, `inicial`, `nombre`, `formNames`, `resumenEquipo`, `calcular`, `porcentajes`, `sofaValida`, `lecturaPrevia`, `marcadorCentral`
+- Símbolos principales · `plantillas`, `tacticas`, `inicial`, `nombre`, `formNames`, `resumenEquipo`, `calcular`, `porcentajes`, `sofaValida`, `lecturaPrevia`, `marcadorCentral`, `margenes`
 
 <a id="grupo-21"></a>
 

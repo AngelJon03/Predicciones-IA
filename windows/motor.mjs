@@ -6,7 +6,7 @@ import {desglose} from '../dist/escenarios.js';
 // Puente de cálculo local. Lee un único JSON por stdin y no abre puertos.
 import {resumenPrevio} from '../dist/resumen-previo.js';
 import {readFileSync} from 'node:fs';
-import {calcular,lecturaPrevia,inicial,nombre,porcentajes} from '../dist/partidos.js';
+import {margenes,calcular,lecturaPrevia,inicial,nombre,porcentajes} from '../dist/partidos.js';
 import {normalizarPartido,esDirecto} from '../dist/jornada.js';
 import {informePicks} from '../dist/picks.js';
 import {datosPrevios,emparejar,tablaEquipos} from '../dist/contexto.js';
@@ -70,7 +70,7 @@ function analizar(req){
   const pares=leer('h2h/'+l.id).pares[claveCruce(l,h,v)]||[];
   const historial=pares.filter(x=>x[0]<base.fechaPronostico).slice(0,5)
     .map(([d,a,b,x,y])=>[d,ids.get(String(a)),ids.get(String(b)),x,y]);
-  return {...resultado,lecturaPrevia:lecturaPrevia(pred,muestras),escenarios:desglose(pred,base.partidos,h,v),pred,porcentajes:porcentajes(pred.slice(0,3)),muestras,extras,
+  return {...resultado,margenes:margenes(pred),lecturaPrevia:lecturaPrevia(pred,muestras),escenarios:desglose(pred,base.partidos,h,v),pred,porcentajes:porcentajes(pred.slice(0,3)),muestras,extras,
     forma:[hogar.forma,fuera.forma],impacto:modelo.impacto(),historial,hasta:base.hasta};
 }
 // Una sola llamada por grupo de tarjetas visibles.

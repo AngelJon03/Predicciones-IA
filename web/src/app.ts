@@ -27,7 +27,7 @@ import {crearConsultaContexto, margenVuelta} from './contexto.js';
 import {clavePartido} from './fuerzas.js';
 import {crearEstimaciones} from './estimaciones.js';
 import {crearDirecto} from './directo.js';
-import {calcular, lecturaPrevia, porcentajes, plantillas, tacticas, inicial, nombre, formNames, resumenEquipo, sofaValida} from './partidos.js';
+import {margenes, calcular, lecturaPrevia, porcentajes, plantillas, tacticas, inicial, nombre, formNames, resumenEquipo, sofaValida} from './partidos.js';
 // Los IDs dinámicos pertenecen a formularios que se montan antes de consultarlos.
 type Control=HTMLElement & Pick<HTMLInputElement,'value'|'checked'|'disabled'|'select'|'setCustomValidity'|'reportValidity'> & Pick<HTMLDialogElement,'showModal'|'close'|'open'> & Pick<HTMLSelectElement,'add'> & Pick<HTMLAnchorElement,'href'>;
 const $=(id:string)=>document.getElementById(id) as Control;
@@ -491,6 +491,7 @@ function pintar(){
   comparacion.textContent=lectura.comparacion;
   origen.textContent=lectura.base;
   $('lecturaPrevia').replaceChildren(tituloLectura,brecha,comparacion,origen);
+  mostrarMargenes(pred);
   const diferencia=$('diferenciaEscenario');
   const escenarioBase=inicial();
   const ajustado=esc.manual||esc.neutral||(['lh','lv','th','tv'] as const).some(k=>esc[k]!==escenarioBase[k]);
@@ -788,3 +789,39 @@ async function iniciar(){
  }catch(err){console.error(err);$('loading').textContent='No se pudo abrir el catálogo. Recarga la página para volver a intentarlo.';}
 }
 iniciar();
+
+// Actualiza solo el panel del partido seleccionado. Los botones nativos permiten
+// explorar marcadores con teclado o tacto sin recalcular ni pedir datos de red.
+function mostrarMargenes(pred:number[]){
+  const grupos=margenes(pred), pico=Math.max(...grupos.map(g=>g.p));
+  const barras=$('barrasMargen'), detalle=$('detalleMargen');
+  const clave=idActual(), anterior=barras.dataset.partido===clave?Number(barras.dataset.indice):-1;
+  barras.dataset.partido=clave;
+  const porcentaje=(p:number)=>p>0&&p<.001?'<0,1 %':(p*100).toFixed(1).replace('.',',')+' %';
+  const botones=grupos.map((g,i)=>{
+    const btn=document.createElement('button'), barra=document.createElement('i');
+    const valor=document.createElement('strong'), nombre=document.createElement('span');
+    btn.type='button';
+    btn.disabled=g.p===0;
+    btn.setAttribute('aria-label',g.etiqueta+' · '+porcentaje(g.p));
+    valor.textContent=porcentaje(g.p);
+    nombre.textContent=g.nombre;
+    barra.style.height=(g.p/pico*3.1)+'rem';
+    btn.append(valor,barra,nombre);
+    btn.onclick=()=>{
+      barras.dataset.indice=String(i);
+      botones.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+      const titulo=document.createElement('strong');
+      titulo.textContent=g.etiqueta;
+      detalle.replaceChildren(titulo,...g.ejemplos.map(e=>{
+        const celda=document.createElement('span'), cifra=document.createElement('b');
+        cifra.textContent=e.resultado;
+        celda.append(cifra,porcentaje(e.p));
+        return celda;
+      }));
+    };
+    return btn;
+  });
+  barras.replaceChildren(...botones);
+  botones[grupos[anterior]?.p?anterior:grupos.findIndex(g=>g.p===pico)].click();
+}

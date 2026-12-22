@@ -335,6 +335,7 @@ class Vista:
 
     def abrir(self,p,refresco=False):
         if not refresco:
+            self.margen_elegido=None
             self.revisiones.clear()
             self.origen=self.pos
             self.pos=self.seccion=0
@@ -1073,7 +1074,8 @@ class Vista:
         self.texto(x+w-20,yy+248,lectura['comparacion'],15,self.ink,1,'r')
         self.texto(x+20,yy+278,lectura['base'],15,self.ink)
         self.texto(x+20,yy+301,'Margen entre las dos primeras opciones en puntos porcentuales.',14,self.grey)
-        yy=self.panel(x,yy+334,w,'Pronóstico prepartido',filas)
+        yy=self.explorar_margen(x,yy+334,w,r['margenes'])
+        yy=self.panel(x,yy+16,w,'Pronóstico prepartido',filas)
         filas=[]
         for n,pick in enumerate(informe['picks'],1):
             filas.append((str(n)+' · '+pick['titulo'],f"{pick['p']:.1%}"))
@@ -1154,6 +1156,30 @@ class Vista:
                     f"{r['gf']}–{r['gc']} goles · {r['puntos']:.2f} pts/PJ") for r in serie]
             fin=max(fin,self.panel([x,derecha][i],y+72,ancho,p['ha'[i]]['nombre'],filas or [('Sin historial','')]))
         return fin
+
+    def explorar_margen(self,x,y,w,grupos):
+        """Dibuja los cinco márgenes del motor, registra sus zonas y devuelve el borde inferior."""
+        pico=max(g['p'] for g in grupos)
+        activo=getattr(self,'margen_elegido',None)
+        if activo is None or not grupos[activo]['p']:
+            activo=next(i for i,g in enumerate(grupos) if g['p']==pico)
+        self.caja(x,y,w,246,self.panel_bg,self.line)
+        self.texto(x+16,y+23,'¿Por cuántos goles?  ·  90 minutos',19,self.ink,2)
+        paso=(w-24)//5
+        for i,g in enumerate(grupos):
+            cx=x+12+i*paso
+            color=self.claro if i==activo else self.grey
+            alto=max(1,round(53*g['p']/pico))
+            self.caja(cx+3,y+43,paso-6,108,self.tono if i==activo else self.card,self.line)
+            self.caja(cx+paso//4,y+116-alto,paso//2,alto,color)
+            self.texto(cx+paso//2,y+103-alto,format(g['p'],'.1%'),15,self.ink,1,'m')
+            self.texto(cx+paso//2,y+133,g['nombre'],15,color,1,'m')
+            if g['p']:
+                self.zona(cx,y+43,paso,108,partial(self.cambiar,'margen_elegido',i))
+        self.texto(x+16,y+174,grupos[activo]['etiqueta']+' · probabilidad por marcador',16,self.ink,1)
+        for j,e in enumerate(grupos[activo]['ejemplos']):
+            self.texto(x+(2*j+1)*w//6,y+211,e['resultado']+'   '+format(e['p'],'.1%'),18,self.claro,2,'m')
+        return y+246
 
     def panel(self,x,y,w,t,filas):
         alto=76+len(filas)*39
