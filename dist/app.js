@@ -605,7 +605,7 @@ function editarEscenario(){
 function iniciarResultados(){
   const selector=$('archivoLiga'),panel=$('archivoMarcador'),pausa=$('pausaArchivo');
   const leer=crearFuenteJornada(),archivos=new Map(),control=matchMedia('(prefers-reduced-motion: reduce)');
-  let indice=0,pausado=control.matches,lista         =[],datos         =[],ultima=0,cargando=false,timer       ;
+  let indice=0,pausado=control.matches||document.documentElement.dataset.efectos==='quieto',lista         =[],datos         =[],ultima=0,cargando=false,timer       ;
   selector.add(new Option('Todas las ligas',''));
   for(const torneo of ligas){
     const filas=torneo.partidos.filter(f=>f[1]&&f[2]&&[f[3],f[4]].every(x=>Number.isInteger(x)&&x>=0))
@@ -687,6 +687,10 @@ function iniciarResultados(){
   selector.onchange=elegir;
   $('archivoAnterior').onclick=()=>avanzar(-1);
   $('archivoSiguiente').onclick=()=>avanzar(1);
+  // Al reducir el movimiento se detiene el carrusel. Solo la persona puede reanudarlo.
+  const reducir=()=>{if(control.matches||document.documentElement.dataset.efectos==='quieto'){pausado=true;clearTimeout(timer);pausa.textContent='Reanudar';}};
+  control.addEventListener('change',reducir);
+  document.addEventListener('cancha-efectos',reducir);
   pausa.onclick=()=>{pausado=!pausado;pintarResultado();};
   document.addEventListener('visibilitychange',()=>{programar();cargar();});
   setInterval(cargar,30000);

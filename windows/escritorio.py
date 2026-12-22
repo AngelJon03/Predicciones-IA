@@ -247,6 +247,9 @@ class Vista:
         self.canvas.bind('<Configure>',self.repintar)
         self.canvas.bind('<Button-1>',self.click)
         self.canvas.bind('<Motion>',self.cursor)
+        self.resalte=None
+        self.pulso_timer=None
+        self.canvas.bind('<Leave>',self.quitar_resalte)
         w.bind('<MouseWheel>',lambda e:self.scroll(-int(e.delta*.82)))
         for tecla,mov in [('Next',500),('Prior',-500),('Down',60),('Up',-60),('Home',-100000)]:
             w.bind('<'+tecla+'>',lambda e,d=mov:self.scroll(d))
@@ -519,13 +522,52 @@ class Vista:
     def accion(self,e):
         return next((f for x,y,r,b,f in reversed(self.acciones) if x<=e.x<=r and y<=e.y<=b),None)
 
+    def quitar_resalte(self,*_):
+        """Retira el borde anterior al salir, desplazar o reconstruir la vista."""
+        self.canvas.delete('resalte')
+        self.resalte=None
+
     def cursor(self,e):
-        self.canvas.config(cursor='hand2' if self.accion(e) else '')
+        """Ilumina el control superior una sola vez por entrada, sin recomponer la imagen."""
+        zona=next((z[:4] for z in reversed(self.acciones) if z[0]<=e.x<=z[2] and z[1]<=e.y<=z[3]),None)
+        if zona==self.resalte:
+            return
+        self.canvas.config(cursor='hand2' if zona else '')
+        self.quitar_resalte()
+        self.resalte=zona
+        if zona:
+            x,y,r,b=zona
+            self.canvas.create_line(x+5,b-2,r-5,b-2,width=3,capstyle='round',fill=self.a,tags='resalte')
+
+    def pulso_click(self,x,y):
+        """Anima un único aro de Tk en el punto pulsado. Otro clic cancela el anterior."""
+        if not self.movimiento:
+            return
+        if self.pulso_timer is not None:
+            self.canvas.after_cancel(self.pulso_timer)
+        self.canvas.delete('onda')
+        aro=self.canvas.create_oval(x,y,x,y,outline=self.a,tags='onda')
+        inicio=monotonic()
+
+        def paso():
+            """Actualiza solo el radio y el trazo. No mantiene un temporizador en reposo."""
+            t=(monotonic()-inicio)/.32
+            if t>=1:
+                self.canvas.delete(aro)
+                self.pulso_timer=None
+                return
+            radio=4+25*(1-(1-t)**3)
+            self.canvas.coords(aro,x-radio,y-radio,x+radio,y+radio)
+            self.canvas.itemconfig(aro,width=max(1,round(4*(1-t))))
+            self.pulso_timer=self.canvas.after(20,paso)
+        paso()
 
     def click(self,e):
+        """Da respuesta visual a una acción disponible sin retrasar su ejecución."""
         self.canvas.focus_set()
         fn=self.accion(e)
         if fn:
+            self.pulso_click(e.x,e.y)
             fn()
 
     def scroll(self,d):
@@ -672,6 +714,9 @@ class Vista:
             self.texto(x+w-20,H-45,'×',22,self.ink,1,'m')
             self.zona(x,H-73,w,57,self.ocultar_aviso)
         self.photo=ImageTk.PhotoImage(self.im)
+        if self.resalte is not None and not any(z[:4]==self.resalte for z in self.acciones):
+            self.quitar_resalte()
+            self.canvas.config(cursor='')
         self.canvas.itemconfig(self.layer,image=self.photo)
         self.tarjetas()
 

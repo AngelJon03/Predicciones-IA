@@ -74,7 +74,17 @@ class _PanelState extends State<Panel> {
         const Text('Simulación a 90 minutos · Catálogo de la versión'),
         for (int i = 0; i < 3; i++) ...[
           ListTile(title: Text(etiquetas[i]), trailing: Text('${(100*p[i]).toStringAsFixed(1)} %')),
-          LinearProgressIndicator(value: p[i]),
+          // Solo se interpola la barra. La cifra siempre muestra el dato del motor.
+          // Al cambiar de equipo se usa la posición anterior, sin llamar otra vez a Rust.
+          TweenAnimationBuilder<double>(
+            tween: Tween<double>(begin: 0.0, end: p[i]),
+            duration: MediaQuery.disableAnimationsOf(context)
+                ? Duration.zero : Duration(milliseconds: 380 + 65 * i),
+            curve: Curves.easeOutCubic,
+            builder: (context, valor, _) => LinearProgressIndicator(
+              value: valor, minHeight: 7, borderRadius: BorderRadius.circular(8),
+            ),
+          ),
         ],
       ])));
   }

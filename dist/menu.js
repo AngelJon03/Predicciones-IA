@@ -38,6 +38,11 @@ export function iniciarMenu(){
     };
   }
   preferencia('tema',clave,temas,aplicar);
+  preferencia('efectos','cancha-lab-efectos',['auto','quieto'],valor=>{
+    document.documentElement.dataset.efectos=valor;
+    document.dispatchEvent(new Event('cancha-efectos'));
+  });
+  iniciarOndas();
   preferencia('densidad','cancha-lab-densidad',['detallada','compacta'],valor=>{
     document.documentElement.dataset.densidad=valor;
   });
@@ -54,5 +59,32 @@ export function iniciarMenu(){
       const r=menu.getBoundingClientRect();
       if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)menu.close();
     }
+  },true);
+}
+
+// Una sola escucha también cubre botones creados por el marcador en vivo.
+// La onda se coloca fuera del botón para sobrevivir al cambio de vista.
+// Se elimina al terminar o al expirar el plazo, con un límite de tres ondas.
+function iniciarOndas(){
+  const sistema=matchMedia('(prefers-reduced-motion: reduce)');
+  const ondas=new Set();
+  document.addEventListener('click',e=>{
+    if(sistema.matches||document.documentElement.dataset.efectos==='quieto'||!e.isTrusted)return;
+    const boton=e.target.closest('button:enabled,summary,a[href],[role=button],.ajustes label');
+    if(!boton||boton.matches(':disabled'))return;
+    const caja=boton.getBoundingClientRect();
+    if(!caja.width||!caja.height)return;
+    const onda=document.createElement('span'), radio=Math.min(40,Math.max(20,caja.height*.8));
+    const x=e.detail?e.clientX:caja.left+caja.width/2;
+    const y=e.detail?e.clientY:caja.top+caja.height/2;
+    onda.className='cl-onda';
+    onda.setAttribute('aria-hidden','true');
+    Object.assign(onda.style,{left:x-radio+'px',top:y-radio+'px',width:2*radio+'px',height:2*radio+'px'});
+    const quitar=()=>{ondas.delete(quitar);onda.remove();};
+    if(ondas.size>=3)ondas.values().next().value();
+    ondas.add(quitar);
+    (boton.closest('dialog')||document.body).append(onda);
+    onda.onanimationend=onda.onanimationcancel=quitar;
+    setTimeout(quitar,500);
   },true);
 }

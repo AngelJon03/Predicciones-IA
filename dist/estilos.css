@@ -1015,3 +1015,50 @@ main {container:contenido / inline-size}
 #detalleMargen span{display:grid;place-items:center;background:var(--panel);border-radius:10px;border:1px solid var(--line);padding:8px 2px;color:var(--muted);font-size:.85rem}
 #detalleMargen b{font:700 1.5rem var(--display);color:var(--text)}
 @media(prefers-reduced-motion:no-preference){#barrasMargen i{animation:subirMargen .36s ease-out}#detalleMargen span{animation:subirMargen .18s ease-out}@keyframes subirMargen{from{transform:scaleY(.65);opacity:.2}}}
+
+/* Movimiento 3.6. El color sigue la paleta activa. El contorno no ocupa espacio. */
+:root{--halo:color-mix(in srgb,var(--accent) 32%,transparent);--rebote:cubic-bezier(.2,.85,.24,1.18)}
+:where(button,a,summary,input,select,[tabindex]):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+:root[data-efectos=quieto] *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+:root[data-efectos=quieto] *::before,:root[data-efectos=quieto] *::after{animation:none!important;transition:none!important}
+@keyframes clAparece{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+@keyframes clDesliza{from{opacity:0;translate:-14px 0}}
+@keyframes clDestello{from{transform:translateX(-110%)}to{transform:translateX(110%)}}
+@keyframes clPulso{0%{opacity:1;transform:scale(.25)}100%{opacity:0;transform:scale(1)}}
+@keyframes clEnfoque{0%{scale:.92}60%{scale:1.045}100%{scale:1}}
+@keyframes clColor{0%{text-shadow:0 0 24px var(--accent)}100%{text-shadow:0 0 0 transparent}}
+@media(prefers-reduced-motion:no-preference){
+ :root:not([data-efectos=quieto]) :is(button,a[href],summary,select,input,.ajustes label,[role=button]){
+   transition:scale .19s var(--rebote),translate .19s ease,box-shadow .22s,border-color .2s,color .2s,background-color .2s,filter .18s}
+ :root:not([data-efectos=quieto]) :is(button:enabled,a[href],summary,.ajustes label,[role=button]):active{scale:.96;filter:brightness(1.16);transition-duration:65ms}
+ :is(button,a,summary) :is(svg,.ico,img),.panel-title .ico{transition:transform .28s var(--rebote)}
+ :is(.inicio-texto,.acciones-portada){isolation:isolate}
+ .inicio-texto>*{animation:clAparece .48s ease-out backwards}
+ .inicio-texto h1{animation-delay:60ms}
+ .inicio-texto p{animation-delay:120ms}
+ .inicio-texto .acciones-portada{animation-delay:180ms}
+ #inicioTitulo em{animation:clColor 1.2s .3s ease-out}
+ #inicioElegir{position:relative;overflow:hidden}
+ #inicioElegir::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 28%,#ffffff52,transparent 72%);animation:clDestello .95s .5s both}
+ #menuPrincipal[open] :is(.navitem,.ajustes>summary){animation:clDesliza .27s ease-out backwards;animation-delay:calc(var(--orden,0)*38ms)}
+ #menuPrincipal .navitem:nth-of-type(2){--orden:1}
+ #menuPrincipal .navitem:nth-of-type(3){--orden:2}
+ #menuPrincipal .navitem:nth-of-type(4){--orden:3}
+ #menuPrincipal .ajustes>summary{--orden:4}
+ dialog[open]::backdrop{animation:clFondo .2s ease-out}
+ @keyframes clFondo{from{opacity:0}}
+ details[open]>:not(summary),[role=tabpanel]:not([hidden]),.panel-title,.archivo-cab{animation:clAparece .26s ease-out backwards}
+ .ajustes label:has(:checked) .muestra,.tab[aria-selected=true],#saveBtn[aria-pressed=true] svg{animation:clEnfoque .32s ease-out}
+ .probabilities>div,.picks li{animation:clAparece .32s ease-out backwards}
+ :is(.probabilities>div,.picks li):nth-child(2){animation-delay:65ms}
+ :is(.probabilities>div,.picks li):nth-child(3){animation-delay:130ms}
+ .panel,.hero,.margenes,.scoreline,.probabilities>div,.picks li{transition:border-color .22s,background-color .22s,box-shadow .25s}
+ .cl-onda{position:fixed;pointer-events:none;border-radius:50%;z-index:2147483646;animation:clPulso .42s ease-out both;box-shadow:inset 0 0 0 2px var(--accent),inset 0 0 16px var(--halo);background:radial-gradient(circle,transparent 40%,var(--halo))}
+ @media(hover:hover) and (pointer:fine){
+   :root:not([data-efectos=quieto]) :is(button:enabled,a.btn,summary,select,.ajustes label):hover{box-shadow:0 3px 15px var(--halo);border-color:var(--accent)}
+   :root:not([data-efectos=quieto]) :is(.navitem,.leaguebtn):hover{translate:3px 0}
+   :root:not([data-efectos=quieto]) :is(button,a,summary):hover :is(svg,.ico,img),:root:not([data-efectos=quieto]) .panel:hover .panel-title .ico{transform:scale(1.09) rotate(-5deg)}
+   :is(.panel,.hero,.margenes):hover{border-color:color-mix(in srgb,var(--accent) 42%,var(--line))}
+   :is(.probabilities>div,.scoreline,.picks li):hover{background-color:color-mix(in srgb,var(--accent) 7%,transparent)}
+ }
+}
