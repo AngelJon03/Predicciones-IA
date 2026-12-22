@@ -5,6 +5,7 @@ import subprocess
 
 root = Path(__file__).resolve().parents[1]
 lenguajes = {
+    '.cpp': ('C++', 'f34b7d'),
     '.kt': ('Kotlin', 'A97BFF'), '.dart': ('Dart', '00B4AB'),
     '.java': ('Java', 'b07219'),
     '.js': ('JavaScript', 'f1e05a'), '.py': ('Python', '3572A5'),

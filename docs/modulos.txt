@@ -169,3 +169,4 @@ android-widget/res/layout/favorito.xml|Widget Kotlin de equipo favorito · favor
 android-widget/res/xml/favorito.xml|Widget Kotlin de equipo favorito · favorito.xml
 tools/entrega.sh|Integrar compilaciones y publicación 3.4.0 · entrega.sh
 tests/margenes.mjs|Comprueba que los grupos de marcadores conservan las probabilidades de victoria, empate y derrota.
+laboratorio/calibracion/calibrar.cpp|Mide la calibración histórica por deciles de cinco mercados y genera el resumen Markdown del laboratorio.

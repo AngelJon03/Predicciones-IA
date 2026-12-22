@@ -1,11 +1,11 @@
 # Mapa del código de Cancha Lab
 
-171 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
+172 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
 
 Generado con `python docs/mapa.py`. Edita las descripciones en [modulos.txt](modulos.txt).
 Los enlaces de dependencias cubren importaciones locales reconocibles en Python y JavaScript/TypeScript. Los símbolos son funciones y clases públicas de nivel superior de Python y exportaciones directas habituales de JS/TS. Las llamadas por procesos, archivos y red se explican en la guía. La ausencia de enlaces no implica que un archivo esté sin uso.
 
-[Raíz](#grupo-0) · [.github/workflows](#grupo-1) · [.openai](#grupo-2) · [android-widget](#grupo-3) · [android-widget/res/layout](#grupo-4) · [android-widget/res/xml](#grupo-5) · [android](#grupo-6) · [android/src](#grupo-7) · [app-flutter](#grupo-8) · [app-flutter/lib](#grupo-9) · [core-rust](#grupo-10) · [dist](#grupo-11) · [dist/modelo](#grupo-12) · [docs](#grupo-13) · [laboratorio](#grupo-14) · [packages/modelo](#grupo-15) · [tests](#grupo-16) · [tools/actualizador-go](#grupo-17) · [tools](#grupo-18) · [web](#grupo-19) · [web/src](#grupo-20) · [windows](#grupo-21)
+[Raíz](#grupo-0) · [.github/workflows](#grupo-1) · [.openai](#grupo-2) · [android-widget](#grupo-3) · [android-widget/res/layout](#grupo-4) · [android-widget/res/xml](#grupo-5) · [android](#grupo-6) · [android/src](#grupo-7) · [app-flutter](#grupo-8) · [app-flutter/lib](#grupo-9) · [core-rust](#grupo-10) · [dist](#grupo-11) · [dist/modelo](#grupo-12) · [docs](#grupo-13) · [laboratorio](#grupo-14) · [laboratorio/calibracion](#grupo-15) · [packages/modelo](#grupo-16) · [tests](#grupo-17) · [tools/actualizador-go](#grupo-18) · [tools](#grupo-19) · [web](#grupo-20) · [web/src](#grupo-21) · [windows](#grupo-22)
 
 <a id="grupo-0"></a>
 
@@ -841,13 +841,21 @@ Recalcula probabilidades por separado para detectar discrepancias matemáticas.
 
 <a id="grupo-15"></a>
 
+## laboratorio/calibracion
+
+### [laboratorio/calibracion/calibrar.cpp](../laboratorio/calibracion/calibrar.cpp)
+
+Mide la calibración histórica por deciles de cinco mercados y genera el resumen Markdown del laboratorio.
+
+<a id="grupo-16"></a>
+
 ## packages/modelo
 
 ### [packages/modelo/package.json](../packages/modelo/package.json)
 
 Identifica y versiona el motor publicado en GitHub Packages.
 
-<a id="grupo-16"></a>
+<a id="grupo-17"></a>
 
 ## tests
 
@@ -1047,7 +1055,7 @@ Prueba el registro anterior al inicio y la evaluación independiente de mercados
 
 - Importa · [dist/veredicto.js](../dist/veredicto.js)
 
-<a id="grupo-17"></a>
+<a id="grupo-18"></a>
 
 ## tools/actualizador-go
 
@@ -1063,7 +1071,7 @@ Actualizador Go para once ligas · main.go
 
 Actualizador Go para once ligas · main_test.go
 
-<a id="grupo-18"></a>
+<a id="grupo-19"></a>
 
 ## tools
 
@@ -1071,7 +1079,7 @@ Actualizador Go para once ligas · main_test.go
 
 Integrar compilaciones y publicación 3.4.0 · entrega.sh
 
-<a id="grupo-19"></a>
+<a id="grupo-20"></a>
 
 ## web
 
@@ -1083,7 +1091,7 @@ Interfaz TypeScript estricta · build.mjs
 
 Interfaz TypeScript estricta · tsconfig.json
 
-<a id="grupo-20"></a>
+<a id="grupo-21"></a>
 
 ## web/src
 
@@ -1097,7 +1105,7 @@ Interfaz TypeScript estricta · partidos.ts
 
 - Símbolos principales · `plantillas`, `tacticas`, `inicial`, `nombre`, `formNames`, `resumenEquipo`, `calcular`, `porcentajes`, `sofaValida`, `lecturaPrevia`, `marcadorCentral`, `margenes`
 
-<a id="grupo-21"></a>
+<a id="grupo-22"></a>
 
 ## windows
 

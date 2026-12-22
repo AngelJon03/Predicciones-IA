@@ -11,7 +11,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parents[1]
 MAPA = ROOT / 'docs/MAPA.md'
 # Los datos se describen por familias en CONTEXTO. Una extensión nueva se revisa por defecto.
-RECURSOS = {'.wasm', '.md', '.csv', '.webp', '.ico', '.avif', '.png', '.svg', '.woff2', '.ttf', '.txt'}
+RECURSOS = {'.wasm', '.md', '.csv', '.webp', '.ico', '.avif', '.png', '.jpg', '.svg', '.woff2', '.ttf', '.txt'}
 
 
 def git(*args):

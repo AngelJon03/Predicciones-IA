@@ -21,6 +21,10 @@ jobs:
           node laboratorio/catalogo.ts
           node evaluar_modelo.mjs --csv > /tmp/partidos.csv
           python3 -m laboratorio.comprobar
+      - name: Comparar frecuencias y probabilidades con C++17
+        run: |
+          g++ -std=c++17 -O2 -Wall -Wextra -pedantic laboratorio/calibracion/calibrar.cpp -o /tmp/calibrar
+          /tmp/calibrar < /tmp/partidos.csv >> "$GITHUB_STEP_SUMMARY"
       - name: Verificar las probabilidades en Rust
         run: |
           rustc -O laboratorio/verificar.rs -o /tmp/verificar
