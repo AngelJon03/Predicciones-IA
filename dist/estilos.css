@@ -1062,3 +1062,13 @@ main {container:contenido / inline-size}
    :is(.probabilities>div,.scoreline,.picks li):hover{background-color:color-mix(in srgb,var(--accent) 7%,transparent)}
  }
 }
+
+/* Comparación 1X2. El peso también distingue el máximo sin depender del color. */
+#contraste{border:1px solid var(--line);border-radius:14px;padding:0 .7rem;background:linear-gradient(115deg,color-mix(in srgb,var(--accent) 6%,transparent),transparent)}
+#contraste summary{cursor:pointer;font-weight:700;padding:.85rem 0}
+#contraste summary small{float:right;color:var(--text);padding:.1rem .4rem;border-radius:.4rem;background:var(--halo)}
+#contraste p,#contraste>small{display:block;margin:0 0 .85rem;color:var(--muted);font-size:.88rem;line-height:1.45}
+#contraste table{font-variant-numeric:tabular-nums;width:100%;margin-bottom:.8rem;font-size:clamp(11px,3.25vw,15px);border-collapse:collapse}
+#contraste :is(td,th){border-bottom:1px solid var(--line);padding:10px 1px;text-align:right}
+#contraste th:first-child{text-align:left}
+#contraste .mayor{font-weight:700;background:color-mix(in srgb,var(--accent) 14%,transparent)}

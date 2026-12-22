@@ -1119,7 +1119,16 @@ class Vista:
         self.texto(x+w-20,yy+248,lectura['comparacion'],15,self.ink,1,'r')
         self.texto(x+20,yy+278,lectura['base'],15,self.ink)
         self.texto(x+20,yy+301,'Margen entre las dos primeras opciones en puntos porcentuales.',14,self.grey)
-        yy=self.explorar_margen(x,yy+334,w,r['margenes'])
+        # Comparación opcional del motor compartido. La fila base sigue alimentando los picks.
+        margen_y=yy+334
+        if r.get('contraste'):
+            c=r['contraste']
+            comparacion=[('Elo · local y visita',' / '.join(map(str,c['ratings'])))]
+            comparacion.extend((nombre,' / '.join(f'{n:.1%}' for n in probabilidades))
+                               for nombre,probabilidades in c['filas'])
+            comparacion.append(('Pronóstico oficial · Base. Las otras filas son experimentales.',''))
+            margen_y=self.panel(x,margen_y,w,'Comparar modelos · Local / Empate / Visita',comparacion)+16
+        yy=self.explorar_margen(x,margen_y,w,r['margenes'])
         yy=self.panel(x,yy+16,w,'Pronóstico prepartido',filas)
         filas=[]
         for n,pick in enumerate(informe['picks'],1):

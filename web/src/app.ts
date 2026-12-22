@@ -27,6 +27,7 @@ import {crearConsultaContexto, margenVuelta} from './contexto.js';
 import {clavePartido} from './fuerzas.js';
 import {crearEstimaciones} from './estimaciones.js';
 import {crearDirecto} from './directo.js';
+import {contraste} from "./contraste.js";
 import {margenes, calcular, lecturaPrevia, porcentajes, plantillas, tacticas, inicial, nombre, formNames, resumenEquipo, sofaValida} from './partidos.js';
 // Los IDs dinámicos pertenecen a formularios que se montan antes de consultarlos.
 type Control=HTMLElement & Pick<HTMLInputElement,'value'|'checked'|'disabled'|'select'|'setCustomValidity'|'reportValidity'> & Pick<HTMLDialogElement,'showModal'|'close'|'open'> & Pick<HTMLSelectElement,'add'> & Pick<HTMLAnchorElement,'href'>;
@@ -492,6 +493,7 @@ function pintar(){
   origen.textContent=lectura.base;
   $('lecturaPrevia').replaceChildren(tituloLectura,brecha,comparacion,origen);
   mostrarMargenes(pred);
+  compararMotores(base,local,visita,pred,esc);
   const diferencia=$('diferenciaEscenario');
   const escenarioBase=inicial();
   const ajustado=esc.manual||esc.neutral||(['lh','lv','th','tv'] as const).some(k=>esc[k]!==escenarioBase[k]);
@@ -828,4 +830,39 @@ function mostrarMargenes(pred:number[]){
   });
   barras.replaceChildren(...botones);
   botones[grupos[anterior]?.p?anterior:grupos.findIndex(g=>g.p===pico)].click();
+}
+
+// Solo reproduce el historial cuando se abre la comparativa. Cambiar el partido
+// sustituye el manejador para que nunca se muestren cifras del cruce anterior.
+function compararMotores(liga:Liga,h:string,v:string,pred:number[],esc:Escenario){
+  const panel=document.querySelector<HTMLDetailsElement>('#contraste')!, cuerpo=$('tablaContraste');
+  panel.hidden=Boolean(esc.manual);
+  cuerpo.replaceChildren();
+  const dibujar=()=>{
+    if(panel.hidden||!panel.open||cuerpo.childElementCount)return;
+    const datos=contraste(liga,h,v,liga.fechaPronostico||liga.hasta,pred,esc.neutral);
+    const resumen=document.createElement('p');
+    resumen.textContent='Elo local '+datos.ratings[0]+' · visita '+datos.ratings[1]+' · '+datos.partidos+' partidos del torneo en el histórico';
+    const tabla=document.createElement('table');
+    tabla.setAttribute('aria-label','Probabilidades de resultado a 90 minutos');
+    const fila=tabla.createTHead().insertRow();
+    for(const titulo of ['Modelo','Local','Empate','Visita']){
+      const celda=document.createElement('th');
+      celda.textContent=titulo;celda.scope='col';fila.append(celda);
+    }
+    const cuerpoTabla=tabla.createTBody();
+    for(const [nombre,valores] of datos.filas){
+      const row=cuerpoTabla.insertRow(),titulo=document.createElement('th');
+      titulo.textContent=String(nombre);titulo.scope='row';row.append(titulo);
+      const p=valores as number[];
+      for(const valor of p){
+        const td=row.insertCell();
+        td.textContent=(100*valor).toFixed(1).replace('.',',')+'%';
+        if(valor===Math.max(...p))td.className='mayor';
+      }
+    }
+    cuerpo.append(resumen,tabla);
+  };
+  panel.ontoggle=dibujar;
+  dibujar();
 }

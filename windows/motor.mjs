@@ -1,3 +1,4 @@
+import {contraste} from '../dist/contraste.js';
 import {vigenteMX} from '../dist/temporada.js';
 import {destacados} from '../dist/portada.js';
 import {lectura,cambios,proyeccionPartido,estadoVAR} from '../dist/pulso.js';
@@ -54,6 +55,7 @@ function analizar(req){
   }
   const modelo=calcular(base,h,v,opciones);
   const {pred,hogar,fuera,muestras}=modelo;
+  resultado.contraste=contraste(base,h,v,base.fechaPronostico,pred,opciones.neutral);
   const clubes=[String(p.h.id),String(p.a.id)];
   const encuentro=p.fase==='previo'?emparejar(req.eventos||[],clubes,l.id,ahora,String(p.id)):null;
   const contexto=encuentro&&String(encuentro.id)===String(p.id)?{encuentro,tabla:tablaEquipos(req.tabla,clubes,l.id,ahora)}:null;

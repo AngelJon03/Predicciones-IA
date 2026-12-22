@@ -68,3 +68,6 @@ La predicción cruda conserva la moda en las posiciones 5 y 6. La portada de pro
 
 ## 3.4.0 · Entrega multilenguaje
 Python sigue siendo la referencia. Las fuentes de app y partidos están en web/src, con salida en dist. El adaptador dist/modelo/predicciones.js carga core.wasm o recurre a respaldo.js. No ejecutar Transcrypt directamente encima del adaptador. Consultar los README de cada módulo y tools/README.md para coordinar las entregas.
+
+### Contraste 3.7
+Web y APK llaman a `dist/contraste.js` desde `web/src/app.ts` al desplegar Comparar modelos. Windows recibe las mismas filas desde `windows/motor.mjs`. El análisis solo usa la base filtrada por fecha de la ficha. El experimento no alimenta picks, momios ni archivos de aciertos. Consulta [la evaluación por fecha](../laboratorio/contraste/README.md). Las variantes Lite mantienen el motor base.

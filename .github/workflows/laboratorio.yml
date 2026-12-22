@@ -2,7 +2,7 @@ name: Laboratorio de Cancha Lab
 on:
   workflow_dispatch:
   push:
-    paths: ['dist/data/ligas*.json', 'dist/data/competiciones.json', 'dist/data/rendimiento.json', 'dist/fuerzas.js', 'dist/modelo/**', 'laboratorio/**', 'evaluar_modelo.mjs', '.github/workflows/laboratorio.yml']
+    paths: ['dist/contraste.js', 'tests/contraste.mjs', 'dist/data/ligas*.json', 'dist/data/competiciones.json', 'dist/data/rendimiento.json', 'dist/fuerzas.js', 'dist/modelo/**', 'laboratorio/**', 'evaluar_modelo.mjs', '.github/workflows/laboratorio.yml']
 permissions:
   contents: read
 jobs:
@@ -21,6 +21,10 @@ jobs:
           node laboratorio/catalogo.ts
           node evaluar_modelo.mjs --csv > /tmp/partidos.csv
           python3 -m laboratorio.comprobar
+      - name: Contrastar Elo y Dixon-Coles por fecha
+        run: |
+          node --test tests/contraste.mjs
+          node laboratorio/contraste/evaluar.mjs >> "$GITHUB_STEP_SUMMARY"
       - name: Comparar frecuencias y probabilidades con C++17
         run: |
           g++ -std=c++17 -O2 -Wall -Wextra -pedantic laboratorio/calibracion/calibrar.cpp -o /tmp/calibrar

@@ -170,3 +170,6 @@ android-widget/res/xml/favorito.xml|Widget Kotlin de equipo favorito · favorito
 tools/entrega.sh|Integrar compilaciones y publicación 3.4.0 · entrega.sh
 tests/margenes.mjs|Comprueba que los grupos de marcadores conservan las probabilidades de victoria, empate y derrota.
 laboratorio/calibracion/calibrar.cpp|Mide la calibración histórica por deciles de cinco mercados y genera el resumen Markdown del laboratorio.
+dist/contraste.js|Compara Elo, Dixon-Coles y su combinación por fecha sin alterar la estimación de referencia.
+tests/contraste.mjs|Prueba localía, inactividad, separación temporal, corrección de marcadores y caché.
+laboratorio/contraste/evaluar.mjs|Reproduce cada competición y mide Brier, pérdida logarítmica y aciertos sobre idénticos encuentros.
