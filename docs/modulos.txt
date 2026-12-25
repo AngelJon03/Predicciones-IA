@@ -176,3 +176,5 @@ laboratorio/contraste/evaluar.mjs|Reproduce cada competición y mide Brier, pér
 dist/carga.js|Consulta calendarios ESPN y geolocalización Open-Meteo para comparar carga, intervalos y sedes en tres clientes.
 tests/carga.mjs|Comprueba ventanas de tiempo, calendarios parciales, deduplicación, distancias y clima.
 laboratorio/descanso.mjs|Evalúa un ajuste por días entre partidos sin modificar el pronóstico oficial.
+dist/rotaciones.js|Compara titulares recientes por ID, detecta cambios del once y distingue jugadores en banca sin inferir lesiones.
+tests/rotaciones.mjs|Cubre muestras incompletas, duplicados, fechas futuras, plantillas estimadas y motivos de bajas.

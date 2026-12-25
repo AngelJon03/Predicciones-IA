@@ -1082,3 +1082,12 @@ main {container:contenido / inline-size}
 .carga-clubes small{display:block;line-height:1.45;color:var(--muted);margin-top:.7rem}
 .carga-clubes .poco-descanso{background:color-mix(in srgb,#ff9a19 19%,transparent);font-weight:bold}
 .ficha-clima .entorno-dato{display:block;font-size:.85rem;color:var(--text);line-height:1.5}
+
+/* Alineaciones 3.9. Las tarjetas se apilan según el ancho disponible de la ficha. */
+.rotaciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.7rem;margin-block:1rem}
+.rotaciones h3,.rotaciones>small{grid-column:1/-1;margin:0}
+.rotaciones h3{font:700 1.35rem var(--display)}
+.rotaciones article{padding:.9rem;border:1px solid var(--line);border-radius:14px;overflow-wrap:anywhere;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 8%,transparent),transparent)}
+.rotaciones b{display:inline-block;padding:.15rem .45rem;margin-left:.4rem;border-radius:1rem;font-size:.78rem;background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.rotaciones small{display:block;color:var(--muted);line-height:1.45;margin-top:.3rem}
+.rotaciones p{margin:.55rem 0 0;border-top:1px solid var(--line);padding-top:.45rem;font-size:.92rem}

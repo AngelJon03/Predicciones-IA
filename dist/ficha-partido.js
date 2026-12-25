@@ -1,3 +1,4 @@
+import {crearHistorialOnce,rotacion} from './rotaciones.js';
 import {cuerposTecnicos} from './catalogo-retratos.js';
 import {fichaJugador,pintarCancha,retrato,onceEnJuego} from './alineaciones.js';
 import {montarCuentaRegresiva} from './cuenta-regresiva.js';
@@ -8,6 +9,7 @@ import {crearConsultaParte} from './parte.js';
 import {conservarPosicion} from './posicion-vivo.js';
 
 const consultarCarga=crearCarga();
+const historialOnce=crearHistorialOnce();
 const consultarClima=crearConsultaClima();
 export const consultarParte=crearConsultaParte();
 const fichas=new WeakMap();
@@ -181,6 +183,27 @@ export function mostrarFichaPartido(root,partido,alParte){
     });
   }
   cargarRitmo(sede);
+  // En el listado compacto se consulta solo al desplegar la cancha. Los cambios
+  // de marcador no vuelven a pedir el historial ni sustituyen la selección.
+  function compararOnce(datos){
+    if(!datos.equipos?.length||!inicio||!horaConfirmada)return;
+    const sello=JSON.stringify([inicio,datos.equipos.map(t=>[t.id,t.once,t.bajas,t.jugadores.map(j=>j.id),t.suplentes.map(j=>j.id)]),Math.floor(Date.now()/600000)]);
+    if(ficha.selloRotaciones===sello)return;
+    ficha.selloRotaciones=sello;
+    if(!ficha.rotaciones){
+      ficha.rotaciones=document.createElement('section');
+      ficha.rotaciones.className='rotaciones';
+      ficha.rotaciones.textContent='Comparando los últimos onces…';
+      root.insertBefore(ficha.rotaciones,fuentes);
+    }
+    historialOnce(liga,ids,inicio,id,partido.eventos).then(historia=>{
+      if(root.firstChild!==lista||ficha.selloRotaciones!==sello)return;
+      const informes=datos.equipos.map((t,i)=>rotacion(t,historia[i]));
+      conservarPosicion(()=>mostrarRotaciones(ficha.rotaciones,informes));
+    }).catch(()=>{
+      if(ficha.selloRotaciones===sello)ficha.rotaciones.textContent='Rotaciones sin verificar.';
+    });
+  }
   function cargarFoto(ubicacion){
     if(!ubicacion?.id||ubicacion.id===ficha.idFoto)return;
     ficha.idFoto=ubicacion.id;
@@ -313,14 +336,16 @@ export function mostrarFichaPartido(root,partido,alParte){
           detalle.open=Boolean(partido.onceAbierto);
           detalle.addEventListener('toggle',()=>{
             ficha.alAlternarOnce?.(detalle.open);
-            if(detalle.open)ficha.actualizarJugadas?.();
+            if(detalle.open){ficha.verRotaciones?.();ficha.actualizarJugadas?.();}
           });
           Object.assign(ficha,{detalle,resumen,bloqueCancha,cancha,nota,banca,jugadas});
           root.insertBefore(detalle,fuentes);
         }
+        ficha.verRotaciones=()=>compararOnce(r);
+        if(!partido.cuentaEnTarjeta||ficha.detalle.open)ficha.verRotaciones();
         ficha.actualizarJugadas=enJuego?()=>{
           consultarParte(liga,id,ids,true).then(actual=>{
-            if(vigente()&&ficha.detalle.open&&actual.jugadas)conservarPosicion(()=>pintarJugadasYOnce(actual));
+            if(vigente()&&ficha.detalle.open&&actual.jugadas){compararOnce(actual);conservarPosicion(()=>pintarJugadasYOnce(actual));}
           });
         }:null;
         ficha.resumen.textContent=r.onces?.length||!ficha.bloqueCancha.hidden?'Ver alineación y banca':'Ver banca y bajas';
@@ -368,4 +393,26 @@ export function dibujarCarga(root,datos,nombres){
   const nota=document.createElement('small');
   nota.textContent=notaCarga+(datos.some(x=>!x||x.parcial)?' Cobertura parcial.':'');
   root.append(tabla,nota);
+}
+
+// Las cifras y las etiquetas de equipo son texto, nunca HTML externo.
+function mostrarRotaciones(root,informes){
+  const titulo=document.createElement('h3'), nota=document.createElement('small');
+  titulo.textContent='Continuidad del once';
+  nota.textContent='ESPN · Hasta cinco partidos anteriores del torneo en 120 días. Habitual = titular en al menos 60 % de los onces verificados, con un mínimo de tres. Una ausencia no implica lesión.';
+  const tarjetas=informes.map(r=>{
+    const bloque=document.createElement('article'),estado=document.createElement('b');
+    const nombre=document.createElement('strong'),base=document.createElement('small');
+    estado.textContent=r.estado;
+    nombre.textContent=r.nombre||'Equipo';
+    base.textContent=r.total+' de 5 onces verificados';
+    bloque.append(nombre,estado,base);
+    for(const texto of [...r.lineas,r.bajas]){
+      const fila=document.createElement('p');
+      fila.textContent=texto;
+      bloque.append(fila);
+    }
+    return bloque;
+  });
+  root.replaceChildren(titulo,...tarjetas,nota);
 }

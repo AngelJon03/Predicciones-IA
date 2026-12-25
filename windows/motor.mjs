@@ -1,3 +1,5 @@
+import {crearHistorialOnce,rotacion} from '../dist/rotaciones.js';
+import {extraerParte} from '../dist/parte.js';
 import {crearCarga,filasCarga} from '../dist/carga.js';
 import {crearConsultaClima,entorno} from '../dist/clima.js';
 import {contraste} from '../dist/contraste.js';
@@ -78,7 +80,16 @@ function analizar(req){
     forma:[hogar.forma,fuera.forma],impacto:modelo.impacto(),historial,hasta:base.hasta};
 }
 // Una sola llamada por grupo de tarjetas visibles.
-if(req.entorno){
+if(req.historiaOnce){
+  const p=req.historiaOnce,l=ligas.find(t=>t.id===p.liga);
+  console.log(JSON.stringify(await crearHistorialOnce()(l,p.ids,p.inicio,p.id)));
+}else if(req.rotaciones){
+  // Las bajas y el estado del once son de la ficha actual, nunca de la caché histórica.
+  const {datos,id,ids,historia}=req.rotaciones;
+  const ficha=extraerParte(datos,String(id));
+  const equipos=ids.map(k=>ficha?.porEquipo.get(String(k)));
+  console.log(JSON.stringify(equipos.every(Boolean)?equipos.map((e,i)=>rotacion(e,historia[i])):[]));
+}else if(req.entorno){
   // Consulta independiente del cálculo base para no bloquear los pronósticos.
   const p=req.entorno, ids=[p.h.id,p.a.id], inicio=p.inicio||p.fecha;
   const [datos,tiempo]=await Promise.all([

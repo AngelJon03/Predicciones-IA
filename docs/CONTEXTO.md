@@ -75,3 +75,7 @@ Web y APK llaman a `dist/contraste.js` desde `web/src/app.ts` al desplegar Compa
 ### Entorno automático 3.8
 La web y APK combinan los eventos de `dist/contexto.js` y la agenda de cada equipo de ESPN al mostrar la ficha. `dist/carga.js` filtra partidos finalizados y calcula distancias entre sedes. Open-Meteo aporta clima, elevación del terreno y geocodificación. Windows usa el mismo módulo y clima por una consulta separada de Node en segundo plano. Sin datos no se sustituye por cero. Los calendarios pueden omitir partidos. Sin claves, sujeto a los límites y condiciones de cada proveedor. Los clientes experimentales Lite conservan su simulador sin red.
 Ejecutar `node --test tests/carga.mjs` y `node laboratorio/descanso.mjs` desde la raíz. [Prueba de descanso](../laboratorio/descanso.md). El modelo de predicción no cambia.
+
+### Continuidad del once 3.9
+La ficha de web y APK y el motor de Windows usan `dist/rotaciones.js` y `dist/parte.js` para cotejar los últimos cinco encuentros de la misma competición (120 días). Se consultan ESPN y su calendario cuando faltan eventos. Los cambios se calculan solo si hay un once anterior y uno actual completos. Los motivos de baja exigen reporte explícito. Las titularidades indican continuidad, sin ajuste de probabilidades. Lite conserva su simulador.
+Desde la raíz ejecuta `node --test tests/rotaciones.mjs tests/parte.mjs` con Node 24. Los módulos se distribuyen directamente en dist.

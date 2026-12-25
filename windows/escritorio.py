@@ -117,6 +117,20 @@ def fecha(p):
     return d.strftime('%d/%m/%Y  ·  %H:%M' if p.get('horaConfirmada') else '%d/%m/%Y  ·  Hora por confirmar')
 
 
+@lru_cache(maxsize=20)
+def historial_once(liga,ids,inicio,event_id,ventana):
+    """Reutiliza los onces anteriores durante diez minutos entre refrescos de ESPN."""
+    return motor(historiaOnce=dict(liga=liga,ids=ids,inicio=inicio,id=event_id))
+
+
+def analizar_once(p,datos):
+    """Combina la ficha nueva con el historial fuera de Tk, sin retrasar el marcador."""
+    ids=(str(p['h']['id']),str(p['a']['id']))
+    historia=historial_once(p['liga'],ids,p.get('inicio') or p['fecha'],p['id'],int(monotonic()//600))
+    campos={k:datos[k] for k in ('header','rosters','injuries') if k in datos}
+    return motor(rotaciones=dict(datos=campos,id=p['id'],ids=ids,historia=historia))
+
+
 def resumen(p):
     try:
         datos = consultar(f"{CODIGOS[p['liga']]}/summary?event={p['id']}")
@@ -326,6 +340,8 @@ class Vista:
         if not refresco:
             self.margen_elegido=None
             self.entorno={}
+            self.rotaciones=[]
+            self.firma_once=None
             self.revisiones.clear()
             self.origen=self.pos
             self.pos=self.seccion=0
@@ -341,6 +357,20 @@ class Vista:
                     if rev and k in self.revisiones and self.revisiones[k]!=rev['clave']:
                         self.notificar([dict(rev,tipo='var',titulo=p['h']['nombre']+' – '+p['a']['nombre'])])
                     self.revisiones[k]=rev['clave'] if rev else None
+                if campo=='info' and isinstance(d,dict) and d.get('header') and p.get('horaConfirmada'):
+                    # Una actualización de goles sin cambio de plantillas no relanza el análisis.
+                    firma=(p['clave'],p.get('fase'),p.get('inicio'),str(d.get('injuries')),
+                           [(r.get('confirmed'),r.get('lineupConfirmed'),r.get('projected'),r.get('isProjected'),r.get('lineupStatus'),
+                             [((j.get('athlete') or {}).get('id'),j.get('starter')) for j in r.get('roster') or []])
+                            for r in d.get('rosters') or []],int(monotonic()//600))
+                    if firma!=self.firma_once and p.get('fase')!='final':
+                        self.firma_once=firma
+                        self.rotaciones=[]
+                        def mostrar_once(valor):
+                            if self.firma_once==firma:
+                                self.rotaciones=valor if isinstance(valor,list) else []
+                                self.repintar()
+                        self.tarea(lambda:analizar_once(p,d),mostrar_once)
                 setattr(self,campo,{} if isinstance(d,Exception) else d)
                 self.repintar()
         self.tarea(lambda:analizar(p,self.eventos.get(p['liga']),self.neutral and p['fase']=='sim'),
@@ -1033,6 +1063,12 @@ class Vista:
         if p['fase']=='final':
             filas=[(v['tipo']+' · '+str(v['opcion']),{True:'Acierto',False:'Fallo',None:'Pendiente'}[v['acierto']]) for v in r.get('veredicto',[])]
             return self.panel(x,yy,w,'Balance del pronóstico',filas or [('Sin pronóstico verificable previo al inicio','')])
+        for equipo in getattr(self,'rotaciones',[]):
+            filas=[(equipo['estado'],str(equipo['total'])+' de 5 onces')]
+            for linea in [*equipo['lineas'],equipo['bajas']]:
+                filas.extend((parte,'') for parte in textwrap.wrap(linea,max(24,(w-56)//10)))
+            filas.append(('Habitual · 60 % de titularidades con al menos tres onces de ESPN.',''))
+            yy=self.panel(x,yy,w,'Continuidad · '+(equipo['nombre'] or 'Equipo'),filas)+16
         datos=getattr(self,'entorno',{})
         if datos and p.get('id'):
             filas=[('Local / Visita','')]
