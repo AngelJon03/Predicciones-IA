@@ -2,6 +2,8 @@
 // Un estado por competición. Nunca actualizar con partidos en curso.
 import {crearFuerzas,clavePartido} from './fuerzas.js';
 import {desde_tasas,reparto} from './modelo/predicciones.js';
+import {variables,estimar} from './aprendizaje.js';
+import {ajuste} from './pesos-ml.js';
 const memoria=new WeakMap();
 
 // Dixon-Coles desplaza la misma masa entre 00, 11, 01 y 10. Conserva
@@ -16,7 +18,10 @@ export function corregir(pred,rho){
 // Elo parte de 1500. La ventaja de 50 puntos solo se usa cuando hay local.
 // K=24 aprende de las sorpresas. Un año inactivo reduce a la mitad la diferencia.
 export function crearContraste(){
-  const tabla=new Map(), pendientes=[];
+  const tabla=new Map(), pendientes=[], recientes=new Map();
+  // Los partidos ausentes aportan cero diferencia. Peso máximo de cinco fechas.
+  const forma=id=>(recientes.get(id)||[]).reduce(([p,g],d)=>
+    [p+Math.sign(d)/5,g+Math.min(3,Math.max(-3,d))/15],[0,0]);
   let gradiente=0,curvatura=100,partidos=0;
   const puntos=(id,fecha)=>{
     const r=tabla.get(id);
@@ -33,7 +38,8 @@ export function crearContraste(){
     const local=.75*pred[3]+.25*total*esperado;
     const elo=desde_tasas(local,total-local);
     const rho=Math.max(-.18,Math.min(.18,gradiente/curvatura));
-    return {ratings:[a,b],esperado,partidos,elo:elo.slice(0,3),dc:corregir(pred,rho),mixto:corregir(elo,rho)};
+    const visitante=forma(v);
+    return {forma:forma(h).map((x,i)=>x-visitante[i]),ratings:[a,b],esperado,partidos,elo:elo.slice(0,3),dc:corregir(pred,rho),mixto:corregir(elo,rho)};
   }
   // Acumular sin modificar valoraciones hasta cerrar toda la fecha. Para rho
   // usamos un paso de Newton en cero con regularización, no un ajuste retrospectivo.
@@ -41,11 +47,12 @@ export function crearContraste(){
     const esperado=1/(1+10**((puntos(v,fecha)-puntos(h,fecha)-50)/400));
     const delta=24*((l>r?1:l===r ? .5 : 0)-esperado);
     const s=l>1||r>1?0:l===1?(r===1?-1:pred[4]):r===1?pred[3]:-pred[3]*pred[4];
-    pendientes.push({fecha,h,v,delta,s});
+    pendientes.push({fecha,h,v,delta,s,goles:l-r});
   }
   function cerrar(){
-    for(const {fecha,h,v,delta,s} of pendientes){
-      for(const [id,d] of [[h,delta],[v,-delta]]){
+    for(const {fecha,h,v,delta,s,goles} of pendientes){
+      for(const [id,d,g] of [[h,delta,goles],[v,-delta,-goles]]){
+        recientes.set(id,[...(recientes.get(id)||[]).slice(-4),g]);
         tabla.set(id,{valor:puntos(id,fecha)+d,fecha:Date.parse(fecha.slice(0,10))});
       }
       gradiente+=s;
@@ -85,6 +92,17 @@ export function contraste(liga,h,v,fecha,pred,neutral=false){
     memoria.set(filas,cache);
   }
   const r=cache.estado.comparar(h,v,fecha||filas.at(-1)?.[0]||'2000-01-01',pred,neutral);
-  return {ratings:r.ratings.map(Math.round),partidos:r.partidos,rho:r.mixto.rho,
-    filas:[['Base',pred.slice(0,3)],['Con Elo',r.elo],['Dixon-Coles',r.dc.probs],['Combinado',r.mixto.probs]]};
+  const modelos=[['Base',pred.slice(0,3)],['Con Elo',r.elo],['Dixon-Coles',r.dc.probs],['Combinado',r.mixto.probs]];
+  let ml=null;
+  if(fecha>=ajuste.corte && !neutral && r.partidos){
+    const probs=estimar(variables(pred,r),ajuste.pesos);
+    modelos.push(['Aprendizaje',probs]);
+    const cambio=probs.map((v,i)=>100*(v-pred[i]));
+    const i=cambio.map(Math.abs).indexOf(Math.max(...cambio.map(Math.abs)));
+    const delta=Number(cambio[i].toFixed(1));
+    const detalle=delta===0?'Diferencias inferiores a 0,1 puntos':["Local","Empate","Visita"][i]+' '+(delta>0?'+':'')+String(delta).replace('.',',')+' puntos frente a la base';
+    const prueba=ajuste.ligas[liga.id];
+    ml={detalle,prueba:prueba?prueba.n+' partidos de prueba · '+prueba.base+' aciertos base y '+prueba.ml+' con aprendizaje':'Sin prueba por competición'};
+  }
+  return {ratings:r.ratings.map(Math.round),partidos:r.partidos,rho:r.mixto.rho,filas:modelos,ml};
 }

@@ -1,11 +1,11 @@
 # Mapa del código de Cancha Lab
 
-180 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
+184 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
 
 Generado con `python docs/mapa.py`. Edita las descripciones en [modulos.txt](modulos.txt).
 Los enlaces de dependencias cubren importaciones locales reconocibles en Python y JavaScript/TypeScript. Los símbolos son funciones y clases públicas de nivel superior de Python y exportaciones directas habituales de JS/TS. Las llamadas por procesos, archivos y red se explican en la guía. La ausencia de enlaces no implica que un archivo esté sin uso.
 
-[Raíz](#grupo-0) · [.github/workflows](#grupo-1) · [.openai](#grupo-2) · [android-widget](#grupo-3) · [android-widget/res/layout](#grupo-4) · [android-widget/res/xml](#grupo-5) · [android](#grupo-6) · [android/src](#grupo-7) · [app-flutter](#grupo-8) · [app-flutter/lib](#grupo-9) · [core-rust](#grupo-10) · [dist](#grupo-11) · [dist/modelo](#grupo-12) · [docs](#grupo-13) · [laboratorio](#grupo-14) · [laboratorio/calibracion](#grupo-15) · [laboratorio/contraste](#grupo-16) · [packages/modelo](#grupo-17) · [tests](#grupo-18) · [tools/actualizador-go](#grupo-19) · [tools](#grupo-20) · [web](#grupo-21) · [web/src](#grupo-22) · [windows](#grupo-23)
+[Raíz](#grupo-0) · [.github/workflows](#grupo-1) · [.openai](#grupo-2) · [android-widget](#grupo-3) · [android-widget/res/layout](#grupo-4) · [android-widget/res/xml](#grupo-5) · [android](#grupo-6) · [android/src](#grupo-7) · [app-flutter](#grupo-8) · [app-flutter/lib](#grupo-9) · [core-rust](#grupo-10) · [dist](#grupo-11) · [dist/modelo](#grupo-12) · [docs](#grupo-13) · [laboratorio](#grupo-14) · [laboratorio/calibracion](#grupo-15) · [laboratorio/contraste](#grupo-16) · [laboratorio/ml](#grupo-17) · [packages/modelo](#grupo-18) · [tests](#grupo-19) · [tools/actualizador-go](#grupo-20) · [tools](#grupo-21) · [web](#grupo-22) · [web/src](#grupo-23) · [windows](#grupo-24)
 
 <a id="grupo-0"></a>
 
@@ -335,6 +335,13 @@ Conecta el catálogo, la navegación y las vistas del análisis.
 
 - Importa · [dist/cartelera.js](../dist/cartelera.js), [dist/contexto.js](../dist/contexto.js), [dist/contraste.js](../dist/contraste.js), [dist/cuotas.js](../dist/cuotas.js), [dist/directo.js](../dist/directo.js), [dist/escudos-locales.js](../dist/escudos-locales.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/explorar.js](../dist/explorar.js), [dist/ficha-partido.js](../dist/ficha-partido.js), [dist/fuerzas.js](../dist/fuerzas.js), [dist/historial.js](../dist/historial.js), [dist/horario-historico.js](../dist/horario-historico.js), [dist/jornada.js](../dist/jornada.js), [dist/logos-ligas.js](../dist/logos-ligas.js), [dist/marcadores.js](../dist/marcadores.js), [dist/menu.js](../dist/menu.js), [dist/panel-escenarios.js](../dist/panel-escenarios.js), [dist/parte.js](../dist/parte.js), [dist/partidos.js](../dist/partidos.js), [dist/picks.js](../dist/picks.js), [dist/portada.js](../dist/portada.js), [dist/pronostico-personal.js](../dist/pronostico-personal.js), [dist/radar.js](../dist/radar.js), [dist/recomendaciones.js](../dist/recomendaciones.js), [dist/rendimiento.js](../dist/rendimiento.js), [dist/temporada.js](../dist/temporada.js), [dist/tendencias.js](../dist/tendencias.js)
 
+### [dist/aprendizaje.js](../dist/aprendizaje.js)
+
+Variables y normalización del comparador logístico 1X2 que comparten los tres clientes.
+
+- Símbolos principales · `variables`, `estimar`
+- Lo importan · [dist/contraste.js](../dist/contraste.js), [laboratorio/ml/entrenar.mjs](../laboratorio/ml/entrenar.mjs), [tests/aprendizaje.mjs](../tests/aprendizaje.mjs)
+
 ### [dist/avisos.js](../dist/avisos.js)
 
 Presenta el registro de alertas y las probabilidades durante el partido.
@@ -386,8 +393,8 @@ Recorta datos previos y aporta clasificación y contexto de eliminatorias.
 Compara Elo, Dixon-Coles y su combinación por fecha sin alterar la estimación de referencia.
 
 - Símbolos principales · `corregir`, `crearContraste`, `recorrer`, `contraste`
-- Importa · [dist/fuerzas.js](../dist/fuerzas.js), [dist/modelo/predicciones.js](../dist/modelo/predicciones.js)
-- Lo importan · [dist/app.js](../dist/app.js), [laboratorio/contraste/evaluar.mjs](../laboratorio/contraste/evaluar.mjs), [laboratorio/descanso.mjs](../laboratorio/descanso.mjs), [tests/contraste.mjs](../tests/contraste.mjs), [windows/motor.mjs](../windows/motor.mjs)
+- Importa · [dist/aprendizaje.js](../dist/aprendizaje.js), [dist/fuerzas.js](../dist/fuerzas.js), [dist/modelo/predicciones.js](../dist/modelo/predicciones.js), [dist/pesos-ml.js](../dist/pesos-ml.js)
+- Lo importan · [dist/app.js](../dist/app.js), [laboratorio/contraste/evaluar.mjs](../laboratorio/contraste/evaluar.mjs), [laboratorio/descanso.mjs](../laboratorio/descanso.mjs), [laboratorio/ml/entrenar.mjs](../laboratorio/ml/entrenar.mjs), [tests/aprendizaje.mjs](../tests/aprendizaje.mjs), [tests/contraste.mjs](../tests/contraste.mjs), [windows/motor.mjs](../windows/motor.mjs)
 
 ### [dist/coordenadas-estadios.js](../dist/coordenadas-estadios.js)
 
@@ -581,6 +588,13 @@ Integra fuerzas, configuración del escenario y cálculo de probabilidades.
 - Importa · [dist/fuerzas.js](../dist/fuerzas.js), [dist/modelo/predicciones.js](../dist/modelo/predicciones.js)
 - Lo importan · [dist/app.js](../dist/app.js), [dist/cartelera.js](../dist/cartelera.js), [dist/directo.js](../dist/directo.js), [dist/explorar.js](../dist/explorar.js), [dist/picks.js](../dist/picks.js), [dist/pulso.js](../dist/pulso.js), [dist/resumen-previo.js](../dist/resumen-previo.js), [dist/veredicto.js](../dist/veredicto.js), [laboratorio/centrales.mjs](../laboratorio/centrales.mjs), [tests/competiciones.mjs](../tests/competiciones.mjs), [tests/forma.mjs](../tests/forma.mjs), [tests/margenes.mjs](../tests/margenes.mjs), [tests/picks.mjs](../tests/picks.mjs), [tests/pronosticos.mjs](../tests/pronosticos.mjs), [tests/resumen-previo.mjs](../tests/resumen-previo.mjs), [windows/motor.mjs](../windows/motor.mjs)
 
+### [dist/pesos-ml.js](../dist/pesos-ml.js)
+
+Coeficientes fijos e indicadores de validación por torneo generados por entrenar.mjs.
+
+- Símbolos principales · `ajuste`
+- Lo importan · [dist/contraste.js](../dist/contraste.js)
+
 ### [dist/picks.js](../dist/picks.js)
 
 Ordena tres mercados previos por probabilidad y antecedentes y calcula su intersección condicionada al marcador.
@@ -739,7 +753,7 @@ Soporte de ejecución de Transcrypt para el modelo compilado.
 Adaptador del núcleo Rust con respaldo de Transcrypt.
 
 - Importa · [dist/modelo/respaldo.js](../dist/modelo/respaldo.js)
-- Lo importan · [dist/contexto.js](../dist/contexto.js), [dist/contraste.js](../dist/contraste.js), [dist/escenarios.js](../dist/escenarios.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/marcadores.js](../dist/marcadores.js), [dist/partidos.js](../dist/partidos.js), [dist/picks.js](../dist/picks.js), [dist/pulso.js](../dist/pulso.js), [evaluar_modelo.mjs](../evaluar_modelo.mjs), [laboratorio/centrales.mjs](../laboratorio/centrales.mjs), [laboratorio/descanso.mjs](../laboratorio/descanso.mjs), [laboratorio/seleccionar.mjs](../laboratorio/seleccionar.mjs), [tests/apariencia.mjs](../tests/apariencia.mjs), [tests/contraste.mjs](../tests/contraste.mjs), [tests/escenarios.mjs](../tests/escenarios.mjs), [tests/margenes.mjs](../tests/margenes.mjs), [tests/modelo-contextual.mjs](../tests/modelo-contextual.mjs), [tests/picks.mjs](../tests/picks.mjs), [tests/pulso.mjs](../tests/pulso.mjs)
+- Lo importan · [dist/contexto.js](../dist/contexto.js), [dist/contraste.js](../dist/contraste.js), [dist/escenarios.js](../dist/escenarios.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/marcadores.js](../dist/marcadores.js), [dist/partidos.js](../dist/partidos.js), [dist/picks.js](../dist/picks.js), [dist/pulso.js](../dist/pulso.js), [evaluar_modelo.mjs](../evaluar_modelo.mjs), [laboratorio/centrales.mjs](../laboratorio/centrales.mjs), [laboratorio/descanso.mjs](../laboratorio/descanso.mjs), [laboratorio/seleccionar.mjs](../laboratorio/seleccionar.mjs), [tests/apariencia.mjs](../tests/apariencia.mjs), [tests/aprendizaje.mjs](../tests/aprendizaje.mjs), [tests/contraste.mjs](../tests/contraste.mjs), [tests/escenarios.mjs](../tests/escenarios.mjs), [tests/margenes.mjs](../tests/margenes.mjs), [tests/modelo-contextual.mjs](../tests/modelo-contextual.mjs), [tests/picks.mjs](../tests/picks.mjs), [tests/pulso.mjs](../tests/pulso.mjs)
 
 ### [dist/modelo/respaldo.js](../dist/modelo/respaldo.js)
 
@@ -889,13 +903,23 @@ Reproduce cada competición y mide Brier, pérdida logarítmica y aciertos sobre
 
 <a id="grupo-17"></a>
 
+## laboratorio/ml
+
+### [laboratorio/ml/entrenar.mjs](../laboratorio/ml/entrenar.mjs)
+
+Separa el calendario de entrenamiento y prueba, ajusta el modelo y genera el informe.
+
+- Importa · [dist/aprendizaje.js](../dist/aprendizaje.js), [dist/contraste.js](../dist/contraste.js)
+
+<a id="grupo-18"></a>
+
 ## packages/modelo
 
 ### [packages/modelo/package.json](../packages/modelo/package.json)
 
 Identifica y versiona el motor publicado en GitHub Packages.
 
-<a id="grupo-18"></a>
+<a id="grupo-19"></a>
 
 ## tests
 
@@ -910,6 +934,12 @@ Comprueba posiciones, formación y sustituciones.
 Comprueba el reparto de goles con tasas extremas y equilibradas.
 
 - Importa · [dist/escenarios.js](../dist/escenarios.js), [dist/modelo/predicciones.js](../dist/modelo/predicciones.js)
+
+### [tests/aprendizaje.mjs](../tests/aprendizaje.mjs)
+
+Comprueba la separación temporal, las probabilidades y la conservación del modelo base.
+
+- Importa · [dist/aprendizaje.js](../dist/aprendizaje.js), [dist/contraste.js](../dist/contraste.js), [dist/modelo/predicciones.js](../dist/modelo/predicciones.js)
 
 ### [tests/carga.mjs](../tests/carga.mjs)
 
@@ -1113,7 +1143,7 @@ Prueba el registro anterior al inicio y la evaluación independiente de mercados
 
 - Importa · [dist/veredicto.js](../dist/veredicto.js)
 
-<a id="grupo-19"></a>
+<a id="grupo-20"></a>
 
 ## tools/actualizador-go
 
@@ -1129,7 +1159,7 @@ Actualizador Go para once ligas · main.go
 
 Actualizador Go para once ligas · main_test.go
 
-<a id="grupo-20"></a>
+<a id="grupo-21"></a>
 
 ## tools
 
@@ -1137,7 +1167,7 @@ Actualizador Go para once ligas · main_test.go
 
 Integrar compilaciones y publicación 3.4.0 · entrega.sh
 
-<a id="grupo-21"></a>
+<a id="grupo-22"></a>
 
 ## web
 
@@ -1149,7 +1179,7 @@ Interfaz TypeScript estricta · build.mjs
 
 Interfaz TypeScript estricta · tsconfig.json
 
-<a id="grupo-22"></a>
+<a id="grupo-23"></a>
 
 ## web/src
 
@@ -1163,7 +1193,7 @@ Interfaz TypeScript estricta · partidos.ts
 
 - Símbolos principales · `plantillas`, `tacticas`, `inicial`, `nombre`, `formNames`, `resumenEquipo`, `calcular`, `porcentajes`, `sofaValida`, `lecturaPrevia`, `marcadorCentral`, `margenes`
 
-<a id="grupo-23"></a>
+<a id="grupo-24"></a>
 
 ## windows
 

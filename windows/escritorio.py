@@ -1180,6 +1180,9 @@ class Vista:
             comparacion=[('Elo · local y visita',' / '.join(map(str,c['ratings'])))]
             comparacion.extend((nombre,' / '.join(f'{n:.1%}' for n in probabilidades))
                                for nombre,probabilidades in c['filas'])
+            if c.get('ml'):
+                comparacion.append((c['ml']['detalle'],''))
+                comparacion.append(('Desde julio 2026 · '+c['ml']['prueba'],''))
             comparacion.append(('Pronóstico oficial · Base. Las otras filas son experimentales.',''))
             margen_y=self.panel(x,margen_y,w,'Comparar modelos · Local / Empate / Visita',comparacion)+16
         yy=self.explorar_margen(x,margen_y,w,r['margenes'])

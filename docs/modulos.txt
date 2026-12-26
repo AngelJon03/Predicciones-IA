@@ -178,3 +178,7 @@ tests/carga.mjs|Comprueba ventanas de tiempo, calendarios parciales, deduplicaci
 laboratorio/descanso.mjs|Evalúa un ajuste por días entre partidos sin modificar el pronóstico oficial.
 dist/rotaciones.js|Compara titulares recientes por ID, detecta cambios del once y distingue jugadores en banca sin inferir lesiones.
 tests/rotaciones.mjs|Cubre muestras incompletas, duplicados, fechas futuras, plantillas estimadas y motivos de bajas.
+dist/aprendizaje.js|Variables y normalización del comparador logístico 1X2 que comparten los tres clientes.
+dist/pesos-ml.js|Coeficientes fijos e indicadores de validación por torneo generados por entrenar.mjs.
+laboratorio/ml/entrenar.mjs|Separa el calendario de entrenamiento y prueba, ajusta el modelo y genera el informe.
+tests/aprendizaje.mjs|Comprueba la separación temporal, las probabilidades y la conservación del modelo base.

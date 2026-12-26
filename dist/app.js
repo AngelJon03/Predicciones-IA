@@ -862,6 +862,17 @@ function compararMotores(liga     ,h       ,v       ,pred         ,esc          
       }
     }
     cuerpo.append(resumen,tabla);
+    // El resumen procede de los mismos pesos y partidos que usa Windows.
+    if(datos.ml){
+      const ficha=document.createElement('aside');
+      ficha.className='ensamble';
+      const titulo=document.createElement('strong'),cambio=document.createElement('span'),prueba=document.createElement('small');
+      titulo.textContent='Aprendizaje experimental · 1X2';
+      cambio.textContent=datos.ml.detalle;
+      prueba.textContent='En esta competición desde julio de 2026 · '+datos.ml.prueba;
+      ficha.append(titulo,cambio,prueba);
+      cuerpo.append(ficha);
+    }
   };
   panel.ontoggle=dibujar;
   dibujar();

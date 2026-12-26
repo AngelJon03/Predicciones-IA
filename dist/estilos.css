@@ -1091,3 +1091,6 @@ main {container:contenido / inline-size}
 .rotaciones b{display:inline-block;padding:.15rem .45rem;margin-left:.4rem;border-radius:1rem;font-size:.78rem;background:color-mix(in srgb,var(--accent) 16%,transparent)}
 .rotaciones small{display:block;color:var(--muted);line-height:1.45;margin-top:.3rem}
 .rotaciones p{margin:.55rem 0 0;border-top:1px solid var(--line);padding-top:.45rem;font-size:.92rem}
+/* El comparador conserva el color de cada tema y admite textos de varias líneas. */
+#contraste .ensamble{display:grid;gap:.36rem;border-inline-start:3px solid var(--accent);padding:.75rem;margin-bottom:.9rem;background:var(--halo);border-radius:8px;line-height:1.4;font-size:.9rem;font-variant-numeric:tabular-nums}
+#contraste .ensamble small{color:var(--muted);font-size:.82rem}

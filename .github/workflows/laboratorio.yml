@@ -2,7 +2,7 @@ name: Laboratorio de Cancha Lab
 on:
   workflow_dispatch:
   push:
-    paths: ['dist/contraste.js', 'tests/contraste.mjs', 'dist/data/ligas*.json', 'dist/data/competiciones.json', 'dist/data/rendimiento.json', 'dist/fuerzas.js', 'dist/modelo/**', 'laboratorio/**', 'evaluar_modelo.mjs', '.github/workflows/laboratorio.yml']
+    paths: ['dist/aprendizaje.js', 'dist/pesos-ml.js', 'tests/aprendizaje.mjs', 'dist/contraste.js', 'tests/contraste.mjs', 'dist/data/ligas*.json', 'dist/data/competiciones.json', 'dist/data/rendimiento.json', 'dist/fuerzas.js', 'dist/modelo/**', 'laboratorio/**', 'evaluar_modelo.mjs', '.github/workflows/laboratorio.yml']
 permissions:
   contents: read
 jobs:
@@ -24,6 +24,8 @@ jobs:
       - name: Contrastar Elo y Dixon-Coles por fecha
         run: |
           node --test tests/contraste.mjs
+          node --test tests/aprendizaje.mjs
+          node laboratorio/ml/entrenar.mjs >> "$GITHUB_STEP_SUMMARY"
           node laboratorio/contraste/evaluar.mjs >> "$GITHUB_STEP_SUMMARY"
           node --test tests/carga.mjs
           node laboratorio/descanso.mjs >> "$GITHUB_STEP_SUMMARY"

@@ -79,3 +79,6 @@ Ejecutar `node --test tests/carga.mjs` y `node laboratorio/descanso.mjs` desde l
 ### Continuidad del once 3.9
 La ficha de web y APK y el motor de Windows usan `dist/rotaciones.js` y `dist/parte.js` para cotejar los últimos cinco encuentros de la misma competición (120 días). Se consultan ESPN y su calendario cuando faltan eventos. Los cambios se calculan solo si hay un once anterior y uno actual completos. Los motivos de baja exigen reporte explícito. Las titularidades indican continuidad, sin ajuste de probabilidades. Lite conserva su simulador.
 Desde la raíz ejecuta `node --test tests/rotaciones.mjs tests/parte.mjs` con Node 24. Los módulos se distribuyen directamente en dist.
+
+## 4.0.0 · Aprendizaje 1X2
+El comparador incorpora una quinta fila experimental para encuentros con localía desde julio de 2026. La predicción base, los picks y la evaluación oficial siguen intactos. La forma se actualiza por jornada y se guarda solo durante la reconstrucción del historial. El entrenamiento se ejecuta fuera de los clientes. Para reproducir el corte de esta versión usa Node 24 y `node laboratorio/ml/entrenar.mjs --check` en el tag v4.0.0. Consulta laboratorio/ml/README.md y resultados.md antes de cambiar pesos o fechas. Si renuevas la muestra, sincroniza los textos de dist/index.html, web/src/app.ts y windows/escritorio.py.

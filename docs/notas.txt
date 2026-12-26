@@ -257,7 +257,7 @@ windows/escritorio.py|1172|829078de2bc1|Alinea el líder y el margen a la izquie
 windows/escritorio.py|1173|b27aef65e49b|Muestra las dos alternativas más altas en el lado derecho.
 windows/escritorio.py|1174|f1b3ed895534|Informa de la cantidad de partidos por equipo.
 windows/escritorio.py|1175|287dc6e53952|Explica el margen en puntos porcentuales.
-windows/escritorio.py|1186|88de3e341653|Desplaza la ficha previa para evitar superposiciones.
+windows/escritorio.py|1189|88de3e341653|Desplaza la ficha previa para evitar superposiciones.
 laboratorio/seleccionar.mjs|11|31fa25443487|Evalúa un perfil con pérdida logarítmica y una memoria nueva para cada liga.
 laboratorio/seleccionar.mjs|12|68a45287ae70|Inicializa el tamaño de la muestra y la suma de errores.
 laboratorio/seleccionar.mjs|13|12037bfe403a|Recorre las competiciones disponibles.
@@ -287,7 +287,7 @@ dist/radar.js|5|cf3d0e4b31a9|Utiliza texto plano para cualquier dato externo.
 dist/radar.js|12|d1372eb606c9|Presenta cada lectura en una tabla accesible y conserva las probabilidades ausentes.
 dist/radar.js|36|72b02f32666b|Conecta el formulario con el partido de la pantalla sin escribir en el historial.
 dist/radar.js|49|05cccdd44dd5|Oculta la comparación automática al arrancar el juego.
-windows/escritorio.py|1209|1c17d54334a5|Abre la captura manual en Tk y delega los cálculos al mismo motor de la web.
+windows/escritorio.py|1212|1c17d54334a5|Abre la captura manual en Tk y delega los cálculos al mismo motor de la web.
 cuotas_locales.py|39|3bd443853c02|Solo guarda valores escalares compatibles con JSON. Descarta infinitos y listas.
 dist/temporada.js|3|9842da53356e|Resuelve el semestre usando la fecha civil en Ciudad de México.
 dist/temporada.js|11|83331983cf70|Adelanta la etiqueta del menú tras la vuelta confirmada del torneo.
