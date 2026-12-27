@@ -407,3 +407,11 @@ Abre **Pronósticos → Análisis de partido → Comparar modelos**. En Windows 
 - **¿Mejoró el ensayo?** evalúa por separado ganador o empate, tres o más goles y ambos anotan. El ensayo debe reducir tanto el error cuadrático de las probabilidades (Brier) como la pérdida logarítmica, que penaliza mucho los errores con gran confianza. Una mejora irregular reduce ambos errores en conjunto, pero no sostiene esa ventaja en los dos periodos.
 
 Se requieren 30 partidos anteriores desde enero de 2026 para empezar a evaluar a partir de julio. Se comparan julio a septiembre de 2026 y desde octubre de 2026, con al menos 30 evaluaciones por periodo para emitir un balance. Los resultados de una fecha se incorporan juntos al final del día histórico. El [informe por torneo](../laboratorio/diagnostico/resultados.md) reconstruye lo que habría calculado el motor con el histórico disponible. Una simulación favorable no garantiza que la mejora continúe.
+
+## Historial oficial · 4.3.0
+
+En **Mis análisis** abre el historial público y elige una competición o todas. Puedes consultar los últimos 7, 30 o 90 días o todo el archivo. El periodo usa la hora de inicio del partido. Cada fila incluye la previsión y el resultado a 90 minutos. En web y Android pulsa el partido para desplegar el detalle. Tus propios análisis guardados se mantienen aparte.
+
+El recuento usa la opción más probable entre local, empate y visita. Para 3+ goles y ambos anotan evalúa el lado más probable, incluido el «no». Las probabilidades empatadas quedan fuera del denominador de ese mercado. El marcador exacto requiere acertar ambos goles. Una ausencia de datos nunca cuenta como un fallo. El archivo cubre los encuentros registrados a tiempo y puede tener huecos por cambios de horario, prórrogas o falta de cobertura.
+
+El ensayo aprende de finales confirmados antes de emitir la próxima previa. Empieza con 30 cierres generales y pasa a utilizar solo el torneo cuando reúne 30 propios. El Brier mide el error del resultado 1X2 y es mejor cuanto más bajo. No se asigna una corrección a las previas anteriores a esta versión. El modelo oficial permanece independiente. El archivo se actualiza mediante GitHub Actions, normalmente cada seis horas, y no requiere mantener abierta la aplicación.

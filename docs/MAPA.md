@@ -1,6 +1,6 @@
 # Mapa del código de Cancha Lab
 
-194 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
+197 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
 
 Generado con `python docs/mapa.py`. Edita las descripciones en [modulos.txt](modulos.txt).
 Los enlaces de dependencias cubren importaciones locales reconocibles en Python y JavaScript/TypeScript. Los símbolos son funciones y clases públicas de nivel superior de Python y exportaciones directas habituales de JS/TS. Las llamadas por procesos, archivos y red se explican en la guía. La ausencia de enlaces no implica que un archivo esté sin uso.
@@ -333,7 +333,7 @@ Distribuye titulares por línea y reconstruye cambios y tarjetas de la ficha.
 
 Conecta el catálogo, la navegación y las vistas del análisis.
 
-- Importa · [dist/cartelera.js](../dist/cartelera.js), [dist/contexto.js](../dist/contexto.js), [dist/contraste.js](../dist/contraste.js), [dist/cuotas.js](../dist/cuotas.js), [dist/directo.js](../dist/directo.js), [dist/escudos-locales.js](../dist/escudos-locales.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/explorar.js](../dist/explorar.js), [dist/ficha-partido.js](../dist/ficha-partido.js), [dist/fuerzas.js](../dist/fuerzas.js), [dist/historial.js](../dist/historial.js), [dist/horario-historico.js](../dist/horario-historico.js), [dist/jornada.js](../dist/jornada.js), [dist/logos-ligas.js](../dist/logos-ligas.js), [dist/marcadores.js](../dist/marcadores.js), [dist/menu.js](../dist/menu.js), [dist/panel-diagnostico.js](../dist/panel-diagnostico.js), [dist/panel-escenarios.js](../dist/panel-escenarios.js), [dist/panel-mapa.js](../dist/panel-mapa.js), [dist/parte.js](../dist/parte.js), [dist/partidos.js](../dist/partidos.js), [dist/picks.js](../dist/picks.js), [dist/portada.js](../dist/portada.js), [dist/pronostico-personal.js](../dist/pronostico-personal.js), [dist/radar.js](../dist/radar.js), [dist/recomendaciones.js](../dist/recomendaciones.js), [dist/rendimiento.js](../dist/rendimiento.js), [dist/temporada.js](../dist/temporada.js), [dist/tendencias.js](../dist/tendencias.js)
+- Importa · [dist/cartelera.js](../dist/cartelera.js), [dist/contexto.js](../dist/contexto.js), [dist/contraste.js](../dist/contraste.js), [dist/cuotas.js](../dist/cuotas.js), [dist/directo.js](../dist/directo.js), [dist/escudos-locales.js](../dist/escudos-locales.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/explorar.js](../dist/explorar.js), [dist/ficha-partido.js](../dist/ficha-partido.js), [dist/fuerzas.js](../dist/fuerzas.js), [dist/historial.js](../dist/historial.js), [dist/horario-historico.js](../dist/horario-historico.js), [dist/jornada.js](../dist/jornada.js), [dist/logos-ligas.js](../dist/logos-ligas.js), [dist/marcadores.js](../dist/marcadores.js), [dist/menu.js](../dist/menu.js), [dist/panel-archivo.js](../dist/panel-archivo.js), [dist/panel-diagnostico.js](../dist/panel-diagnostico.js), [dist/panel-escenarios.js](../dist/panel-escenarios.js), [dist/panel-mapa.js](../dist/panel-mapa.js), [dist/parte.js](../dist/parte.js), [dist/partidos.js](../dist/partidos.js), [dist/picks.js](../dist/picks.js), [dist/portada.js](../dist/portada.js), [dist/pronostico-personal.js](../dist/pronostico-personal.js), [dist/radar.js](../dist/radar.js), [dist/recomendaciones.js](../dist/recomendaciones.js), [dist/rendimiento.js](../dist/rendimiento.js), [dist/temporada.js](../dist/temporada.js), [dist/tendencias.js](../dist/tendencias.js)
 
 ### [dist/aprendizaje.js](../dist/aprendizaje.js)
 
@@ -341,6 +341,14 @@ Variables y normalización del comparador logístico 1X2 que comparten los tres 
 
 - Símbolos principales · `variables`, `estimar`
 - Lo importan · [dist/contraste.js](../dist/contraste.js), [laboratorio/ml/entrenar.mjs](../laboratorio/ml/entrenar.mjs), [tests/aprendizaje.mjs](../tests/aprendizaje.mjs)
+
+### [dist/archivo-oficial.js](../dist/archivo-oficial.js)
+
+Valida los cierres, calcula los errores previos y compara versiones registradas antes del inicio en los tres clientes.
+
+- Símbolos principales · `completar`, `registros`, `aprender`, `balance`
+- Importa · [dist/diagnostico.js](../dist/diagnostico.js), [dist/veredicto.js](../dist/veredicto.js)
+- Lo importan · [dist/panel-archivo.js](../dist/panel-archivo.js), [laboratorio/registrar.mjs](../laboratorio/registrar.mjs), [tests/archivo-oficial.mjs](../tests/archivo-oficial.mjs), [windows/motor.mjs](../windows/motor.mjs)
 
 ### [dist/avisos.js](../dist/avisos.js)
 
@@ -425,9 +433,9 @@ Valida y compara precios de una misma casa con el modelo en los tres clientes.
 
 Acumula errores al cerrar la jornada y contrasta la base con una distribución corregida por competición.
 
-- Símbolos principales · `mercados`, `bloque`, `crearDiagnostico`
+- Símbolos principales · `mercados`, `candidato`, `bloque`, `crearDiagnostico`
 - Importa · [dist/modelo/predicciones.js](../dist/modelo/predicciones.js)
-- Lo importan · [dist/contraste.js](../dist/contraste.js), [laboratorio/diagnostico/evaluar.mjs](../laboratorio/diagnostico/evaluar.mjs), [tests/diagnostico.mjs](../tests/diagnostico.mjs)
+- Lo importan · [dist/archivo-oficial.js](../dist/archivo-oficial.js), [dist/contraste.js](../dist/contraste.js), [laboratorio/diagnostico/evaluar.mjs](../laboratorio/diagnostico/evaluar.mjs), [tests/diagnostico.mjs](../tests/diagnostico.mjs)
 
 ### [dist/directo.js](../dist/directo.js)
 
@@ -587,6 +595,14 @@ Resume las acciones recientes para mostrar la actividad en el campo.
 - Símbolos principales · `leerMomento`, `pintarMomento`
 - Importa · [dist/posicion-vivo.js](../dist/posicion-vivo.js)
 - Lo importan · [dist/directo.js](../dist/directo.js), [dist/parte.js](../dist/parte.js), [tests/momento.mjs](../tests/momento.mjs)
+
+### [dist/panel-archivo.js](../dist/panel-archivo.js)
+
+Historial web y APK con consulta pública, filtros de fecha y torneo, paginación y detalle de la captura.
+
+- Símbolos principales · `panelArchivo`
+- Importa · [dist/archivo-oficial.js](../dist/archivo-oficial.js)
+- Lo importan · [dist/app.js](../dist/app.js)
 
 ### [dist/panel-diagnostico.js](../dist/panel-diagnostico.js)
 
@@ -775,7 +791,7 @@ Registra previsiones válidas y las evalúa con resultados y totales finales.
 
 - Símbolos principales · `clave`, `valido`, `registrar`, `final90`, `totales`, `evaluar`
 - Importa · [dist/estimaciones.js](../dist/estimaciones.js), [dist/partidos.js](../dist/partidos.js)
-- Lo importan · [dist/aciertos.js](../dist/aciertos.js), [dist/jornada.js](../dist/jornada.js), [laboratorio/registrar.mjs](../laboratorio/registrar.mjs), [tests/veredicto.mjs](../tests/veredicto.mjs), [windows/motor.mjs](../windows/motor.mjs)
+- Lo importan · [dist/aciertos.js](../dist/aciertos.js), [dist/archivo-oficial.js](../dist/archivo-oficial.js), [dist/jornada.js](../dist/jornada.js), [laboratorio/registrar.mjs](../laboratorio/registrar.mjs), [tests/veredicto.mjs](../tests/veredicto.mjs), [windows/motor.mjs](../windows/motor.mjs)
 
 <a id="grupo-12"></a>
 
@@ -799,7 +815,7 @@ Soporte de ejecución de Transcrypt para el modelo compilado.
 Adaptador del núcleo Rust con respaldo de Transcrypt.
 
 - Importa · [dist/modelo/respaldo.js](../dist/modelo/respaldo.js)
-- Lo importan · [dist/contexto.js](../dist/contexto.js), [dist/contraste.js](../dist/contraste.js), [dist/diagnostico.js](../dist/diagnostico.js), [dist/escenarios.js](../dist/escenarios.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/mapa-goles.js](../dist/mapa-goles.js), [dist/marcadores.js](../dist/marcadores.js), [dist/partidos.js](../dist/partidos.js), [dist/picks.js](../dist/picks.js), [dist/pulso.js](../dist/pulso.js), [evaluar_modelo.mjs](../evaluar_modelo.mjs), [laboratorio/centrales.mjs](../laboratorio/centrales.mjs), [laboratorio/descanso.mjs](../laboratorio/descanso.mjs), [laboratorio/seleccionar.mjs](../laboratorio/seleccionar.mjs), [tests/apariencia.mjs](../tests/apariencia.mjs), [tests/aprendizaje.mjs](../tests/aprendizaje.mjs), [tests/contraste.mjs](../tests/contraste.mjs), [tests/diagnostico.mjs](../tests/diagnostico.mjs), [tests/escenarios.mjs](../tests/escenarios.mjs), [tests/mapa-goles.mjs](../tests/mapa-goles.mjs), [tests/margenes.mjs](../tests/margenes.mjs), [tests/modelo-contextual.mjs](../tests/modelo-contextual.mjs), [tests/picks.mjs](../tests/picks.mjs), [tests/pulso.mjs](../tests/pulso.mjs)
+- Lo importan · [dist/contexto.js](../dist/contexto.js), [dist/contraste.js](../dist/contraste.js), [dist/diagnostico.js](../dist/diagnostico.js), [dist/escenarios.js](../dist/escenarios.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/mapa-goles.js](../dist/mapa-goles.js), [dist/marcadores.js](../dist/marcadores.js), [dist/partidos.js](../dist/partidos.js), [dist/picks.js](../dist/picks.js), [dist/pulso.js](../dist/pulso.js), [evaluar_modelo.mjs](../evaluar_modelo.mjs), [laboratorio/centrales.mjs](../laboratorio/centrales.mjs), [laboratorio/descanso.mjs](../laboratorio/descanso.mjs), [laboratorio/seleccionar.mjs](../laboratorio/seleccionar.mjs), [tests/apariencia.mjs](../tests/apariencia.mjs), [tests/aprendizaje.mjs](../tests/aprendizaje.mjs), [tests/archivo-oficial.mjs](../tests/archivo-oficial.mjs), [tests/contraste.mjs](../tests/contraste.mjs), [tests/diagnostico.mjs](../tests/diagnostico.mjs), [tests/escenarios.mjs](../tests/escenarios.mjs), [tests/mapa-goles.mjs](../tests/mapa-goles.mjs), [tests/margenes.mjs](../tests/margenes.mjs), [tests/modelo-contextual.mjs](../tests/modelo-contextual.mjs), [tests/picks.mjs](../tests/picks.mjs), [tests/pulso.mjs](../tests/pulso.mjs)
 
 ### [dist/modelo/respaldo.js](../dist/modelo/respaldo.js)
 
@@ -919,7 +935,7 @@ Genera muestras cronológicas sin incorporar resultados del mismo día.
 
 Registra pronósticos públicos previos para su evaluación posterior.
 
-- Importa · [dist/jornada.js](../dist/jornada.js), [dist/veredicto.js](../dist/veredicto.js)
+- Importa · [dist/archivo-oficial.js](../dist/archivo-oficial.js), [dist/jornada.js](../dist/jornada.js), [dist/veredicto.js](../dist/veredicto.js)
 
 ### [laboratorio/rendimiento.R](../laboratorio/rendimiento.R)
 
@@ -1002,6 +1018,12 @@ Comprueba el reparto de goles con tasas extremas y equilibradas.
 Comprueba la separación temporal, las probabilidades y la conservación del modelo base.
 
 - Importa · [dist/aprendizaje.js](../dist/aprendizaje.js), [dist/contraste.js](../dist/contraste.js), [dist/modelo/predicciones.js](../dist/modelo/predicciones.js)
+
+### [tests/archivo-oficial.mjs](../tests/archivo-oficial.mjs)
+
+Verifica ceros, horarios, cierres inmutables, separación temporal del aprendizaje y ausencia de ensayos previos.
+
+- Importa · [dist/archivo-oficial.js](../dist/archivo-oficial.js), [dist/modelo/predicciones.js](../dist/modelo/predicciones.js)
 
 ### [tests/carga.mjs](../tests/carga.mjs)
 
@@ -1296,7 +1318,7 @@ Interfaz nativa Tk y Pillow, caché mensual, consultas y comunicación con Node.
 
 Recibe JSON por entrada estándar y devuelve cálculos compartidos con la web.
 
-- Importa · [dist/carga.js](../dist/carga.js), [dist/clima.js](../dist/clima.js), [dist/contexto.js](../dist/contexto.js), [dist/contraste.js](../dist/contraste.js), [dist/cuotas.js](../dist/cuotas.js), [dist/escenarios.js](../dist/escenarios.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/historial.js](../dist/historial.js), [dist/jornada.js](../dist/jornada.js), [dist/lectura-mapa.js](../dist/lectura-mapa.js), [dist/parte.js](../dist/parte.js), [dist/partidos.js](../dist/partidos.js), [dist/picks.js](../dist/picks.js), [dist/portada.js](../dist/portada.js), [dist/pulso.js](../dist/pulso.js), [dist/resumen-previo.js](../dist/resumen-previo.js), [dist/rotaciones.js](../dist/rotaciones.js), [dist/temporada.js](../dist/temporada.js), [dist/var.js](../dist/var.js), [dist/veredicto.js](../dist/veredicto.js)
+- Importa · [dist/archivo-oficial.js](../dist/archivo-oficial.js), [dist/carga.js](../dist/carga.js), [dist/clima.js](../dist/clima.js), [dist/contexto.js](../dist/contexto.js), [dist/contraste.js](../dist/contraste.js), [dist/cuotas.js](../dist/cuotas.js), [dist/escenarios.js](../dist/escenarios.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/historial.js](../dist/historial.js), [dist/jornada.js](../dist/jornada.js), [dist/lectura-mapa.js](../dist/lectura-mapa.js), [dist/parte.js](../dist/parte.js), [dist/partidos.js](../dist/partidos.js), [dist/picks.js](../dist/picks.js), [dist/portada.js](../dist/portada.js), [dist/pulso.js](../dist/pulso.js), [dist/resumen-previo.js](../dist/resumen-previo.js), [dist/rotaciones.js](../dist/rotaciones.js), [dist/temporada.js](../dist/temporada.js), [dist/var.js](../dist/var.js), [dist/veredicto.js](../dist/veredicto.js)
 
 ### [windows/prueba.py](../windows/prueba.py)
 

@@ -1,3 +1,4 @@
+import {panelArchivo} from './panel-archivo.js';
 import {panelDiagnostico} from './panel-diagnostico.js';
 import {panelMapa} from './panel-mapa.js';
 import type {Liga,Partido,Resumen,Escenario} from './partidos.js';
@@ -559,6 +560,7 @@ function elegir(pref=liga,club:string|null=null){
   $('matchForm').onsubmit=e=>{e.preventDefault();const l=elegida(),h=$('selH').value,v=$('selV').value;cambiar(l,h,v);modal.close();$('title').focus();};
 }
 function pintarGuardados(){
+  panelArchivo($('archivoOficial'),ligas);
   const tarjetas=guardados.map((item,i)=>{
     const competicion=ligas.find(l=>l.id===item.liga);
     const equipos=clubConEscudo(item.local,competicion)+' vs. '+clubConEscudo(item.visita,competicion);

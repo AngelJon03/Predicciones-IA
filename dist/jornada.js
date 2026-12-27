@@ -75,10 +75,11 @@ export function buscarCruce(datos,liga,local,visita,idPreferido=null){
 
 export function crearFuenteJornada(){
   const cache=new Map();
-  return async function leer(grupos,ahora,signal,{forzar=false,partido=null,diasFuturos=0,agenda=false,historial=false}={}){
+  return async function leer(grupos,ahora,signal,{forzar=false,partido=null,diasFuturos=0,agenda=false,historial=false,diasArchivo=7}={}){
     const hoy=diasFuturos>0?[diaProveedor(ahora).slice(0,6),diaProveedor(new Date(finVentana(ahora,diasFuturos)-1)).slice(0,6)]:fechasConsulta(ahora);
     if(agenda)hoy.push(diaProveedor(new Date(+ahora-8*3600000)).slice(0,6));
-    if(historial)hoy.push(diaProveedor(new Date(+ahora-8*86400000)).slice(0,6));
+    if(historial)for(let i=0;i<=diasArchivo+1;i+=7)hoy.push(diaProveedor(new Date(+ahora-i*86400000)).slice(0,6));
+    if(historial)hoy.push(diaProveedor(new Date(+ahora-(diasArchivo+1)*86400000)).slice(0,6));
     const tareas=grupos.flatMap(liga=>{
       const dias=new Set(hoy);
       if(!diasFuturos && partido?.liga.id===liga.id)dias.add(diaProveedor(partido.fecha));
@@ -119,7 +120,7 @@ export function crearFuenteJornada(){
       for(const e of r.eventos){
         const enCurso=agenda&&(e.competitions?.[0]?.status||e.status)?.type?.state==='in';
         const pasado=historial&&(e.competitions?.[0]?.status||e.status)?.type?.state==='post';
-        if(pasado&&(Date.parse(e.date)>+ahora||+ahora-Date.parse(e.date)>7*86400000))continue;
+        if(pasado&&(Date.parse(e.date)>+ahora||+ahora-Date.parse(e.date)>diasArchivo*86400000))continue;
         const conservar=pasado?String(e.id):partido?.liga.id===r.liga.id?partido.id:null;
         const p=normalizarPartido(e,r.liga,ahora,conservar,enCurso||pasado?0:diasFuturos);
         if(pasado&&p?.fase!=='final')continue;

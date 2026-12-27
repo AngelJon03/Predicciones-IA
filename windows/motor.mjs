@@ -1,3 +1,4 @@
+import {registros,balance} from '../dist/archivo-oficial.js';
 import {lecturaMapa} from '../dist/lectura-mapa.js';
 import {crearHistorialOnce,rotacion} from '../dist/rotaciones.js';
 import {extraerParte} from '../dist/parte.js';
@@ -103,6 +104,10 @@ if(req.historiaOnce){
     Number.isFinite(tiempo.viento)?'Viento '+tiempo.viento+' km/h':null].filter(Boolean).join(' · ');
   console.log(JSON.stringify({filas:filasCarga(datos),clima,ambiente:entorno(tiempo),
     parcial:datos.some(x=>!x||x.parcial),corto:datos.map(x=>Boolean(x?.corto))}));
+ }else if(req.archivo){
+  const filas=registros(req.archivo);
+  if(!filas.length)throw Error('Archivo vacío');
+  console.log(JSON.stringify(balance(filas,req.liga,req.dias,+ahora)));
 }else if(req.portada){
   // Enviar claves en vez de duplicar las fichas de partido en el puente con Tk.
   const datos=agenda();

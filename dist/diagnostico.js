@@ -8,7 +8,7 @@ const porcentaje=x=>(100*x).toFixed(1).replace('.',',')+'%';
 
 // Inclina la distribución conjunta, no cinco porcentajes independientes.
 // 100 partidos de regularización y un límite por señal reducen reacciones a rachas.
-function candidato(p,errores,n){
+export function candidato(p,errores,n){
   if(n<30)return base(p);
   const peso=errores.map(s=>Math.exp(Math.max(-.12,Math.min(.12,2*s/(100+n)))));
   const casa=reparto(p[3]),fuera=reparto(p[4]),out=vector();

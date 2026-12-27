@@ -192,3 +192,6 @@ dist/diagnostico.js|Acumula errores al cerrar la jornada y contrasta la base con
 dist/panel-diagnostico.js|Presenta en web y APK las frecuencias del torneo y el ensayo exclusivo de la ficha.
 laboratorio/diagnostico/evaluar.mjs|Reconstruye el catálogo en orden temporal y genera el informe de errores para GitHub Actions.
 tests/diagnostico.mjs|Verifica la separación de jornadas, los umbrales y la respuesta a cambios de tendencia.
+dist/archivo-oficial.js|Valida los cierres, calcula los errores previos y compara versiones registradas antes del inicio en los tres clientes.
+dist/panel-archivo.js|Historial web y APK con consulta pública, filtros de fecha y torneo, paginación y detalle de la captura.
+tests/archivo-oficial.mjs|Verifica ceros, horarios, cierres inmutables, separación temporal del aprendizaje y ausencia de ensayos previos.

@@ -22,13 +22,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - run: node --test tests/archivo-oficial.mjs tests/veredicto.mjs
       - run: node laboratorio/registrar.mjs registro/previas.json
-      - name: Guardar solo las nuevas previsiones
+      - name: Guardar previas, ensayos y cierres verificados
         working-directory: registro
         run: |
           if git diff --quiet -- previas.json; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add previas.json
-          git commit -m 'Registrar pronósticos antes del partido'
+          git commit -m 'Registrar previas y finales verificados'
           git push origin HEAD:pronosticos-publicos

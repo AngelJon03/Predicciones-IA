@@ -1127,3 +1127,19 @@ main {container:contenido / inline-size}
 .diagnostico div{display:flex;justify-content:space-between;align-items:center;gap:.6rem;font-size:.83rem;margin:.65rem 0}
 .diagnostico div b{text-align:right}
 @media(max-width:370px){#contraste summary small{float:none;margin-inline-start:.35rem;font-size:.7rem}.diagnostico{padding:.55rem}}
+/* Historial público independiente de las tarjetas privadas del navegador. */
+#archivoOficial{margin-bottom:1rem;font-variant-numeric:tabular-nums}
+.archivo-controles,.archivo-nav{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;margin:.85rem 0}
+.archivo-controles select{flex:1 1 150px;min-width:0;max-width:100%;min-height:44px}
+.archivo-nav{justify-content:space-between;font-size:.85rem}
+.archivo-tasas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(142px,100%),1fr));gap:.65rem;margin:1rem 0}
+.archivo-tasas div,#archivoOficial .ensamble{display:grid;gap:.4rem;padding:.85rem;border-radius:12px;background:linear-gradient(125deg,var(--halo),transparent);border:1px solid var(--line)}
+.archivo-tasas strong{font-size:1.15rem}
+#archivoOficial small{color:var(--muted)}
+.archivo-fila{border-top:1px solid var(--line)}
+.archivo-fila summary{display:grid;gap:.3rem;cursor:pointer;padding:.85rem 0}
+.archivo-fila summary b::after{content:"  ＋";color:var(--accent)}
+.archivo-fila[open] summary b::after{content:"  −"}
+.archivo-fila .acerto,.archivo-fila .fallo{font-weight:700;font-size:.88rem}
+.archivo-fila .acerto{color:light-dark(#046b41,#6de7ac)}
+.archivo-fila .fallo{color:light-dark(#ac1633,#ff909b)}

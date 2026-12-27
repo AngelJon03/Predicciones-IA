@@ -264,6 +264,10 @@ class Vista:
         self.rotando,self.orden=self.movimiento,[]
         w.after(5000,self.rotar_portada)
         self.dia,self.acciones,self.cache,self.lote=None,[],{},False
+        self.archivo_publico=None
+        self.archivo_dias=self.archivo_pagina=0
+        self.archivo_estado=''
+        self.archivo_id=0
         self.simliga='premier'
         self.club=[0,1]
         self.opciones=dict(lh=0,lv=0,th=0,tv=0)
@@ -406,10 +410,63 @@ class Vista:
         self.favs=nuevos
         self.repintar()
 
+    def consultar_archivo(self,dias=None):
+        """Carga y filtra el histórico fuera de Tk. Descarta respuestas de filtros previos."""
+        if dias is not None:
+            self.archivo_dias=dias
+        self.archivo_pagina=0
+        self.archivo_id+=1
+        token,liga,periodo=self.archivo_id,self.liga,self.archivo_dias
+        self.archivo_estado='Consultando el historial…'
+        self.archivo_publico=None
+        def leer():
+            with urlopen('https://raw.githubusercontent.com/AngelJon03/Predicciones-IA/pronosticos-publicos/previas.json',timeout=12) as r:
+                return motor(archivo=json.load(r),liga=liga,dias=periodo)
+        def terminar(dato):
+            if token!=self.archivo_id:
+                return
+            self.archivo_estado='Archivo no disponible' if isinstance(dato,Exception) else ''
+            self.archivo_publico=dato if isinstance(dato,dict) else None
+            self.repintar()
+        self.tarea(leer,terminar)
+        self.repintar()
+
+    def historial_oficial(self,x,y,w):
+        """Muestra los aciertos públicos y ocho finales por página sin alterar favoritos."""
+        paso=(w-12)//4
+        for i,n in enumerate([0,7,30,90]):
+            self.boton(x+i*paso,y,paso-4,str(n)+' días' if n else 'Historial total',partial(self.consultar_archivo,n),self.archivo_dias==n)
+        y+=54
+        b=self.archivo_publico
+        if not b:
+            self.texto(x,y+20,self.archivo_estado,16,self.grey)
+            return y+60
+        lista=b['lista']
+        filas=[(f"{len(lista)} finales · {b['pendientes']} por jugar · {b['sinVerificar']} sin final verificado",'')]
+        filas.extend((t['nombre'],t['valor']) for t in b['tasas'])
+        filas.append((b['comparacion'],''))
+        inicio=self.archivo_pagina*8
+        for f in lista[inicio:inicio+8]:
+            fecha_local=datetime.fromtimestamp(f['inicio']/1000).strftime('%d/%m/%Y %H:%M')
+            filas.append((f"{fecha_local} · {f['equipos']} · {f['real']}",f['estado']))
+            creado=datetime.fromtimestamp(f['creado']/1000).strftime('%d/%m/%Y %H:%M')
+            filas.append((f"Previa {creado} · {f['version']}",f['eleccion']))
+            filas.append(('Oficial 1X2 · '+f['oficial'],f['marcador']))
+            if f['alternativa']:
+                filas.append(('Ensayo 1X2 · '+f['alternativa'],f['muestra']))
+        y=self.panel(x,y,w,'Historial oficial · 90 minutos',filas)+8
+        if inicio:
+            self.boton(x,y,135,'Anterior',partial(self.cambiar,'archivo_pagina',self.archivo_pagina-1))
+        if inicio+8<len(lista):
+            self.boton(x+w-135,y,135,'Siguiente',partial(self.cambiar,'archivo_pagina',self.archivo_pagina+1))
+        return y+65
+
     def modo(self,i):
         self.turno+=1
         self.detalle=self.liga=self.dia=None
         self.tab,self.pos=i,0
+        if i==3:
+            self.consultar_archivo()
         self.buscar.delete(0,'end')
         self.repintar()
         if i==1 and self.online:
@@ -436,6 +493,8 @@ class Vista:
 
     def cambiar(self,k,v):
         setattr(self,k,v)
+        if k=="liga" and self.tab==3:
+            self.consultar_archivo()
         if k=='grafica' and self.movimiento:
             self.animacion=monotonic()
         if k in ('color','compacta','op_avisos'):
@@ -893,6 +952,8 @@ class Vista:
         self.texto(x+w-20,y+153,'Simular partido',16,self.claro,0,'r')
         self.zona(x+w-160,y+133,150,40,partial(self.modo,4))
         yy=y+210
+        if self.tab==3:
+            yy=self.historial_oficial(x,yy,w)
         if self.tab==0 and partidos:
             self.texto(x,yy,'Pronóstico previo a 90 minutos. El análisis completo puede sumar resultados recientes.',15,self.grey)
             yy+=18
