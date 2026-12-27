@@ -1187,6 +1187,20 @@ class Vista:
                 comparacion.append(('Desde julio 2026 · '+c['ml']['prueba'],''))
             comparacion.append(('Pronóstico oficial · Base. Las otras filas son experimentales.',''))
             margen_y=self.panel(x,margen_y,w,'Comparar modelos · Local / Empate / Visita',comparacion)+16
+            # La primera columna de cifras resume el torneo. La segunda pareja
+            # pertenece al partido abierto y nunca se guarda como pronóstico oficial.
+            if c.get('diagnostico'):
+                d=c['diagnostico']
+                filas_diag=[(f"{d['n']} partidos desde julio de 2026",''),
+                            (d['detalle'],''),('Historial · previsto / observado','')]
+                for titulo,a,b in [('', 'previsto','real'),('Este partido · oficial / ensayo','partido','ensayo')]:
+                    if titulo:
+                        filas_diag.append((titulo,''))
+                    filas_diag.extend((f['nombre'],f[a]+' / '+f[b]) for f in d['filas'])
+                filas_diag.append(('Jul–sep 2026 y desde octubre · mínimo 30 por periodo',''))
+                filas_diag.extend(zip(['1X2','3+ goles','Ambos anotan'],d['balance']))
+                filas_diag.append(('El ensayo no cambia el pronóstico oficial.',''))
+                margen_y=self.panel(x,margen_y,w,'¿Dónde falla el modelo?',filas_diag)+16
         if r.get("mapa"):
             margen_y=self.mapa_partido(x,margen_y,w,r["mapa"])+16
         yy=self.explorar_margen(x,margen_y,w,r['margenes'])

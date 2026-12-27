@@ -2,7 +2,7 @@ name: Laboratorio de Cancha Lab
 on:
   workflow_dispatch:
   push:
-    paths: ['dist/*mapa*.js', 'tests/mapa-goles.mjs', 'dist/aprendizaje.js', 'dist/pesos-ml.js', 'tests/aprendizaje.mjs', 'dist/contraste.js', 'tests/contraste.mjs', 'dist/data/ligas*.json', 'dist/data/competiciones.json', 'dist/data/rendimiento.json', 'dist/fuerzas.js', 'dist/modelo/**', 'laboratorio/**', 'evaluar_modelo.mjs', '.github/workflows/laboratorio.yml']
+    paths: ['dist/*diagnostico.js', 'tests/diagnostico.mjs', 'dist/*mapa*.js', 'tests/mapa-goles.mjs', 'dist/aprendizaje.js', 'dist/pesos-ml.js', 'tests/aprendizaje.mjs', 'dist/contraste.js', 'tests/contraste.mjs', 'dist/data/ligas*.json', 'dist/data/competiciones.json', 'dist/data/rendimiento.json', 'dist/fuerzas.js', 'dist/modelo/**', 'laboratorio/**', 'evaluar_modelo.mjs', '.github/workflows/laboratorio.yml']
 permissions:
   contents: read
 jobs:
@@ -24,6 +24,8 @@ jobs:
       - name: Contrastar Elo y Dixon-Coles por fecha
         run: |
           node --test tests/contraste.mjs
+          node --test tests/diagnostico.mjs
+          node laboratorio/diagnostico/evaluar.mjs >> "$GITHUB_STEP_SUMMARY"
           node --test tests/mapa-goles.mjs
           node laboratorio/mapa.mjs
           node --test tests/aprendizaje.mjs

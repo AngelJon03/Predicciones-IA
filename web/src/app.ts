@@ -1,3 +1,4 @@
+import {panelDiagnostico} from './panel-diagnostico.js';
 import {panelMapa} from './panel-mapa.js';
 import type {Liga,Partido,Resumen,Escenario} from './partidos.js';
 // Interoperabilidad con los proveedores JS que aún no declaran sus respuestas.
@@ -864,6 +865,7 @@ function compararMotores(liga:Liga,h:string,v:string,pred:number[],esc:Escenario
       }
     }
     cuerpo.append(resumen,tabla);
+    if(datos.diagnostico)cuerpo.append(panelDiagnostico(datos.diagnostico));
     // El resumen procede de los mismos pesos y partidos que usa Windows.
     if(datos.ml){
       const ficha=document.createElement('aside');

@@ -1117,3 +1117,13 @@ main {container:contenido / inline-size}
   @keyframes entradaMapa{from{opacity:.45;transform:translateY(3px)}}
 }
 .mapa-historia{white-space:pre-line;line-height:1.6;background:var(--halo);padding:.75rem;border-inline-start:3px solid var(--accent);border-radius:8px;margin-bottom:.8rem;font-size:.86rem}
+/* Panel de auditoría por liga. Usa el contraste del tema activo. */
+.diagnostico{margin:.8rem 0;padding:.85rem;border-radius:12px;background:linear-gradient(135deg,var(--halo),transparent 65%);border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.diagnostico h3{font-size:1.14rem;margin:0 0 .4rem}
+.diagnostico small{display:block;color:var(--muted);line-height:1.45;font-size:.82rem}
+.diagnostico strong{display:block;border-inline-start:3px solid var(--accent);padding:.3rem .65rem;margin:.85rem 0;font-size:.95rem}
+.diagnostico caption{text-align:left;font-weight:700;font-size:.9rem;padding:.4rem 0}
+.diagnostico thead{color:var(--muted)}
+.diagnostico div{display:flex;justify-content:space-between;align-items:center;gap:.6rem;font-size:.83rem;margin:.65rem 0}
+.diagnostico div b{text-align:right}
+@media(max-width:370px){#contraste summary small{float:none;margin-inline-start:.35rem;font-size:.7rem}.diagnostico{padding:.55rem}}

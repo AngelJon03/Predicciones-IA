@@ -397,3 +397,13 @@ En **Pronósticos**, abre un encuentro y despliega **Mapa de marcadores**. Combi
 Cada equipo tiene su propia muestra de hasta cinco partidos con la misma localía. En campo neutral se admiten ambas sedes. La visita se lee desde su lado, así que una selección de victoria local mide cuántas veces perdió fuera. No sumes las dos series porque un cruce puede aparecer en ambas.
 
 El recuadro histórico agrupa 4,897 partidos de 18 competiciones de enero a noviembre de 2026. Para fechas desde diciembre compara la misma selección en intervalos de diez puntos, con límite superior excluido salvo el 100 %. **Estimado** es el promedio de las probabilidades históricas de ese grupo. **Observado** mide la frecuencia real. Se omite el porcentaje observado con menos de 30 partidos. Es una referencia global y no una garantía para un equipo concreto. No se modifica el modelo oficial.
+
+## ¿Dónde falla el modelo? · 4.2.0
+
+Abre **Pronósticos → Análisis de partido → Comparar modelos**. En Windows busca el panel debajo de la comparación. Se requiere historial previo suficiente. El diagnóstico se omite en sede neutral y en entradas manuales.
+
+- **Historial de la liga** muestra el promedio de la probabilidad base y la frecuencia observada de cada resultado. La diferencia más grande aparece destacada. Puede deberse al azar, sobre todo con pocos partidos.
+- **Para este partido** compara la estimación oficial con una corrección experimental que aprende de errores anteriores del torneo. Solo la oficial alimenta los pronósticos, mapas y veredictos.
+- **¿Mejoró el ensayo?** evalúa por separado ganador o empate, tres o más goles y ambos anotan. El ensayo debe reducir tanto el error cuadrático de las probabilidades (Brier) como la pérdida logarítmica, que penaliza mucho los errores con gran confianza. Una mejora irregular reduce ambos errores en conjunto, pero no sostiene esa ventaja en los dos periodos.
+
+Se requieren 30 partidos anteriores desde enero de 2026 para empezar a evaluar a partir de julio. Se comparan julio a septiembre de 2026 y desde octubre de 2026, con al menos 30 evaluaciones por periodo para emitir un balance. Los resultados de una fecha se incorporan juntos al final del día histórico. El [informe por torneo](../laboratorio/diagnostico/resultados.md) reconstruye lo que habría calculado el motor con el histórico disponible. Una simulación favorable no garantiza que la mejora continúe.
