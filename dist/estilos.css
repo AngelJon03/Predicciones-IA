@@ -1094,3 +1094,26 @@ main {container:contenido / inline-size}
 /* El comparador conserva el color de cada tema y admite textos de varias líneas. */
 #contraste .ensamble{display:grid;gap:.36rem;border-inline-start:3px solid var(--accent);padding:.75rem;margin-bottom:.9rem;background:var(--halo);border-radius:8px;line-height:1.4;font-size:.9rem;font-variant-numeric:tabular-nums}
 #contraste .ensamble small{color:var(--muted);font-size:.82rem}
+
+/* Mapa de marcadores. Escala relativa para distinguir las celdas incluso con filtros. */
+.mapa-goles{container-type:inline-size;margin:.75rem 0;padding:0 .75rem;border:1px solid var(--line);border-radius:14px;background:linear-gradient(135deg,var(--halo),transparent 50%);font-variant-numeric:tabular-nums}
+.mapa-goles summary{cursor:pointer;font-weight:700;padding:.95rem 0}
+.mapa-goles summary small{float:right;color:var(--muted)}
+.mapa-filtros{display:grid;grid-template-columns:1fr 1.35fr;gap:.5rem}
+.mapa-filtros label{min-width:0;font-size:.82rem;color:var(--muted)}
+.mapa-filtros select{display:block;width:100%;min-width:0;min-height:44px;margin-top:.25rem;padding-inline:.4rem;font-size:clamp(.78rem,4cqi,1rem);color:var(--text);background-color:var(--panel)}
+.mapa-total{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin:.8rem 0;font-size:.92rem}
+.mapa-valor{font-size:1.55rem}
+.mapa-celdas table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:2px;font-size:clamp(9px,3.52cqi,14px)}
+.mapa-celdas :is(th,td){text-align:center;padding:0;height:clamp(30px,10cqi,48px);border:0;border-radius:5px;white-space:nowrap}
+.mapa-celdas th{color:var(--muted)}
+.mapa-celdas td{background:color-mix(in srgb,var(--accent) var(--masa,0%),transparent)}
+.mapa-celdas .pico{box-shadow:inset 0 0 0 2px var(--accent);font-weight:800}
+.mapa-goles p{font-size:.82rem;line-height:1.45;color:var(--muted);margin:.45rem 0 .9rem}
+.mapa-goles b{font-size:.9rem}
+.mapa-top,.mapa-forma{font-size:clamp(.78rem,3.8cqi,.95rem);margin:.35rem 0 .8rem;white-space:pre-wrap}
+@media(prefers-reduced-motion:no-preference){
+  .mapa-celdas table{animation:entradaMapa .22s ease-out}
+  @keyframes entradaMapa{from{opacity:.45;transform:translateY(3px)}}
+}
+.mapa-historia{white-space:pre-line;line-height:1.6;background:var(--halo);padding:.75rem;border-inline-start:3px solid var(--accent);border-radius:8px;margin-bottom:.8rem;font-size:.86rem}

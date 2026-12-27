@@ -1,3 +1,4 @@
+import {panelMapa} from './panel-mapa.js';
 import type {Liga,Partido,Resumen,Escenario} from './partidos.js';
 // Interoperabilidad con los proveedores JS que aún no declaran sus respuestas.
 type Legacy=any;
@@ -492,6 +493,7 @@ function pintar(){
   comparacion.textContent=lectura.comparacion;
   origen.textContent=lectura.base;
   $('lecturaPrevia').replaceChildren(tituloLectura,brecha,comparacion,origen);
+  panelMapa($('mapaGoles'),idActual(),pred,esc.manual?[]:base.partidos,local,visita,esc.neutral,esc.manual?null:(base.fechaPronostico||base.hasta));
   mostrarMargenes(pred);
   compararMotores(base,local,visita,pred,esc);
   const diferencia=$('diferenciaEscenario');

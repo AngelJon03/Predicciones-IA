@@ -389,3 +389,11 @@ El clima se consulta en Open-Meteo con la ubicación del estadio. Antes del part
 [Cómo colaborar](../CONTRIBUTING.md) · [Código de conducta](../CODE_OF_CONDUCT.md) · [Reportar un problema](https://github.com/AngelJon03/Predicciones-IA/issues/new) · [Personas que contribuyen](https://github.com/AngelJon03/Predicciones-IA/graphs/contributors)
 
 Los pronósticos son estimaciones. Los resultados históricos no garantizan aciertos futuros.
+
+## Mapa de marcadores · 4.1.0
+
+En **Pronósticos**, abre un encuentro y despliega **Mapa de marcadores**. Combina un resultado y una condición de goles. Por ejemplo, con **Local** y **Ambos anotan**, un 2–1 cuenta y un 1–0 queda fuera. El cálculo suma los marcadores compatibles a 90 minutos. Cada celda conserva su probabilidad sobre el partido completo. La intensidad se ajusta al máximo visible. El contorno marca la celda más probable y 5+ agrupa resultados.
+
+Cada equipo tiene su propia muestra de hasta cinco partidos con la misma localía. En campo neutral se admiten ambas sedes. La visita se lee desde su lado, así que una selección de victoria local mide cuántas veces perdió fuera. No sumes las dos series porque un cruce puede aparecer en ambas.
+
+El recuadro histórico agrupa 4,897 partidos de 18 competiciones de enero a noviembre de 2026. Para fechas desde diciembre compara la misma selección en intervalos de diez puntos, con límite superior excluido salvo el 100 %. **Estimado** es el promedio de las probabilidades históricas de ese grupo. **Observado** mide la frecuencia real. Se omite el porcentaje observado con menos de 30 partidos. Es una referencia global y no una garantía para un equipo concreto. No se modifica el modelo oficial.

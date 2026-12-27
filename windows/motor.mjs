@@ -1,3 +1,4 @@
+import {lecturaMapa} from '../dist/lectura-mapa.js';
 import {crearHistorialOnce,rotacion} from '../dist/rotaciones.js';
 import {extraerParte} from '../dist/parte.js';
 import {crearCarga,filasCarga} from '../dist/carga.js';
@@ -76,7 +77,7 @@ function analizar(req){
   const pares=leer('h2h/'+l.id).pares[claveCruce(l,h,v)]||[];
   const historial=pares.filter(x=>x[0]<base.fechaPronostico).slice(0,5)
     .map(([d,a,b,x,y])=>[d,ids.get(String(a)),ids.get(String(b)),x,y]);
-  return {...resultado,margenes:margenes(pred),lecturaPrevia:lecturaPrevia(pred,muestras),escenarios:desglose(pred,base.partidos,h,v),pred,porcentajes:porcentajes(pred.slice(0,3)),muestras,extras,
+  return {...resultado,mapa:lecturaMapa(pred,base.partidos,h,v,opciones.neutral,base.fechaPronostico),margenes:margenes(pred),lecturaPrevia:lecturaPrevia(pred,muestras),escenarios:desglose(pred,base.partidos,h,v),pred,porcentajes:porcentajes(pred.slice(0,3)),muestras,extras,
     forma:[hogar.forma,fuera.forma],impacto:modelo.impacto(),historial,hasta:base.hasta};
 }
 // Una sola llamada por grupo de tarjetas visibles.

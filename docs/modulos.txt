@@ -182,3 +182,9 @@ dist/aprendizaje.js|Variables y normalización del comparador logístico 1X2 que
 dist/pesos-ml.js|Coeficientes fijos e indicadores de validación por torneo generados por entrenar.mjs.
 laboratorio/ml/entrenar.mjs|Separa el calendario de entrenamiento y prueba, ajusta el modelo y genera el informe.
 tests/aprendizaje.mjs|Comprueba la separación temporal, las probabilidades y la conservación del modelo base.
+dist/mapa-goles.js|Distribución conjunta por signo y goles, matriz 6 × 6 y series por sede.
+dist/panel-mapa.js|Controles y tabla accesible del mapa en web y Android.
+dist/lectura-mapa.js|Textos compartidos y corte temporal de la comparación histórica.
+dist/referencia-mapa.js|Conteos agregados de enero a noviembre de 2026 por intervalo y selección.
+laboratorio/mapa.mjs|Reconstrucción cronológica de la referencia histórica sin datos del mismo día.
+tests/mapa-goles.mjs|Comprueba marginales, muestras, celdas 5+ y separación temporal.

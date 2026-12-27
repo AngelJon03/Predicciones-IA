@@ -82,3 +82,7 @@ Desde la raíz ejecuta `node --test tests/rotaciones.mjs tests/parte.mjs` con No
 
 ## 4.0.0 · Aprendizaje 1X2
 El comparador incorpora una quinta fila experimental para encuentros con localía desde julio de 2026. La predicción base, los picks y la evaluación oficial siguen intactos. La forma se actualiza por jornada y se guarda solo durante la reconstrucción del historial. El entrenamiento se ejecuta fuera de los clientes. Para reproducir el corte de esta versión usa Node 24 y `node laboratorio/ml/entrenar.mjs --check` en el tag v4.0.0. Consulta laboratorio/ml/README.md y resultados.md antes de cambiar pesos o fechas. Si renuevas la muestra, sincroniza los textos de dist/index.html, web/src/app.ts y windows/escritorio.py.
+
+## 4.1.0 · Mapa de marcadores
+El mapa usa las tasas base de cada análisis. El módulo dist/mapa-goles.js suma cada marcador en los filtros compatibles antes de agrupar 5+. dist/lectura-mapa.js incorpora frecuencias de dist/referencia-mapa.js. El desplegable web y Android se calcula al abrirlo y no consulta la red. Windows recibe la matriz en windows/motor.mjs y alterna las vistas localmente. Al usar datos manuales se omite la referencia automática.
+Desde la raíz con Node 24, ejecuta `node --test tests/mapa-goles.mjs` y `node laboratorio/mapa.mjs --check` sobre el catálogo de esta versión. Para regenerar el agregado usa `node laboratorio/mapa.mjs --guardar`. Si cambias el corte, revisa las fechas en lectura-mapa.js, las pruebas y la guía. La referencia descriptiva no recalibra el pronóstico.

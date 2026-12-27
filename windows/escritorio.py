@@ -339,6 +339,8 @@ class Vista:
     def abrir(self,p,refresco=False):
         if not refresco:
             self.margen_elegido=None
+            self.mapa_signo=self.mapa_goles=0
+            self.mapa_abierto=False
             self.entorno={}
             self.rotaciones=[]
             self.firma_once=None
@@ -1185,6 +1187,8 @@ class Vista:
                 comparacion.append(('Desde julio 2026 · '+c['ml']['prueba'],''))
             comparacion.append(('Pronóstico oficial · Base. Las otras filas son experimentales.',''))
             margen_y=self.panel(x,margen_y,w,'Comparar modelos · Local / Empate / Visita',comparacion)+16
+        if r.get("mapa"):
+            margen_y=self.mapa_partido(x,margen_y,w,r["mapa"])+16
         yy=self.explorar_margen(x,margen_y,w,r['margenes'])
         yy=self.panel(x,yy+16,w,'Pronóstico prepartido',filas)
         filas=[]
@@ -1267,6 +1271,52 @@ class Vista:
                     f"{r['gf']}–{r['gc']} goles · {r['puntos']:.2f} pts/PJ") for r in serie]
             fin=max(fin,self.panel([x,derecha][i],y+72,ancho,p['ha'[i]]['nombre'],filas or [('Sin historial','')]))
         return fin
+
+    def mapa_partido(self,x,y,w,mapa):
+        """Pinta el mapa compartido y sus filtros sin volver a llamar al motor."""
+        abierto=getattr(self,'mapa_abierto',False)
+        signo=getattr(self,'mapa_signo',0)
+        linea=getattr(self,'mapa_goles',0)
+        grupo=mapa['grupos'][signo][linea]
+        alto=622+len(grupo['historia'])*24 if abierto else 52
+        self.caja(x,y,w,alto,self.panel_bg,self.line)
+        self.texto(x+16,y+26,'Mapa de marcadores · 90 min',18,self.ink,2)
+        self.texto(x+w-16,y+26,'Cerrar −' if abierto else 'Explorar +',15,self.claro,1,'r')
+        self.zona(x,y,w,52,partial(self.cambiar,'mapa_abierto',not abierto))
+        if not abierto:
+            return y+alto
+        for fila,(campo,opciones,activo) in enumerate([
+            ('mapa_signo',mapa['resultados'],signo),('mapa_goles',mapa['goles'],linea)]):
+            paso=(w-24)//len(opciones)
+            for i,titulo in enumerate(opciones):
+                xx,yy=x+12+i*paso,y+54+fila*46
+                self.caja(xx,yy,paso-4,40,self.tono if activo==i else self.card,self.a if activo==i else self.line)
+                self.texto(xx+paso//2-2,yy+20,titulo,13,self.ink,1,'m',paso-8)
+                self.zona(xx,yy,paso-4,40,partial(self.cambiar,campo,i))
+        self.texto(x+16,y+168,'Probabilidad de la selección',16,self.ink,1)
+        self.texto(x+w-16,y+168,grupo['valor'],23,self.claro,2,'r')
+        paso=(w-24)//7
+        pico=max(grupo['celdas']) or 1
+        for i,n in enumerate(mapa['eje']):
+            self.texto(x+12+paso//2,y+230+38*i,n,14,self.grey,1,'m')
+            self.texto(x+12+paso//2+paso*(i+1),y+199,n,14,self.grey,1,'m')
+        for pos,p in enumerate(grupo['celdas']):
+            fila,col=divmod(pos,6)
+            xx,yy=x+12+(col+1)*paso,y+213+38*fila
+            color=mezcla(self.panel_bg,self.a,.06+.3*p/pico) if p else self.panel_bg
+            self.caja(xx,yy,paso-3,35,color,self.a if p==pico else self.line)
+            valor=('<0,1%' if p<.0005 else format(p,'.1%').replace('.',',')) if p else '–'
+            self.texto(xx+paso//2,yy+17,valor,14,self.ink,1,'m')
+        self.texto(x+16,y+462,'Filas del local · Columnas de visita · 5+ agrupa cinco o más',14,self.grey,0,lim=w-32)
+        self.texto(x+16,y+493,'Marcadores más probables',15,self.ink,1)
+        self.texto(x+16,y+519,grupo['texto'],16,self.claro,1,lim=w-32)
+        lados=['Local','Visita'] if mapa['neutral'] else ['En casa','De visita']
+        forma=[lados[i]+' · '+(str(grupo['forma'][i])+' de '+str(n) if n else 'Sin datos') for i,n in enumerate(mapa['muestras'])]
+        self.texto(x+16,y+552,'Últimos cinco por equipo',15,self.ink,1)
+        self.texto(x+16,y+582,'     /     '.join(forma),15,self.claro,1)
+        for i,t in enumerate(grupo['historia']):
+            self.texto(x+16,y+612+i*24,t,14,self.ink,0,lim=w-32)
+        return y+alto
 
     def explorar_margen(self,x,y,w,grupos):
         """Dibuja los cinco márgenes del motor, registra sus zonas y devuelve el borde inferior."""

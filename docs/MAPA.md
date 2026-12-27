@@ -1,6 +1,6 @@
 # Mapa del código de Cancha Lab
 
-184 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
+190 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
 
 Generado con `python docs/mapa.py`. Edita las descripciones en [modulos.txt](modulos.txt).
 Los enlaces de dependencias cubren importaciones locales reconocibles en Python y JavaScript/TypeScript. Los símbolos son funciones y clases públicas de nivel superior de Python y exportaciones directas habituales de JS/TS. Las llamadas por procesos, archivos y red se explican en la guía. La ausencia de enlaces no implica que un archivo esté sin uso.
@@ -333,7 +333,7 @@ Distribuye titulares por línea y reconstruye cambios y tarjetas de la ficha.
 
 Conecta el catálogo, la navegación y las vistas del análisis.
 
-- Importa · [dist/cartelera.js](../dist/cartelera.js), [dist/contexto.js](../dist/contexto.js), [dist/contraste.js](../dist/contraste.js), [dist/cuotas.js](../dist/cuotas.js), [dist/directo.js](../dist/directo.js), [dist/escudos-locales.js](../dist/escudos-locales.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/explorar.js](../dist/explorar.js), [dist/ficha-partido.js](../dist/ficha-partido.js), [dist/fuerzas.js](../dist/fuerzas.js), [dist/historial.js](../dist/historial.js), [dist/horario-historico.js](../dist/horario-historico.js), [dist/jornada.js](../dist/jornada.js), [dist/logos-ligas.js](../dist/logos-ligas.js), [dist/marcadores.js](../dist/marcadores.js), [dist/menu.js](../dist/menu.js), [dist/panel-escenarios.js](../dist/panel-escenarios.js), [dist/parte.js](../dist/parte.js), [dist/partidos.js](../dist/partidos.js), [dist/picks.js](../dist/picks.js), [dist/portada.js](../dist/portada.js), [dist/pronostico-personal.js](../dist/pronostico-personal.js), [dist/radar.js](../dist/radar.js), [dist/recomendaciones.js](../dist/recomendaciones.js), [dist/rendimiento.js](../dist/rendimiento.js), [dist/temporada.js](../dist/temporada.js), [dist/tendencias.js](../dist/tendencias.js)
+- Importa · [dist/cartelera.js](../dist/cartelera.js), [dist/contexto.js](../dist/contexto.js), [dist/contraste.js](../dist/contraste.js), [dist/cuotas.js](../dist/cuotas.js), [dist/directo.js](../dist/directo.js), [dist/escudos-locales.js](../dist/escudos-locales.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/explorar.js](../dist/explorar.js), [dist/ficha-partido.js](../dist/ficha-partido.js), [dist/fuerzas.js](../dist/fuerzas.js), [dist/historial.js](../dist/historial.js), [dist/horario-historico.js](../dist/horario-historico.js), [dist/jornada.js](../dist/jornada.js), [dist/logos-ligas.js](../dist/logos-ligas.js), [dist/marcadores.js](../dist/marcadores.js), [dist/menu.js](../dist/menu.js), [dist/panel-escenarios.js](../dist/panel-escenarios.js), [dist/panel-mapa.js](../dist/panel-mapa.js), [dist/parte.js](../dist/parte.js), [dist/partidos.js](../dist/partidos.js), [dist/picks.js](../dist/picks.js), [dist/portada.js](../dist/portada.js), [dist/pronostico-personal.js](../dist/pronostico-personal.js), [dist/radar.js](../dist/radar.js), [dist/recomendaciones.js](../dist/recomendaciones.js), [dist/rendimiento.js](../dist/rendimiento.js), [dist/temporada.js](../dist/temporada.js), [dist/tendencias.js](../dist/tendencias.js)
 
 ### [dist/aprendizaje.js](../dist/aprendizaje.js)
 
@@ -394,7 +394,7 @@ Compara Elo, Dixon-Coles y su combinación por fecha sin alterar la estimación 
 
 - Símbolos principales · `corregir`, `crearContraste`, `recorrer`, `contraste`
 - Importa · [dist/aprendizaje.js](../dist/aprendizaje.js), [dist/fuerzas.js](../dist/fuerzas.js), [dist/modelo/predicciones.js](../dist/modelo/predicciones.js), [dist/pesos-ml.js](../dist/pesos-ml.js)
-- Lo importan · [dist/app.js](../dist/app.js), [laboratorio/contraste/evaluar.mjs](../laboratorio/contraste/evaluar.mjs), [laboratorio/descanso.mjs](../laboratorio/descanso.mjs), [laboratorio/ml/entrenar.mjs](../laboratorio/ml/entrenar.mjs), [tests/aprendizaje.mjs](../tests/aprendizaje.mjs), [tests/contraste.mjs](../tests/contraste.mjs), [windows/motor.mjs](../windows/motor.mjs)
+- Lo importan · [dist/app.js](../dist/app.js), [laboratorio/contraste/evaluar.mjs](../laboratorio/contraste/evaluar.mjs), [laboratorio/descanso.mjs](../laboratorio/descanso.mjs), [laboratorio/mapa.mjs](../laboratorio/mapa.mjs), [laboratorio/ml/entrenar.mjs](../laboratorio/ml/entrenar.mjs), [tests/aprendizaje.mjs](../tests/aprendizaje.mjs), [tests/contraste.mjs](../tests/contraste.mjs), [windows/motor.mjs](../windows/motor.mjs)
 
 ### [dist/coordenadas-estadios.js](../dist/coordenadas-estadios.js)
 
@@ -534,12 +534,28 @@ Convierte eventos de ESPN en partidos, elimina duplicados y reutiliza respuestas
 - Importa · [dist/goles.js](../dist/goles.js), [dist/sede.js](../dist/sede.js), [dist/temporada.js](../dist/temporada.js), [dist/veredicto.js](../dist/veredicto.js)
 - Lo importan · [dist/app.js](../dist/app.js), [dist/cartelera.js](../dist/cartelera.js), [dist/contexto.js](../dist/contexto.js), [dist/directo.js](../dist/directo.js), [dist/horario-historico.js](../dist/horario-historico.js), [dist/parte.js](../dist/parte.js), [dist/rotaciones.js](../dist/rotaciones.js), [laboratorio/registrar.mjs](../laboratorio/registrar.mjs), [tests/jornada.mjs](../tests/jornada.mjs), [tests/portada.mjs](../tests/portada.mjs), [windows/motor.mjs](../windows/motor.mjs)
 
+### [dist/lectura-mapa.js](../dist/lectura-mapa.js)
+
+Textos compartidos y corte temporal de la comparación histórica.
+
+- Símbolos principales · `lecturaMapa`
+- Importa · [dist/mapa-goles.js](../dist/mapa-goles.js), [dist/referencia-mapa.js](../dist/referencia-mapa.js)
+- Lo importan · [dist/panel-mapa.js](../dist/panel-mapa.js), [tests/mapa-goles.mjs](../tests/mapa-goles.mjs), [windows/motor.mjs](../windows/motor.mjs)
+
 ### [dist/logos-ligas.js](../dist/logos-ligas.js)
 
 Resuelve la identidad visual de cada competición.
 
 - Símbolos principales · `logoLiga`
 - Lo importan · [dist/app.js](../dist/app.js), [dist/cartelera.js](../dist/cartelera.js), [dist/directo.js](../dist/directo.js), [dist/explorar.js](../dist/explorar.js), [dist/rendimiento.js](../dist/rendimiento.js), [dist/tendencias.js](../dist/tendencias.js)
+
+### [dist/mapa-goles.js](../dist/mapa-goles.js)
+
+Distribución conjunta por signo y goles, matriz 6 × 6 y series por sede.
+
+- Símbolos principales · `resultados`, `goles`, `eje`, `mapaGoles`, `formatoMapa`
+- Importa · [dist/modelo/predicciones.js](../dist/modelo/predicciones.js)
+- Lo importan · [dist/lectura-mapa.js](../dist/lectura-mapa.js), [dist/panel-mapa.js](../dist/panel-mapa.js), [laboratorio/mapa.mjs](../laboratorio/mapa.mjs), [tests/mapa-goles.mjs](../tests/mapa-goles.mjs)
 
 ### [dist/marcadores.js](../dist/marcadores.js)
 
@@ -570,6 +586,14 @@ Dibuja el desglose de escenarios en la interfaz.
 
 - Símbolos principales · `pintarEscenarios`
 - Importa · [dist/escenarios.js](../dist/escenarios.js)
+- Lo importan · [dist/app.js](../dist/app.js)
+
+### [dist/panel-mapa.js](../dist/panel-mapa.js)
+
+Controles y tabla accesible del mapa en web y Android.
+
+- Símbolos principales · `panelMapa`
+- Importa · [dist/lectura-mapa.js](../dist/lectura-mapa.js), [dist/mapa-goles.js](../dist/mapa-goles.js)
 - Lo importan · [dist/app.js](../dist/app.js)
 
 ### [dist/parte.js](../dist/parte.js)
@@ -646,6 +670,13 @@ Genera sugerencias de ligas para la interfaz.
 
 - Símbolos principales · `recomendacionesLigas`
 - Lo importan · [dist/app.js](../dist/app.js), [tests/pronostico-personal.mjs](../tests/pronostico-personal.mjs)
+
+### [dist/referencia-mapa.js](../dist/referencia-mapa.js)
+
+Conteos agregados de enero a noviembre de 2026 por intervalo y selección.
+
+- Símbolos principales · `referencia`
+- Lo importan · [dist/lectura-mapa.js](../dist/lectura-mapa.js), [tests/mapa-goles.mjs](../tests/mapa-goles.mjs)
 
 ### [dist/rendimiento.js](../dist/rendimiento.js)
 
@@ -753,7 +784,7 @@ Soporte de ejecución de Transcrypt para el modelo compilado.
 Adaptador del núcleo Rust con respaldo de Transcrypt.
 
 - Importa · [dist/modelo/respaldo.js](../dist/modelo/respaldo.js)
-- Lo importan · [dist/contexto.js](../dist/contexto.js), [dist/contraste.js](../dist/contraste.js), [dist/escenarios.js](../dist/escenarios.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/marcadores.js](../dist/marcadores.js), [dist/partidos.js](../dist/partidos.js), [dist/picks.js](../dist/picks.js), [dist/pulso.js](../dist/pulso.js), [evaluar_modelo.mjs](../evaluar_modelo.mjs), [laboratorio/centrales.mjs](../laboratorio/centrales.mjs), [laboratorio/descanso.mjs](../laboratorio/descanso.mjs), [laboratorio/seleccionar.mjs](../laboratorio/seleccionar.mjs), [tests/apariencia.mjs](../tests/apariencia.mjs), [tests/aprendizaje.mjs](../tests/aprendizaje.mjs), [tests/contraste.mjs](../tests/contraste.mjs), [tests/escenarios.mjs](../tests/escenarios.mjs), [tests/margenes.mjs](../tests/margenes.mjs), [tests/modelo-contextual.mjs](../tests/modelo-contextual.mjs), [tests/picks.mjs](../tests/picks.mjs), [tests/pulso.mjs](../tests/pulso.mjs)
+- Lo importan · [dist/contexto.js](../dist/contexto.js), [dist/contraste.js](../dist/contraste.js), [dist/escenarios.js](../dist/escenarios.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/mapa-goles.js](../dist/mapa-goles.js), [dist/marcadores.js](../dist/marcadores.js), [dist/partidos.js](../dist/partidos.js), [dist/picks.js](../dist/picks.js), [dist/pulso.js](../dist/pulso.js), [evaluar_modelo.mjs](../evaluar_modelo.mjs), [laboratorio/centrales.mjs](../laboratorio/centrales.mjs), [laboratorio/descanso.mjs](../laboratorio/descanso.mjs), [laboratorio/seleccionar.mjs](../laboratorio/seleccionar.mjs), [tests/apariencia.mjs](../tests/apariencia.mjs), [tests/aprendizaje.mjs](../tests/aprendizaje.mjs), [tests/contraste.mjs](../tests/contraste.mjs), [tests/escenarios.mjs](../tests/escenarios.mjs), [tests/mapa-goles.mjs](../tests/mapa-goles.mjs), [tests/margenes.mjs](../tests/margenes.mjs), [tests/modelo-contextual.mjs](../tests/modelo-contextual.mjs), [tests/picks.mjs](../tests/picks.mjs), [tests/pulso.mjs](../tests/pulso.mjs)
 
 ### [dist/modelo/respaldo.js](../dist/modelo/respaldo.js)
 
@@ -852,6 +883,12 @@ Consulta la jornada de ESPN desde la terminal.
 ### [laboratorio/jornada_test.go](../laboratorio/jornada_test.go)
 
 Comprueba el lector de jornadas de Go.
+
+### [laboratorio/mapa.mjs](../laboratorio/mapa.mjs)
+
+Reconstrucción cronológica de la referencia histórica sin datos del mismo día.
+
+- Importa · [dist/contraste.js](../dist/contraste.js), [dist/mapa-goles.js](../dist/mapa-goles.js)
 
 ### [laboratorio/momios.sql](../laboratorio/momios.sql)
 
@@ -1018,6 +1055,12 @@ Comprueba cruces en ambas sedes y forma independiente.
 Valida identidades, fechas, filtros, caché y fallos de ESPN.
 
 - Importa · [dist/jornada.js](../dist/jornada.js)
+
+### [tests/mapa-goles.mjs](../tests/mapa-goles.mjs)
+
+Comprueba marginales, muestras, celdas 5+ y separación temporal.
+
+- Importa · [dist/lectura-mapa.js](../dist/lectura-mapa.js), [dist/mapa-goles.js](../dist/mapa-goles.js), [dist/modelo/predicciones.js](../dist/modelo/predicciones.js), [dist/referencia-mapa.js](../dist/referencia-mapa.js)
 
 ### [tests/margenes.mjs](../tests/margenes.mjs)
 
@@ -1222,7 +1265,7 @@ Interfaz nativa Tk y Pillow, caché mensual, consultas y comunicación con Node.
 
 Recibe JSON por entrada estándar y devuelve cálculos compartidos con la web.
 
-- Importa · [dist/carga.js](../dist/carga.js), [dist/clima.js](../dist/clima.js), [dist/contexto.js](../dist/contexto.js), [dist/contraste.js](../dist/contraste.js), [dist/cuotas.js](../dist/cuotas.js), [dist/escenarios.js](../dist/escenarios.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/historial.js](../dist/historial.js), [dist/jornada.js](../dist/jornada.js), [dist/parte.js](../dist/parte.js), [dist/partidos.js](../dist/partidos.js), [dist/picks.js](../dist/picks.js), [dist/portada.js](../dist/portada.js), [dist/pulso.js](../dist/pulso.js), [dist/resumen-previo.js](../dist/resumen-previo.js), [dist/rotaciones.js](../dist/rotaciones.js), [dist/temporada.js](../dist/temporada.js), [dist/var.js](../dist/var.js), [dist/veredicto.js](../dist/veredicto.js)
+- Importa · [dist/carga.js](../dist/carga.js), [dist/clima.js](../dist/clima.js), [dist/contexto.js](../dist/contexto.js), [dist/contraste.js](../dist/contraste.js), [dist/cuotas.js](../dist/cuotas.js), [dist/escenarios.js](../dist/escenarios.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/historial.js](../dist/historial.js), [dist/jornada.js](../dist/jornada.js), [dist/lectura-mapa.js](../dist/lectura-mapa.js), [dist/parte.js](../dist/parte.js), [dist/partidos.js](../dist/partidos.js), [dist/picks.js](../dist/picks.js), [dist/portada.js](../dist/portada.js), [dist/pulso.js](../dist/pulso.js), [dist/resumen-previo.js](../dist/resumen-previo.js), [dist/rotaciones.js](../dist/rotaciones.js), [dist/temporada.js](../dist/temporada.js), [dist/var.js](../dist/var.js), [dist/veredicto.js](../dist/veredicto.js)
 
 ### [windows/prueba.py](../windows/prueba.py)
 
