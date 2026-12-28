@@ -1,3 +1,4 @@
+import {simularPartido} from '../dist/montecarlo.js';
 import {registros,balance} from '../dist/archivo-oficial.js';
 import {lecturaMapa} from '../dist/lectura-mapa.js';
 import {crearHistorialOnce,rotacion} from '../dist/rotaciones.js';
@@ -65,6 +66,7 @@ function analizar(req){
   const clubes=[String(p.h.id),String(p.a.id)];
   const encuentro=p.fase==='previo'?emparejar(req.eventos||[],clubes,l.id,ahora,String(p.id)):null;
   const contexto=encuentro&&String(encuentro.id)===String(p.id)?{encuentro,tabla:tablaEquipos(req.tabla,clubes,l.id,ahora)}:null;
+  resultado.simulacion=simularPartido(pred,opciones.neutral?null:contexto,clubes);
   resultado.informe=informePicks(pred,base.partidos,h,v,{neutral:opciones.neutral,contexto,ids:clubes});
   // No confrontar momios en vivo con un modelo de prepartido.
   if(p.fase==='previo'&&new Date(p.fecha)>ahora&&p.vigente!==false)resultado.radar=revisarESPN(p.cuotas,pred);

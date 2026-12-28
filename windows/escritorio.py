@@ -345,6 +345,8 @@ class Vista:
             self.margen_elegido=None
             self.mapa_signo=self.mapa_goles=0
             self.mapa_abierto=False
+            self.mc_abierto=False
+            self.mc_opcion=0
             self.entorno={}
             self.rotaciones=[]
             self.firma_once=None
@@ -1280,6 +1282,8 @@ class Vista:
                 filas_diag.extend(zip(['1X2','3+ goles','Ambos anotan'],d['balance']))
                 filas_diag.append(('El ensayo no cambia el pronóstico oficial.',''))
                 margen_y=self.panel(x,margen_y,w,'¿Dónde falla el modelo?',filas_diag)+16
+        if r.get("simulacion"):
+            margen_y=self.monte_carlo(x,margen_y,w,r['simulacion'])+16
         if r.get("mapa"):
             margen_y=self.mapa_partido(x,margen_y,w,r["mapa"])+16
         yy=self.explorar_margen(x,margen_y,w,r['margenes'])
@@ -1364,6 +1368,24 @@ class Vista:
                     f"{r['gf']}–{r['gc']} goles · {r['puntos']:.2f} pts/PJ") for r in serie]
             fin=max(fin,self.panel([x,derecha][i],y+72,ancho,p['ha'[i]]['nombre'],filas or [('Sin historial','')]))
         return fin
+
+    def monte_carlo(self,x,y,w,datos):
+        """Alterna tres escenarios locales ya calculados por el motor compartido."""
+        abierto=getattr(self,'mc_abierto',False)
+        self.boton(x,y,w,'Simular 20,000 partidos · '+('Cerrar −' if abierto else 'Explorar +'),partial(self.cambiar,'mc_abierto',not abierto))
+        if not abierto:
+            return y+44
+        indice=getattr(self,'mc_opcion',0)
+        e=datos['escenarios'][indice]
+        paso=w//3
+        for i,op in enumerate(datos['escenarios']):
+            self.boton(x+i*paso,y+52,paso-4,op['nombre'],partial(self.cambiar,'mc_opcion',i),i==indice)
+        filas=[(e['lectura'],'')]
+        for i,n in enumerate(e['totales']):
+            filas.append((('5+' if i==5 else str(i))+(' gol' if i==1 else ' goles'),format(n/datos['n'],'.1%')))
+        filas.extend(e['filas'])
+        filas.append(('Ataque · +9 % en la tasa de gol, máximo 8. Solo simulación.',''))
+        return self.panel(x,y+106,w,'Monte Carlo · 90 minutos',filas)
 
     def mapa_partido(self,x,y,w,mapa):
         """Pinta el mapa compartido y sus filtros sin volver a llamar al motor."""

@@ -1,3 +1,4 @@
+import {montarSimulacion} from './panel-simulacion.js';
 import {panelArchivo} from './panel-archivo.js';
 import {panelDiagnostico} from './panel-diagnostico.js';
 import {panelMapa} from './panel-mapa.js';
@@ -509,6 +510,8 @@ function pintar(){
   }
   $('probbar').innerHTML=porcent.map(n=>'<b style="flex:'+n+'"></b>').join('');
   const contextoPicks=partidoAgenda&&partidoAgenda.id!==contexto?.encuentro?.id?null:contexto;
+  montarSimulacion($('simulacionMC'),idActual()+'#'+(partidoAgenda?.id||''),pred,
+    esc.manual||esc.neutral?null:contextoPicks,[idClub(liga,local),idClub(liga,visita)]);
   pintarPicks(informePicks(pred,base.partidos,local,visita,{neutral:esc.neutral,manual:!!esc.manual,
     ids:[idClub(liga,local),idClub(liga,visita)],contexto:contextoPicks} as Legacy));
   pintarMarcadores(pred);

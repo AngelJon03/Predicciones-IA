@@ -1153,3 +1153,17 @@ main {container:contenido / inline-size}
 .aporte-lista .inicia{color:light-dark(#075f3d,#83edb3)}
 .aporte-lista small{flex-basis:100%;font-variant-numeric:tabular-nums}
 .aporte-lista small{font-size:.84rem;line-height:1.55}
+
+/* Simulador de 90 minutos. Barras con escala relativa y texto independiente del color. */
+#simulacionMC{container-type:inline-size;padding:0 .75rem;border-radius:14px;margin:.8rem 0;border:1px solid var(--line);background:linear-gradient(125deg,var(--halo),transparent 60%);font-variant-numeric:tabular-nums}
+#simulacionMC summary{padding:.95rem 0;cursor:pointer;font-weight:700}
+.mc-opciones,.mc-barras{display:grid;grid-template-columns:repeat(3,1fr);gap:.3rem;margin-bottom:1rem}
+.mc-opciones button{min-width:0;min-height:44px;padding:.35rem .12rem;font:inherit;font-size:clamp(.78rem,4cqi,.95rem);border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);cursor:pointer}
+.mc-opciones button[aria-pressed=true]{background:var(--halo);border-color:var(--accent);font-weight:700}
+.mc-salida strong{display:block;font-size:.95rem;line-height:1.4}
+.mc-salida p,#simulacionMC>small{display:block;font-size:.84rem;line-height:1.5;margin:.85rem 0;color:var(--muted)}
+.mc-barras{grid-template-columns:repeat(6,1fr);align-items:end;text-align:center;gap:2px}
+.mc-barras i{display:block;width:75%;margin:.35rem auto;border-radius:5px 5px 0 0;background:linear-gradient(var(--accent),var(--halo))}
+.mc-barras small{font-size:clamp(.65rem,3.9cqi,.9rem)}
+.mc-dato{display:flex;align-items:center;flex-wrap:wrap;gap:.3rem;justify-content:space-between;padding:.6rem 0;border-top:1px solid var(--line);font-size:.88rem}
+@media(prefers-reduced-motion:no-preference){.mc-barras i{animation:mc-subir .26s ease-out;transform-origin:bottom}@keyframes mc-subir{from{transform:scaleY(.25)}}}

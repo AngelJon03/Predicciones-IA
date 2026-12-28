@@ -141,7 +141,12 @@
     <div class="tabs" id="tabsAnalisis" role="tablist" focusgroup="tablist wrap nomemory" aria-label="Secciones del análisis"><button class="tab active" type="button" role="tab" id="tab-resumen" aria-selected="true" focusgroupstart data-pane="resumen"><i data-icon="grid"></i>Resumen</button><button class="tab" type="button" role="tab" id="tab-stats" aria-selected="false" tabindex="-1" data-pane="stats"><i data-icon="bars"></i>Estadísticas</button><button class="tab" type="button" role="tab" id="tab-h2h" aria-selected="false" tabindex="-1" data-pane="h2h"><i data-icon="cross"></i>Cara a cara</button></div>
     <section id="resumen" class="pane" role="tabpanel" aria-labelledby="tab-resumen">
       <div class="cards"><article class="panel prediction"><div class="panel-title"><span class="ico accent"><i data-icon="pulse"></i></span><h2>Probabilidad de resultado</h2></div>
-        <p class="sub" id="alcanceModelo">Estimación a 90 minutos</p><div id="probabilities" class="probabilities"></div><div class="probbar" id="probbar" aria-hidden="true"></div><aside id="lecturaPrevia" class="lectura-previa"></aside><details id="mapaGoles" class="mapa-goles">
+        <p class="sub" id="alcanceModelo">Estimación a 90 minutos</p><div id="probabilities" class="probabilities"></div><div class="probbar" id="probbar" aria-hidden="true"></div><aside id="lecturaPrevia" class="lectura-previa"></aside><details id="simulacionMC">
+<summary>Simular 20,000 partidos</summary>
+<div class="mc-opciones" role="group" aria-label="Escenario ofensivo"><button type="button">Actual</button><button type="button">Ataca local</button><button type="button">Ataca visita</button></div>
+<div class="mc-salida" aria-live="polite"></div>
+<small>Monte Carlo · Cada alternativa aumenta un 9 % la tasa de gol del lado elegido, con tope de 8. Son simulaciones del mismo modelo y pueden diferir por muestreo. El pronóstico oficial se conserva.</small>
+</details><details id="mapaGoles" class="mapa-goles">
 <summary>Mapa de marcadores <small>90 min</small></summary>
 <div class="mapa-filtros"><label>Resultado<select class="mapa-resultado"></select></label><label>Goles<select class="mapa-linea"></select></label></div>
 <div class="mapa-total" aria-live="polite"><span class="mapa-etiqueta"></span><strong class="mapa-valor"></strong></div>

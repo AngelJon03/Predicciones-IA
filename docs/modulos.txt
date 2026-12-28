@@ -197,3 +197,6 @@ dist/panel-archivo.js|Historial web y APK con consulta pública, filtros de fech
 tests/archivo-oficial.mjs|Verifica ceros, horarios, cierres inmutables, separación temporal del aprendizaje y ausencia de ensayos previos.
 dist/aporte.js|Extrae métricas de titularidades anteriores y relaciona bajas, banca y cuota de goles sin alterar el modelo.
 tests/aporte.mjs|Cubre homónimos, muestras incompletas, suplencia, lesión, sanción y paradas de porteros.
+dist/montecarlo.js|Muestreo reproducible de marcadores a 90 minutos, comparación táctica, global de la serie y puntos esperados.
+dist/panel-simulacion.js|Desplegable web y Android del simulador con tres escenarios, barras y evaluación diferida.
+tests/montecarlo.mjs|Verifica conservación de masa, cercanía al cálculo exacto, puntos y orientación de la ida.

@@ -423,3 +423,13 @@ En la ficha de un encuentro con horario confirmado, abre **Ver alineación y ban
 Cada fila muestra titularidades, goles, asistencias y tiros a puerta, o paradas para porteros. Se cuentan únicamente los encuentros en que comenzó jugando. Un guion indica una estadística incompleta. Una persona en la banca aún puede entrar. Una ausencia del once no demuestra una lesión. Las dudas, lesiones, sanciones y otras bajas se indican únicamente con reporte explícito de ESPN.
 
 Si hay al menos tres onces y datos completos de goles, se muestra qué parte de los goles de los titulares corresponde a quienes no inician hoy. Antes de publicarse el once, solo se consideran bajas reportadas identificables. Por ejemplo, 3 de 6 significa que ese grupo anotó la mitad de los goles de titulares de la muestra. No incluye goles de suplentes ni mide cuántos goles se perderán. La previsión oficial y los ensayos de la 4.3.0 se conservan.
+
+## Simular 20,000 partidos · 4.5.0
+
+En **Pronósticos**, elige un partido y abre **Simular 20,000 partidos**. La opción Actual usa las tasas de gol del análisis abierto. Ataca local y Ataca visita aumentan un 9 % la tasa del equipo elegido hasta un máximo de ocho, sin cambiar la del rival. Son hipótesis tácticas. Cada opción simula 20,000 veces los 90 minutos con los mismos sorteos para que puedas comparar escenarios.
+
+La gráfica web y Android agrupa cinco o más goles en la última barra. Windows muestra el desglose en una tabla. La etiqueta describe la distancia entre las dos opciones más frecuentes del 1X2. Menos de diez puntos se considera muy parejo, de diez a menos de veinticinco es ventaja moderada y desde veinticinco es amplia. Son etiquetas orientativas y no indican la precisión del modelo.
+
+En una vuelta con ida verificada, el global aparece en el orden local y visita de hoy. El empate global queda separado sin adjudicar pase. Cuando existe una tabla aplicable se estiman los puntos adicionales bajo la regla de tres puntos por ganar y uno por empatar. Si hay un objetivo a entre uno y tres puntos, también se calcula la probabilidad de alcanzar esa cifra. La posición final depende de otros encuentros y desempates.
+
+El muestreo puede diferir ligeramente de las probabilidades exactas. El pronóstico oficial, los picks y el aprendizaje se mantienen independientes de esta simulación.
