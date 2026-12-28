@@ -187,7 +187,7 @@ export function mostrarFichaPartido(root,partido,alParte){
   // de marcador no vuelven a pedir el historial ni sustituyen la selección.
   function compararOnce(datos){
     if(!datos.equipos?.length||!inicio||!horaConfirmada)return;
-    const sello=JSON.stringify([inicio,datos.equipos.map(t=>[t.id,t.once,t.bajas,t.jugadores.map(j=>j.id),t.suplentes.map(j=>j.id)]),Math.floor(Date.now()/600000)]);
+    const sello=JSON.stringify([inicio,datos.equipos.map(t=>[t.id,t.once,t.bajas,t.partes,t.jugadores.map(j=>j.id),t.suplentes.map(j=>j.id)]),Math.floor(Date.now()/600000)]);
     if(ficha.selloRotaciones===sello)return;
     ficha.selloRotaciones=sello;
     if(!ficha.rotaciones){
@@ -396,11 +396,13 @@ export function dibujarCarga(root,datos,nombres){
 }
 
 // Las cifras y las etiquetas de equipo son texto, nunca HTML externo.
-function mostrarRotaciones(root,informes){
+// Mantiene desplegada la misma ficha mientras se actualiza el once.
+export function mostrarRotaciones(root,informes){
+  const abiertos=[...root.querySelectorAll('article')].map(el=>el.querySelector('details')?.open);
   const titulo=document.createElement('h3'), nota=document.createElement('small');
   titulo.textContent='Continuidad del once';
   nota.textContent='ESPN · Hasta cinco partidos anteriores del torneo en 120 días. Habitual = titular en al menos 60 % de los onces verificados, con un mínimo de tres. Una ausencia no implica lesión.';
-  const tarjetas=informes.map(r=>{
+  const tarjetas=informes.map((r,i)=>{
     const bloque=document.createElement('article'),estado=document.createElement('b');
     const nombre=document.createElement('strong'),base=document.createElement('small');
     estado.textContent=r.estado;
@@ -411,6 +413,32 @@ function mostrarRotaciones(root,informes){
       const fila=document.createElement('p');
       fila.textContent=texto;
       bloque.append(fila);
+    }
+    if(r.aporte?.filas.length){
+      const resumen=document.createElement('div');
+      resumen.className='aporte-resumen';
+      for(const texto of r.aporte.resumen){
+        const linea=document.createElement('div');
+        linea.textContent=texto;resumen.append(linea);
+      }
+      if(resumen.childElementCount)bloque.append(resumen);
+      const lista=document.createElement('details'),cabecera=document.createElement('summary');
+      lista.className='aporte-lista';
+      lista.open=Boolean(abiertos[i]);
+      cabecera.textContent='Rendimiento individual · '+r.aporte.filas.length;
+      lista.append(cabecera);
+      for(const f of r.aporte.filas){
+        const fila=document.createElement('div'),persona=document.createElement('strong');
+        const situacion=document.createElement('span'),detalle=document.createElement('small');
+        persona.textContent=f.nombre;
+        situacion.textContent=f.estado;
+        situacion.className=f.baja?'baja':f.inicio?'inicia':'';
+        detalle.textContent=f.n+'/'+r.total+' de inicio · '+f.detalle;
+        fila.append(persona,situacion,detalle);lista.append(fila);
+      }
+      const leyenda=document.createElement('small');
+      leyenda.textContent='Solo partidos como titular. — indica datos incompletos. Los goles ausentes son históricos y no se restan del pronóstico.';
+      lista.append(leyenda);bloque.append(lista);
     }
     return bloque;
   });

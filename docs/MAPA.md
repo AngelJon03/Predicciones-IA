@@ -1,6 +1,6 @@
 # Mapa del código de Cancha Lab
 
-197 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
+199 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
 
 Generado con `python docs/mapa.py`. Edita las descripciones en [modulos.txt](modulos.txt).
 Los enlaces de dependencias cubren importaciones locales reconocibles en Python y JavaScript/TypeScript. Los símbolos son funciones y clases públicas de nivel superior de Python y exportaciones directas habituales de JS/TS. Las llamadas por procesos, archivos y red se explican en la guía. La ausencia de enlaces no implica que un archivo esté sin uso.
@@ -329,6 +329,13 @@ Distribuye titulares por línea y reconstruye cambios y tarjetas de la ficha.
 - Importa · [dist/catalogo-retratos.js](../dist/catalogo-retratos.js), [dist/femenil.js](../dist/femenil.js), [dist/fotos-jugadores.js](../dist/fotos-jugadores.js), [dist/retratos.js](../dist/retratos.js)
 - Lo importan · [dist/ficha-partido.js](../dist/ficha-partido.js), [dist/parte.js](../dist/parte.js), [tests/alineaciones.mjs](../tests/alineaciones.mjs)
 
+### [dist/aporte.js](../dist/aporte.js)
+
+Extrae métricas de titularidades anteriores y relaciona bajas, banca y cuota de goles sin alterar el modelo.
+
+- Símbolos principales · `rendimiento`, `aporte`
+- Lo importan · [dist/rotaciones.js](../dist/rotaciones.js), [tests/aporte.mjs](../tests/aporte.mjs)
+
 ### [dist/app.js](../dist/app.js)
 
 Conecta el catálogo, la navegación y las vistas del análisis.
@@ -491,7 +498,7 @@ Ofrece referencias de entrenadores y retratos para las competiciones femeniles.
 
 Presenta la sede, clima, personal y alineaciones del partido.
 
-- Símbolos principales · `consultarParte`, `fechaEncuentro`, `mostrarFichaPartido`, `dibujarCarga`
+- Símbolos principales · `consultarParte`, `fechaEncuentro`, `mostrarFichaPartido`, `dibujarCarga`, `mostrarRotaciones`
 - Importa · [dist/alineaciones.js](../dist/alineaciones.js), [dist/carga.js](../dist/carga.js), [dist/catalogo-retratos.js](../dist/catalogo-retratos.js), [dist/clima.js](../dist/clima.js), [dist/cuenta-regresiva.js](../dist/cuenta-regresiva.js), [dist/fotos-estadios.js](../dist/fotos-estadios.js), [dist/parte.js](../dist/parte.js), [dist/posicion-vivo.js](../dist/posicion-vivo.js), [dist/rotaciones.js](../dist/rotaciones.js)
 - Lo importan · [dist/aciertos.js](../dist/aciertos.js), [dist/app.js](../dist/app.js), [dist/directo.js](../dist/directo.js)
 
@@ -633,7 +640,7 @@ Combina detalles de ESPN, bajas y forma previa para la ficha.
 
 - Símbolos principales · `resumenEquipoPrevia`, `equipoTitular`, `extraerParte`, `crearConsultaParte`
 - Importa · [dist/alineaciones.js](../dist/alineaciones.js), [dist/goles.js](../dist/goles.js), [dist/jornada.js](../dist/jornada.js), [dist/momento.js](../dist/momento.js), [dist/sede.js](../dist/sede.js), [dist/var.js](../dist/var.js)
-- Lo importan · [dist/app.js](../dist/app.js), [dist/ficha-partido.js](../dist/ficha-partido.js), [dist/rotaciones.js](../dist/rotaciones.js), [tests/parte.mjs](../tests/parte.mjs), [tests/rotaciones.mjs](../tests/rotaciones.mjs), [windows/motor.mjs](../windows/motor.mjs)
+- Lo importan · [dist/app.js](../dist/app.js), [dist/ficha-partido.js](../dist/ficha-partido.js), [dist/rotaciones.js](../dist/rotaciones.js), [tests/aporte.mjs](../tests/aporte.mjs), [tests/parte.mjs](../tests/parte.mjs), [tests/rotaciones.mjs](../tests/rotaciones.mjs), [windows/motor.mjs](../windows/motor.mjs)
 
 ### [dist/partidos.js](../dist/partidos.js)
 
@@ -737,7 +744,7 @@ Relaciona identificadores de ESPN con retratos locales contrastados.
 Compara titulares recientes por ID, detecta cambios del once y distingue jugadores en banca sin inferir lesiones.
 
 - Símbolos principales · `crearHistorialOnce`, `rotacion`
-- Importa · [dist/jornada.js](../dist/jornada.js), [dist/parte.js](../dist/parte.js)
+- Importa · [dist/aporte.js](../dist/aporte.js), [dist/jornada.js](../dist/jornada.js), [dist/parte.js](../dist/parte.js)
 - Lo importan · [dist/ficha-partido.js](../dist/ficha-partido.js), [tests/rotaciones.mjs](../tests/rotaciones.mjs), [windows/motor.mjs](../windows/motor.mjs)
 
 ### [dist/sede.js](../dist/sede.js)
@@ -1012,6 +1019,12 @@ Comprueba posiciones, formación y sustituciones.
 Comprueba el reparto de goles con tasas extremas y equilibradas.
 
 - Importa · [dist/escenarios.js](../dist/escenarios.js), [dist/modelo/predicciones.js](../dist/modelo/predicciones.js)
+
+### [tests/aporte.mjs](../tests/aporte.mjs)
+
+Cubre homónimos, muestras incompletas, suplencia, lesión, sanción y paradas de porteros.
+
+- Importa · [dist/aporte.js](../dist/aporte.js), [dist/parte.js](../dist/parte.js)
 
 ### [tests/aprendizaje.mjs](../tests/aprendizaje.mjs)
 

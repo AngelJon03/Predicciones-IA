@@ -49,7 +49,7 @@ export function equipoTitular(grupo,estado){
   return grupo.confirmed===true || grupo.lineupConfirmed===true || ['in','post'].includes(estado)?'confirmado':'publicado';
 }
 
-function leerBajas(ficha,id,titulares){
+function leerBajas(ficha,id,titulares,partes){
   const fuera=new Set(), dudas=new Set(),sanciones=new Set(),lesiones=new Set();
   for(const grupo of ficha.injuries||[]){
     if(String(grupo.team?.id)!==id)continue;
@@ -60,10 +60,18 @@ function leerBajas(ficha,id,titulares){
       const estado=String(j.status?.name||j.status?.description||j.status||'').trim().toLowerCase();
       // Un estado Out por sí solo no demuestra que se trate de una lesión.
       const motivo=String(j.type?.name||j.type?.description||j.type||j.details?.type||'');
-      if(['suspended','suspension'].includes(estado))sanciones.add(jugador.displayName);
-      else if(['injured','out injured'].includes(estado)||(['out','ruled out'].includes(estado)&&/injury|lesión/i.test(motivo)))lesiones.add(jugador.displayName);
-      else if(['out','ruled out'].includes(estado))fuera.add(jugador.displayName);
-      else if(['doubtful','questionable','day-to-day','day to day','game time decision'].includes(estado))dudas.add(jugador.displayName);
+      const grupoEstado=['suspended','suspension'].includes(estado)?sanciones:
+        ['injured','out injured'].includes(estado)||(['out','ruled out'].includes(estado)&&/injury|lesión/i.test(motivo))?lesiones:
+        ['out','ruled out'].includes(estado)?fuera:
+        ['doubtful','questionable','day-to-day','day to day','game time decision'].includes(estado)?dudas:null;
+      if(!grupoEstado)continue;
+      grupoEstado.add(jugador.displayName);
+      // Los identificadores vinculan la baja con su rendimiento sin confundir homónimos.
+      const codigo=String(jugador.id||'');
+      const motivoActual=partes.get(codigo);
+      if(codigo&&(!motivoActual||motivoActual==='En duda'||(motivoActual==='Baja reportada'&&grupoEstado!==dudas))){
+        partes.set(codigo,grupoEstado===lesiones?'Lesión reportada':grupoEstado===sanciones?'Sanción':grupoEstado===dudas?'En duda':'Baja reportada');
+      }
     }
   }
   for(const nombre of [...sanciones,...lesiones])fuera.delete(nombre);
@@ -87,8 +95,9 @@ export function extraerParte(ficha,id){
     const once=equipoTitular(grupo,competicion.status?.type?.state);
     const titulares=new Set(once==='pendiente'?[]:(grupo?.roster||[]).filter(j=>j.starter===true).map(j=>String(j.athlete?.id)));
     const entrenador=grupo?.coach||rival.coach||grupo?.headCoach||rival.headCoach;
+    const partes=new Map();
     porEquipo.set(equipo,{nombre:rival.team?.displayName||grupo?.team?.displayName,
-      once,bajas:leerBajas(ficha,equipo,titulares),
+      once,bajas:leerBajas(ficha,equipo,titulares,partes),partes:[...partes],
       id:equipo,formacion:/^[2-6](?:-[1-6]){2,4}$/.test(grupo?.formation||'')?grupo.formation:null,
       tecnico:entrenador?.displayName||entrenador?.fullName, fotoTecnico:entrenador?.headshot?.href,
       suplentes:(grupo?.roster||[]).filter(j=>j.starter===false).map(jugadorFicha).filter(j=>j.nombre),

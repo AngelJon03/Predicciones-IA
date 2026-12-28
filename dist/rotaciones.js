@@ -1,3 +1,4 @@
+import {aporte,rendimiento} from './aporte.js';
 // El historial se limita a la competición y al equipo de ESPN de la ficha.
 // No se unen personas por nombre ni equipos por ciudad.
 import {codigos} from './jornada.js';
@@ -7,7 +8,7 @@ const dia=86400000;
 const final=/^STATUS_(FULL_TIME|FINAL|FINAL_AET|FINAL_PEN|END_OF_EXTRATIME|END_OF_PENALTYSHOOTOUT)$/;
 
 // Dos equipos pueden compartir un partido anterior. Se reutilizan las promesas
-// y se conservan solo las listas de titulares, nunca el resumen completo de ESPN.
+// y se conservan solo los titulares con sus cifras, nunca el resumen completo de ESPN.
 export function crearHistorialOnce(pedir=fetch,reloj=Date.now){
   const cache=new Map(),cola=[];
   let activos=0;
@@ -75,7 +76,7 @@ export function crearHistorialOnce(pedir=fetch,reloj=Date.now){
             const club=String(grupo.team?.id);
             if(!c.competitors?.some(t=>String(t.team?.id)===club)||equipoTitular(grupo,'post')!=='confirmado')continue;
             const once=grupo.roster.filter(j=>j.starter===true).map(j=>({
-              id:String(j.athlete.id),nombre:j.athlete.displayName||j.athlete.fullName||j.athlete.shortName}));
+              ...rendimiento(j),id:String(j.athlete.id),nombre:j.athlete.displayName||j.athlete.fullName||j.athlete.shortName}));
             if(once.every(j=>j.nombre))equipos.set(club,once);
           }
           return equipos.size?equipos:null;
@@ -118,5 +119,5 @@ export function rotacion(equipo,historia=[]){
     lineas.push(j.nombre+' · '+j.n+'/'+total+' · '+situacion);
   }
   const estado=completo?(equipo.once==='confirmado'?'Confirmado':'Publicado'):'Pendiente';
-  return {nombre:equipo.nombre,estado,total,cambios,lineas,bajas:equipo.bajas||'Bajas: no verificado.'};
+  return {aporte:aporte(equipo,validos,completo),nombre:equipo.nombre,estado,total,cambios,lineas,bajas:equipo.bajas||'Bajas: no verificado.'};
 }

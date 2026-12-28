@@ -195,3 +195,5 @@ tests/diagnostico.mjs|Verifica la separación de jornadas, los umbrales y la res
 dist/archivo-oficial.js|Valida los cierres, calcula los errores previos y compara versiones registradas antes del inicio en los tres clientes.
 dist/panel-archivo.js|Historial web y APK con consulta pública, filtros de fecha y torneo, paginación y detalle de la captura.
 tests/archivo-oficial.mjs|Verifica ceros, horarios, cierres inmutables, separación temporal del aprendizaje y ausencia de ensayos previos.
+dist/aporte.js|Extrae métricas de titularidades anteriores y relaciona bajas, banca y cuota de goles sin alterar el modelo.
+tests/aporte.mjs|Cubre homónimos, muestras incompletas, suplencia, lesión, sanción y paradas de porteros.

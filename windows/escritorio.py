@@ -1132,6 +1132,24 @@ class Vista:
                 filas.extend((parte,'') for parte in textwrap.wrap(linea,max(24,(w-56)//10)))
             filas.append(('Habitual · 60 % de titularidades con al menos tres onces de ESPN.',''))
             yy=self.panel(x,yy,w,'Continuidad · '+(equipo['nombre'] or 'Equipo'),filas)+16
+            # Los dos clientes presentan la misma muestra de partidos como titular.
+            aporte=equipo.get('aporte') or {}
+            if aporte.get('filas'):
+                if aporte['resumen']:
+                    filas_aporte=[(parte,'') for texto in aporte['resumen']
+                                  for parte in textwrap.wrap(texto,max(24,(w-56)//10))]
+                    yy=self.panel(x,yy,w,'Aporte reciente',filas_aporte)+12
+                clave='aporte_'+str(equipo.get('nombre'))
+                abierto=getattr(self,clave,False)
+                self.boton(x,yy,w,('Ocultar' if abierto else 'Ver')+' rendimiento individual · '+(equipo['nombre'] or 'Equipo'),partial(self.cambiar,clave,not abierto))
+                yy+=56
+                if abierto:
+                    individuales=[]
+                    for f in aporte['filas']:
+                        individuales.append((f['nombre'],f['estado']))
+                        individuales.append((str(f['n'])+'/'+str(equipo['total'])+' de inicio · '+f['detalle'],''))
+                    individuales.append(('— indica datos incompletos. Sin ajuste al pronóstico.',''))
+                    yy=self.panel(x,yy,w,'Partidos como titular',individuales)+12
         datos=getattr(self,'entorno',{})
         if datos and p.get('id'):
             filas=[('Local / Visita','')]
