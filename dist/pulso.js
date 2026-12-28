@@ -1,3 +1,4 @@
+import {alcanza,desenlace} from './lectura-vivo.js';
 import {reparto} from './modelo/predicciones.js';
 import {porcentajes} from './partidos.js';
 import {resumenPrevio} from './resumen-previo.js';
@@ -46,7 +47,7 @@ export function estadoVAR(datos,ahora=Date.now()){
 // Proyección condicional de goles restantes. No extrapola prórroga ni tandas.
 export function proyectar(p,pred){
   const h=entero(p.h.marcador),a=entero(p.a.marcador);
-  if(p.vigente===false||h==null||a==null||!pred||p.h.penales!=null||p.a.penales!=null)return null;
+  if(p.vigente===false||!Number.isSafeInteger(h)||!Number.isSafeInteger(a)||!pred||p.h.penales!=null||p.a.penales!=null)return null;
   let minuto=45;
   if(p.fase!=='descanso'){
     if(p.fase!=='juego'||!p.corre||!p.reloj)return null;
@@ -71,10 +72,11 @@ export function proyectar(p,pred){
   const finales=[];
   // Sin cambiar el reloj, desplaza el margen un gol en cada sentido.
   const siLocal=[0,0,0],siVisita=[0,0,0];
-  let ambos=0,mas=0;
+  let ambos=0,mas=0,igualar=0;
   local.forEach((pl,i)=>visita.forEach((pv,j)=>{
     const peso=pl*pv, casa=h+i, fuera=a+j;
     r[casa>fuera?0:casa===fuera?1:2]+=peso;
+    if(h!==a&&peso)igualar+=peso*alcanza(Math.abs(h-a),h<a?i:j,h<a?j:i);
     const margen=casa-fuera;
     siLocal[margen>=0?0:margen===-1?1:2]+=peso;
     siVisita[margen>1?0:margen===1?1:2]+=peso;
@@ -107,7 +109,7 @@ export function proyectar(p,pred){
   const tramos=[];
   if(minuto<80)tramos.push(tramo('Próx. 10 min',10));
   tramos.push(tramo('Hasta el 90′',90-minuto));
-  return {previo:porcentajes(pred.slice(0,3)),actual,siguiente,dosMas,cierre,impacto,tramos,minuto:Math.floor(minuto)};
+  return {desenlace:desenlace(h,a,r,igualar,x,y,minuto),previo:porcentajes(pred.slice(0,3)),actual,siguiente,dosMas,cierre,impacto,tramos,minuto:Math.floor(minuto)};
 }
 const referencias=new Map();
 export function proyeccionPartido(p,liga){

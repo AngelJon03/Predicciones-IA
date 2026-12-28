@@ -1,3 +1,4 @@
+import {evolucion} from './lectura-vivo.js';
 import {lectura,cambios,estadoVAR,opcionesAvisos,predeterminados,proyeccionPartido} from './pulso.js';
 const clave=p=>[p.liga.id,p.id,p.h.id,p.a.id].join('/');
 function nodo(tag,texto=''){
@@ -83,6 +84,32 @@ export function pintarProyeccion(box,p){
   const firma=JSON.stringify(r);
   if(box.dataset.firma===firma)return;
   box.dataset.firma=firma;
+  box.historia=evolucion(box.historia,p,r);
+  const panel=nodo('section');
+  panel.className='lectura-vivo';
+  panel.append(nodo('strong',r.desenlace.titulo));
+  for(const [nombre,valor] of r.desenlace.filas){
+    const linea=nodo('div');
+    linea.append(nodo('span',nombre),nodo('strong',valor));
+    panel.append(linea);
+  }
+  panel.append(nodo('small','Las opciones de remontada se solapan. El primer gol corresponde a la ventana indicada.'));
+  const historial=nodo('table');
+  historial.className='impacto-gol';
+  historial.append(nodo('caption',box.historia.titulo));
+  const encabezado=historial.createTHead().insertRow();
+  for(const texto of ['Min · Gol','Local','Empate','Visita']){
+    const th=nodo('th',texto);th.scope='col';encabezado.append(th);
+  }
+  const lecturas=historial.createTBody();
+  for(const punto of box.historia.puntos){
+    const tr=lecturas.insertRow(),th=nodo('th',punto.minuto+'′ · '+punto.marcador);
+    th.scope='row';tr.append(th);
+    for(const v of punto.valores){
+      const td=tr.insertCell();td.textContent=v+' %';
+      if(v===Math.max(...punto.valores))td.className='destacado';
+    }
+  }
   const fila=nodo('div');
   for(const [i,t] of ['Local','Empate','Visita'].entries()){
     const col=nodo('div'),barra=nodo('i');
@@ -146,7 +173,9 @@ export function pintarProyeccion(box,p){
     th.scope='row';fila.append(th);
     for(const valor of tramo.valores)fila.insertCell().textContent=valor;
   }
+  for(const [i,seccion] of [fila,panel,historial,gol,cierre,mercados,tabla,ventanas].entries())seccion.dataset.anclaVivo=String(i);
   box.replaceChildren(nodo('strong','Proyección a 90 min · '+r.minuto+'′'),fila,
+    panel,historial,nodo('small','Últimas lecturas observadas en esta sesión · resultado al 90′'),
     nodo('strong','Próximo gol hasta el 90′'),gol,
     nodo('small','Dos o más goles adicionales · '+r.dosMas+' %'),
     nodo('strong','Marcadores probables al 90′'),cierre,mercados,

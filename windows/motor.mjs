@@ -1,3 +1,5 @@
+import {evolucion,iniciativa} from '../dist/lectura-vivo.js';
+import {leerMomento} from '../dist/momento.js';
 import {simularPartido} from '../dist/montecarlo.js';
 import {registros,balance} from '../dist/archivo-oficial.js';
 import {lecturaMapa} from '../dist/lectura-mapa.js';
@@ -37,9 +39,11 @@ function agenda(){
       if(p.fecha>=fin||ahora-p.fecha>7*86400000||esDirecto(p)&&ahora-p.fecha>8*3600000)continue;
       const {liga,...datos}=p;
       const id=clave(p),instante=+ahora;
+      const proyeccion=proyeccionPartido(p,l);
+      const historial=evolucion(req.anteriores?.[id]?.historial,p,proyeccion);
       unicos.set(id,{...datos,liga:l.id,clave:id,vivo:esDirecto(p),
-        lectura:lectura(p,instante),avisos:cambios(req.anteriores?.[id],p,instante),
-        proyeccion:proyeccionPartido(p,l)});
+        lectura:{...lectura(p,instante),historial},avisos:cambios(req.anteriores?.[id],p,instante),
+        proyeccion});
     }
   }
   return [...unicos.values()].sort((a,b)=>a.fecha-b.fecha);
@@ -117,6 +121,11 @@ if(req.historiaOnce){
   console.log(JSON.stringify({datos,orden,torneo:vigenteMX(ahora,req.eventos['liga-mx']||[])}));
 }else if(req.precios){
   console.log(JSON.stringify(revisarMercado(req.precios,req.pred,['Local','Empate','Visita'])));
+ }else if(req.relato){
+  const d=req.relato,c=d.header?.competitions?.find(e=>String(e.id)===String(req.id));
+  const m=c?.competitors?.length===2?leerMomento(d,c):null;
+  const minuto=req.descanso?45:parseInt(req.reloj,10);
+  console.log(JSON.stringify({revision:estadoVAR(revisionesVAR(d)),iniciativa:iniciativa(m?.bloques,minuto)}));
 }else if(req.revision){
   console.log(JSON.stringify(estadoVAR(revisionesVAR(req.revision))));
 }else if(req.lote){

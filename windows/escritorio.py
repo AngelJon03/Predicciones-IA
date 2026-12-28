@@ -138,7 +138,9 @@ def resumen(p):
         datos = {}
     if p.get('vivo') and datos:
         try:
-            datos['revision']=motor(revision={k:datos.get(k) or [] for k in ('keyEvents','commentary')})
+            # Una sola llamada al motor procesa el VAR y los eventos ofensivos.
+            relato={k:datos[k] for k in ('keyEvents','commentary','header') if k in datos}
+            datos.update(motor(relato=relato,id=p['id'],reloj=p.get('reloj'),descanso=p['fase']=='descanso'))
         except (ValueError,OSError,subprocess.SubprocessError):
             pass
     return datos
@@ -1219,6 +1221,18 @@ class Vista:
             self.texto(x+20,yy+610+extra,'Al menos un gol más. Ambos pueden marcar, así que los porcentajes no se suman.',14,self.grey)
             self.texto(x+20,yy+638+extra,'Ritmo previo, marcador y tiempo restante. Sin expulsiones ni añadido.',14,self.grey)
             yy+=682+extra
+            balance=proy['desenlace']
+            yy=self.panel(x,yy,w,balance['titulo'],balance['filas'])+16
+            historial=(p.get('lectura') or {}).get('historial')
+            if historial:
+                filas=[('Minuto y marcador · sesión','Local / X / Visita')]
+                for punto in historial['puntos']:
+                    filas.append((str(punto['minuto'])+'′ · '+punto['marcador'],
+                                  ' / '.join(str(v)+'%' for v in punto['valores'])))
+                yy=self.panel(x,yy,w,historial['titulo'],filas)+16
+        if p.get('vivo') and d.get('iniciativa'):
+            presion=d['iniciativa']
+            yy=self.panel(x,yy,w,presion['titulo'],[('Acciones publicadas','Local / Visita'),*presion['filas']])+16
         if d.get('revision'):
             rev=d['revision']
             self.texto(x+12,yy+15,rev['texto']+'   '+rev['minuto'],18,self.claro,1)

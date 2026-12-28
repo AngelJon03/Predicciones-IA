@@ -1,3 +1,4 @@
+import {iniciativa} from './lectura-vivo.js';
 import {conservarPosicion} from './posicion-vivo.js';
 
 const nombres={
@@ -108,10 +109,28 @@ export function pintarMomento(root,p,datos,recibido,fallo=false){
   const buscar=s=>root.querySelector(s);
   const pendiente=Boolean(fallo||!p.vigente||(p.fase==='juego'&&recibido&&Date.now()-recibido>30000));
   buscar('.mom-cab small').textContent=pendiente?'Actualización pendiente':recibido?'ESPN · '+hora.format(recibido):'Consultando ESPN…';
-  const firma=JSON.stringify([p.fase,datos,pendiente]);
+  const minuto=p.fase==='descanso'?45:parseInt(p.reloj,10);
+  const presion=pendiente?null:iniciativa(datos?.bloques,minuto);
+  const firma=JSON.stringify([p.fase,datos,pendiente,presion]);
   if(root.firma===firma)return;
   root.firma=firma;
   conservarPosicion(()=>{
+    let impulso=buscar('.iniciativa');
+    if(!impulso){
+      impulso=document.createElement('section');
+      impulso.className='iniciativa lectura-vivo';
+      root.append(impulso);
+    }
+    impulso.hidden=!presion;
+    if(presion){
+      const titulo=document.createElement('strong');
+      titulo.textContent=presion.titulo+' · local / visita';
+      impulso.replaceChildren(titulo);
+      for(const [t,v] of presion.filas){
+        const fila=document.createElement('div'),etiqueta=document.createElement('span'),valor=document.createElement('strong');
+        etiqueta.textContent=t;valor.textContent=v;fila.append(etiqueta,valor);impulso.append(fila);
+      }
+    }
     const nombres=[p.h.nombre,p.a.nombre],acciones=datos?.acciones||[],ultima=acciones[0];
     const campo=buscar('.mom-campo'),marca=buscar('.mom-punto'),etiqueta=buscar('.mom-accion');
     const pausa=p.fase==='descanso';

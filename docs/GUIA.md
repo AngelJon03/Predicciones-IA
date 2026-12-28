@@ -433,3 +433,8 @@ La gráfica web y Android agrupa cinco o más goles en la última barra. Windows
 En una vuelta con ida verificada, el global aparece en el orden local y visita de hoy. El empate global queda separado sin adjudicar pase. Cuando existe una tabla aplicable se estiman los puntos adicionales bajo la regla de tres puntos por ganar y uno por empatar. Si hay un objetivo a entre uno y tres puntos, también se calcula la probabilidad de alcanzar esa cifra. La posición final depende de otros encuentros y desempates.
 
 El muestreo puede diferir ligeramente de las probabilidades exactas. El pronóstico oficial, los picks y el aprendizaje se mantienen independientes de esta simulación.
+
+## 4.6.0 · ¿Puede remontar?
+En el directo, busca la proyección a 90 minutos. Si un equipo va perdiendo, puedes ver qué tan probable es que alcance el empate en algún momento, acabe empatando o gane. Si iguala y después pierde, solo se cumple la primera opción. Evitar la derrota reúne empate final y victoria. Estas cifras se solapan.
+La ventana de cinco minutos indica la posibilidad de gol y quién marcaría primero. Se acorta al acercarse al 90′. El cálculo usa el ritmo previo, el tiempo y el marcador. No incorpora expulsiones ni descuento.
+La tabla compara las últimas lecturas de esta sesión. En el relato, cuando hay datos, se comparan tiros y córners de dos tramos completos de cinco minutos. Esa actividad depende de la cobertura de ESPN y por sí sola no demuestra posesión ni dominio.

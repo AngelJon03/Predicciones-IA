@@ -1167,3 +1167,9 @@ main {container:contenido / inline-size}
 .mc-barras small{font-size:clamp(.65rem,3.9cqi,.9rem)}
 .mc-dato{display:flex;align-items:center;flex-wrap:wrap;gap:.3rem;justify-content:space-between;padding:.6rem 0;border-top:1px solid var(--line);font-size:.88rem}
 @media(prefers-reduced-motion:no-preference){.mc-barras i{animation:mc-subir .26s ease-out;transform-origin:bottom}@keyframes mc-subir{from{transform:scaleY(.25)}}}
+/* Lecturas de la sesión y escenarios de remontada. Mantener cifras alineadas. */
+.lectura-vivo:not([hidden]){display:grid;gap:.35rem;border-inline-start:3px solid var(--accent);padding:.8rem;background:linear-gradient(115deg,var(--halo),transparent);border-radius:10px;margin:.8rem 0;font-variant-numeric:tabular-nums}
+.lectura-vivo>div{display:flex;justify-content:space-between;align-items:center;gap:.7rem;font-size:.9rem;border-top:1px solid var(--line);padding:.35rem 0}
+.lectura-vivo>div strong{white-space:nowrap}
+.lectura-vivo small{line-height:1.45}
+@media(prefers-reduced-motion:no-preference){.lectura-vivo>div strong{animation:lectura-nueva .32s ease-out}@keyframes lectura-nueva{from{transform:translateY(2px);opacity:.6}}}

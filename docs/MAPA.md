@@ -1,6 +1,6 @@
 # Mapa del código de Cancha Lab
 
-202 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
+204 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
 
 Generado con `python docs/mapa.py`. Edita las descripciones en [modulos.txt](modulos.txt).
 Los enlaces de dependencias cubren importaciones locales reconocibles en Python y JavaScript/TypeScript. Los símbolos son funciones y clases públicas de nivel superior de Python y exportaciones directas habituales de JS/TS. Las llamadas por procesos, archivos y red se explican en la guía. La ausencia de enlaces no implica que un archivo esté sin uso.
@@ -362,7 +362,7 @@ Valida los cierres, calcula los errores previos y compara versiones registradas 
 Presenta el registro de alertas y las probabilidades durante el partido.
 
 - Símbolos principales · `iniciarAvisos`, `pintarProyeccion`
-- Importa · [dist/pulso.js](../dist/pulso.js)
+- Importa · [dist/lectura-vivo.js](../dist/lectura-vivo.js), [dist/pulso.js](../dist/pulso.js)
 - Lo importan · [dist/directo.js](../dist/directo.js)
 
 ### [dist/carga.js](../dist/carga.js)
@@ -565,6 +565,13 @@ Textos compartidos y corte temporal de la comparación histórica.
 - Importa · [dist/mapa-goles.js](../dist/mapa-goles.js), [dist/referencia-mapa.js](../dist/referencia-mapa.js)
 - Lo importan · [dist/panel-mapa.js](../dist/panel-mapa.js), [tests/mapa-goles.mjs](../tests/mapa-goles.mjs), [windows/motor.mjs](../windows/motor.mjs)
 
+### [dist/lectura-vivo.js](../dist/lectura-vivo.js)
+
+Calcula opciones de remontada, guarda la evolución de la sesión y compara tramos del relato.
+
+- Símbolos principales · `alcanza`, `desenlace`, `evolucion`, `iniciativa`
+- Lo importan · [dist/avisos.js](../dist/avisos.js), [dist/momento.js](../dist/momento.js), [dist/pulso.js](../dist/pulso.js), [tests/lectura-vivo.mjs](../tests/lectura-vivo.mjs), [windows/motor.mjs](../windows/motor.mjs)
+
 ### [dist/logos-ligas.js](../dist/logos-ligas.js)
 
 Resuelve la identidad visual de cada competición.
@@ -600,8 +607,8 @@ Gestiona la navegación y las preferencias visuales.
 Resume las acciones recientes para mostrar la actividad en el campo.
 
 - Símbolos principales · `leerMomento`, `pintarMomento`
-- Importa · [dist/posicion-vivo.js](../dist/posicion-vivo.js)
-- Lo importan · [dist/directo.js](../dist/directo.js), [dist/parte.js](../dist/parte.js), [tests/momento.mjs](../tests/momento.mjs)
+- Importa · [dist/lectura-vivo.js](../dist/lectura-vivo.js), [dist/posicion-vivo.js](../dist/posicion-vivo.js)
+- Lo importan · [dist/directo.js](../dist/directo.js), [dist/parte.js](../dist/parte.js), [tests/momento.mjs](../tests/momento.mjs), [windows/motor.mjs](../windows/motor.mjs)
 
 ### [dist/montecarlo.js](../dist/montecarlo.js)
 
@@ -707,8 +714,8 @@ Normaliza y guarda las elecciones del usuario por partido.
 Compara lecturas sucesivas y calcula el resultado, próximo gol, marcadores, mercados, intervalos e impacto de un gol al minuto 90.
 
 - Símbolos principales · `opcionesAvisos`, `predeterminados`, `lectura`, `cambios`, `estadoVAR`, `proyectar`, `proyeccionPartido`
-- Importa · [dist/modelo/predicciones.js](../dist/modelo/predicciones.js), [dist/partidos.js](../dist/partidos.js), [dist/resumen-previo.js](../dist/resumen-previo.js)
-- Lo importan · [dist/avisos.js](../dist/avisos.js), [tests/pulso.mjs](../tests/pulso.mjs), [windows/motor.mjs](../windows/motor.mjs)
+- Importa · [dist/lectura-vivo.js](../dist/lectura-vivo.js), [dist/modelo/predicciones.js](../dist/modelo/predicciones.js), [dist/partidos.js](../dist/partidos.js), [dist/resumen-previo.js](../dist/resumen-previo.js)
+- Lo importan · [dist/avisos.js](../dist/avisos.js), [tests/lectura-vivo.mjs](../tests/lectura-vivo.mjs), [tests/pulso.mjs](../tests/pulso.mjs), [windows/motor.mjs](../windows/motor.mjs)
 
 ### [dist/radar.js](../dist/radar.js)
 
@@ -838,7 +845,7 @@ Soporte de ejecución de Transcrypt para el modelo compilado.
 Adaptador del núcleo Rust con respaldo de Transcrypt.
 
 - Importa · [dist/modelo/respaldo.js](../dist/modelo/respaldo.js)
-- Lo importan · [dist/contexto.js](../dist/contexto.js), [dist/contraste.js](../dist/contraste.js), [dist/diagnostico.js](../dist/diagnostico.js), [dist/escenarios.js](../dist/escenarios.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/mapa-goles.js](../dist/mapa-goles.js), [dist/marcadores.js](../dist/marcadores.js), [dist/montecarlo.js](../dist/montecarlo.js), [dist/partidos.js](../dist/partidos.js), [dist/picks.js](../dist/picks.js), [dist/pulso.js](../dist/pulso.js), [evaluar_modelo.mjs](../evaluar_modelo.mjs), [laboratorio/centrales.mjs](../laboratorio/centrales.mjs), [laboratorio/descanso.mjs](../laboratorio/descanso.mjs), [laboratorio/seleccionar.mjs](../laboratorio/seleccionar.mjs), [tests/apariencia.mjs](../tests/apariencia.mjs), [tests/aprendizaje.mjs](../tests/aprendizaje.mjs), [tests/archivo-oficial.mjs](../tests/archivo-oficial.mjs), [tests/contraste.mjs](../tests/contraste.mjs), [tests/diagnostico.mjs](../tests/diagnostico.mjs), [tests/escenarios.mjs](../tests/escenarios.mjs), [tests/mapa-goles.mjs](../tests/mapa-goles.mjs), [tests/margenes.mjs](../tests/margenes.mjs), [tests/modelo-contextual.mjs](../tests/modelo-contextual.mjs), [tests/montecarlo.mjs](../tests/montecarlo.mjs), [tests/picks.mjs](../tests/picks.mjs), [tests/pulso.mjs](../tests/pulso.mjs)
+- Lo importan · [dist/contexto.js](../dist/contexto.js), [dist/contraste.js](../dist/contraste.js), [dist/diagnostico.js](../dist/diagnostico.js), [dist/escenarios.js](../dist/escenarios.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/mapa-goles.js](../dist/mapa-goles.js), [dist/marcadores.js](../dist/marcadores.js), [dist/montecarlo.js](../dist/montecarlo.js), [dist/partidos.js](../dist/partidos.js), [dist/picks.js](../dist/picks.js), [dist/pulso.js](../dist/pulso.js), [evaluar_modelo.mjs](../evaluar_modelo.mjs), [laboratorio/centrales.mjs](../laboratorio/centrales.mjs), [laboratorio/descanso.mjs](../laboratorio/descanso.mjs), [laboratorio/seleccionar.mjs](../laboratorio/seleccionar.mjs), [tests/apariencia.mjs](../tests/apariencia.mjs), [tests/aprendizaje.mjs](../tests/aprendizaje.mjs), [tests/archivo-oficial.mjs](../tests/archivo-oficial.mjs), [tests/contraste.mjs](../tests/contraste.mjs), [tests/diagnostico.mjs](../tests/diagnostico.mjs), [tests/escenarios.mjs](../tests/escenarios.mjs), [tests/lectura-vivo.mjs](../tests/lectura-vivo.mjs), [tests/mapa-goles.mjs](../tests/mapa-goles.mjs), [tests/margenes.mjs](../tests/margenes.mjs), [tests/modelo-contextual.mjs](../tests/modelo-contextual.mjs), [tests/montecarlo.mjs](../tests/montecarlo.mjs), [tests/picks.mjs](../tests/picks.mjs), [tests/pulso.mjs](../tests/pulso.mjs)
 
 ### [dist/modelo/respaldo.js](../dist/modelo/respaldo.js)
 
@@ -1138,6 +1145,12 @@ Valida identidades, fechas, filtros, caché y fallos de ESPN.
 
 - Importa · [dist/jornada.js](../dist/jornada.js)
 
+### [tests/lectura-vivo.mjs](../tests/lectura-vivo.mjs)
+
+Comprueba remontadas, ventanas de gol, historial e iniciativa con casos controlados.
+
+- Importa · [dist/lectura-vivo.js](../dist/lectura-vivo.js), [dist/modelo/predicciones.js](../dist/modelo/predicciones.js), [dist/pulso.js](../dist/pulso.js)
+
 ### [tests/mapa-goles.mjs](../tests/mapa-goles.mjs)
 
 Comprueba marginales, muestras, celdas 5+ y separación temporal.
@@ -1353,7 +1366,7 @@ Interfaz nativa Tk y Pillow, caché mensual, consultas y comunicación con Node.
 
 Recibe JSON por entrada estándar y devuelve cálculos compartidos con la web.
 
-- Importa · [dist/archivo-oficial.js](../dist/archivo-oficial.js), [dist/carga.js](../dist/carga.js), [dist/clima.js](../dist/clima.js), [dist/contexto.js](../dist/contexto.js), [dist/contraste.js](../dist/contraste.js), [dist/cuotas.js](../dist/cuotas.js), [dist/escenarios.js](../dist/escenarios.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/historial.js](../dist/historial.js), [dist/jornada.js](../dist/jornada.js), [dist/lectura-mapa.js](../dist/lectura-mapa.js), [dist/montecarlo.js](../dist/montecarlo.js), [dist/parte.js](../dist/parte.js), [dist/partidos.js](../dist/partidos.js), [dist/picks.js](../dist/picks.js), [dist/portada.js](../dist/portada.js), [dist/pulso.js](../dist/pulso.js), [dist/resumen-previo.js](../dist/resumen-previo.js), [dist/rotaciones.js](../dist/rotaciones.js), [dist/temporada.js](../dist/temporada.js), [dist/var.js](../dist/var.js), [dist/veredicto.js](../dist/veredicto.js)
+- Importa · [dist/archivo-oficial.js](../dist/archivo-oficial.js), [dist/carga.js](../dist/carga.js), [dist/clima.js](../dist/clima.js), [dist/contexto.js](../dist/contexto.js), [dist/contraste.js](../dist/contraste.js), [dist/cuotas.js](../dist/cuotas.js), [dist/escenarios.js](../dist/escenarios.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/historial.js](../dist/historial.js), [dist/jornada.js](../dist/jornada.js), [dist/lectura-mapa.js](../dist/lectura-mapa.js), [dist/lectura-vivo.js](../dist/lectura-vivo.js), [dist/momento.js](../dist/momento.js), [dist/montecarlo.js](../dist/montecarlo.js), [dist/parte.js](../dist/parte.js), [dist/partidos.js](../dist/partidos.js), [dist/picks.js](../dist/picks.js), [dist/portada.js](../dist/portada.js), [dist/pulso.js](../dist/pulso.js), [dist/resumen-previo.js](../dist/resumen-previo.js), [dist/rotaciones.js](../dist/rotaciones.js), [dist/temporada.js](../dist/temporada.js), [dist/var.js](../dist/var.js), [dist/veredicto.js](../dist/veredicto.js)
 
 ### [windows/prueba.py](../windows/prueba.py)
 

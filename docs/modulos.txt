@@ -200,3 +200,5 @@ tests/aporte.mjs|Cubre homónimos, muestras incompletas, suplencia, lesión, san
 dist/montecarlo.js|Muestreo reproducible de marcadores a 90 minutos, comparación táctica, global de la serie y puntos esperados.
 dist/panel-simulacion.js|Desplegable web y Android del simulador con tres escenarios, barras y evaluación diferida.
 tests/montecarlo.mjs|Verifica conservación de masa, cercanía al cálculo exacto, puntos y orientación de la ida.
+dist/lectura-vivo.js|Calcula opciones de remontada, guarda la evolución de la sesión y compara tramos del relato.
+tests/lectura-vivo.mjs|Comprueba remontadas, ventanas de gol, historial e iniciativa con casos controlados.
