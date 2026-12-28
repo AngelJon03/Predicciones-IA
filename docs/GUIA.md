@@ -438,3 +438,7 @@ El muestreo puede diferir ligeramente de las probabilidades exactas. El pronóst
 En el directo, busca la proyección a 90 minutos. Si un equipo va perdiendo, puedes ver qué tan probable es que alcance el empate en algún momento, acabe empatando o gane. Si iguala y después pierde, solo se cumple la primera opción. Evitar la derrota reúne empate final y victoria. Estas cifras se solapan.
 La ventana de cinco minutos indica la posibilidad de gol y quién marcaría primero. Se acorta al acercarse al 90′. El cálculo usa el ritmo previo, el tiempo y el marcador. No incorpora expulsiones ni descuento.
 La tabla compara las últimas lecturas de esta sesión. En el relato, cuando hay datos, se comparan tiros y córners de dos tramos completos de cinco minutos. Esa actividad depende de la cobertura de ESPN y por sí sola no demuestra posesión ni dominio.
+
+## 4.7.0 · Cómo leer la confianza
+Abre **Mis análisis → Historial oficial → Confianza y aciertos**. Elige competición, periodo y mercado. Cada grupo compara la probabilidad media que se publicó con la proporción de aciertos finales. Si se esperó un 65 % y se acertó un 55 %, hubo una diferencia de diez puntos en ese grupo.
+En total de goles, cuenta tanto acertar más de 2.5 como acertar menos. Abre un partido para ver qué lado se eligió y qué ocurrió. Las opciones empatadas se omiten. El intervalo del 95 % describe la incertidumbre histórica. Con menos de 30 casos aparece un aviso de muestra pequeña. Evita extrapolar esas cifras al próximo partido.

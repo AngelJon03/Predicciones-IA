@@ -1,4 +1,5 @@
 // Registro público. Se comprueba la identidad del partido en cada lectura.
+import {decisiones,calibracion} from './calibracion.js';
 import {valido,clave} from './veredicto.js';
 import {candidato} from './diagnostico.js';
 const goles=x=>Array.isArray(x)&&x.length===2&&x.every(n=>Number.isInteger(n)&&n>=0);
@@ -66,12 +67,12 @@ export function balance(filas,liga='',dias=0,ahora=Date.now()){
     }
     const equipos=r.equipos||r.clave.split(':').slice(2);
     const terna=v=>v.slice(0,3).map(x=>(x*100).toFixed(1).replace('.',',')+'%').join(' / ');
-    return {oficial:terna(p),alternativa:comparable?terna(q):null,marcador:r.pred.slice(5,7).join('–'),
+    return {decisiones:decisiones(p,aciertos),oficial:terna(p),alternativa:comparable?terna(q):null,marcador:r.pred.slice(5,7).join('–'),
       muestra:comparable?r.ensayo.origen+' · '+r.ensayo.n+' finales':null,inicio:r.inicio,equipos:equipos.join(' – '),liga:r.liga,real:r.final90.join('–'),
       eleccion:unico?['Local','Empate','Visita'][i]+' '+Math.round(100*max)+'%':'Sin favorito',
       estado:unico?(aciertos[0]?'Acierto':'Fallo'):'Sin evaluar',creado:r.creado,version:r.version||'Anterior'};
   });
   const sinVerificar=seleccion.length-cerrados.length-pendientes;
-  return {lista,pendientes,sinVerificar,tasas:tasas.map(t=>({...t,valor:t.n?Math.round(100*t.ok/t.n)+'% · '+t.ok+'/'+t.n:'Sin datos'})),
+  return {calibracion:calibracion(lista),lista,pendientes,sinVerificar,tasas:tasas.map(t=>({...t,valor:t.n?Math.round(100*t.ok/t.n)+'% · '+t.ok+'/'+t.n:'Sin datos'})),
     comparacion:n?'Brier 1X2 · '+n+(n===1?' partido':' partidos')+' · oficial '+(oficial/n).toFixed(4)+' / ensayo '+(ensayo/n).toFixed(4):'Sin finales con ensayo registrado todavía'};
 }

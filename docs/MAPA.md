@@ -1,6 +1,6 @@
 # Mapa del código de Cancha Lab
 
-204 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
+206 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
 
 Generado con `python docs/mapa.py`. Edita las descripciones en [modulos.txt](modulos.txt).
 Los enlaces de dependencias cubren importaciones locales reconocibles en Python y JavaScript/TypeScript. Los símbolos son funciones y clases públicas de nivel superior de Python y exportaciones directas habituales de JS/TS. Las llamadas por procesos, archivos y red se explican en la guía. La ausencia de enlaces no implica que un archivo esté sin uso.
@@ -354,8 +354,8 @@ Variables y normalización del comparador logístico 1X2 que comparten los tres 
 Valida los cierres, calcula los errores previos y compara versiones registradas antes del inicio en los tres clientes.
 
 - Símbolos principales · `completar`, `registros`, `aprender`, `balance`
-- Importa · [dist/diagnostico.js](../dist/diagnostico.js), [dist/veredicto.js](../dist/veredicto.js)
-- Lo importan · [dist/panel-archivo.js](../dist/panel-archivo.js), [laboratorio/registrar.mjs](../laboratorio/registrar.mjs), [tests/archivo-oficial.mjs](../tests/archivo-oficial.mjs), [windows/motor.mjs](../windows/motor.mjs)
+- Importa · [dist/calibracion.js](../dist/calibracion.js), [dist/diagnostico.js](../dist/diagnostico.js), [dist/veredicto.js](../dist/veredicto.js)
+- Lo importan · [dist/panel-archivo.js](../dist/panel-archivo.js), [laboratorio/registrar.mjs](../laboratorio/registrar.mjs), [tests/archivo-oficial.mjs](../tests/archivo-oficial.mjs), [tests/calibracion.mjs](../tests/calibracion.mjs), [windows/motor.mjs](../windows/motor.mjs)
 
 ### [dist/avisos.js](../dist/avisos.js)
 
@@ -364,6 +364,13 @@ Presenta el registro de alertas y las probabilidades durante el partido.
 - Símbolos principales · `iniciarAvisos`, `pintarProyeccion`
 - Importa · [dist/lectura-vivo.js](../dist/lectura-vivo.js), [dist/pulso.js](../dist/pulso.js)
 - Lo importan · [dist/directo.js](../dist/directo.js)
+
+### [dist/calibracion.js](../dist/calibracion.js)
+
+Agrupa las selecciones oficiales por confianza y calcula el intervalo de Wilson para sus aciertos.
+
+- Símbolos principales · `decisiones`, `calibracion`
+- Lo importan · [dist/archivo-oficial.js](../dist/archivo-oficial.js)
 
 ### [dist/carga.js](../dist/carga.js)
 
@@ -1060,6 +1067,12 @@ Comprueba la separación temporal, las probabilidades y la conservación del mod
 Verifica ceros, horarios, cierres inmutables, separación temporal del aprendizaje y ausencia de ensayos previos.
 
 - Importa · [dist/archivo-oficial.js](../dist/archivo-oficial.js), [dist/modelo/predicciones.js](../dist/modelo/predicciones.js)
+
+### [tests/calibracion.mjs](../tests/calibracion.mjs)
+
+Comprueba empates de probabilidad, umbrales, ceros, exclusiones y filtros del laboratorio.
+
+- Importa · [dist/archivo-oficial.js](../dist/archivo-oficial.js)
 
 ### [tests/carga.mjs](../tests/carga.mjs)
 

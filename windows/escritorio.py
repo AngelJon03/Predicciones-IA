@@ -267,6 +267,7 @@ class Vista:
         w.after(5000,self.rotar_portada)
         self.dia,self.acciones,self.cache,self.lote=None,[],{},False
         self.archivo_publico=None
+        self.mercado_lab=0
         self.archivo_dias=self.archivo_pagina=0
         self.archivo_estado=''
         self.archivo_id=0
@@ -449,6 +450,17 @@ class Vista:
         filas=[(f"{len(lista)} finales · {b['pendientes']} por jugar · {b['sinVerificar']} sin final verificado",'')]
         filas.extend((t['nombre'],t['valor']) for t in b['tasas'])
         filas.append((b['comparacion'],''))
+        # Cambiar de mercado reutiliza los grupos del motor web ya cargados.
+        y=self.panel(x,y,w,'Historial oficial · 90 minutos',filas)+8
+        paso=w//3
+        for i,grupo in enumerate(b['calibracion']):
+            self.boton(x+i*paso,y,paso-4,grupo['nombre'],partial(self.cambiar,'mercado_lab',i),self.mercado_lab==i)
+        filas=[]
+        for f in b['calibracion'][self.mercado_lab]['filas']:
+            filas.append((f"{f['tramo']} · {f['ok']}/{f['n']} aciertos",f"Previsto {f['media']:.1%}"))
+            filas.append(('Intervalo 95 % · '+f['intervalo']+(' · Muestra pequeña' if f['n']<30 else ''),f"Aciertos {f['tasa']:.1%}"))
+        y=self.panel(x,y+54,w,'Confianza y aciertos',filas or [('Sin selecciones evaluables','')])+8
+        filas=[]
         inicio=self.archivo_pagina*8
         for f in lista[inicio:inicio+8]:
             fecha_local=datetime.fromtimestamp(f['inicio']/1000).strftime('%d/%m/%Y %H:%M')
@@ -456,9 +468,12 @@ class Vista:
             creado=datetime.fromtimestamp(f['creado']/1000).strftime('%d/%m/%Y %H:%M')
             filas.append((f"Previa {creado} · {f['version']}",f['eleccion']))
             filas.append(('Oficial 1X2 · '+f['oficial'],f['marcador']))
+            for d in f['decisiones']:
+                if d['i']:
+                    filas.append((f"{d['nombre']} · {d['prob']:.1%}",d['estado']))
             if f['alternativa']:
                 filas.append(('Ensayo 1X2 · '+f['alternativa'],f['muestra']))
-        y=self.panel(x,y,w,'Historial oficial · 90 minutos',filas)+8
+        y=self.panel(x,y,w,'Partidos evaluados',filas)+8
         if inicio:
             self.boton(x,y,135,'Anterior',partial(self.cambiar,'archivo_pagina',self.archivo_pagina-1))
         if inicio+8<len(lista):

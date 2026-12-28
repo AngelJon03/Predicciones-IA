@@ -202,3 +202,5 @@ dist/panel-simulacion.js|Desplegable web y Android del simulador con tres escena
 tests/montecarlo.mjs|Verifica conservación de masa, cercanía al cálculo exacto, puntos y orientación de la ida.
 dist/lectura-vivo.js|Calcula opciones de remontada, guarda la evolución de la sesión y compara tramos del relato.
 tests/lectura-vivo.mjs|Comprueba remontadas, ventanas de gol, historial e iniciativa con casos controlados.
+dist/calibracion.js|Agrupa las selecciones oficiales por confianza y calcula el intervalo de Wilson para sus aciertos.
+tests/calibracion.mjs|Comprueba empates de probabilidad, umbrales, ceros, exclusiones y filtros del laboratorio.
