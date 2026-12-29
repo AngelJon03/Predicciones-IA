@@ -3,10 +3,11 @@ import {leerMomento} from '../dist/momento.js';
 import {simularPartido} from '../dist/montecarlo.js';
 import {registros,balance} from '../dist/archivo-oficial.js';
 import {lecturaMapa} from '../dist/lectura-mapa.js';
+import {disciplina} from '../dist/disciplina.js';
 import {centro} from '../dist/centro.js';
 import {crearHistorialOnce,rotacion} from '../dist/rotaciones.js';
 import {extraerParte} from '../dist/parte.js';
-import {crearCarga,filasCarga} from '../dist/carga.js';
+import {contextoCarga,crearCarga,filasCarga} from '../dist/carga.js';
 import {crearConsultaClima,entorno} from '../dist/clima.js';
 import {contraste} from '../dist/contraste.js';
 import {vigenteMX} from '../dist/temporada.js';
@@ -89,7 +90,12 @@ function analizar(req){
     forma:[hogar.forma,fuera.forma],impacto:modelo.impacto(),historial,hasta:base.hasta};
 }
 // Una sola llamada por grupo de tarjetas visibles.
-if(req.centro){
+if(req.disciplina){
+  const {liga,id,inicio,datos}=req.disciplina,clave=liga+':'+id;
+  const nombre=(liga==='liga-mx'&&leer('autoridades-partidos')[clave]?.arbitro?.nombre)||
+    extraerParte(datos,String(id))?.arbitro||leer('arbitros-jornada')[clave]?.nombre;
+  console.log(JSON.stringify({nombre,filas:disciplina(leer('disciplina'),liga,inicio,id,nombre)}));
+}else if(req.centro){
   const {pred,informes,inicio}=req.centro;
   console.log(JSON.stringify(centro(pred,informes,inicio)));
 }else if(req.historiaOnce){
@@ -112,7 +118,7 @@ if(req.centro){
     Number.isFinite(tiempo.lluvia)?'Lluvia '+tiempo.lluvia+' %':null,
     Number.isFinite(tiempo.precipitacion)?tiempo.precipitacion+' mm':null,
     Number.isFinite(tiempo.viento)?'Viento '+tiempo.viento+' km/h':null].filter(Boolean).join(' · ');
-  console.log(JSON.stringify({filas:filasCarga(datos),clima,ambiente:entorno(tiempo),
+  console.log(JSON.stringify({filas:filasCarga(datos),exigencia:contextoCarga(datos,tiempo),clima,ambiente:entorno(tiempo),
     parcial:datos.some(x=>!x||x.parcial),corto:datos.map(x=>Boolean(x?.corto))}));
  }else if(req.archivo){
   const filas=registros(req.archivo);

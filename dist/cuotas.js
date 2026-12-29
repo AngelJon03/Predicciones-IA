@@ -237,8 +237,27 @@ export function revisarESPN(datos,pred){
       ['2.5 goles',['Más de 2.5 goles','Menos de 2.5 goles'],[pred?.[7],1-pred?.[7]]]];
     for(const [tipo,nombres,probs] of grupos){
       const precios=nombres.map(n=>m.find(f=>f.nombre===n)?.cuota);
-      if(precios.some(Boolean))salida.push({titulo:m[0].casa+' · '+tipo,...revisarMercado(precios,probs,nombres)});
+      if(precios.some(Boolean)){
+        const revision=revisarMercado(precios,probs,nombres);
+        salida.push({titulo:m[0].casa+' · '+tipo,...revision,precios:lecturaPrecio(revision,m)});
+      }
     }
   }
   return salida;
+}
+
+// Compara el precio ofrecido con el punto de equilibrio de cada selección.
+// El retorno hipotético usa la cuota real, no la probabilidad sin margen.
+export function lecturaPrecio(revision,mercados){
+  if(!revision.filas.length||revision.estado==='Margen inusual')return [];
+  return revision.filas.flatMap(f=>{
+    const dato=mercados.find(m=>m.nombre===f.nombre);
+    if(!dato||!Number.isFinite(f.modelo)||f.modelo<=0)return [];
+    const p=f.modelo/100,ev=100*(p*dato.cuota-1);
+    const cambio=dato.apertura?100*(dato.cuota/dato.apertura-1):null;
+    const signo=v=>(v>0?'+':'')+v.toFixed(1)+' %';
+    const texto=f.nombre+' · justa '+decimal(1/p)+' · actual '+decimal(dato.cuota)+
+      ' · retorno teórico '+signo(ev)+(cambio==null?' · sin apertura':' · desde apertura '+signo(cambio));
+    return [{texto,ev,valor:ev>=5&&f.delta>=3,cambio}];
+  }).sort((a,b)=>b.ev-a.ev);
 }

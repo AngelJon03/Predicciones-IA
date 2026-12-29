@@ -1,5 +1,5 @@
 // Solo se leen estadísticas del partido histórico, nunca acumulados de temporada.
-const campos=['totalGoals','goalAssists','shotsOnTarget','saves'];
+const campos=['totalGoals','goalAssists','shotsOnTarget','saves','yellowCards','redCards'];
 export function rendimiento(j){
   const stats=Array.isArray(j.stats)?j.stats:[];
   const valores=campos.map(k=>{
@@ -7,7 +7,9 @@ export function rendimiento(j){
     const v=dato?.value??dato?.displayValue;
     return /^\d+$/.test(String(v))&&Number.isSafeInteger(Number(v))?Number(v):null;
   });
-  return {valores,portero:j.position?.abbreviation==='G'||j.position?.name==='Goalkeeper'};
+  const [amarilla,roja]=valores.splice(4);
+  const tarjeta=amarilla>0||roja>0?1:amarilla===0&&roja===0?0:null;
+  return {valores,tarjeta,portero:j.position?.abbreviation==='G'||j.position?.name==='Goalkeeper'};
 }
 
 // Se cuentan únicamente titularidades. El total de una métrica queda sin

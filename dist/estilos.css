@@ -1222,3 +1222,7 @@ main {container:contenido / inline-size}
 .ci-accesos button{flex:1 1 auto;min-height:44px;border-radius:.8rem;border:1px solid var(--line);background:var(--halo);color:var(--text);font-weight:600;padding:.45rem .75rem}
 .ci-accesos button:is(:hover,:focus-visible){border-color:var(--accent)}
 #fechaPrevia,#escenariosPartido,#picks{scroll-margin-top:6rem}
+.proyecciones-jugador{margin-block:.8rem;padding:.7rem;border-radius:.85rem;border:1px solid var(--line);background:var(--halo);font-variant-numeric:tabular-nums}
+.proyecciones-jugador summary{font-weight:700;cursor:pointer;padding:.5rem 0}
+.proyecciones-jugador p{border-top:1px solid var(--line);padding-top:.45rem;overflow-wrap:anywhere}
+.exigencia{border-inline-start:3px solid var(--accent);background:var(--halo);border-radius:.6rem;padding:.15rem .8rem;margin-top:.8rem;font-size:.9rem}

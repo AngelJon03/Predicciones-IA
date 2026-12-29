@@ -1,9 +1,10 @@
+import {disciplina} from './disciplina.js';
 import {crearHistorialOnce,rotacion} from './rotaciones.js';
 import {cuerposTecnicos} from './catalogo-retratos.js';
 import {fichaJugador,pintarCancha,retrato,onceEnJuego} from './alineaciones.js';
 import {montarCuentaRegresiva} from './cuenta-regresiva.js';
 import {mostrarFotoEstadio} from './fotos-estadios.js';
-import {crearCarga,filasCarga,notaCarga} from './carga.js';
+import {contextoCarga,crearCarga,filasCarga,notaCarga} from './carga.js';
 import {crearConsultaClima,entorno} from './clima.js';
 import {crearConsultaParte} from './parte.js';
 import {conservarPosicion} from './posicion-vivo.js';
@@ -36,12 +37,12 @@ function registro(archivo){
 }
 async function autoridadesPartido(liga,id){
   const clave=liga.id+':'+id;
-  const [clubes,jueces,manual]=await Promise.all([
+  const [clubes,jueces,manual,historial]=await Promise.all([
     registro('tecnicos-jornada'),registro('arbitros-jornada'),
-    liga.id==='liga-mx'?registro('autoridades-partidos'):{}
+    liga.id==='liga-mx'?registro('autoridades-partidos'):{},registro('disciplina')
   ]);
   const oficial=manual[clave];
-  return {tecnicos:{...clubes[clave],...oficial?.tecnicos},
+  return {historial,tecnicos:{...clubes[clave],...oficial?.tecnicos},
     arbitroOficial:oficial?.arbitro,arbitro:jueces[clave]};
 }
 function datoConFuente(nodo,dato,pendiente){
@@ -164,11 +165,24 @@ export function mostrarFichaPartido(root,partido,alParte){
 
   // En agenda solo se pide la carga del directo visible. La previa ampliada la
   // recibe automáticamente. No se repite la petición con cada segundo de juego.
+  // Calendario y clima pueden resolverse en cualquier orden.
+  function condiciones(){
+    if(!ficha.carga)return;
+    ficha.carga.querySelector('.exigencia')?.remove();
+    const avisos=contextoCarga(ficha.calendario||[],ficha.tiempo||{});
+    if(!avisos.length)return;
+    const caja=document.createElement('div');
+    caja.className='exigencia';
+    for(const t of avisos){
+      const linea=document.createElement('p');linea.textContent=t;caja.append(linea);
+    }
+    ficha.carga.append(caja);
+  }
   function cargarRitmo(ubicacion){
     if(partido.estado==='post'||(!enJuego&&partido.cuentaEnTarjeta)||!ids?.length)return;
     const key=JSON.stringify([inicio,horaConfirmada,ids,ubicacion,partido.eventos?.length,Math.floor(Date.now()/600000)]);
     if(key===ficha.ritmo)return;
-    ficha.ritmo=key;
+    ficha.ritmo=key;ficha.calendario=null;
     if(!ficha.carga){
       ficha.carga=document.createElement('section');
       ficha.carga.className='carga-clubes';
@@ -179,7 +193,8 @@ export function mostrarFichaPartido(root,partido,alParte){
     const nombres=partido.nombres||[partido.h?.nombre||'Local',partido.a?.nombre||'Visita'];
     consultarCarga({id,ids,inicio,sede:ubicacion,eventos:partido.eventos}).catch(()=>[null,null]).then(datos=>{
       if(root.firstChild!==lista||ficha.ritmo!==key)return;
-      conservarPosicion(()=>dibujarCarga(ficha.carga,datos,nombres));
+      ficha.calendario=datos;
+      conservarPosicion(()=>{dibujarCarga(ficha.carga,datos,nombres);condiciones();});
     });
   }
   cargarRitmo(sede);
@@ -187,7 +202,8 @@ export function mostrarFichaPartido(root,partido,alParte){
   // de marcador no vuelven a pedir el historial ni sustituyen la selección.
   function compararOnce(datos){
     if(!datos.equipos?.length||!inicio||!horaConfirmada)return;
-    const sello=JSON.stringify([inicio,datos.equipos.map(t=>[t.id,t.once,t.bajas,t.partes,t.jugadores.map(j=>j.id),t.suplentes.map(j=>j.id)]),Math.floor(Date.now()/600000)]);
+    const previa=partido.estado==='pre'&&partido.vigente!==false&&Date.parse(inicio)>Date.now();
+    const sello=JSON.stringify([inicio,previa,datos.equipos.map(t=>[t.id,t.once,t.bajas,t.partes,t.jugadores.map(j=>j.id),t.suplentes.map(j=>j.id)]),Math.floor(Date.now()/600000)]);
     if(ficha.selloRotaciones===sello)return;
     ficha.selloRotaciones=sello;
     if(!ficha.rotaciones){
@@ -199,7 +215,7 @@ export function mostrarFichaPartido(root,partido,alParte){
     historialOnce(liga,ids,inicio,id,partido.eventos).then(historia=>{
       if(root.firstChild!==lista||ficha.selloRotaciones!==sello)return;
       const informes=datos.equipos.map((t,i)=>rotacion(t,historia[i]));
-      conservarPosicion(()=>mostrarRotaciones(ficha.rotaciones,informes));
+      conservarPosicion(()=>mostrarRotaciones(ficha.rotaciones,informes,previa&&Date.parse(inicio)>Date.now()));
     }).catch(()=>{
       if(ficha.selloRotaciones===sello)ficha.rotaciones.textContent='Rotaciones sin verificar.';
     });
@@ -217,6 +233,8 @@ export function mostrarFichaPartido(root,partido,alParte){
       if(sello===ficha.selloClima)return;
       ficha.selloClima=sello;
       conservarPosicion(()=>{
+        ficha.tiempo=r.estado==='disponible'?r:null;
+        condiciones();
         if(r.estado!=='disponible'){
           clima.textContent=r.texto;
           fuenteClima.hidden=true;
@@ -285,12 +303,21 @@ export function mostrarFichaPartido(root,partido,alParte){
 
     conservarPosicion(()=>{
       alineacion.textContent=r.alineaciones;
-      const selloTecnicos=JSON.stringify([oficial,r.arbitro,r.equipos?.map(e=>[e.id,e.nombre,e.tecnico,e.fotoTecnico])]);
+      const selloTecnicos=JSON.stringify([inicio,oficial.tecnicos,oficial.arbitroOficial,oficial.arbitro,oficial.historial?.length,r.arbitro,r.equipos?.map(e=>[e.id,e.nombre,e.tecnico,e.fotoTecnico])]);
       if(selloTecnicos!==ficha.selloTecnicos){
         ficha.selloTecnicos=selloTecnicos;
         const fuenteESPN='https://www.espn.com/soccer/match/_/gameId/'+encodeURIComponent(id);
         const juez=oficial.arbitroOficial||(r.arbitro&&{nombre:r.arbitro,fuente:fuenteESPN})||oficial.arbitro;
         datoConFuente(arbitro,juez,juez?.estado==='pendiente'?'Designación pendiente según la fuente':'Designación no verificada');
+        const tendencias=disciplina(oficial.historial,liga.id,inicio,id,juez?.nombre);
+        if(tendencias.length){
+          const panel=document.createElement('details'),titulo=document.createElement('summary');
+          titulo.textContent='Tendencia de tarjetas';panel.append(titulo);
+          for(const t of tendencias){
+            const fila=document.createElement('p');fila.textContent=t;panel.append(fila);
+          }
+          arbitro.append(panel);
+        }
         tecnicos.replaceChildren();
         const equipos=r.equipos||ids.map(idEquipo=>({id:String(idEquipo)}));
         for(const [i,equipo] of equipos.entries()){
@@ -397,8 +424,8 @@ export function dibujarCarga(root,datos,nombres){
 
 // Las cifras y las etiquetas de equipo son texto, nunca HTML externo.
 // Mantiene desplegada la misma ficha mientras se actualiza el once.
-export function mostrarRotaciones(root,informes){
-  const abiertos=[...root.querySelectorAll('article')].map(el=>el.querySelector('details')?.open);
+export function mostrarRotaciones(root,informes,previa=false){
+  const abiertos=[...root.querySelectorAll('article')].map(el=>el.querySelector('.aporte-lista')?.open);
   const titulo=document.createElement('h3'), nota=document.createElement('small');
   titulo.textContent='Continuidad del once';
   nota.textContent='ESPN · Hasta cinco partidos anteriores del torneo en 120 días. Habitual = titular en al menos 60 % de los onces verificados, con un mínimo de tres. Una ausencia no implica lesión.';
@@ -413,6 +440,21 @@ export function mostrarRotaciones(root,informes){
       const fila=document.createElement('p');
       fila.textContent=texto;
       bloque.append(fila);
+    }
+    if(previa&&r.individuales?.length){
+      const panel=document.createElement('details');
+      panel.className='proyecciones-jugador';
+      panel.open=Boolean(root.querySelectorAll('.proyecciones-jugador')[i]?.open);
+      const titulo=document.createElement('summary');
+      titulo.textContent='Pronósticos individuales · 11 titulares';
+      const nota=document.createElement('small');
+      nota.textContent='Gol · Asistencia · Tarjeta (amarilla o roja). Entre paréntesis, partidos con el evento sobre titularidades verificadas. Estimación suavizada, mínimo tres. — Sin datos suficientes.';
+      panel.append(titulo,nota);
+      for(const j of r.individuales){
+        const fila=document.createElement('p'),nombre=document.createElement('b');
+        nombre.textContent=j.nombre;fila.append(nombre,document.createElement('br'),j.texto);panel.append(fila);
+      }
+      bloque.append(panel);
     }
     if(r.aporte?.filas.length){
       const resumen=document.createElement('div');

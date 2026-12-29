@@ -1,3 +1,4 @@
+import {individuales} from './individual.js';
 import {aporte,rendimiento} from './aporte.js';
 // El historial se limita a la competición y al equipo de ESPN de la ficha.
 // No se unen personas por nombre ni equipos por ciudad.
@@ -119,5 +120,5 @@ export function rotacion(equipo,historia=[]){
     lineas.push(j.nombre+' · '+j.n+'/'+total+' · '+situacion);
   }
   const estado=completo?(equipo.once==='confirmado'?'Confirmado':'Publicado'):'Pendiente';
-  return {habituales:habituales.length,presentes:completo?habituales.length-faltan.length:null,aporte:aporte(equipo,validos,completo),nombre:equipo.nombre,estado,total,cambios,lineas,bajas:equipo.bajas||'Bajas: no verificado.'};
+  return {individuales:completo?individuales(equipo,validos):[],habituales:habituales.length,presentes:completo?habituales.length-faltan.length:null,aporte:aporte(equipo,validos,completo),nombre:equipo.nombre,estado,total,cambios,lineas,bajas:equipo.bajas||'Bajas: no verificado.'};
 }

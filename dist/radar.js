@@ -28,6 +28,12 @@ function tarjeta(r){
       fila.style.setProperty('--nivel',f.casa+'%');
     }
     bloque.append(tabla);
+    for(const f of r.precios||[]){
+      const linea=elemento('p',(f.valor?'Posible valor · ':'')+f.texto);
+      if(f.valor)linea.className='atencion';
+      bloque.append(linea);
+    }
+    if(r.precios?.length)bloque.append(elemento('small','Señal experimental desde 5 % de retorno teórico y 3 puntos de diferencia. No garantiza ganancias.'));
   }
   return bloque;
 }

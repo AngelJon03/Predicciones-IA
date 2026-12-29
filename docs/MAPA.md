@@ -1,6 +1,6 @@
 # Mapa del código de Cancha Lab
 
-214 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
+218 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
 
 Generado con `python docs/mapa.py`. Edita las descripciones en [modulos.txt](modulos.txt).
 Los enlaces de dependencias cubren importaciones locales reconocibles en Python y JavaScript/TypeScript. Los símbolos son funciones y clases públicas de nivel superior de Python y exportaciones directas habituales de JS/TS. Las llamadas por procesos, archivos y red se explican en la guía. La ausencia de enlaces no implica que un archivo esté sin uso.
@@ -334,7 +334,7 @@ Distribuye titulares por línea y reconstruye cambios y tarjetas de la ficha.
 Extrae métricas de titularidades anteriores y relaciona bajas, banca y cuota de goles sin alterar el modelo.
 
 - Símbolos principales · `rendimiento`, `aporte`
-- Lo importan · [dist/rotaciones.js](../dist/rotaciones.js), [tests/aporte.mjs](../tests/aporte.mjs)
+- Lo importan · [dist/rotaciones.js](../dist/rotaciones.js), [tests/analisis54.mjs](../tests/analisis54.mjs), [tests/aporte.mjs](../tests/aporte.mjs)
 
 ### [dist/app.js](../dist/app.js)
 
@@ -383,9 +383,9 @@ Agrupa las selecciones oficiales por confianza y calcula el intervalo de Wilson 
 
 Consulta calendarios ESPN y geolocalización Open-Meteo para comparar carga, intervalos y sedes en tres clientes.
 
-- Símbolos principales · `distancia`, `historialCarga`, `crearCarga`, `filasCarga`, `notaCarga`
+- Símbolos principales · `distancia`, `historialCarga`, `crearCarga`, `filasCarga`, `notaCarga`, `contextoCarga`
 - Importa · [dist/clima.js](../dist/clima.js), [dist/sede.js](../dist/sede.js)
-- Lo importan · [dist/ficha-partido.js](../dist/ficha-partido.js), [tests/carga.mjs](../tests/carga.mjs), [windows/motor.mjs](../windows/motor.mjs)
+- Lo importan · [dist/ficha-partido.js](../dist/ficha-partido.js), [tests/analisis54.mjs](../tests/analisis54.mjs), [tests/carga.mjs](../tests/carga.mjs), [windows/motor.mjs](../windows/motor.mjs)
 
 ### [dist/cartelera.js](../dist/cartelera.js)
 
@@ -455,8 +455,8 @@ Actualiza el tiempo que falta para el inicio programado.
 
 Valida y compara precios de una misma casa con el modelo en los tres clientes.
 
-- Símbolos principales · `convertirMomio`, `mercadosESPN`, `iniciarCuotas`, `revisarMercado`, `revisarESPN`
-- Lo importan · [dist/app.js](../dist/app.js), [dist/radar.js](../dist/radar.js), [tests/cuotas.mjs](../tests/cuotas.mjs), [windows/motor.mjs](../windows/motor.mjs)
+- Símbolos principales · `convertirMomio`, `mercadosESPN`, `iniciarCuotas`, `revisarMercado`, `revisarESPN`, `lecturaPrecio`
+- Lo importan · [dist/app.js](../dist/app.js), [dist/radar.js](../dist/radar.js), [tests/analisis54.mjs](../tests/analisis54.mjs), [tests/cuotas.mjs](../tests/cuotas.mjs), [windows/motor.mjs](../windows/motor.mjs)
 
 ### [dist/diagnostico.js](../dist/diagnostico.js)
 
@@ -473,6 +473,13 @@ Orquesta consultas, filtros, tarjetas y actualización de la vista en vivo.
 - Símbolos principales · `ladoMayor`, `agregarEstadistica`, `crearDirecto`
 - Importa · [dist/aciertos.js](../dist/aciertos.js), [dist/avisos.js](../dist/avisos.js), [dist/cuenta-regresiva.js](../dist/cuenta-regresiva.js), [dist/explorar.js](../dist/explorar.js), [dist/ficha-partido.js](../dist/ficha-partido.js), [dist/goles.js](../dist/goles.js), [dist/horario-historico.js](../dist/horario-historico.js), [dist/jornada.js](../dist/jornada.js), [dist/logos-ligas.js](../dist/logos-ligas.js), [dist/momento.js](../dist/momento.js), [dist/partidos.js](../dist/partidos.js), [dist/posicion-vivo.js](../dist/posicion-vivo.js), [dist/seguimiento.js](../dist/seguimiento.js), [dist/television.js](../dist/television.js), [dist/var.js](../dist/var.js)
 - Lo importan · [dist/app.js](../dist/app.js), [tests/estadisticas-vivo.mjs](../tests/estadisticas-vivo.mjs), [tests/pronosticos.mjs](../tests/pronosticos.mjs)
+
+### [dist/disciplina.js](../dist/disciplina.js)
+
+Separa promedios del torneo y del árbitro antes de la fecha del encuentro.
+
+- Símbolos principales · `disciplina`
+- Lo importan · [dist/ficha-partido.js](../dist/ficha-partido.js), [tests/analisis54.mjs](../tests/analisis54.mjs), [windows/motor.mjs](../windows/motor.mjs)
 
 ### [dist/escenarios.js](../dist/escenarios.js)
 
@@ -521,7 +528,7 @@ Ofrece referencias de entrenadores y retratos para las competiciones femeniles.
 Presenta la sede, clima, personal y alineaciones del partido.
 
 - Símbolos principales · `historialOnce`, `consultarParte`, `fechaEncuentro`, `mostrarFichaPartido`, `dibujarCarga`, `mostrarRotaciones`
-- Importa · [dist/alineaciones.js](../dist/alineaciones.js), [dist/carga.js](../dist/carga.js), [dist/catalogo-retratos.js](../dist/catalogo-retratos.js), [dist/clima.js](../dist/clima.js), [dist/cuenta-regresiva.js](../dist/cuenta-regresiva.js), [dist/fotos-estadios.js](../dist/fotos-estadios.js), [dist/parte.js](../dist/parte.js), [dist/posicion-vivo.js](../dist/posicion-vivo.js), [dist/rotaciones.js](../dist/rotaciones.js)
+- Importa · [dist/alineaciones.js](../dist/alineaciones.js), [dist/carga.js](../dist/carga.js), [dist/catalogo-retratos.js](../dist/catalogo-retratos.js), [dist/clima.js](../dist/clima.js), [dist/cuenta-regresiva.js](../dist/cuenta-regresiva.js), [dist/disciplina.js](../dist/disciplina.js), [dist/fotos-estadios.js](../dist/fotos-estadios.js), [dist/parte.js](../dist/parte.js), [dist/posicion-vivo.js](../dist/posicion-vivo.js), [dist/rotaciones.js](../dist/rotaciones.js)
 - Lo importan · [dist/aciertos.js](../dist/aciertos.js), [dist/app.js](../dist/app.js), [dist/directo.js](../dist/directo.js), [dist/panel-centro.js](../dist/panel-centro.js)
 
 ### [dist/fotos-estadios.js](../dist/fotos-estadios.js)
@@ -570,6 +577,13 @@ Completa el horario de inicio para encuentros anteriores.
 ### [dist/index.html](../dist/index.html)
 
 Estructura las vistas y carga el punto de entrada de la web y Android.
+
+### [dist/individual.js](../dist/individual.js)
+
+Estima gol, asistencia y tarjeta de titulares confirmados según sus últimas participaciones verificadas.
+
+- Símbolos principales · `individuales`
+- Lo importan · [dist/rotaciones.js](../dist/rotaciones.js), [tests/analisis54.mjs](../tests/analisis54.mjs)
 
 ### [dist/jornada.js](../dist/jornada.js)
 
@@ -797,7 +811,7 @@ Relaciona identificadores de ESPN con retratos locales contrastados.
 Compara titulares recientes por ID, detecta cambios del once y distingue jugadores en banca sin inferir lesiones.
 
 - Símbolos principales · `crearHistorialOnce`, `rotacion`
-- Importa · [dist/aporte.js](../dist/aporte.js), [dist/jornada.js](../dist/jornada.js), [dist/parte.js](../dist/parte.js)
+- Importa · [dist/aporte.js](../dist/aporte.js), [dist/individual.js](../dist/individual.js), [dist/jornada.js](../dist/jornada.js), [dist/parte.js](../dist/parte.js)
 - Lo importan · [dist/ficha-partido.js](../dist/ficha-partido.js), [dist/panel-centro.js](../dist/panel-centro.js), [tests/centro.mjs](../tests/centro.mjs), [tests/rotaciones.mjs](../tests/rotaciones.mjs), [windows/motor.mjs](../windows/motor.mjs)
 
 ### [dist/sede.js](../dist/sede.js)
@@ -941,6 +955,12 @@ Ajusta la contribución de la forma reciente mediante Poisson con penalización 
 
 - Símbolos principales · `ajustar`, `evaluar`
 
+### [laboratorio/arbitraje.py](../laboratorio/arbitraje.py)
+
+Genera el índice de tarjetas desde Football-Data y fichas ESPN con designaciones locales.
+
+- Símbolos principales · `leer`, `descargar`, `historial`
+
 ### [laboratorio/ataque.mjs](../laboratorio/ataque.mjs)
 
 Mide cobertura de marcadores y error de goleadas por año con cortes diarios progresivos.
@@ -1079,6 +1099,12 @@ Identifica y versiona el motor publicado en GitHub Packages.
 Comprueba posiciones, formación y sustituciones.
 
 - Importa · [dist/alineaciones.js](../dist/alineaciones.js), [dist/cuenta-regresiva.js](../dist/cuenta-regresiva.js)
+
+### [tests/analisis54.mjs](../tests/analisis54.mjs)
+
+Prueba muestras individuales, cortes arbitrales, variaciones de precio, desplazamientos y meteorología.
+
+- Importa · [dist/aporte.js](../dist/aporte.js), [dist/carga.js](../dist/carga.js), [dist/cuotas.js](../dist/cuotas.js), [dist/disciplina.js](../dist/disciplina.js), [dist/individual.js](../dist/individual.js)
 
 ### [tests/apariencia.mjs](../tests/apariencia.mjs)
 
@@ -1425,7 +1451,7 @@ Prepara el ejecutable y el instalador de Windows.
 
 Interfaz nativa Tk y Pillow, caché mensual, consultas y comunicación con Node.
 
-- Símbolos principales · `motor`, `vigencia_mes`, `agenda`, `analizar`, `fecha`, `historial_once`, `analizar_once`, `resumen`, `local`, `dia`, `mezcla`, `fuente`, `logo`, `estadio`, `marca`, `Vista`
+- Símbolos principales · `motor`, `vigencia_mes`, `agenda`, `analizar`, `fecha`, `historial_once`, `analizar_once`, `arbitraje`, `resumen`, `local`, `dia`, `mezcla`, `fuente`, `logo`, `estadio`, `marca`, `Vista`
 - Importa · [cuotas_locales.py](../cuotas_locales.py), [windows/actualizador.py](../windows/actualizador.py)
 - Lo importan · [tests/test_agenda_cache.py](../tests/test_agenda_cache.py), [windows/prueba.py](../windows/prueba.py)
 
@@ -1433,7 +1459,7 @@ Interfaz nativa Tk y Pillow, caché mensual, consultas y comunicación con Node.
 
 Recibe JSON por entrada estándar y devuelve cálculos compartidos con la web.
 
-- Importa · [dist/archivo-oficial.js](../dist/archivo-oficial.js), [dist/carga.js](../dist/carga.js), [dist/centro.js](../dist/centro.js), [dist/clima.js](../dist/clima.js), [dist/contexto.js](../dist/contexto.js), [dist/contraste.js](../dist/contraste.js), [dist/cuotas.js](../dist/cuotas.js), [dist/escenarios.js](../dist/escenarios.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/historial.js](../dist/historial.js), [dist/jornada.js](../dist/jornada.js), [dist/lectura-mapa.js](../dist/lectura-mapa.js), [dist/lectura-vivo.js](../dist/lectura-vivo.js), [dist/momento.js](../dist/momento.js), [dist/montecarlo.js](../dist/montecarlo.js), [dist/parte.js](../dist/parte.js), [dist/partidos.js](../dist/partidos.js), [dist/picks.js](../dist/picks.js), [dist/portada.js](../dist/portada.js), [dist/pulso.js](../dist/pulso.js), [dist/resumen-previo.js](../dist/resumen-previo.js), [dist/rotaciones.js](../dist/rotaciones.js), [dist/temporada.js](../dist/temporada.js), [dist/var.js](../dist/var.js), [dist/veredicto.js](../dist/veredicto.js)
+- Importa · [dist/archivo-oficial.js](../dist/archivo-oficial.js), [dist/carga.js](../dist/carga.js), [dist/centro.js](../dist/centro.js), [dist/clima.js](../dist/clima.js), [dist/contexto.js](../dist/contexto.js), [dist/contraste.js](../dist/contraste.js), [dist/cuotas.js](../dist/cuotas.js), [dist/disciplina.js](../dist/disciplina.js), [dist/escenarios.js](../dist/escenarios.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/historial.js](../dist/historial.js), [dist/jornada.js](../dist/jornada.js), [dist/lectura-mapa.js](../dist/lectura-mapa.js), [dist/lectura-vivo.js](../dist/lectura-vivo.js), [dist/momento.js](../dist/momento.js), [dist/montecarlo.js](../dist/montecarlo.js), [dist/parte.js](../dist/parte.js), [dist/partidos.js](../dist/partidos.js), [dist/picks.js](../dist/picks.js), [dist/portada.js](../dist/portada.js), [dist/pulso.js](../dist/pulso.js), [dist/resumen-previo.js](../dist/resumen-previo.js), [dist/rotaciones.js](../dist/rotaciones.js), [dist/temporada.js](../dist/temporada.js), [dist/var.js](../dist/var.js), [dist/veredicto.js](../dist/veredicto.js)
 
 ### [windows/prueba.py](../windows/prueba.py)
 

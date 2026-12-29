@@ -114,3 +114,29 @@ export function filasCarga(datos){
   ];
 }
 export const notaCarga='Partidos finalizados en ESPN antes de esta cita. El calendario puede cambiar. Menos de 72 h entre inicios indica un intervalo corto. Distancia en línea recta entre sedes (≈ por ciudad). No mide el itinerario ni la fatiga individual.';
+
+// Umbrales descriptivos para comparar el calendario. No se infiere fatiga
+// física de un jugador ni se atribuyen trayectos a una escala de avión.
+export function contextoCarga(datos,tiempo={}){
+  const notas=[];
+  for(const [i,d] of datos.entries()){
+    if(!d||d.intermedio)continue;
+    const avisos=[];
+    if(d.horas<72)avisos.push('menos de 72 h entre inicios');
+    if(d.catorce>=4)avisos.push(d.catorce+' partidos en 14 días');
+    if(d.km>=1000)avisos.push('sedes a '+(d.aprox?'≈ ':'')+d.km+' km');
+    if(avisos.length)notas.push((i?'Visita':'Local')+' · '+avisos.join(' · '));
+  }
+  const [a,b]=datos;
+  if(a&&b&&!a.intermedio&&!b.intermedio&&!a.parcial&&!b.parcial&&Math.abs(a.horas-b.horas)>=24)
+    notas.push((a.horas>b.horas?'Local':'Visita')+' · '+Math.abs(a.horas-b.horas)+' h más entre partidos');
+  const calor=Number.isFinite(tiempo.sensacion)?tiempo.sensacion:tiempo.temperatura;
+  const alertas=[];
+  if(Number.isFinite(calor)&&(calor>=32||calor<=5))alertas.push((calor>=32?'calor':'frío')+' ('+calor+' °C)');
+  if(tiempo.altitud>=1500)alertas.push('altitud ≈ '+Math.round(tiempo.altitud)+' m');
+  if(tiempo.viento>=30)alertas.push('viento '+tiempo.viento+' km/h');
+  if(tiempo.precipitacion>=1)alertas.push('precipitación '+tiempo.precipitacion+' mm');
+  else if(tiempo.lluvia>=60)alertas.push('lluvia '+tiempo.lluvia+' %');
+  if(alertas.length)notas.push('Entorno · '+alertas.join(' · '));
+  return notas;
+}

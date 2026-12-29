@@ -131,11 +131,26 @@ def analizar_once(p,datos):
     return motor(rotaciones=dict(datos=campos,id=p['id'],ids=ids,historia=historia))
 
 
+@lru_cache(maxsize=120)
+def arbitraje(liga,evento,inicio,ficha):
+    # Comparte el historial mientras no cambie la designación del evento.
+    return motor(disciplina=dict(liga=liga,id=evento,inicio=inicio,datos=json.loads(ficha)))
+
+
 def resumen(p):
     try:
         datos = consultar(f"{CODIGOS[p['liga']]}/summary?event={p['id']}")
     except Exception:
         datos = {}
+    try:
+        # Pasar solo la identidad del encuentro y el cuerpo arbitral.
+        c=next((v for v in datos.get('header',{}).get('competitions',[]) if str(v.get('id'))==str(p['id'])),{})
+        ficha=dict(header=dict(id=p['id'],competitions=[dict(id=c.get('id'),competitors=[
+            dict(team=dict(id=t.get('team',{}).get('id'))) for t in c.get('competitors',[])])]),
+            gameInfo={k:datos.get('gameInfo',{}).get(k) for k in ('officials','referee')})
+        datos['disciplina']=arbitraje(p['liga'],p['id'],p.get('inicio') or p['fecha'],json.dumps(ficha))
+    except (ValueError,OSError,subprocess.SubprocessError,TypeError,AttributeError):
+        pass
     if p.get('vivo') and datos:
         try:
             # Una sola llamada al motor procesa el VAR y los eventos ofensivos.
@@ -1199,6 +1214,11 @@ class Vista:
                 yy+=56
                 if abierto:
                     individuales=[]
+                    if equipo.get('individuales') and p['fase']=='previo' and local(p).timestamp()>datetime.now().timestamp():
+                        individuales.append(('Probabilidad estimada · Gol / Asistencia / Tarjeta',''))
+                        individuales.append(('Casos por titularidades · mínimo tres · — sin datos',''))
+                        for j in equipo['individuales']:
+                            individuales.append((j['nombre']+' · '+j['texto'],''))
                     for f in aporte['filas']:
                         individuales.append((f['nombre'],f['estado']))
                         individuales.append((str(f['n'])+'/'+str(equipo['total'])+' de inicio · '+f['detalle'],''))
@@ -1214,6 +1234,8 @@ class Vista:
                 filas.append((k,a+' / '+b))
             if any(datos['corto']):
                 filas.append(('* Intervalo corto entre inicios (menos de 72 h).',''))
+            for nota in datos.get('exigencia',[]):
+                filas.extend((t,'') for t in textwrap.wrap(nota,max(24,(w-56)//10)))
             if datos['ambiente']:
                 filas.append((' · '.join(datos['ambiente']),''))
             filas.append(('ESPN · Open-Meteo · Línea recta entre sedes (≈ ciudad).',''))
@@ -1377,6 +1399,11 @@ class Vista:
             for lectura in r.get('radar',[]):
                 filas=[(lectura['detalle'],lectura['estado'])]
                 filas.extend((f["nombre"],f"{f['casa']:.1f}% / {f['modelo']:.1f}%") for f in lectura['filas'])
+                for precio in lectura.get('precios',[]):
+                    texto=('Posible valor · ' if precio['valor'] else '')+precio['texto']
+                    filas.extend((t,'') for t in textwrap.wrap(texto,max(24,(w-56)//10)))
+                if lectura.get('precios'):
+                    filas.append(('Señal experimental · retorno teórico desde 5 % y diferencia de 3 pp',''))
                 yy=self.panel(x,yy+16,w,lectura['titulo']+' · Casa / modelo',filas)
             self.boton(x,yy+14,w,'Comparar momios decimales · 1X2',partial(self.comparar_momios,r['pred']))
             yy+=64
@@ -1561,6 +1588,10 @@ class Vista:
 
     def ficha(self,x,y,w,d):
         filas=[]
+        informe=d.get('disciplina') or {}
+        if informe.get('nombre'):
+            filas.append(('Árbitro central · '+informe['nombre'],''))
+        filas.extend((t,'') for t in informe.get('filas',[]))
         for arbitro in (d.get('gameInfo') or {}).get('officials') or []:
             if arbitro.get('displayName'):
                 filas.append(('Arbitraje',arbitro['displayName']))
