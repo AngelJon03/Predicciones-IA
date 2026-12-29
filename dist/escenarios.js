@@ -1,3 +1,5 @@
+import {perfilAtaque} from './ataque.js';
+import {marcadorCentral} from './partidos.js';
 import {reparto} from './modelo/predicciones.js';
 
 function tendencia(partidos,equipo){
@@ -22,14 +24,26 @@ function tendencia(partidos,equipo){
 export function desglose(pred,partidos,local,visita){
   const [l,e,v,gl,gv]=pred;
   const a=reparto(gl),b=reparto(gv);
+  const ventajas=[{masa:0,mejor:null},{masa:0,mejor:null}];
   const pares=[],totales=Array(6).fill(0);
   for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++){
-    totales[Math.min(i+j,5)]+=a[i]*b[j];
-    pares.push([i+' – '+j,a[i]*b[j]]);
+    // Una sola pasada por los marcadores para ambas direcciones de goleada.
+    const p=a[i]*b[j];
+    if(Math.abs(i-j)>=3){
+      const grupo=ventajas[+(j>i)];
+      grupo.masa+=p;
+      if(p>(grupo.mejor?.p??0))grupo.mejor={texto:i+' – '+j,p};
+    }
+    totales[Math.min(i+j,5)]+=p;
+    pares.push([i+' – '+j,p]);
   }
   const mejores=pares.sort((x,y)=>y[1]-x[1]).slice(0,5);
   const resto=Math.max(0,1-mejores.reduce((s,p)=>s+p[1],0));
+  const [h,vv]=marcadorCentral(pred);
   return {
+    ataque:perfilAtaque([a,b],ventajas,partidos,[local,visita]),
+    resumen:[['Proyección central '+h+' – '+vv,a[h]*b[vv]],['Más probable '+mejores[0][0],mejores[0][1]],
+      ['Tres más probables',mejores.slice(0,3).reduce((s,f)=>s+f[1],0)]],
     totales:totales.map((p,n)=>[n===5?'5 o más goles':n===1?'1 gol':n+' goles',p]),
     marcadores:[...mejores,['Otros marcadores',resto]],
     doble:[['Local o empate',l+e],['Empate o visita',e+v],['Sin empate',l+v]],

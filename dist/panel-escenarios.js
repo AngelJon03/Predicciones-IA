@@ -41,6 +41,31 @@ export function pintarEscenarios(destino,pred,base,local,visita,nombre){
   }
   mostrar(destino.dataset.grafica==='1'?1:0);
   grid.append(izq,lado);
+  // El resumen usa la escala del partido completo, incluso para la goleada de ejemplo.
+  const resumen=nodo('div'),ataque=nodo('div');
+  resumen.className='resumen-exacto';
+  ataque.className='esc-grid ataque-490';
+  for(const [titulo,p] of datos.resumen){
+    const item=nodo('div');
+    item.append(nodo('span',titulo),nodo('strong',porcentajeEscenario(p)));
+    resumen.append(item);
+  }
+  datos.ataque.forEach(({rango,filas,ejemplo,historia},i)=>{
+    const box=grupo(nombre(i?visita:local),filas);
+    const banda=nodo('p',rango.inicio+'–'+rango.fin+' goles · '+porcentajeEscenario(rango.masa));
+    banda.className='banda-goles';
+    box.querySelector('h3').after(banda);
+    if(ejemplo)box.append(nodo('p','Goleada más probable · '+ejemplo.texto+' · '+porcentajeEscenario(ejemplo.p)));
+    for(const [texto,valor] of historia){
+      const fila=nodo('div');
+      fila.className='esc-serie';
+      fila.append(nodo('span',texto),nodo('strong',valor));
+      box.append(fila);
+    }
+    ataque.append(box);
+  });
+  const ayuda=nodo('p','Rango de goles con al menos 80 % de probabilidad. Goleada significa ganar por tres o más. Las dos últimas filas cuentan hasta diez partidos por equipo en esta competición.');
+  ayuda.className='sub';
   const forma=nodo('div');
   forma.className='esc-grid';
   datos.forma.forEach((series,i)=>{
@@ -55,8 +80,8 @@ export function pintarEscenarios(destino,pred,base,local,visita,nombre){
     }
     forma.append(box);
   });
-  const nota=nodo('p','A 90 minutos · Local a la izquierda. Las opciones de doble oportunidad se superponen.');
+  const nota=nodo('p','A 90 minutos · Local a la izquierda. La proyección central usa la mediana de cada equipo. El marcador más probable es la combinación individual con mayor probabilidad. Las opciones se superponen.');
   const leyenda=nodo('p','Últimos 5, 10 y 20 partidos disponibles en esta competición. Goles a favor y en contra, y puntos por partido (3/1/0).');
   nota.className=leyenda.className='sub';
-  destino.replaceChildren(nodo('h2','Escenarios de partido'),nota,selector,grid,nodo('h2','Evolución de la forma'),leyenda,forma);
+  destino.replaceChildren(nodo('h2','Escenarios de partido'),nota,resumen,selector,grid,nodo('h2','Potencial ofensivo'),ayuda,ataque,nodo('h2','Evolución de la forma'),leyenda,forma);
 }

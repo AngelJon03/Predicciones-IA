@@ -1,6 +1,6 @@
 # Mapa del código de Cancha Lab
 
-208 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
+211 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
 
 Generado con `python docs/mapa.py`. Edita las descripciones en [modulos.txt](modulos.txt).
 Los enlaces de dependencias cubren importaciones locales reconocibles en Python y JavaScript/TypeScript. Los símbolos son funciones y clases públicas de nivel superior de Python y exportaciones directas habituales de JS/TS. Las llamadas por procesos, archivos y red se explican en la guía. La ausencia de enlaces no implica que un archivo esté sin uso.
@@ -357,6 +357,13 @@ Valida los cierres, calcula los errores previos y compara versiones registradas 
 - Importa · [dist/calibracion.js](../dist/calibracion.js), [dist/diagnostico.js](../dist/diagnostico.js), [dist/validacion.js](../dist/validacion.js), [dist/veredicto.js](../dist/veredicto.js)
 - Lo importan · [dist/panel-archivo.js](../dist/panel-archivo.js), [laboratorio/registrar.mjs](../laboratorio/registrar.mjs), [tests/archivo-oficial.mjs](../tests/archivo-oficial.mjs), [tests/calibracion.mjs](../tests/calibracion.mjs), [tests/validacion.mjs](../tests/validacion.mjs), [windows/motor.mjs](../windows/motor.mjs)
 
+### [dist/ataque.js](../dist/ataque.js)
+
+Calcula rangos de goles y compara producción ofensiva reciente con goles encajados por el rival.
+
+- Símbolos principales · `perfilAtaque`
+- Lo importan · [dist/escenarios.js](../dist/escenarios.js)
+
 ### [dist/avisos.js](../dist/avisos.js)
 
 Presenta el registro de alertas y las probabilidades durante el partido.
@@ -464,8 +471,8 @@ Orquesta consultas, filtros, tarjetas y actualización de la vista en vivo.
 Desglosa escenarios y forma de ambos equipos para comparar alternativas.
 
 - Símbolos principales · `desglose`, `porcentajeEscenario`, `filaForma`
-- Importa · [dist/modelo/predicciones.js](../dist/modelo/predicciones.js)
-- Lo importan · [dist/panel-escenarios.js](../dist/panel-escenarios.js), [tests/apariencia.mjs](../tests/apariencia.mjs), [tests/escenarios.mjs](../tests/escenarios.mjs), [windows/motor.mjs](../windows/motor.mjs)
+- Importa · [dist/ataque.js](../dist/ataque.js), [dist/modelo/predicciones.js](../dist/modelo/predicciones.js), [dist/partidos.js](../dist/partidos.js)
+- Lo importan · [dist/panel-escenarios.js](../dist/panel-escenarios.js), [laboratorio/ataque.mjs](../laboratorio/ataque.mjs), [tests/apariencia.mjs](../tests/apariencia.mjs), [tests/ataque.mjs](../tests/ataque.mjs), [tests/escenarios.mjs](../tests/escenarios.mjs), [windows/motor.mjs](../windows/motor.mjs)
 
 ### [dist/escudos-locales.js](../dist/escudos-locales.js)
 
@@ -678,7 +685,7 @@ Integra fuerzas, configuración del escenario y cálculo de probabilidades.
 
 - Símbolos principales · `plantillas`, `tacticas`, `inicial`, `nombre`, `formNames`, `resumenEquipo`, `calcular`, `porcentajes`, `sofaValida`, `lecturaPrevia`, `marcadorCentral`, `margenes`
 - Importa · [dist/fuerzas.js](../dist/fuerzas.js), [dist/modelo/predicciones.js](../dist/modelo/predicciones.js)
-- Lo importan · [dist/app.js](../dist/app.js), [dist/cartelera.js](../dist/cartelera.js), [dist/directo.js](../dist/directo.js), [dist/explorar.js](../dist/explorar.js), [dist/montecarlo.js](../dist/montecarlo.js), [dist/picks.js](../dist/picks.js), [dist/pulso.js](../dist/pulso.js), [dist/resumen-previo.js](../dist/resumen-previo.js), [dist/veredicto.js](../dist/veredicto.js), [laboratorio/centrales.mjs](../laboratorio/centrales.mjs), [tests/competiciones.mjs](../tests/competiciones.mjs), [tests/forma.mjs](../tests/forma.mjs), [tests/margenes.mjs](../tests/margenes.mjs), [tests/picks.mjs](../tests/picks.mjs), [tests/pronosticos.mjs](../tests/pronosticos.mjs), [tests/resumen-previo.mjs](../tests/resumen-previo.mjs), [windows/motor.mjs](../windows/motor.mjs)
+- Lo importan · [dist/app.js](../dist/app.js), [dist/cartelera.js](../dist/cartelera.js), [dist/directo.js](../dist/directo.js), [dist/escenarios.js](../dist/escenarios.js), [dist/explorar.js](../dist/explorar.js), [dist/montecarlo.js](../dist/montecarlo.js), [dist/picks.js](../dist/picks.js), [dist/pulso.js](../dist/pulso.js), [dist/resumen-previo.js](../dist/resumen-previo.js), [dist/veredicto.js](../dist/veredicto.js), [laboratorio/centrales.mjs](../laboratorio/centrales.mjs), [tests/competiciones.mjs](../tests/competiciones.mjs), [tests/forma.mjs](../tests/forma.mjs), [tests/margenes.mjs](../tests/margenes.mjs), [tests/picks.mjs](../tests/picks.mjs), [tests/pronosticos.mjs](../tests/pronosticos.mjs), [tests/resumen-previo.mjs](../tests/resumen-previo.mjs), [windows/motor.mjs](../windows/motor.mjs)
 
 ### [dist/pesos-ml.js](../dist/pesos-ml.js)
 
@@ -859,7 +866,7 @@ Soporte de ejecución de Transcrypt para el modelo compilado.
 Adaptador del núcleo Rust con respaldo de Transcrypt.
 
 - Importa · [dist/modelo/respaldo.js](../dist/modelo/respaldo.js)
-- Lo importan · [dist/contexto.js](../dist/contexto.js), [dist/contraste.js](../dist/contraste.js), [dist/diagnostico.js](../dist/diagnostico.js), [dist/escenarios.js](../dist/escenarios.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/mapa-goles.js](../dist/mapa-goles.js), [dist/marcadores.js](../dist/marcadores.js), [dist/montecarlo.js](../dist/montecarlo.js), [dist/partidos.js](../dist/partidos.js), [dist/picks.js](../dist/picks.js), [dist/pulso.js](../dist/pulso.js), [evaluar_modelo.mjs](../evaluar_modelo.mjs), [laboratorio/centrales.mjs](../laboratorio/centrales.mjs), [laboratorio/descanso.mjs](../laboratorio/descanso.mjs), [laboratorio/seleccionar.mjs](../laboratorio/seleccionar.mjs), [tests/apariencia.mjs](../tests/apariencia.mjs), [tests/aprendizaje.mjs](../tests/aprendizaje.mjs), [tests/archivo-oficial.mjs](../tests/archivo-oficial.mjs), [tests/contraste.mjs](../tests/contraste.mjs), [tests/diagnostico.mjs](../tests/diagnostico.mjs), [tests/escenarios.mjs](../tests/escenarios.mjs), [tests/lectura-vivo.mjs](../tests/lectura-vivo.mjs), [tests/mapa-goles.mjs](../tests/mapa-goles.mjs), [tests/margenes.mjs](../tests/margenes.mjs), [tests/modelo-contextual.mjs](../tests/modelo-contextual.mjs), [tests/montecarlo.mjs](../tests/montecarlo.mjs), [tests/picks.mjs](../tests/picks.mjs), [tests/pulso.mjs](../tests/pulso.mjs)
+- Lo importan · [dist/contexto.js](../dist/contexto.js), [dist/contraste.js](../dist/contraste.js), [dist/diagnostico.js](../dist/diagnostico.js), [dist/escenarios.js](../dist/escenarios.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/mapa-goles.js](../dist/mapa-goles.js), [dist/marcadores.js](../dist/marcadores.js), [dist/montecarlo.js](../dist/montecarlo.js), [dist/partidos.js](../dist/partidos.js), [dist/picks.js](../dist/picks.js), [dist/pulso.js](../dist/pulso.js), [evaluar_modelo.mjs](../evaluar_modelo.mjs), [laboratorio/ataque.mjs](../laboratorio/ataque.mjs), [laboratorio/centrales.mjs](../laboratorio/centrales.mjs), [laboratorio/descanso.mjs](../laboratorio/descanso.mjs), [laboratorio/seleccionar.mjs](../laboratorio/seleccionar.mjs), [tests/apariencia.mjs](../tests/apariencia.mjs), [tests/aprendizaje.mjs](../tests/aprendizaje.mjs), [tests/archivo-oficial.mjs](../tests/archivo-oficial.mjs), [tests/ataque.mjs](../tests/ataque.mjs), [tests/contraste.mjs](../tests/contraste.mjs), [tests/diagnostico.mjs](../tests/diagnostico.mjs), [tests/escenarios.mjs](../tests/escenarios.mjs), [tests/lectura-vivo.mjs](../tests/lectura-vivo.mjs), [tests/mapa-goles.mjs](../tests/mapa-goles.mjs), [tests/margenes.mjs](../tests/margenes.mjs), [tests/modelo-contextual.mjs](../tests/modelo-contextual.mjs), [tests/montecarlo.mjs](../tests/montecarlo.mjs), [tests/picks.mjs](../tests/picks.mjs), [tests/pulso.mjs](../tests/pulso.mjs)
 
 ### [dist/modelo/respaldo.js](../dist/modelo/respaldo.js)
 
@@ -917,6 +924,12 @@ Comprueba la integridad del instalador de Windows.
 Ajusta la contribución de la forma reciente mediante Poisson con penalización L2.
 
 - Símbolos principales · `ajustar`, `evaluar`
+
+### [laboratorio/ataque.mjs](../laboratorio/ataque.mjs)
+
+Mide cobertura de marcadores y error de goleadas por año con cortes diarios progresivos.
+
+- Importa · [dist/escenarios.js](../dist/escenarios.js), [dist/modelo/predicciones.js](../dist/modelo/predicciones.js)
 
 ### [laboratorio/catalogo.ts](../laboratorio/catalogo.ts)
 
@@ -1074,6 +1087,12 @@ Comprueba la separación temporal, las probabilidades y la conservación del mod
 Verifica ceros, horarios, cierres inmutables, separación temporal del aprendizaje y ausencia de ensayos previos.
 
 - Importa · [dist/archivo-oficial.js](../dist/archivo-oficial.js), [dist/modelo/predicciones.js](../dist/modelo/predicciones.js)
+
+### [tests/ataque.mjs](../tests/ataque.mjs)
+
+Verifica simetría, rango mínimo, probabilidades absolutas y muestras válidas.
+
+- Importa · [dist/escenarios.js](../dist/escenarios.js), [dist/modelo/predicciones.js](../dist/modelo/predicciones.js)
 
 ### [tests/calibracion.mjs](../tests/calibracion.mjs)
 

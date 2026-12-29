@@ -1398,6 +1398,21 @@ class Vista:
         der=bloque(derecha,y+72,'Doble oportunidad',datos['doble'])
         der=bloque(derecha,der+12,'Portería a cero',datos['cero'])
         y=max(izq,der)+16
+        # Mismas masas y muestras que en web y Android, sin recalcular el modelo.
+        filas=[(t,f'{valor:.1%}') for t,valor in datos['resumen']]
+        y=self.panel(x,y,w,'Marcadores · mediana y probabilidad exacta',filas)+12
+        fin=y
+        for i,detalle in enumerate(datos['ataque']):
+            r=detalle['rango']
+            filas=[(f"Rango {r['inicio']}–{r['fin']} goles",f"{r['masa']:.1%}")]
+            filas.extend((t,f'{valor:.1%}') for t,valor in detalle['filas'])
+            ejemplo=detalle['ejemplo']
+            if ejemplo:
+                filas.append(('Goleada '+ejemplo['texto'],f"{ejemplo['p']:.1%}"))
+            filas.extend(detalle['historia'])
+            fin=max(fin,self.panel([x,derecha][i],y,ancho,p['ha'[i]]['nombre'],filas))
+        self.texto(x,fin+18,'Goleada por 3 o más de diferencia · Últimas dos filas sobre hasta diez partidos.',15,self.grey,lim=w-20)
+        y=fin+48
         self.texto(x,y+18,'Evolución de la forma',24,self.ink,2)
         self.texto(x,y+48,'Últimos 5, 10 y 20 partidos disponibles · Goles a favor y en contra y puntos por partido (3/1/0).',15,self.grey)
         fin=y+72

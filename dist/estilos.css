@@ -1185,3 +1185,11 @@ main {container:contenido / inline-size}
 .lab-barra i{display:block;height:7px;background:var(--muted)}
 .lab-barra+.lab-barra i{background:var(--accent)}
 #archivoOficial progress{width:100%;height:.65rem;accent-color:var(--accent)}
+/* Escenarios a 90 minutos. Las filas conservan el orden local y visitante. */
+.resumen-exacto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:.65rem;margin:1rem 0}
+.resumen-exacto>div,.ataque-490 section{border:1px solid var(--line);border-radius:1rem;padding:1rem;background:linear-gradient(140deg,var(--halo),transparent 85%)}
+.resumen-exacto>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem;font-size:.92rem}
+.resumen-exacto strong{font:700 1.65rem 'Barlow Condensed',sans-serif;color:var(--suave)}
+.ataque-490 p{font-size:.9rem;line-height:1.4}
+.ataque-490 .banda-goles{font:700 1.3rem 'Barlow Condensed',sans-serif;margin:.4rem 0 .8rem}
+.ataque-490 .esc-serie{border-top:1px solid var(--line);font-size:.87rem}
