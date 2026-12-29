@@ -1,4 +1,5 @@
 // Registro público. Se comprueba la identidad del partido en cada lectura.
+import {referencia,vectorValido,informeValidacion} from './validacion.js';
 import {decisiones,calibracion} from './calibracion.js';
 import {valido,clave} from './veredicto.js';
 import {candidato} from './diagnostico.js';
@@ -25,6 +26,8 @@ export function registros(libro){
     const [id,evento,h,a,extra]=key.split(':');
     if(!id||!evento||!h||!a||extra!==undefined||!Number.isFinite(r?.inicio)||
        !valido(r,{liga:{id},id:evento,h:{id:h},a:{id:a},fecha:r.inicio}))return [];
+    // Una copia de referencia corrupta no debe contaminar el aprendizaje.
+    if(r.sinAjuste!==undefined&&!valido({...r,pred:r.sinAjuste},{liga:{id},id:evento,h:{id:h},a:{id:a},fecha:r.inicio}))return [];
     const final=goles(r.final90)&&Number.isFinite(r.confirmado)&&r.confirmado>r.inicio;
     return [{...r,liga:id,final}];
   }).sort((a,b)=>b.inicio-a.inicio);
@@ -40,7 +43,7 @@ export function aprender(filas,r){
   const error=[0,0,0,0,0];
   for(const f of datos){
     const y=reales(f.final90);
-    base(f.pred).forEach((p,i)=>error[i]+=y[i]-p);
+    base(referencia(f)).forEach((p,i)=>error[i]+=y[i]-p);
   }
   return {n:datos.length,origen:datos===propias?'Liga':'Global',p:candidato(r.pred,error,datos.length)};
 }
@@ -60,19 +63,22 @@ export function balance(filas,liga='',dias=0,ahora=Date.now()){
     const aciertos=[unico?!!y[i]:null,...[3,4].map(k=>p[k]===.5?null:(p[k]>.5)===!!y[k]),
       r.pred[5]===r.final90[0]&&r.pred[6]===r.final90[1]];
     aciertos.forEach((v,k)=>{if(v!==null){tasas[k].n++;tasas[k].ok+=Number(v);}});
-    const comparable=Array.isArray(q)&&q.length===5&&q.every(v=>v>=0&&v<=1&&Number.isFinite(v))&&Math.abs(q[0]+q[1]+q[2]-1)<1e-6;
+    const comparable=vectorValido(q);
     if(comparable){
       n++;
-      for(let k=0;k<3;k++){oficial+=(p[k]-y[k])**2;ensayo+=(q[k]-y[k])**2;}
+      for(let k=0;k<3;k++){oficial+=(referencia(r)[k]-y[k])**2;ensayo+=(q[k]-y[k])**2;}
     }
     const equipos=r.equipos||r.clave.split(':').slice(2);
     const terna=v=>v.slice(0,3).map(x=>(x*100).toFixed(1).replace('.',',')+'%').join(' / ');
     return {decisiones:decisiones(p,aciertos),oficial:terna(p),alternativa:comparable?terna(q):null,marcador:r.pred.slice(5,7).join('–'),
       muestra:comparable?r.ensayo.origen+' · '+r.ensayo.n+' finales':null,inicio:r.inicio,equipos:equipos.join(' – '),liga:r.liga,real:r.final90.join('–'),
       eleccion:unico?['Local','Empate','Visita'][i]+' '+Math.round(100*max)+'%':'Sin favorito',
-      estado:unico?(aciertos[0]?'Acierto':'Fallo'):'Sin evaluar',creado:r.creado,version:r.version||'Anterior'};
+      estado:unico?(aciertos[0]?'Acierto':'Fallo'):'Sin evaluar',creado:r.creado,version:(r.version||'Anterior')+(r.sinAjuste?' · Ajustado':'')};
   });
   const sinVerificar=seleccion.length-cerrados.length-pendientes;
-  return {calibracion:calibracion(lista),lista,pendientes,sinVerificar,tasas:tasas.map(t=>({...t,valor:t.n?Math.round(100*t.ok/t.n)+'% · '+t.ok+'/'+t.n:'Sin datos'})),
-    comparacion:n?'Brier 1X2 · '+n+(n===1?' partido':' partidos')+' · oficial '+(oficial/n).toFixed(4)+' / ensayo '+(ensayo/n).toFixed(4):'Sin finales con ensayo registrado todavía'};
+  const proximas=seleccion.filter(r=>r.inicio>ahora&&r.creado<=ahora&&r.control).sort((a,b)=>a.inicio-b.inicio).slice(0,5).map(r=>({
+    equipos:(r.equipos||r.clave.split(':').slice(2)).join(' – '),inicio:r.inicio,
+    valores:r.pred.slice(0,3).map(x=>(100*x).toFixed(1)+'%').join(' / '),ajuste:r.sinAjuste?'Ajustado':'Base'}));
+  return {proximas,validacion:informeValidacion(filas,liga,ahora),calibracion:calibracion(lista),lista,pendientes,sinVerificar,tasas:tasas.map(t=>({...t,valor:t.n?Math.round(100*t.ok/t.n)+'% · '+t.ok+'/'+t.n:'Sin datos'})),
+    comparacion:n?'Brier 1X2 · '+n+(n===1?' partido':' partidos')+' · base '+(oficial/n).toFixed(4)+' / ensayo '+(ensayo/n).toFixed(4):'Sin finales con ensayo registrado todavía'};
 }

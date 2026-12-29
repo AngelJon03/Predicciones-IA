@@ -204,3 +204,5 @@ dist/lectura-vivo.js|Calcula opciones de remontada, guarda la evolución de la s
 tests/lectura-vivo.mjs|Comprueba remontadas, ventanas de gol, historial e iniciativa con casos controlados.
 dist/calibracion.js|Agrupa las selecciones oficiales por confianza y calcula el intervalo de Wilson para sus aciertos.
 tests/calibracion.mjs|Comprueba empates de probabilidad, umbrales, ceros, exclusiones y filtros del laboratorio.
+dist/validacion.js|Decide si promover el ensayo prospectivo para nuevas previas oficiales y conserva la referencia anterior.
+tests/validacion.mjs|Comprueba la activación, retirada y separación temporal con datos sintéticos.

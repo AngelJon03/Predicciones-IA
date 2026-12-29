@@ -37,6 +37,27 @@ export function panelArchivo(root,ligas){
     nodo(ensayo,'b','Aprendizaje continuo');
     nodo(ensayo,'span',b.comparacion);
     nodo(ensayo,'small','Menor Brier indica menor error. Solo se comparan ensayos guardados antes del partido.');
+    const revision=nodo(cuerpo,'details','','archivo-fila');
+    const resumen=nodo(revision,'summary','');
+    nodo(resumen,'b','Ajuste automático · '+(b.validacion.some(v=>v.activo)?'Habilitado por grupo':'Modelo base'));
+    nodo(resumen,'small','Para nuevas previas oficiales · historial completo');
+    nodo(revision,'p','Se exigen 60 finales con ensayo en 10 días distintos, mejora estable y ningún mercado peor. El periodo seleccionado solo filtra el balance.','sub');
+    for(const v of b.validacion){
+      const grupo=nodo(revision,'div','','ensamble');
+      nodo(grupo,'b',(nombres.get(v.nombre)||v.nombre)+' · '+v.motivo);
+      nodo(grupo,'span',v.progreso+' · '+v.pendientes+' por verificar');
+      const avance=nodo(grupo,'progress','');
+      avance.max=60;avance.value=Math.min(60,v.n);
+      avance.setAttribute('aria-label','Finales comparables para el mínimo de 60');
+      nodo(grupo,'small',v.detalle);
+    }
+    nodo(revision,'small','Reducción del error en resultado, goles y ambos anotan. Positivo favorece el ajuste. Con menos de 30 finales propios se evalúan ensayos globales de todos los torneos.');
+    for(const p of b.proximas){
+      const fila=nodo(cuerpo,'div','','ensamble');
+      nodo(fila,'b',p.equipos);
+      nodo(fila,'small',fecha.format(p.inicio)+' · '+p.ajuste);
+      nodo(fila,'span','Local / Empate / Visita · '+p.valores);
+    }
     if(!b.lista.length)return;
     // Cambiar de mercado reutiliza el balance del periodo, sin volver a pedir datos.
     const lab=nodo(cuerpo,'section','','lab-confianza');

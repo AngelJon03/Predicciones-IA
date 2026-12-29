@@ -1,6 +1,6 @@
 # Mapa del código de Cancha Lab
 
-206 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
+208 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
 
 Generado con `python docs/mapa.py`. Edita las descripciones en [modulos.txt](modulos.txt).
 Los enlaces de dependencias cubren importaciones locales reconocibles en Python y JavaScript/TypeScript. Los símbolos son funciones y clases públicas de nivel superior de Python y exportaciones directas habituales de JS/TS. Las llamadas por procesos, archivos y red se explican en la guía. La ausencia de enlaces no implica que un archivo esté sin uso.
@@ -354,8 +354,8 @@ Variables y normalización del comparador logístico 1X2 que comparten los tres 
 Valida los cierres, calcula los errores previos y compara versiones registradas antes del inicio en los tres clientes.
 
 - Símbolos principales · `completar`, `registros`, `aprender`, `balance`
-- Importa · [dist/calibracion.js](../dist/calibracion.js), [dist/diagnostico.js](../dist/diagnostico.js), [dist/veredicto.js](../dist/veredicto.js)
-- Lo importan · [dist/panel-archivo.js](../dist/panel-archivo.js), [laboratorio/registrar.mjs](../laboratorio/registrar.mjs), [tests/archivo-oficial.mjs](../tests/archivo-oficial.mjs), [tests/calibracion.mjs](../tests/calibracion.mjs), [windows/motor.mjs](../windows/motor.mjs)
+- Importa · [dist/calibracion.js](../dist/calibracion.js), [dist/diagnostico.js](../dist/diagnostico.js), [dist/validacion.js](../dist/validacion.js), [dist/veredicto.js](../dist/veredicto.js)
+- Lo importan · [dist/panel-archivo.js](../dist/panel-archivo.js), [laboratorio/registrar.mjs](../laboratorio/registrar.mjs), [tests/archivo-oficial.mjs](../tests/archivo-oficial.mjs), [tests/calibracion.mjs](../tests/calibracion.mjs), [tests/validacion.mjs](../tests/validacion.mjs), [windows/motor.mjs](../windows/motor.mjs)
 
 ### [dist/avisos.js](../dist/avisos.js)
 
@@ -814,6 +814,13 @@ Calcula y compara frecuencias observadas en las competiciones.
 - Importa · [dist/logos-ligas.js](../dist/logos-ligas.js)
 - Lo importan · [dist/app.js](../dist/app.js), [tests/tendencias.mjs](../tests/tendencias.mjs)
 
+### [dist/validacion.js](../dist/validacion.js)
+
+Decide si promover el ensayo prospectivo para nuevas previas oficiales y conserva la referencia anterior.
+
+- Símbolos principales · `referencia`, `vectorValido`, `validar`, `publicarPrevia`, `informeValidacion`
+- Lo importan · [dist/archivo-oficial.js](../dist/archivo-oficial.js), [laboratorio/registrar.mjs](../laboratorio/registrar.mjs), [tests/validacion.mjs](../tests/validacion.mjs)
+
 ### [dist/var.js](../dist/var.js)
 
 Identifica revisiones y decisiones arbitrales en los eventos publicados.
@@ -972,7 +979,7 @@ Genera muestras cronológicas sin incorporar resultados del mismo día.
 
 Registra pronósticos públicos previos para su evaluación posterior.
 
-- Importa · [dist/archivo-oficial.js](../dist/archivo-oficial.js), [dist/jornada.js](../dist/jornada.js), [dist/veredicto.js](../dist/veredicto.js)
+- Importa · [dist/archivo-oficial.js](../dist/archivo-oficial.js), [dist/jornada.js](../dist/jornada.js), [dist/validacion.js](../dist/validacion.js), [dist/veredicto.js](../dist/veredicto.js)
 
 ### [laboratorio/rendimiento.R](../laboratorio/rendimiento.R)
 
@@ -1287,6 +1294,12 @@ Prueba la integración opcional de Gemini en Python.
 
 - Símbolos principales · `PruebasGemini`
 - Importa · [gemini_cancha.py](../gemini_cancha.py)
+
+### [tests/validacion.mjs](../tests/validacion.mjs)
+
+Comprueba la activación, retirada y separación temporal con datos sintéticos.
+
+- Importa · [dist/archivo-oficial.js](../dist/archivo-oficial.js), [dist/validacion.js](../dist/validacion.js)
 
 ### [tests/var.mjs](../tests/var.mjs)
 

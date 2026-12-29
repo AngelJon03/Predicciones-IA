@@ -442,3 +442,7 @@ La tabla compara las últimas lecturas de esta sesión. En el relato, cuando hay
 ## 4.7.0 · Cómo leer la confianza
 Abre **Mis análisis → Historial oficial → Confianza y aciertos**. Elige competición, periodo y mercado. Cada grupo compara la probabilidad media que se publicó con la proporción de aciertos finales. Si se esperó un 65 % y se acertó un 55 %, hubo una diferencia de diez puntos en ese grupo.
 En total de goles, cuenta tanto acertar más de 2.5 como acertar menos. Abre un partido para ver qué lado se eligió y qué ocurrió. Las opciones empatadas se omiten. El intervalo del 95 % describe la incertidumbre histórica. Con menos de 30 casos aparece un aviso de muestra pequeña. Evita extrapolar esas cifras al próximo partido.
+
+## 4.8.0 · Ajuste automático
+En **Mis análisis → Historial oficial → Ajuste automático** puedes consultar cuántos partidos tienen pronósticos alternativos publicados antes del inicio, cuántos faltan por verificar y en qué mercados baja el error. Se necesita una ventaja consistente y una muestra suficiente. El periodo del historial no altera esta decisión.
+El ajuste solo afecta nuevas previas del registro público de resultado, más de 2.5 goles y ambos anotan. Las próximas cinco previas con control muestran su versión y porcentajes 1X2. El simulador, las proyecciones en vivo, las tasas de gol y el marcador exacto conservan su cálculo. Si se pierde la ventaja, las siguientes previas vuelven al modelo base. Los pronósticos ya publicados quedan intactos.

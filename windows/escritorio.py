@@ -450,6 +450,15 @@ class Vista:
         filas=[(f"{len(lista)} finales · {b['pendientes']} por jugar · {b['sinVerificar']} sin final verificado",'')]
         filas.extend((t['nombre'],t['valor']) for t in b['tasas'])
         filas.append((b['comparacion'],''))
+        # La decisión prospectiva usa todos los cierres, incluso al filtrar por fecha.
+        filas.append(('Ajuste de nuevas previas · mínimo 60 finales con ensayo en 10 días distintos',''))
+        for v in b['validacion']:
+            filas.append((v['nombre']+' · '+v['motivo']+' · '+str(v['pendientes'])+' por verificar',v['progreso']))
+            filas.append(('Reducción del error · resultado / goles / ambos anotan · '+v['detalle'],''))
+        for p in b['proximas']:
+            fecha=datetime.fromtimestamp(p['inicio']/1000).strftime('%d/%m %H:%M')
+            filas.append((fecha+' · '+p['equipos'],p['ajuste']))
+            filas.append(('Local / Empate / Visita · '+p['valores'],''))
         # Cambiar de mercado reutiliza los grupos del motor web ya cargados.
         y=self.panel(x,y,w,'Historial oficial · 90 minutos',filas)+8
         paso=w//3

@@ -1,3 +1,4 @@
+import {validar,publicarPrevia} from '../dist/validacion.js';
 import {registros,completar,aprender} from '../dist/archivo-oficial.js';
 // Solo registra datos deportivos públicos. Se ejecuta antes del inicio de los eventos.
 import {readFileSync,writeFileSync,existsSync} from 'node:fs';
@@ -33,7 +34,8 @@ for(const p of datos){
     const anterior=libro[r.clave];
     if(anterior?.final90)continue;
     if(anterior)r.reprogramadas=[...(anterior.reprogramadas||[]),{inicio:anterior.inicio,creado:anterior.creado,pred:anterior.pred}];
-    libro[r.clave]={...r,version,equipos:[p.h.nombre,p.a.nombre],ensayo:aprender(filas,r)};
+    const control=validar(filas,r.clave.split(':')[0],r.creado);
+    libro[r.clave]={...publicarPrevia(r,aprender(filas,r),control),version,equipos:[p.h.nombre,p.a.nombre]};
     nuevos++;
   }
 }
