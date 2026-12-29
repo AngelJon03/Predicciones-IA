@@ -1193,3 +1193,32 @@ main {container:contenido / inline-size}
 .ataque-490 p{font-size:.9rem;line-height:1.4}
 .ataque-490 .banda-goles{font:700 1.3rem 'Barlow Condensed',sans-serif;margin:.4rem 0 .8rem}
 .ataque-490 .esc-serie{border-top:1px solid var(--line);font-size:.87rem}
+/* Edición 5.0. Mismos colores semánticos en los temas del usuario. */
+#centroIA{isolation:isolate;position:relative;margin:0 0 1rem;padding:clamp(.85rem,2vw,1.45rem);border:1px solid var(--line);border-radius:1.3rem;background:radial-gradient(ellipse at 0 0,var(--halo),transparent 70%),var(--panel);font-variant-numeric:tabular-nums}
+#centroIA:empty{display:none}
+#centroIA header,#centroIA footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem}
+#centroIA header span{border:1px solid var(--line);background:var(--halo);border-radius:1rem;padding:.4rem .75rem;font-weight:600;font-size:.84rem}
+#centroIA h2{font:700 clamp(1.45rem,3vw,1.9rem) 'Barlow Condensed',sans-serif;margin:0}
+.ci-cuerpo{display:grid;grid-template-columns:minmax(160px,1fr) 2fr;gap:1.2rem;padding:1rem 0}
+.ci-score{display:grid;align-content:center;justify-items:center;position:relative;text-align:center;gap:.25rem;padding:.85rem;border:1px solid var(--line);border-radius:1rem;background:radial-gradient(circle at center,transparent 43px,var(--line) 44px,transparent 45px),linear-gradient(90deg,transparent 49.7%,var(--line) 50%,transparent 50.3%),var(--halo)}
+.ci-score strong{font:800 3.2rem/1 'Barlow Condensed',sans-serif;letter-spacing:.02em}
+.ci-lista{display:grid;align-content:center;gap:.75rem}
+.ci-lista>div{display:flex;align-items:center;gap:.65rem;font-size:.92rem}
+.ci-lista span{width:6rem}
+.ci-lista i{flex:1;background:var(--line);border-radius:1rem;overflow:hidden}
+.ci-lista i:after{content:"";display:block;width:var(--valor);height:.48rem;border-radius:inherit;background:var(--accent);transform-origin:left}
+.ci-lista b,.ci-lista small{min-width:3.5rem;text-align:right}
+#centroIA footer{border-top:1px solid var(--line);padding-top:.8rem;font-size:.87rem}
+#centroIA footer small{width:100%;color:var(--muted);font-size:.84rem}
+.inicio-grid[aria-label] .inicio-tarjeta{position:relative;overflow:hidden}
+.inicio-grid[aria-label] .inicio-tarjeta:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,var(--halo),transparent 60%);border-radius:inherit}
+@media(max-width:760px){.ci-cuerpo{grid-template-columns:1fr}.ci-lista>div{gap:.35rem;font-size:.84rem}.ci-lista span{width:5.25rem}.ci-lista small{min-width:3.1rem}.ci-score strong{font-size:2.55rem}}
+@media(prefers-reduced-motion:no-preference){
+ .ci-lista i:after{animation:crecerCI .45s ease-out backwards}
+ .ci-score strong{animation:clAparece .32s ease-out}
+ @keyframes crecerCI{from{transform:scaleX(0)}}
+}
+.ci-accesos{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.9rem}
+.ci-accesos button{flex:1 1 auto;min-height:44px;border-radius:.8rem;border:1px solid var(--line);background:var(--halo);color:var(--text);font-weight:600;padding:.45rem .75rem}
+.ci-accesos button:is(:hover,:focus-visible){border-color:var(--accent)}
+#fechaPrevia,#escenariosPartido,#picks{scroll-margin-top:6rem}

@@ -9,6 +9,7 @@ type Guardado=Record<string,Legacy>;
 import {crearFuenteJornada} from './jornada.js';
 import {vigenteMX,torneoMX} from './temporada.js';
 import {destacados} from './portada.js';
+import {crearCentro} from './panel-centro.js';
 import {informePicks} from './picks.js';
 import {pintarEscenarios} from './panel-escenarios.js';
 import {crearCartelera} from './cartelera.js';
@@ -252,6 +253,7 @@ function filaStat(a:unknown,etiqueta:string,b:unknown){return '<div class="statr
 const consultarContexto=crearConsultaContexto();
 const cuotas=iniciarCuotas($('cuotas'));
 const radar=iniciarRadar($('radar'));
+const centroIA=crearCentro();
 let predRadar:number[];
 const pronosticoPersonal=iniciarPronosticoPersonal($('personalForm'));
 let partidoAgenda:Legacy=null, selloFicha='', bajasPrevias:Legacy=null;
@@ -279,7 +281,9 @@ function pintarPrevia(){
   cuotas.actualizar(p,liga,nombre(local),nombre(visita),(p?.h?.id||p?.local)===ids[1]);
   pronosticoPersonal.elegir({liga:liga.id,local,visita,nombreLocal:nombre(local),nombreVisita:nombre(visita),
     evento:p?.id,fecha:p?fechaEncuentro(p.inicio,p.horaConfirmada):null});
-  const sello=JSON.stringify([idActual(),p?.id,p?.inicio,p?.horaConfirmada,p?.estado,p?.fase,p?.sede,contexto?.hora,Math.floor(Date.now()/(p?.estado==='in'?20000:60000))]);
+  const manual=!!esc.manual||esc.neutral||esc.lh!=='habitual'||esc.lv!=='habitual'||esc.th!=='normal'||esc.tv!=='normal';
+  centroIA.preparar($('centroIA'),predRadar,p,ids,[nombre(local),nombre(visita)],manual);
+  const sello=JSON.stringify([idActual(),manual,p?.id,p?.inicio,p?.horaConfirmada,p?.estado,p?.fase,p?.sede,contexto?.hora,Math.floor(Date.now()/(p?.estado==='in'?20000:60000))]);
   if(sello!==selloFicha){
     selloFicha=sello;bajasPrevias=null;
     const root=$('fichaPrevia');
@@ -287,6 +291,7 @@ function pintarPrevia(){
       $('fechaPrevia').textContent=fechaEncuentro(p.inicio,p.horaConfirmada)+' · tu hora local';
       mostrarFichaPartido(root,{...p,liga,ids,eventos:contexto?.eventos||[],nombres:[nombre(local),nombre(visita)]},(parte:Legacy)=>{
         if(selloFicha!==sello || vista!=='analisis')return;
+        void centroIA.recibir(parte,liga,ids,contexto?.eventos||[]);
         cuotas.confirmar(p.id,parte);
         bajasPrevias=parte.bajas;pintarTextoPrevia();
       });

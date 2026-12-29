@@ -353,13 +353,34 @@ class Vista:
             self.entorno={}
             self.rotaciones=[]
             self.firma_once=None
+            self.centro_actual=self.clave_centro=None
             self.revisiones.clear()
             self.origen=self.pos
             self.pos=self.seccion=0
             self.resultado=self.info=None
+        if refresco and (p.get('inicio'),p.get('fase'))!=((self.detalle or {}).get('inicio'),(self.detalle or {}).get('fase')):
+            self.centro_actual=self.clave_centro=self.firma_once=None
+            self.rotaciones=[]
         self.detalle=p
         self.turno+=1
         turno=self.turno
+        def actualizar_centro():
+            # Espera el modelo y el once sin bloquear Tk. Ignora respuestas de otro encuentro.
+            if turno!=self.turno or p.get('fase')!='previo' or not (self.resultado or {}).get('pred'):
+                return
+            inicio=p.get('inicio') or p.get('fecha')
+            pred=self.resultado['pred']
+            datos=dict(pred=pred,inicio=inicio,informes=self.rotaciones)
+            firma=(p['clave'],inicio,str(pred),str(self.rotaciones))
+            if firma==self.clave_centro:
+                return
+            self.clave_centro=firma
+            self.centro_actual=None
+            def listo(valor):
+                if self.clave_centro==firma and isinstance(valor,dict):
+                    self.centro_actual=valor
+                    self.repintar()
+            self.tarea(lambda:motor(centro=datos),listo)
         def recibir(campo,d):
             if turno==self.turno:
                 if campo=='info' and isinstance(d,dict) and 'revision' in d and self.seguido(p):
@@ -368,6 +389,9 @@ class Vista:
                     if rev and k in self.revisiones and self.revisiones[k]!=rev['clave']:
                         self.notificar([dict(rev,tipo='var',titulo=p['h']['nombre']+' – '+p['a']['nombre'])])
                     self.revisiones[k]=rev['clave'] if rev else None
+                if campo=='info' and not (isinstance(d,dict) and d.get('header') and p.get('horaConfirmada')):
+                    self.firma_once=None
+                    self.rotaciones=[]
                 if campo=='info' and isinstance(d,dict) and d.get('header') and p.get('horaConfirmada'):
                     # Una actualización de goles sin cambio de plantillas no relanza el análisis.
                     firma=(p['clave'],p.get('fase'),p.get('inicio'),str(d.get('injuries')),
@@ -380,9 +404,11 @@ class Vista:
                         def mostrar_once(valor):
                             if self.firma_once==firma:
                                 self.rotaciones=valor if isinstance(valor,list) else []
+                                actualizar_centro()
                                 self.repintar()
                         self.tarea(lambda:analizar_once(p,d),mostrar_once)
                 setattr(self,campo,{} if isinstance(d,Exception) else d)
+                actualizar_centro()
                 self.repintar()
         self.tarea(lambda:analizar(p,self.eventos.get(p['liga']),self.neutral and p['fase']=='sim'),
                    partial(recibir,'resultado'))
@@ -1296,6 +1322,16 @@ class Vista:
         self.texto(x+20,yy+301,'Margen entre las dos primeras opciones en puntos porcentuales.',14,self.grey)
         # Comparación opcional del motor compartido. La fila base sigue alimentando los picks.
         margen_y=yy+334
+        c=getattr(self,'centro_actual',None)
+        if c and p.get('fase')=='previo' and local(p).timestamp()>datetime.now().timestamp():
+            lectura=[(c['estado'],c['marcador']),('Goles esperados',c['goles'])]
+            for f in c['filas']:
+                lectura.append((f['nombre'],f"{f['p']:.1%}"+(' · '+f['cambio'] if c['cambia'] else '')))
+            for lado,motivo in zip('ha',c['motivos']):
+                lectura.append((p[lado]['nombre']+' · '+motivo,''))
+            if c['cambia']:
+                lectura.append(('Simulación por rotación · Se conserva la previa original',c['original']))
+            margen_y=self.panel(x,margen_y,w,'Centro de inteligencia · 90 min',lectura)+16
         if r.get('contraste'):
             c=r['contraste']
             comparacion=[('Elo · local y visita',' / '.join(map(str,c['ratings'])))]

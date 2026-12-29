@@ -3,6 +3,7 @@ import {leerMomento} from '../dist/momento.js';
 import {simularPartido} from '../dist/montecarlo.js';
 import {registros,balance} from '../dist/archivo-oficial.js';
 import {lecturaMapa} from '../dist/lectura-mapa.js';
+import {centro} from '../dist/centro.js';
 import {crearHistorialOnce,rotacion} from '../dist/rotaciones.js';
 import {extraerParte} from '../dist/parte.js';
 import {crearCarga,filasCarga} from '../dist/carga.js';
@@ -88,7 +89,10 @@ function analizar(req){
     forma:[hogar.forma,fuera.forma],impacto:modelo.impacto(),historial,hasta:base.hasta};
 }
 // Una sola llamada por grupo de tarjetas visibles.
-if(req.historiaOnce){
+if(req.centro){
+  const {pred,informes,inicio}=req.centro;
+  console.log(JSON.stringify(centro(pred,informes,inicio)));
+}else if(req.historiaOnce){
   const p=req.historiaOnce,l=ligas.find(t=>t.id===p.liga);
   console.log(JSON.stringify(await crearHistorialOnce()(l,p.ids,p.inicio,p.id)));
 }else if(req.rotaciones){

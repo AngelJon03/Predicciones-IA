@@ -119,5 +119,5 @@ export function rotacion(equipo,historia=[]){
     lineas.push(j.nombre+' · '+j.n+'/'+total+' · '+situacion);
   }
   const estado=completo?(equipo.once==='confirmado'?'Confirmado':'Publicado'):'Pendiente';
-  return {aporte:aporte(equipo,validos,completo),nombre:equipo.nombre,estado,total,cambios,lineas,bajas:equipo.bajas||'Bajas: no verificado.'};
+  return {habituales:habituales.length,presentes:completo?habituales.length-faltan.length:null,aporte:aporte(equipo,validos,completo),nombre:equipo.nombre,estado,total,cambios,lineas,bajas:equipo.bajas||'Bajas: no verificado.'};
 }

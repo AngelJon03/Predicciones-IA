@@ -67,9 +67,9 @@
         <img src="assets/estadio.webp" srcset="assets/estadio-480.webp 480w, assets/estadio-800.webp 800w, assets/estadio.webp 1440w" sizes="(max-width:900px) 100vw, 80vw" width="1440" height="960" alt="" fetchpriority="high">
       </picture>
       <div class="inicio-texto">
-        <span class="sello-portada"><i data-icon="field"></i> Fútbol · Centro de análisis</span>
+        <span class="sello-portada"><i data-icon="field"></i> Fútbol · Edición 5.0</span>
         <h1 id="inicioTitulo" tabindex="-1">Cancha <em>Lab</em></h1>
-        <p>Compara equipos, simula el marcador y sigue la jugada en vivo.</p>
+        <p>Consulta la previa, compara los onces confirmados y sigue el partido en vivo.</p>
         <div class="acciones-portada"><button type="button" id="inicioElegir" class="btn primary" disabled><i data-icon="sliders"></i>Ver pronósticos</button><button id="irHoy" class="btn secondary" disabled><i data-icon="calendar"></i>Partidos de hoy</button></div>
       </div>
       <section class="archivo-marcador" id="archivoMarcador" aria-labelledby="archivoTitulo" hidden>
@@ -140,6 +140,7 @@
     </section>
     <div class="tabs" id="tabsAnalisis" role="tablist" focusgroup="tablist wrap nomemory" aria-label="Secciones del análisis"><button class="tab active" type="button" role="tab" id="tab-resumen" aria-selected="true" focusgroupstart data-pane="resumen"><i data-icon="grid"></i>Resumen</button><button class="tab" type="button" role="tab" id="tab-stats" aria-selected="false" tabindex="-1" data-pane="stats"><i data-icon="bars"></i>Estadísticas</button><button class="tab" type="button" role="tab" id="tab-h2h" aria-selected="false" tabindex="-1" data-pane="h2h"><i data-icon="cross"></i>Cara a cara</button></div>
     <section id="resumen" class="pane" role="tabpanel" aria-labelledby="tab-resumen">
+      <section id="centroIA" aria-live="polite" aria-label="Centro de inteligencia"></section>
       <div class="cards"><article class="panel prediction"><div class="panel-title"><span class="ico accent"><i data-icon="pulse"></i></span><h2>Probabilidad de resultado</h2></div>
         <p class="sub" id="alcanceModelo">Estimación a 90 minutos</p><div id="probabilities" class="probabilities"></div><div class="probbar" id="probbar" aria-hidden="true"></div><aside id="lecturaPrevia" class="lectura-previa"></aside><details id="simulacionMC">
 <summary>Simular 20,000 partidos</summary>

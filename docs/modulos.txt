@@ -209,3 +209,6 @@ tests/validacion.mjs|Comprueba la activación, retirada y separación temporal c
 dist/ataque.js|Calcula rangos de goles y compara producción ofensiva reciente con goles encajados por el rival.
 laboratorio/ataque.mjs|Mide cobertura de marcadores y error de goleadas por año con cortes diarios progresivos.
 tests/ataque.mjs|Verifica simetría, rango mínimo, probabilidades absolutas y muestras válidas.
+dist/centro.js|Calcula el escenario experimental de rotación a partir de la previa y dos onces confirmados.
+dist/panel-centro.js|Vincula la ficha ESPN con el centro de inteligencia, conserva la navegación y descarta consultas obsoletas.
+tests/centro.mjs|Verifica los umbrales de rotación, los cortes de hora, la simetría y la conservación de la base.

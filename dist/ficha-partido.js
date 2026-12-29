@@ -9,7 +9,7 @@ import {crearConsultaParte} from './parte.js';
 import {conservarPosicion} from './posicion-vivo.js';
 
 const consultarCarga=crearCarga();
-const historialOnce=crearHistorialOnce();
+export const historialOnce=crearHistorialOnce();
 const consultarClima=crearConsultaClima();
 export const consultarParte=crearConsultaParte();
 const fichas=new WeakMap();
