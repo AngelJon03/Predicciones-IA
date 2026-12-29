@@ -135,3 +135,6 @@ Ejecuta `node --test tests/analisis54.mjs` y las pruebas generales. Web y APK us
 
 ### 5.4.1 · Directo compacto
 dist/momento.js clasifica el relato de ESPN y dist/ritmo.js interpola conteos hasta el minuto observado. dist/directo.js crea los desplegables una vez por tarjeta. Windows recibe las mismas series desde windows/motor.mjs y las pinta en escritorio.py. Android consume dist. No se añaden consultas, datos personales ni cambios al modelo. Para probar, ejecutar node --test tests/ritmo.mjs y abrir dos apartados del directo durante una actualización.
+
+### Continuidad del sitio público
+El aviso en dist/index.html corre separado de app.js y solo en el dominio de Cancha Lab. Observa el estado de #loading y se retira cuando finaliza la inicialización. Ante un fallo del módulo o una espera superior a 12 s inicia una cuenta de 30 s. dist/continuidad.js solo interviene al navegar a la raíz o a index.html si el servidor ya no entrega el documento. No usa Cache Storage ni interviene en consultas de resultados. Validar con un fallo de app.js, recarga recuperada y una navegación sin red tras instalar el service worker.

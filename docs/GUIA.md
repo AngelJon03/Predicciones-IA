@@ -465,3 +465,6 @@ Con ambos onces confirmados y suficiente historial se muestra el efecto hipotét
 En **En vivo**, abre la flecha de cada apartado del partido para consultar la ficha, el pronóstico o el relato. Los apartados conservan su estado durante los refrescos de la tarjeta. Windows ofrece botones + y − en el resumen.
 El silbato indica una falta, la cruz roja una lesión reportada y el balón con portería un remate. El minuto identifica la última acción comunicada por ESPN. La marca del campo, cuando existe, aproxima esa jugada y no sigue el balón en tiempo real.
 La curva superior corresponde al local y la inferior al visitante. Compara tiros y córners por cada cinco minutos en la misma escala. El último tramo puede estar incompleto. No mide velocidad individual ni predice las jugadas futuras.
+
+### Si la web está en mantenimiento
+Cuando tarda en abrir o falla la descarga, Cancha Lab muestra una pausa temporal. Puedes esperar el reintento automático o pulsar **Reintentar ahora**. Si acaba de cargar, el aviso desaparece solo. Se conserva el enlace de la sección. Si el servidor no responde desde tu primera visita, el navegador todavía no dispone de la página de emergencia. Las publicaciones que no interrumpen el servicio dejan la página disponible.

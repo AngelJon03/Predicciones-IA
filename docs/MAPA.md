@@ -1,6 +1,6 @@
 # Mapa del código de Cancha Lab
 
-220 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
+221 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
 
 Generado con `python docs/mapa.py`. Edita las descripciones en [modulos.txt](modulos.txt).
 Los enlaces de dependencias cubren importaciones locales reconocibles en Python y JavaScript/TypeScript. Los símbolos son funciones y clases públicas de nivel superior de Python y exportaciones directas habituales de JS/TS. Las llamadas por procesos, archivos y red se explican en la guía. La ausencia de enlaces no implica que un archivo esté sin uso.
@@ -424,6 +424,10 @@ Recorta datos previos y aporta clasificación y contexto de eliminatorias.
 - Símbolos principales · `datosPrevios`, `tablaEquipos`, `emparejar`, `margenVuelta`, `crearConsultaContexto`
 - Importa · [dist/fuerzas.js](../dist/fuerzas.js), [dist/historial.js](../dist/historial.js), [dist/jornada.js](../dist/jornada.js), [dist/modelo/predicciones.js](../dist/modelo/predicciones.js), [dist/sede.js](../dist/sede.js), [dist/temporada.js](../dist/temporada.js)
 - Lo importan · [dist/app.js](../dist/app.js), [tests/modelo-contextual.mjs](../tests/modelo-contextual.mjs), [windows/motor.mjs](../windows/motor.mjs)
+
+### [dist/continuidad.js](../dist/continuidad.js)
+
+Da una respuesta temporal a navegaciones fallidas en el sitio público, sin guardar contenido ni interceptar estadísticas.
 
 ### [dist/contraste.js](../dist/contraste.js)
 

@@ -278,4 +278,67 @@
 <dialog id="modal" closedby="any" aria-labelledby="modalTitle"><div class="modalhead"><h2 id="modalTitle"></h2><button class="iconbtn" id="closeModal" aria-label="Cerrar"><i data-icon="close"></i></button></div><div id="modalBody"></div></dialog>
 <p class="toast" id="message" role="status"></p>
 <noscript>Activa JavaScript para calcular los escenarios en tu navegador.</noscript>
-<script type="module" src="./app.js"></script></body></html>
+<script type="module" id="aplicacion" src="./app.js"></script>
+<style>
+#arranque{background:#13141e;color:#fafaff;border:1px solid #363845;border-radius:20px;padding:28px;width:min(420px,88vw);box-sizing:border-box;font:16px/1.5 system-ui;text-align:center}
+#arranque::backdrop{background:#0e0f16}
+#arranque strong{color:#ff7886;letter-spacing:.14em;font-size:13px}
+#arranque h2{font:700 24px/1.2 system-ui;margin:16px 0}
+#arranque p{color:#c9ccda;margin:12px auto}
+#arranque button{background:#ff7886;color:#210811;padding:12px 18px;border:0;border-radius:12px;font-weight:bold}
+</style>
+<dialog id="arranque" aria-labelledby="estadoInicio">
+  <strong>CANCHA LAB</strong>
+  <div role="status"><h2 id="estadoInicio">Preparando la jornada…</h2>
+  <p id="avisoInicio">Estamos cargando los partidos.</p></div>
+  <button type="button" hidden>Reintentar ahora</button>
+</dialog>
+<script>
+// Independiente del módulo principal para poder informar si su descarga falla.
+(()=>{
+  if(location.hostname!=='cancha-lab.saltycairn33.chatgpt.site')return;
+  const panel=document.getElementById('arranque'),carga=document.getElementById('loading');
+  const titulo=document.getElementById('estadoInicio'),aviso=document.getElementById('avisoInicio');
+  const boton=panel.querySelector('button');
+  let reloj,limite,espera,fin=false;
+  function mostrar(){
+    if(!fin&&!panel.open)panel.showModal();
+  }
+  function recuperar(){
+    if(fin||reloj)return;
+    mostrar();
+    boton.hidden=false;
+    titulo.textContent=navigator.onLine?'Pausa temporal':'Sin conexión';
+    let segundos=30;
+    function contar(){
+      aviso.textContent=navigator.onLine?
+        'La página tarda en responder. Puede estar en mantenimiento. Reintentaremos en '+segundos+' s.':
+        'Volveremos a intentarlo cuando recuperes la conexión.';
+    }
+    contar();
+    reloj=setInterval(()=>{
+      if(navigator.onLine&&--segundos<=0)location.reload();
+      else contar();
+    },1000);
+  }
+  function listo(){
+    if(!carga.hidden)return recuperar();
+    fin=true;
+    observador.disconnect();
+    clearTimeout(espera);clearTimeout(limite);clearInterval(reloj);
+    window.removeEventListener('online',reconectar);
+    panel.close();
+  }
+  function reconectar(){if(reloj&&!fin)location.reload();}
+  panel.oncancel=e=>e.preventDefault();
+  boton.onclick=()=>location.reload();
+  window.addEventListener('online',reconectar);
+  const observador=new MutationObserver(listo);
+  observador.observe(carga,{attributes:true,attributeFilter:['hidden'],childList:true});
+  espera=setTimeout(mostrar,450);
+  limite=setTimeout(recuperar,12000);
+  document.getElementById('aplicacion').addEventListener('error',recuperar);
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('./continuidad.js').catch(()=>{});
+})();
+</script>
+</body></html>
