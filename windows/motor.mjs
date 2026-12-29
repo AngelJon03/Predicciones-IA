@@ -1,4 +1,5 @@
 import {evolucion,iniciativa} from '../dist/lectura-vivo.js';
+import {curvas} from '../dist/ritmo.js';
 import {leerMomento} from '../dist/momento.js';
 import {simularPartido} from '../dist/montecarlo.js';
 import {registros,balance} from '../dist/archivo-oficial.js';
@@ -135,7 +136,8 @@ if(req.disciplina){
   const d=req.relato,c=d.header?.competitions?.find(e=>String(e.id)===String(req.id));
   const m=c?.competitors?.length===2?leerMomento(d,c):null;
   const minuto=req.descanso?45:parseInt(req.reloj,10);
-  console.log(JSON.stringify({revision:estadoVAR(revisionesVAR(d)),iniciativa:iniciativa(m?.bloques,minuto)}));
+  console.log(JSON.stringify({revision:estadoVAR(revisionesVAR(d)),iniciativa:iniciativa(m?.bloques,minuto),
+    momento:{acciones:m?.acciones||[],curvas:curvas(m?.bloques,minuto)}}));
 }else if(req.revision){
   console.log(JSON.stringify(estadoVAR(revisionesVAR(req.revision))));
 }else if(req.lote){

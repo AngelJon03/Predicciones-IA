@@ -1,3 +1,4 @@
+import {curvas,icono,simbolo} from './ritmo.js';
 import {iniciativa} from './lectura-vivo.js';
 import {conservarPosicion} from './posicion-vivo.js';
 
@@ -15,6 +16,7 @@ const nombres={
   'goal-kick':'Saque de meta'
 };
 function titulo(tipo){
+  if(simbolo(tipo)==='lesion')return 'Lesión';
   if(Object.hasOwn(nombres,tipo))return nombres[tipo];
   if(/^goal(?:---|$)/.test(tipo))return tipo.includes('penalty')?'Gol de penal':'Gol';
   if(tipo.startsWith('var---referee-decision'))return 'Decisión del VAR';
@@ -40,7 +42,9 @@ export function leerMomento(ficha,competicion){
   const unicos=new Map();
   function agregar(e,reloj,orden){
     if(!e||e.shootout||e.period?.number===5)return;
-    const tipo=e.type?.type||'',nombre=titulo(tipo)||(e.scoringPlay?'Gol':null);
+    const original=String(e.type?.type||'');
+    const tipo=original==='start-delay'&&/\b(injury|lesión|lesionado|lesionada)\b/i.test(e.text||'')?'injury':original;
+    const nombre=titulo(tipo)||(e.scoringPlay?'Gol':null);
     if(!nombre)return;
     const minuto=reloj?.displayValue||e.clock?.displayValue||'';
     const segundos=reloj?.value??e.clock?.value;
@@ -57,7 +61,7 @@ export function leerMomento(ficha,competicion){
     const jugador=e.participants?.[0]?.athlete?.displayName||'';
     const periodo=e.period?.number||1;
     const m=Number.parseInt(minuto,10)||Math.ceil(segundos/60);
-    unicos.set(clave,{nombre,minuto,segundos,periodo,orden:orden??anterior?.orden??0,
+    unicos.set(clave,{nombre,icono:simbolo(tipo),minuto,segundos,periodo,orden:orden??anterior?.orden??0,
       lado:lado<0?anterior?.lado??-1:lado,jugador:jugador||anterior?.jugador||'',
       posicion:posicion||anterior?.posicion||null,ataque,peligro:Boolean(peligro),m});
   }
@@ -76,29 +80,29 @@ export function leerMomento(ficha,competicion){
 const hora=new Intl.DateTimeFormat('es-MX',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
 function crear(root){
   root.innerHTML='<div class="mom-cab"><strong>Momento del partido</strong><small></small></div>'+
-    '<div class="mom-campo"><svg viewBox="0 0 300 150" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="white" stroke-width=".8"><rect x="1" y="1" width="298" height="148"/><path d="M150 1V149M1 30H47V120H1M299 30H253V120H299M1 54H17V96H1M299 54H283V96H299M47 56Q66 75 47 94M253 56Q234 75 253 94"/><circle cx="150" cy="75" r="26"/></g></svg><span class="mom-punto" hidden></span><div class="mom-accion" role="status"></div></div>'+
+    '<div class="mom-campo"><svg viewBox="0 0 300 186" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="white" stroke-width=".8"><rect x="1" y="1" width="298" height="184"/><path d="M150 1V185M1 38H47V148H1M299 38H253V148H299M1 68H17V118H1M299 68H283V118H299M47 73Q66 93 47 113M253 73Q234 93 253 113"/><circle cx="150" cy="93" r="26"/></g></svg><span class="mom-punto" hidden></span><div class="mom-accion" role="status"></div></div>'+
     '<div class="mom-equipos"><b></b><span></span><b></b></div><div class="mom-barras"></div>'+
-    '<details><summary>Últimas jugadas</summary><ol></ol></details><small class="mom-nota"></small>';
+    '<details><summary>Últimas jugadas y ritmo</summary><ol></ol><small class="mom-nota"></small></details>';
 }
-function grafica(el,bloques){
-  el.hidden=!bloques?.some(([h,a])=>h||a);
+// Dos áreas con la misma escala y una línea central. La lista aporta el detalle.
+function grafica(el,bloques,minuto){
+  const series=curvas(bloques,minuto);
+  el.hidden=!series.length;
   if(el.hidden)return;
-  const max=Math.max(...bloques.flat());
-  el.replaceChildren();
-  const resumen=[];
-  bloques.forEach(([h,a],i)=>{
-    const columna=document.createElement('span');
-    columna.title=(5*i+1)+'–'+(5*i+5)+'′ · '+h+' local, '+a+' visitante';
-    if(h||a)resumen.push(columna.title);
-    for(const n of [h,a]){
-      const barra=document.createElement('i');
-      barra.style.height=(n/max*48)+'%';
-      columna.append(barra);
-    }
-    el.append(columna);
-  });
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 100 100');
+  svg.setAttribute('preserveAspectRatio','none');
+  for(const [i,puntos] of series.entries()){
+    const path=document.createElementNS(svg.namespaceURI,'path');
+    path.setAttribute('d','M'+puntos.map(([x,y])=>x.toFixed(3)+' '+y.toFixed(3)).join(' L')+' V50');
+    path.setAttribute('vector-effect','non-scaling-stroke');
+    path.setAttribute('class',i?'curva-visita':'curva-local');
+    svg.append(path);
+  }
+  el.replaceChildren(svg);
   el.setAttribute('role','img');
-  el.setAttribute('aria-label','Tiros y córners por cinco minutos. '+resumen.join('. '));
+  el.setAttribute('aria-label','Tiros y córners por cinco minutos. '+bloques.slice(0,Math.ceil(minuto/5)).map(([h,a],i)=>
+    (i*5+1)+'–'+Math.min(minuto,i*5+5)+'′ · '+h+' local, '+a+' visitante').join('. '));
 }
 
 export function pintarMomento(root,p,datos,recibido,fallo=false){
@@ -111,7 +115,7 @@ export function pintarMomento(root,p,datos,recibido,fallo=false){
   buscar('.mom-cab small').textContent=pendiente?'Actualización pendiente':recibido?'ESPN · '+hora.format(recibido):'Consultando ESPN…';
   const minuto=p.fase==='descanso'?45:parseInt(p.reloj,10);
   const presion=pendiente?null:iniciativa(datos?.bloques,minuto);
-  const firma=JSON.stringify([p.fase,datos,pendiente,presion]);
+  const firma=JSON.stringify([p.fase,minuto,datos,pendiente,presion]);
   if(root.firma===firma)return;
   root.firma=firma;
   conservarPosicion(()=>{
@@ -119,7 +123,7 @@ export function pintarMomento(root,p,datos,recibido,fallo=false){
     if(!impulso){
       impulso=document.createElement('section');
       impulso.className='iniciativa lectura-vivo';
-      root.append(impulso);
+      buscar('details').append(impulso);
     }
     impulso.hidden=!presion;
     if(presion){
@@ -148,7 +152,7 @@ export function pintarMomento(root,p,datos,recibido,fallo=false){
     const clave=[contexto,principal,detalle].join('|');
     if(etiqueta.dataset.clave!==clave){
       etiqueta.dataset.clave=clave;
-      etiqueta.replaceChildren();
+      etiqueta.replaceChildren(icono(pausa?'juego':ultima?.icono));
       for(const [tag,texto] of [['small',pausa?'':contexto],['strong',principal],['span',detalle]]){
         if(texto){const el=document.createElement(tag);el.textContent=texto;etiqueta.append(el);}
       }
@@ -157,13 +161,13 @@ export function pintarMomento(root,p,datos,recibido,fallo=false){
     lados.forEach((el,i)=>el.textContent=nombres[i]+(datos?.posesion?' · '+datos.posesion[i]+'%':''));
     buscar('.mom-equipos span').textContent=datos?.posesion?'Posesión':'vs.';
     const barras=buscar('.mom-barras');
-    grafica(barras,datos?.bloques);
+    grafica(barras,datos?.bloques,minuto);
     const lista=buscar('ol');
     lista.replaceChildren();buscar('details').hidden=!acciones.length;
     for(const a of acciones){
       const li=document.createElement('li');
       li.textContent=[a.minuto,a.nombre,nombres[a.lado],a.jugador].filter(Boolean).join(' · ');
-      lista.append(li);
+      li.prepend(icono(a.icono));lista.append(li);
     }
     buscar('.mom-nota').textContent=[xy?'Punto aproximado de la jugada, sin rastreo continuo.':'',
       barras.hidden?'':'Tiros y córners reportados por 5 min · Local arriba, visita abajo.',

@@ -216,3 +216,5 @@ dist/individual.js|Estima gol, asistencia y tarjeta de titulares confirmados seg
 dist/disciplina.js|Separa promedios del torneo y del árbitro antes de la fecha del encuentro.
 laboratorio/arbitraje.py|Genera el índice de tarjetas desde Football-Data y fichas ESPN con designaciones locales.
 tests/analisis54.mjs|Prueba muestras individuales, cortes arbitrales, variaciones de precio, desplazamientos y meteorología.
+dist/ritmo.js|Comparte trazos de ritmo y tipos de jugada entre el directo web, Android y el motor de Windows.
+tests/ritmo.mjs|Comprueba el corte temporal de las curvas y la identificación de lesiones y faltas.

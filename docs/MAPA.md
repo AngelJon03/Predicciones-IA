@@ -1,6 +1,6 @@
 # Mapa del código de Cancha Lab
 
-218 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
+220 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
 
 Generado con `python docs/mapa.py`. Edita las descripciones en [modulos.txt](modulos.txt).
 Los enlaces de dependencias cubren importaciones locales reconocibles en Python y JavaScript/TypeScript. Los símbolos son funciones y clases públicas de nivel superior de Python y exportaciones directas habituales de JS/TS. Las llamadas por procesos, archivos y red se explican en la guía. La ausencia de enlaces no implica que un archivo esté sin uso.
@@ -643,8 +643,8 @@ Gestiona la navegación y las preferencias visuales.
 Resume las acciones recientes para mostrar la actividad en el campo.
 
 - Símbolos principales · `leerMomento`, `pintarMomento`
-- Importa · [dist/lectura-vivo.js](../dist/lectura-vivo.js), [dist/posicion-vivo.js](../dist/posicion-vivo.js)
-- Lo importan · [dist/directo.js](../dist/directo.js), [dist/parte.js](../dist/parte.js), [tests/momento.mjs](../tests/momento.mjs), [windows/motor.mjs](../windows/motor.mjs)
+- Importa · [dist/lectura-vivo.js](../dist/lectura-vivo.js), [dist/posicion-vivo.js](../dist/posicion-vivo.js), [dist/ritmo.js](../dist/ritmo.js)
+- Lo importan · [dist/directo.js](../dist/directo.js), [dist/parte.js](../dist/parte.js), [tests/momento.mjs](../tests/momento.mjs), [tests/ritmo.mjs](../tests/ritmo.mjs), [windows/motor.mjs](../windows/motor.mjs)
 
 ### [dist/montecarlo.js](../dist/montecarlo.js)
 
@@ -805,6 +805,13 @@ Relaciona identificadores de ESPN con retratos locales contrastados.
 
 - Símbolos principales · `retratos`
 - Lo importan · [dist/alineaciones.js](../dist/alineaciones.js)
+
+### [dist/ritmo.js](../dist/ritmo.js)
+
+Comparte trazos de ritmo y tipos de jugada entre el directo web, Android y el motor de Windows.
+
+- Símbolos principales · `simbolo`, `curvas`, `icono`
+- Lo importan · [dist/momento.js](../dist/momento.js), [tests/ritmo.mjs](../tests/ritmo.mjs), [windows/motor.mjs](../windows/motor.mjs)
 
 ### [dist/rotaciones.js](../dist/rotaciones.js)
 
@@ -1310,6 +1317,12 @@ Comprueba la asociación de cada opción con su probabilidad.
 
 - Importa · [dist/partidos.js](../dist/partidos.js), [dist/resumen-previo.js](../dist/resumen-previo.js)
 
+### [tests/ritmo.mjs](../tests/ritmo.mjs)
+
+Comprueba el corte temporal de las curvas y la identificación de lesiones y faltas.
+
+- Importa · [dist/momento.js](../dist/momento.js), [dist/ritmo.js](../dist/ritmo.js)
+
 ### [tests/rotaciones.mjs](../tests/rotaciones.mjs)
 
 Cubre muestras incompletas, duplicados, fechas futuras, plantillas estimadas y motivos de bajas.
@@ -1459,7 +1472,7 @@ Interfaz nativa Tk y Pillow, caché mensual, consultas y comunicación con Node.
 
 Recibe JSON por entrada estándar y devuelve cálculos compartidos con la web.
 
-- Importa · [dist/archivo-oficial.js](../dist/archivo-oficial.js), [dist/carga.js](../dist/carga.js), [dist/centro.js](../dist/centro.js), [dist/clima.js](../dist/clima.js), [dist/contexto.js](../dist/contexto.js), [dist/contraste.js](../dist/contraste.js), [dist/cuotas.js](../dist/cuotas.js), [dist/disciplina.js](../dist/disciplina.js), [dist/escenarios.js](../dist/escenarios.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/historial.js](../dist/historial.js), [dist/jornada.js](../dist/jornada.js), [dist/lectura-mapa.js](../dist/lectura-mapa.js), [dist/lectura-vivo.js](../dist/lectura-vivo.js), [dist/momento.js](../dist/momento.js), [dist/montecarlo.js](../dist/montecarlo.js), [dist/parte.js](../dist/parte.js), [dist/partidos.js](../dist/partidos.js), [dist/picks.js](../dist/picks.js), [dist/portada.js](../dist/portada.js), [dist/pulso.js](../dist/pulso.js), [dist/resumen-previo.js](../dist/resumen-previo.js), [dist/rotaciones.js](../dist/rotaciones.js), [dist/temporada.js](../dist/temporada.js), [dist/var.js](../dist/var.js), [dist/veredicto.js](../dist/veredicto.js)
+- Importa · [dist/archivo-oficial.js](../dist/archivo-oficial.js), [dist/carga.js](../dist/carga.js), [dist/centro.js](../dist/centro.js), [dist/clima.js](../dist/clima.js), [dist/contexto.js](../dist/contexto.js), [dist/contraste.js](../dist/contraste.js), [dist/cuotas.js](../dist/cuotas.js), [dist/disciplina.js](../dist/disciplina.js), [dist/escenarios.js](../dist/escenarios.js), [dist/estimaciones.js](../dist/estimaciones.js), [dist/historial.js](../dist/historial.js), [dist/jornada.js](../dist/jornada.js), [dist/lectura-mapa.js](../dist/lectura-mapa.js), [dist/lectura-vivo.js](../dist/lectura-vivo.js), [dist/momento.js](../dist/momento.js), [dist/montecarlo.js](../dist/montecarlo.js), [dist/parte.js](../dist/parte.js), [dist/partidos.js](../dist/partidos.js), [dist/picks.js](../dist/picks.js), [dist/portada.js](../dist/portada.js), [dist/pulso.js](../dist/pulso.js), [dist/resumen-previo.js](../dist/resumen-previo.js), [dist/ritmo.js](../dist/ritmo.js), [dist/rotaciones.js](../dist/rotaciones.js), [dist/temporada.js](../dist/temporada.js), [dist/var.js](../dist/var.js), [dist/veredicto.js](../dist/veredicto.js)
 
 ### [windows/prueba.py](../windows/prueba.py)
 

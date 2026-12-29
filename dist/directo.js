@@ -312,7 +312,15 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
       const balance=elemento('section','balance-pr');
       balance.hidden=true;
       const proyeccion=elemento('section','proyeccion-vivo');
-      card.append(cabeza,match,revision,goles,franja,momento,proyeccion,balance,ubicacion,actions,box);
+      // Los controles viven tanto como su tarjeta, incluso si cambia el marcador.
+      function apartado(titulo,contenido){
+        const panel=elemento('details','apartado-vivo');
+        panel.append(elemento('summary',null,titulo),contenido);
+        return panel;
+      }
+      card.append(cabeza,match,revision,goles,franja,momento,
+        apartado('Proyección a 90 minutos',proyeccion),apartado('Balance del pronóstico',balance),
+        apartado('Ficha, clima y alineaciones',ubicacion),actions,box);
       vista={card,proyeccion,balance,agenda,momento,revision,goles,estado,score,penales,franja,cuenta,ubicacion,actions,stats,previa,box};
       tarjetas.set(clave,vista);
     }
@@ -320,7 +328,9 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
     const anterior=vista.partido;
     vista.partido=p;
     pintarProyeccion(vista.proyeccion,p);
+    vista.proyeccion.parentElement.hidden=vista.proyeccion.hidden;
     vista.balance.hidden=p.fase!=='final';
+    vista.balance.parentElement.hidden=vista.balance.hidden;
     if(!vista.balance.hidden&&(!anterior||anterior.fase!==p.fase||forzarDetalle||
       anterior.vigente!==p.vigente||String(anterior.final90)!==String(p.final90)||String(anterior.totales)!==String(p.totales)))
       pintarAciertos(vista.balance,p);
@@ -372,7 +382,7 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
       if(!vista.tv||anterior?.fecha?.getTime()!==p.fecha.getTime()){
         if(vista.tv){cerrarVideo(vista.tv);vista.tv.remove();}
         vista.tv=crearTV(p);
-        card.insertBefore(vista.tv,ubicacion);
+        card.insertBefore(vista.tv,ubicacion.parentElement);
       }
     }else if(vista.tv){cerrarVideo(vista.tv);vista.tv.remove();vista.tv=null;}
     stats.hidden=p.fase==='previo'||p.fase==='incidencia';

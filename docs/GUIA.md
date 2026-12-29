@@ -460,3 +460,8 @@ Con ambos onces confirmados y suficiente historial se muestra el efecto hipotét
 - **Árbitro**. Abre Tendencia de tarjetas en la ficha o Estadísticas en Windows. Distingue el promedio por juez del promedio de la muestra del torneo. Puede faltar una designación, y el historial disponible no abarca todas las fechas.
 - **Radar de momios**. En precios ESPN de resultado o total de 2.5, compara la cuota justa según el modelo con la actual y la variación desde apertura. Un retorno teórico positivo puede deberse a error del modelo. No asegura beneficio.
 - **Descanso y desplazamiento**. Consulta los avisos junto a la tabla de carga. La distancia es en línea recta entre sedes. El intervalo entre inicios no mide el sueño ni la fatiga física del jugador.
+
+### 5.4.1 · Leer el directo
+En **En vivo**, abre la flecha de cada apartado del partido para consultar la ficha, el pronóstico o el relato. Los apartados conservan su estado durante los refrescos de la tarjeta. Windows ofrece botones + y − en el resumen.
+El silbato indica una falta, la cruz roja una lesión reportada y el balón con portería un remate. El minuto identifica la última acción comunicada por ESPN. La marca del campo, cuando existe, aproxima esa jugada y no sigue el balón en tiempo real.
+La curva superior corresponde al local y la inferior al visitante. Compara tiros y córners por cada cinco minutos en la misma escala. El último tramo puede estar incompleto. No mide velocidad individual ni predice las jugadas futuras.

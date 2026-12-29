@@ -1226,3 +1226,25 @@ main {container:contenido / inline-size}
 .proyecciones-jugador summary{font-weight:700;cursor:pointer;padding:.5rem 0}
 .proyecciones-jugador p{border-top:1px solid var(--line);padding-top:.45rem;overflow-wrap:anywhere}
 .exigencia{border-inline-start:3px solid var(--accent);background:var(--halo);border-radius:.6rem;padding:.15rem .8rem;margin-top:.8rem;font-size:.9rem}
+/* Partido compacto. El campo conserva sus proporciones incluso en monitor ancho. */
+.mom-campo{aspect-ratio:300/186;max-height:none;max-width:38rem;margin-inline:auto;min-height:0}
+.mom-campo>svg{height:90%;width:90%}
+.mom-accion{overflow-wrap:anywhere;justify-items:center;padding:.42rem .6rem}
+.evento-icono{display:inline-grid;vertical-align:middle;width:1.35rem;height:1.35rem;margin-right:.45rem}
+.evento-icono svg{width:100%;height:100%;position:static;opacity:1;z-index:auto}
+.mom-accion .evento-icono{width:1.65rem;height:1.65rem;margin:0}
+.mom-barras{height:4rem;background:linear-gradient(transparent 49%,var(--line) 49% 51%,transparent 51%),repeating-linear-gradient(90deg,transparent 0 calc(16.666% - 1px),var(--line) 16.666%)}
+.mom-barras svg{width:100%;height:100%;overflow:visible}
+.mom-barras path{fill:currentColor;fill-opacity:.28;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.curva-local{color:var(--accent)}
+.curva-visita{color:#bd9aff}
+[data-tema=claro] .curva-visita{color:#783cc4}
+.apartado-vivo{margin:.45rem clamp(.55rem,2vw,1.1rem);border:1px solid var(--line);background:var(--bg);border-radius:.85rem}
+.apartado-vivo>summary,.momento-vivo details>summary{display:flex;align-items:center;gap:.5rem;min-height:44px;padding:.75rem .85rem;cursor:pointer;list-style:none;font-weight:600}
+.momento-vivo details>summary{padding-inline:0}
+.apartado-vivo>summary::-webkit-details-marker,.momento-vivo summary::-webkit-details-marker{display:none}
+.apartado-vivo>summary:after,.momento-vivo summary:after{content:"";margin-left:auto;margin-right:.35rem;width:.48rem;height:.48rem;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.apartado-vivo[open]>summary:after,.momento-vivo details[open]>summary:after{transform:rotate(225deg)}
+.apartado-vivo[open]>summary{border-bottom:1px solid var(--line)}
+.apartado-vivo>.balance-pr{padding:.8rem}
+@container jugada (max-width:350px){.mom-accion small{font-size:.65rem}.mom-accion span{font-size:.75rem}.mom-accion strong{font-size:1rem}.mom-accion .evento-icono{width:1.2rem;height:1.2rem}}

@@ -364,6 +364,7 @@ class Vista:
             self.mapa_signo=self.mapa_goles=0
             self.mapa_abierto=False
             self.mc_abierto=False
+            self.ver_ficha=self.ver_proyeccion=self.ver_previa=self.ver_relato=False
             self.mc_opcion=0
             self.entorno={}
             self.rotaciones=[]
@@ -1151,6 +1152,57 @@ class Vista:
         self.abrir(dict(liga=self.simliga,fase='sim',clave=None,ajustes=self.opciones.copy(),
             h=dict(nombre=a,catalogo=a),a=dict(nombre=b,catalogo=b),etiqueta='Simulación'))
 
+    def desplegable(self,x,y,w,clave,titulo):
+        abierto=getattr(self,clave,False)
+        self.boton(x,y,w,('−  ' if abierto else '+  ')+titulo,partial(self.cambiar,clave,not abierto))
+        return y+54
+
+    def campo_vivo(self,x,y,w,p,d):
+        # Las coordenadas de las curvas son las mismas que en la web y Android.
+        datos=d.get('momento',{})
+        jugadas=datos.get('acciones',[])
+        a=min(w,480)
+        h=round(a*.62)
+        l=x+(w-a)//2
+        cx=l+a//2
+        cy=y+h//2
+        tinta='#91c4ad'
+        self.d.rounded_rectangle((l,y,l+a,y+h),12,'#124932')
+        self.d.rectangle((l+14,y+12,l+a-14,y+h-12),outline=tinta)
+        self.d.line((cx,y+12,cx,y+h-12),tinta)
+        self.d.ellipse((cx-36,cy-36,cx+36,cy+36),outline=tinta)
+        for borde in (l+14,l+a-14-a//7):
+            self.d.rectangle((borde,cy-h//4,borde+a//7,cy+h//4),outline=tinta)
+        pausa=p['fase']=='descanso'
+        ultima=jugadas[0] if jugadas and not pausa else {}
+        titulo='Medio tiempo' if pausa else ' · '.join(filter(None,[ultima.get('minuto'),ultima.get('nombre','Sin jugadas publicadas')]))
+        self.d.rounded_rectangle((cx-123,cy-36,cx+123,cy+36),10,'#07291e')
+        tipo=ultima.get('icono')
+        if tipo=='lesion':
+            self.d.line((cx-10,cy-13,cx+10,cy-13),'#ff4658',7)
+            self.d.line((cx,cy-23,cx,cy-3),'#ff4658',7)
+        elif tipo=='silbato':
+            self.d.ellipse((cx-11,cy-20,cx+3,cy-6),outline='white',width=2)
+            self.d.line((cx-3,cy-20,cx+11,cy-20,cx+11,cy-15,cx+3,cy-12),'white',2)
+        elif tipo in ('gol','tiro'):
+            self.d.rectangle((cx-6,cy-23,cx+12,cy-9),outline='white',width=2)
+            self.d.ellipse((cx-13,cy-16,cx,cy-3),'white')
+        else:
+            self.d.ellipse((cx-5,cy-18,cx+5,cy-8),{'amarilla':'#ffd747','roja':'#ff4658'}.get(tipo,'white'))
+        self.texto(cx,cy+13,titulo,16,'#ffffff',1,'m',lim=234)
+        y+=h+10
+        if datos.get('curvas'):
+            self.d.line((x,y+33,x+w,y+33),self.line)
+            for serie,color in zip(datos['curvas'],[self.a,'#bd9aff']):
+                self.d.line([(x+v*w/100,y+u*.65) for v,u in serie],color,3)
+            y+=74
+        if jugadas:
+            y=self.desplegable(x,y,w,'ver_relato','Últimas jugadas y ritmo')
+            if self.ver_relato:
+                filas=[(j['nombre']+' · '+(j.get('jugador') or ''),j['minuto']) for j in jugadas]
+                y=self.panel(x,y,w,'Tiros y córners · Local arriba, visita abajo',filas)+12
+        return y
+
     def analisis(self,x,y,w):
         p=self.detalle
         r=self.resultado or {}
@@ -1195,7 +1247,12 @@ class Vista:
         if p['fase']=='final':
             filas=[(v['tipo']+' · '+str(v['opcion']),{True:'Acierto',False:'Fallo',None:'Pendiente'}[v['acierto']]) for v in r.get('veredicto',[])]
             return self.panel(x,yy,w,'Balance del pronóstico',filas or [('Sin pronóstico verificable previo al inicio','')])
-        for equipo in getattr(self,'rotaciones',[]):
+        vivo=p.get('vivo')
+        if vivo:
+            yy=self.campo_vivo(x,yy,w,p,d)
+            if self.rotaciones or getattr(self,'entorno',{}):
+                yy=self.desplegable(x,yy,w,'ver_ficha','Plantilla y contexto')
+        for equipo in (getattr(self,'rotaciones',[]) if not vivo or self.ver_ficha else []):
             filas=[(equipo['estado'],str(equipo['total'])+' de 5 onces')]
             for linea in [*equipo['lineas'],equipo['bajas']]:
                 filas.extend((parte,'') for parte in textwrap.wrap(linea,max(24,(w-56)//10)))
@@ -1225,7 +1282,7 @@ class Vista:
                     individuales.append(('— indica datos incompletos. Sin ajuste al pronóstico.',''))
                     yy=self.panel(x,yy,w,'Partidos como titular',individuales)+12
         datos=getattr(self,'entorno',{})
-        if datos and p.get('id'):
+        if datos and p.get('id') and (not vivo or self.ver_ficha):
             filas=[('Local / Visita','')]
             for i,(k,a,b) in enumerate(datos['filas']):
                 if i==0:
@@ -1242,7 +1299,9 @@ class Vista:
             if datos['parcial']:
                 filas.append(('Cobertura parcial del calendario.',''))
             yy=self.panel(x,yy,w,'Descanso y desplazamiento',filas)+16
-        if p.get('proyeccion'):
+        if vivo and p.get('proyeccion'):
+            yy=self.desplegable(x,yy,w,'ver_proyeccion','Proyección a 90 min')
+        if p.get('proyeccion') and (not vivo or self.ver_proyeccion):
             proy=p['proyeccion']
             extra=90+34*len(proy['tramos'])
             self.caja(x,yy,w,666+extra)
@@ -1302,13 +1361,17 @@ class Vista:
                     filas.append((str(punto['minuto'])+'′ · '+punto['marcador'],
                                   ' / '.join(str(v)+'%' for v in punto['valores'])))
                 yy=self.panel(x,yy,w,historial['titulo'],filas)+16
-        if p.get('vivo') and d.get('iniciativa'):
+        if vivo and self.ver_relato and d.get('iniciativa'):
             presion=d['iniciativa']
             yy=self.panel(x,yy,w,presion['titulo'],[('Acciones publicadas','Local / Visita'),*presion['filas']])+16
         if d.get('revision'):
             rev=d['revision']
             self.texto(x+12,yy+15,rev['texto']+'   '+rev['minuto'],18,self.claro,1)
             yy+=42
+        if vivo:
+            yy=self.desplegable(x,yy,w,'ver_previa','Pronóstico prepartido')
+            if not self.ver_previa:
+                return yy
         if not r.get('pred'):
             return self.panel(x,yy,w,'Pronóstico',[('Sin muestra suficiente para estos equipos','')])
         v=r['pred']
