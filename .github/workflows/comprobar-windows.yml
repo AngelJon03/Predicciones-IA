@@ -1,0 +1,66 @@
+name: Verificar descargas de Windows
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: [Publicar Windows y Android juntos]
+    branches: [main]
+    types: [completed]
+permissions:
+  contents: read
+jobs:
+  verificar:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Descargar la versión estable y validar los tres archivos
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $tag = gh release view --json tagName --jq .tagName
+          if ($LASTEXITCODE -or $tag -notmatch '^v\d+\.\d+\.\d+$') { throw 'Versión inválida' }
+          "VERSION=$tag" >> $env:GITHUB_ENV
+          Write-Output "Verificando $tag"
+          gh release download $tag -D entrega -p CanchaLab-Setup-x64.exe -p SHA256SUMS.txt -p actualizar.exe -p CanchaLite-Windows.zip -p SHA256-Componentes.txt
+          if ($LASTEXITCODE) { throw 'Falló la descarga de GitHub' }
+          ./laboratorio/Verificar-Instalador.ps1 -Carpeta "$PWD/entrega"
+          Set-Location entrega
+          foreach ($f in 'actualizar.exe','CanchaLite-Windows.zip') {
+            $hash = (Get-FileHash $f -Algorithm SHA256).Hash
+            if ((Get-Content SHA256-Componentes.txt) -notcontains "$hash  $f") { throw "SHA-256 incorrecto para $f" }
+          }
+      - name: Instalar dos veces y abrir las aplicaciones descargadas
+        working-directory: entrega
+        shell: pwsh
+        run: |
+          # El actualizador de datos no se debe ejecutar contra el catálogo del usuario.
+          ./actualizar.exe --help
+          if ($LASTEXITCODE) { throw 'Falló la herramienta de datos' }
+          Expand-Archive CanchaLite-Windows.zip lite
+          $dir = "$env:LOCALAPPDATA\Programs\CanchaLab"
+          foreach ($paso in 'Instalación','Reinstalación') {
+            $setup = Start-Process ./CanchaLab-Setup-x64.exe -ArgumentList '/S' -PassThru -Wait
+            if ($setup.ExitCode -ne 0) { throw "$paso fallida" }
+            if ((Get-Content "$dir\_internal\version.txt" -Raw).Trim() -ne $env:VERSION) { throw 'Versión instalada incorrecta' }
+            $acceso = Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) 'Cancha Lab.lnk'
+            $destino = (New-Object -ComObject WScript.Shell).CreateShortcut($acceso).TargetPath
+            if ($destino -ne "$dir\CanchaLab.exe") { throw 'Acceso directo inválido' }
+            Write-Output "$paso correcta"
+          }
+          # Comprueba una ventana receptiva. En el cliente completo se rechazan los diálogos de error.
+          foreach ($ruta in $destino,"$PWD\lite\cancha_lite.exe") {
+            $p = Start-Process $ruta -WorkingDirectory (Split-Path $ruta) -PassThru
+            try {
+              Start-Sleep 15
+              $p.Refresh()
+              if ($p.HasExited -or !$p.MainWindowHandle -or !$p.Responding) { throw "No responde $ruta" }
+              Write-Output "$ruta abrió $($p.MainWindowTitle)"
+              if ($ruta -eq $destino -and $p.MainWindowTitle -notlike 'Cancha Lab  |*') { throw 'El inicio se bloqueó' }
+            } finally {
+              if (!$p.HasExited) { Stop-Process -Id $p.Id }
+            }
+          }

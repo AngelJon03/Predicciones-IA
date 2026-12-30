@@ -138,3 +138,6 @@ dist/momento.js clasifica el relato de ESPN y dist/ritmo.js interpola conteos ha
 
 ### Continuidad del sitio público
 El aviso en dist/index.html corre separado de app.js y solo en el dominio de Cancha Lab. Observa el estado de #loading y se retira cuando finaliza la inicialización. Ante un fallo del módulo o una espera superior a 12 s inicia una cuenta de 30 s. dist/continuidad.js solo interviene al navegar a la raíz o a index.html si el servidor ya no entrega el documento. No usa Cache Storage ni interviene en consultas de resultados. Validar con un fallo de app.js, recarga recuperada y una navegación sin red tras instalar el service worker.
+
+### Comprobación de Windows después de publicar
+El flujo Verificar descargas de Windows se ejecuta tras una publicación correcta o manualmente desde Actions. Revisa la última versión estable en un equipo temporal sin permisos de escritura en el repositorio. Si falla, consulta el paso y la versión indicados antes de reemplazar binarios.

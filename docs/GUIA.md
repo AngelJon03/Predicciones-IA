@@ -468,3 +468,6 @@ La curva superior corresponde al local y la inferior al visitante. Compara tiros
 
 ### Si la web está en mantenimiento
 Cuando tarda en abrir o falla la descarga, Cancha Lab muestra una pausa temporal. Puedes esperar el reintento automático o pulsar **Reintentar ahora**. Si acaba de cargar, el aviso desaparece solo. Se conserva el enlace de la sección. Si el servidor no responde desde tu primera visita, el navegador todavía no dispone de la página de emergencia. Las publicaciones que no interrumpen el servicio dejan la página disponible.
+
+### Qué archivo abrir en Windows
+Descarga CanchaLab-Setup-x64.exe para instalar el programa. Si ya tienes la versión actual puedes volver a instalarla con la app cerrada. Usa después el acceso directo Cancha Lab. El archivo actualizar.exe es una herramienta de consola para mantener datos del repositorio. Para probar la edición Lite, extrae el ZIP completo antes de abrir cancha_lite.exe. Para reportar un error indica archivo, versión, paso y mensaje exacto sin datos personales.

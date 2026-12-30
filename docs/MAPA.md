@@ -1,6 +1,6 @@
 # Mapa del código de Cancha Lab
 
-221 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
+222 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
 
 Generado con `python docs/mapa.py`. Edita las descripciones en [modulos.txt](modulos.txt).
 Los enlaces de dependencias cubren importaciones locales reconocibles en Python y JavaScript/TypeScript. Los símbolos son funciones y clases públicas de nivel superior de Python y exportaciones directas habituales de JS/TS. Las llamadas por procesos, archivos y red se explican en la guía. La ausencia de enlaces no implica que un archivo esté sin uso.
@@ -173,6 +173,10 @@ Adjunta la APK firmada y su suma al borrador de la versión.
 ### [.github/workflows/android.yml](../.github/workflows/android.yml)
 
 Compila y prueba en emulador la APK sin firmar.
+
+### [.github/workflows/comprobar-windows.yml](../.github/workflows/comprobar-windows.yml)
+
+Descarga la versión estable, verifica integridad, reinstalación, acceso directo y arranque del cliente principal y Lite en Windows.
 
 ### [.github/workflows/documentacion.yml](../.github/workflows/documentacion.yml)
 

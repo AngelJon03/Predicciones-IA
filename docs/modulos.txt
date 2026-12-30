@@ -219,3 +219,4 @@ tests/analisis54.mjs|Prueba muestras individuales, cortes arbitrales, variacione
 dist/ritmo.js|Comparte trazos de ritmo y tipos de jugada entre el directo web, Android y el motor de Windows.
 tests/ritmo.mjs|Comprueba el corte temporal de las curvas y la identificación de lesiones y faltas.
 dist/continuidad.js|Da una respuesta temporal a navegaciones fallidas en el sitio público, sin guardar contenido ni interceptar estadísticas.
+.github/workflows/comprobar-windows.yml|Descarga la versión estable, verifica integridad, reinstalación, acceso directo y arranque del cliente principal y Lite en Windows.
