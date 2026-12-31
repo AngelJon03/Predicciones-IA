@@ -1292,3 +1292,12 @@ main {container:contenido / inline-size}
 #homeView .archivo-marcador,#homeView .archivo-cab,#homeView #archivoResultado>*{animation:none}
 #homeView #inicioElegir::after{opacity:0}
 #homeView .archivo-marcador[aria-busy=true] #archivoResultado{opacity:.7}
+
+/* País como distintivo integrado. El contenedor mantiene una sola celda en las tablas. */
+.insignia-liga{display:inline-flex;flex:none;align-items:center;position:relative;vertical-align:middle;margin-inline-end:.28rem;isolation:isolate}
+.insignia-liga>.pais-liga,.archivo-tanteo small>.pais-liga{display:inline-block;width:17px;height:11px;object-fit:cover;border-radius:2px;box-shadow:0 0 0 1px #fff6,0 1px 3px #0008;vertical-align:baseline}
+.insignia-liga>:is(.pais-liga,.region-liga){position:absolute;right:-5px;bottom:-1px;z-index:1}
+.region-liga{display:inline-block;border-radius:3px;background:#193b80;color:white;font:700 9px/1.15 Barlow,sans-serif;padding:1px 3px;box-shadow:0 0 0 1px #fff5}
+.archivo-tanteo small>:is(.pais-liga,.region-liga){margin-inline-end:.38rem}
+#archivoMarcador.sin-resultados :is(#archivoResultado,.archivo-pie,.archivo-posicion){display:none}
+#avisoResultados:not([hidden]){min-height:10rem;display:grid;place-items:center;text-align:center;padding:1.5rem;color:var(--muted)}

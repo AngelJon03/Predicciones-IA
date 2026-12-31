@@ -474,3 +474,6 @@ Descarga CanchaLab-Setup-x64.exe para instalar el programa. Si ya tienes la vers
 
 ### 5.5.0 · Controlar los resultados
 El indicador «2 de 18» señala el segundo resultado de la lista. En la web y en Android puedes deslizar horizontalmente el marcador, pulsar los controles laterales o usar las flechas del teclado con un botón del carrusel enfocado. Al elegir un resultado se pausa el avance. Pulsa Reanudar para recuperar la rotación cada cinco segundos. En Windows usa las flechas en pantalla y el botón Pausar. La etiqueta Archivo identifica resultados históricos cuando aún no hay finales recientes disponibles.
+
+### 5.5.1 · Resultados recientes y banderas
+Esta versión sustituye el archivo de portada de 5.5.0. Verás hasta 13 partidos finalizados dentro de los últimos siete días, empezando por el de inicio más reciente. Si eliges una liga, la ventana se aplica solo a ella. Los goles en cero sí cuentan. Un marcador incompleto no se muestra. En la web y Android, «Últimos disponibles» indica que la consulta sigue en curso o que faltó alguna respuesta. La bandera identifica la liga y la insignia UEFA indica un torneo europeo.

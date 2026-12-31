@@ -620,8 +620,8 @@ Calcula opciones de remontada, guarda la evolución de la sesión y compara tram
 
 Resuelve la identidad visual de cada competición.
 
-- Símbolos principales · `logoLiga`
-- Lo importan · [dist/app.js](../dist/app.js), [dist/cartelera.js](../dist/cartelera.js), [dist/directo.js](../dist/directo.js), [dist/explorar.js](../dist/explorar.js), [dist/rendimiento.js](../dist/rendimiento.js), [dist/tendencias.js](../dist/tendencias.js)
+- Símbolos principales · `banderaLiga`, `logoLiga`
+- Lo importan · [dist/app.js](../dist/app.js), [dist/cartelera.js](../dist/cartelera.js), [dist/directo.js](../dist/directo.js), [dist/explorar.js](../dist/explorar.js), [dist/rendimiento.js](../dist/rendimiento.js), [dist/tendencias.js](../dist/tendencias.js), [tests/portada.mjs](../tests/portada.mjs)
 
 ### [dist/mapa-goles.js](../dist/mapa-goles.js)
 
@@ -1299,7 +1299,7 @@ Prueba mediana, selección de picks, combinaciones, muestras y contexto de tabla
 
 Comprueba límites de semestre, final, clubes anteriores y orden de resultados.
 
-- Importa · [dist/jornada.js](../dist/jornada.js), [dist/portada.js](../dist/portada.js), [dist/temporada.js](../dist/temporada.js)
+- Importa · [dist/jornada.js](../dist/jornada.js), [dist/logos-ligas.js](../dist/logos-ligas.js), [dist/portada.js](../dist/portada.js), [dist/temporada.js](../dist/temporada.js)
 
 ### [tests/pronostico-personal.mjs](../tests/pronostico-personal.mjs)
 

@@ -17,7 +17,7 @@ subprocess.run([sys.executable,'-m','PyInstaller','--noconfirm','--windowed','--
     '--hidden-import','PIL.WebPImagePlugin','windows/escritorio.py'],check=True)
 stage = out/'CanchaLab'
 dest = stage/'_internal'
-for folder in ('data','modelo','assets/escudos/mini','assets/ligas'):
+for folder in ('data','modelo','assets/escudos/mini','assets/ligas','assets/flags'):
     shutil.copytree(root/'dist'/folder,dest/'dist'/folder)
 for file in (root/'dist/assets').iterdir():
     if file.suffix in ('.ttf','.txt') or file.name in ('estadio.webp','marca.png'):

@@ -798,6 +798,17 @@ class Vista:
                     self.caja(x-radio,y-radio,radio*2,radio*2,"#25324a",None,radio//2)
                 self.im.paste(im,(x-im.width//2,y-im.height//2),im)
 
+    def insignia(self,k,x,y,n):
+        """Dibuja el logo y su bandera local o la identificación multinacional."""
+        self.sello('ligas/'+k+'.webp',x,y,n)
+        pais=LIGAS[k].get('bandera')
+        if pais:
+            self.caja(x+1,y+2,20,15,'#171821',None,3)
+            self.sello('flags/'+pais+'.png',x+11,y+9,16)
+        else:
+            self.caja(x-11,y+5,32,13,'#20346a',None,3)
+            self.texto(x+5,y+11,'UEFA',10,'#ffffff',1,'m')
+
     def escudo(self,p,k,x,y,n):
         archivo=LIGAS[p['liga']].get('escudos',{}).get(p[k].get('catalogo'))
         if archivo:
@@ -890,10 +901,14 @@ class Vista:
 
     def recientes(self):
         """Usa el orden compartido del motor y conserva la selección manual por liga."""
-        por_clave={p['clave']:p for p in self.datos}
+        ahora=datetime.now(timezone.utc)
+        def vigente(p):
+            return timedelta()<=ahora-local(p)<=timedelta(days=7)
         if self.portada:
-            return [p for p in reversed(self.datos) if p['liga']==self.portada and p['fase']=='final']
-        return [por_clave[k] for k in self.orden if k in por_clave] or [p for p in reversed(self.datos) if p['fase']=='final'][:18]
+            return [p for p in reversed(self.datos) if p['liga']==self.portada and p['fase']=='final'
+                    and vigente(p) and all(str(p[t].get('marcador')).isdigit() for t in ('h','a'))][:13]
+        por_clave={p['clave']:p for p in self.datos}
+        return [por_clave[k] for k in self.orden if k in por_clave and vigente(por_clave[k])][:13]
 
     def rotar_portada(self):
         """Avanza cada cinco segundos en inicio sin nuevas solicitudes ni cambios de scroll."""
@@ -938,7 +953,12 @@ class Vista:
                 self.texto(cx,y+272,p[k]['nombre'],18,self.ink,2,'m',ancho//3-6)
             self.texto(centro,y+223,self.marcador(p),39,self.ink,3,'m')
             torneo=LIGAS[p['liga']]['nombre'] if p['liga']!='liga-mx' else 'Liga MX'
-            self.texto(centro,y+299,torneo+' · '+fecha(p),14,self.grey,0,'m',ancho-18)
+            leyenda=torneo+' · '+fecha(p)
+            pais=LIGAS[p['liga']].get('bandera')
+            if pais:
+                inicio=centro-min(ancho-44,fuente(14,0).getlength(leyenda))//2
+                self.sello('flags/'+pais+'.png',int(inicio)-6,y+299,18)
+            self.texto(centro+10 if pais else centro,y+299,leyenda,14,self.grey,0,'m',ancho-44)
             self.texto(centro,y+347,'Analizar cruce',16,self.claro,1,'m')
             self.zona(bx+50,y+180,ancho-100,190,partial(self.abrir,p))
             for i,cx in [(-1,bx+31),(1,bx+ancho-31)]:
@@ -959,7 +979,7 @@ class Vista:
             k=keys[(idx+j-cols//2)%len(keys)]
             xx=x+j*size
             self.caja(xx,y+500,size-6,46,self.tono if k==self.portada else self.panel_bg,self.a if k==self.portada else self.line)
-            self.sello('ligas/'+k+'.webp',xx+22,y+523,25)
+            self.insignia(k,xx+20,y+523,25)
             self.texto(xx+41,y+523,LIGAS[k]['nombre'],15,self.ink,1,lim=size-54)
             self.zona(xx,y+500,size-6,46,partial(self.cambiar,'portada',k))
         for i,t in enumerate(['Pronósticos','En vivo','Simulador','Guardados']):
@@ -1068,7 +1088,7 @@ class Vista:
     def tarjeta(self,x,y,w,h,p):
         self.caja(x,y,w,h,mezcla(self.panel_bg,self.a,.035),self.line,16)
         self.d.line((x+22,y+1,x+w-22,y+1),self.a,2)
-        self.sello('ligas/'+p['liga']+'.webp',x+32,y+32,24)
+        self.insignia(p['liga'],x+29,y+32,24)
         self.texto(x+55,y+32,LIGAS[p['liga']]['nombre'],14,self.ink,1,lim=w-150)
         hora=local(p).strftime('%H:%M') if p['horaConfirmada'] else 'Por definir'
         if p['vivo']:
@@ -1215,7 +1235,7 @@ class Vista:
         r=self.resultado or {}
         d=self.info or {}
         self.fondo(x,y,w,219)
-        self.sello('ligas/'+p['liga']+'.webp',x+43,y+37,26)
+        self.insignia(p['liga'],x+40,y+37,26)
         self.texto(x+66,y+37,LIGAS[p['liga']]['nombre'].upper(),14,self.ink,1)
         if p['clave']:
             self.boton(x+w-143,y+16,120,'Guardado' if p['clave'] in self.favs else 'Guardar',self.guardar)

@@ -21,7 +21,7 @@ import {iniciarCuotas} from './cuotas.js';
 import {completarHorario} from './horario-historico.js';
 import {iniciarMenu} from './menu.js';
 import {marcadoresProbables} from './marcadores.js';
-import {logoLiga} from './logos-ligas.js';
+import {logoLiga,banderaLiga} from './logos-ligas.js';
 import {iniciarPronosticoPersonal} from './pronostico-personal.js';
 import {iniciarTendencias} from './tendencias.js';
 import {recomendacionesLigas} from './recomendaciones.js';
@@ -621,26 +621,30 @@ function editarEscenario(){
 // Rotar el contenido local no dispara consultas. La portada renueva su lote cada cinco minutos.
 function iniciarResultados(){
   const selector=$('archivoLiga'),panel=$('archivoMarcador'),pausa=$('pausaArchivo');
-  const leer=crearFuenteJornada(),archivos=new Map(),control=matchMedia('(prefers-reduced-motion: reduce)');
+  const leer=crearFuenteJornada(),control=matchMedia('(prefers-reduced-motion: reduce)');
   let indice=0,pausado=control.matches||document.documentElement.dataset.efectos==='quieto',lista:Legacy[]=[],datos:Legacy[]=[],ultima=0,cargando=false,timer:number;
   selector.add(new Option('Todas las ligas',''));
   for(const torneo of ligas){
-    const filas=torneo.partidos.filter(f=>f[1]&&f[2]&&[f[3],f[4]].every(x=>Number.isInteger(x)&&x>=0))
-      .slice(-5).reverse().map(f=>({torneo,f,fecha:new Date(f[0]+'T12:00:00')}));
-    archivos.set(torneo.id,filas);
     selector.add(new Option(torneo.nombre,torneo.id));
   }
   carrilLigas(ligas,selector);
   const tira=$('carrilLigas');
   for(const [id,dir] of [['ligaIzq',-1],['ligaDer',1]] as const)$(id).onclick=()=>tira.scrollBy({left:dir*tira.clientWidth*.8});
-  // El archivo se identifica expresamente si la jornada no tiene finales disponibles.
-  function elegir(){
+  // Guardar solo el resumen de finales. Nunca se usa esta copia para calcular pronósticos.
+  const clave='cancha.resultados.551';
+  let consultado=false,parcial=false;
+  try{
+    const copia=JSON.parse(localStorage.getItem(clave)||'[]');
+    datos=copia.map((p:Legacy)=>({...p,fecha:new Date(p.fecha),liga:ligas.find(l=>l.id===p.liga)}))
+      .filter((p:Legacy)=>p.liga&&p.h&&p.a);
+  }catch{datos=[];}
+  function elegir(conservar=false){
+    const anterior=conservar?lista[indice]?.p?.id:null;
     const id=selector.value,ahora=new Date();
     const recientes=id?datos.filter(p=>p.liga.id===id):datos;
     lista=destacados(recientes,ahora).map(p=>({torneo:p.liga,fecha:p.fecha,p,
       f:[null,p.h.catalogo||p.h.nombre,p.a.catalogo||p.a.nombre,p.h.marcador,p.a.marcador]}));
-    if(!lista.length)lista=id?archivos.get(id):[...archivos.values()].flat().sort((a,b)=>b.fecha-a.fecha).slice(0,18);
-    indice=0;
+    indice=anterior?Math.max(0,lista.findIndex(x=>x.p.id===anterior)):0;
     pintarResultado();
   }
   function equipoArchivo(equipo:string,torneo:Liga){
@@ -651,10 +655,18 @@ function iniciarResultados(){
   }
   function pintarResultado(){
     panel.setAttribute('aria-busy','false');
-    panel.hidden=!lista.length;
-    if(!lista.length)return;
+    const aviso=$('avisoResultados');
+    panel.classList.toggle('sin-resultados',!lista.length);
+    aviso.hidden=!!lista.length;
+    if(!lista.length){
+      clearTimeout(timer);
+      $('archivoTitulo').textContent='Resultados recientes';
+      aviso.textContent=!consultado?'Consultando marcadores…':parcial?'No se pudo completar la consulta. Reintentaremos en breve.':'Sin partidos finalizados en los últimos 7 días.';
+      $('archivoResultado').replaceChildren();
+      return;
+    }
     const {torneo,f,p,fecha}=lista[indice], [dia,local,visita,a,b]=f;
-    $('archivoTitulo').textContent=p?'Resultados recientes':'Archivo de resultados';
+    $('archivoTitulo').textContent=!consultado||parcial?'Últimos disponibles':'Resultados recientes';
     const progreso=document.getElementById('archivoProgreso') as HTMLProgressElement;
     progreso.max=lista.length;
     progreso.value=indice+1;
@@ -666,7 +678,8 @@ function iniciarResultados(){
     fechaPartido.textContent=fecha.toLocaleString('es-MX',{day:'numeric',month:'short',...(p?.horaConfirmada?{hour:'2-digit',minute:'2-digit'}:{year:'numeric'})});
     const goles=document.createElement('b');goles.textContent=a+' – '+b;
     const liga=document.createElement('small');
-    liga.textContent=torneo.id==='liga-mx'?'Liga MX · '+torneoMX(fecha):torneo.nombre;
+    liga.innerHTML=banderaLiga(torneo.id);
+    liga.append(torneo.id==='liga-mx'?'Liga MX · '+torneoMX(fecha):torneo.nombre);
     marcador.append(goles,fechaPartido,liga);
     $('archivoResultado').replaceChildren(equipoArchivo(local,torneo),marcador,equipoArchivo(visita,torneo));
     $('archivoAnterior').disabled=$('archivoSiguiente').disabled=pausa.disabled=lista.length<2;
@@ -689,12 +702,22 @@ function iniciarResultados(){
   }
   // Mantener el resultado a la vista si la persona ya pausó o está usando los controles.
   async function cargar(){
-    if(cargando||document.hidden||vista!=='inicio'||Date.now()-ultima<300000)return;
+    if(cargando||document.hidden||vista!=='inicio'||Date.now()-ultima<(parcial?60000:300000))return;
     cargando=true;
     const aborto=new AbortController(),limite=setTimeout(()=>aborto.abort(),15000);
     try{
       const r=await leer(ligas,new Date(),aborto.signal,{diasFuturos:1,historial:true});
-      datos=r.datos;ultima=Date.now();
+      consultado=true;
+      parcial=aborto.signal.aborted||r.fallos.length>0;
+      // Solo sustituir resultados guardados de ligas que sí respondieron.
+      const actuales=r.datos.filter(p=>p.fase==='final');
+      const respaldo=parcial?datos.filter(p=>aborto.signal.aborted||r.fallos.includes(p.liga.nombre)):[];
+      datos=[...respaldo,...actuales].filter(p=>+p.fecha>=Date.now()-7*86400000);
+      ultima=Date.now();
+      try{
+        localStorage.setItem(clave,JSON.stringify(datos.map(({id,fecha,liga,h,a,fase,horaConfirmada})=>
+          ({id,fecha,liga:liga.id,h,a,fase,horaConfirmada}))));
+      }catch{/* Sin almacenamiento persistente, la jornada sigue en memoria. */}
       const mx=ligas.find(l=>l.id==='liga-mx');
       if(mx&&mx.nombre!=='Liga MX · '+r.torneo){
         const previo=mx.nombre;
@@ -704,7 +727,8 @@ function iniciarResultados(){
           for(const n of el.childNodes)if(n instanceof Text&&n.data===previo)n.data=mx.nombre;
         }
       }
-      if(!manual&&(!pausado||(!lista[0]?.p&&datos.length>0)))elegir();
+      elegir(manual||pausado);
+    }catch{consultado=parcial=true;ultima=Date.now();elegir(true);
     }finally{clearTimeout(limite);cargando=false;}
   }
   // Suspende la rotación fuera de pantalla. Al volver conserva el resultado actual.
@@ -747,7 +771,7 @@ function iniciarResultados(){
   control.addEventListener('change',reducir);
   document.addEventListener('cancha-efectos',reducir);
   pausa.onclick=()=>{manual=pausado=!pausado;pintarResultado();};
-  document.addEventListener('visibilitychange',()=>{programar();cargar();});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)elegir(true);programar();cargar();});
   setInterval(cargar,30000);
   elegir();cargar();
 }
