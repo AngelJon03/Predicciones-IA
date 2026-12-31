@@ -141,3 +141,7 @@ El aviso en dist/index.html corre separado de app.js y solo en el dominio de Can
 
 ### Comprobación de Windows después de publicar
 El flujo Verificar descargas de Windows se ejecuta tras una publicación correcta o manualmente desde Actions. Revisa la última versión estable en un equipo temporal sin permisos de escritura en el repositorio. Si falla, consulta el paso y la versión indicados antes de reemplazar binarios.
+
+### 5.5.0 · Portada y rendimiento
+Trabaja en web/src/app.ts y genera dist/app.js con Node 24 y node web/build.mjs. El HTML reserva el marcador y prioriza dos fuentes WOFF2. El CSS aplaza el pintado inferior si existe content-visibility. IntersectionObserver detiene la rotación fuera de pantalla. Sin ese recurso siguen funcionando los controles y la pausa de pestaña. La navegación manual tiene prioridad sobre respuestas tardías. El primer análisis crea los selectores de mercados y los conserva. La web estática omite la consulta local a Gemini, que sigue disponible en el servidor propio.
+En Windows, escritorio.py reutiliza la imagen por tema y tamaño y evita repintar al llegar al límite del scroll. La posición se calcula con los resultados disponibles. Android comparte la portada de dist. No se alteran modelos ni datos.

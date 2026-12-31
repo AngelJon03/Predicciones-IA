@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#161419"><meta name="description" content="Analiza un cruce de fútbol con resultados históricos, rendimiento local y visitante, y escenarios de alineación.">
+<link rel="preload" href="./assets/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./assets/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
 <title>Cancha Lab · Análisis de partido</title><link rel="stylesheet" href="./estilos.css">
 <link rel="icon" href="./assets/marca.png">
 </head>
 <body>
 <a class="skip" href="#principal">Ir al contenido</a>
 <header class="barra-app"><button type="button" id="abrirMenu" class="boton-menu" aria-label="Abrir menú principal" aria-haspopup="dialog" aria-controls="menuPrincipal" aria-expanded="false"><span class="rayas" aria-hidden="true"></span>Menú</button>
-  <a href="./" class="brand" id="navHome" aria-current="page" aria-label="Cancha Lab, inicio"><img src="./assets/marca.png" width="36" height="36" alt="">CANCHA<span>LAB</span></a>
+  <a href="./" class="brand" id="navHome" aria-current="page" aria-label="CanchaLab, inicio"><img src="./assets/marca.png" width="36" height="36" alt="">CANCHA<span>LAB</span></a>
   <button id="buscarGlobal" type="button" aria-label="Buscar equipo o liga" aria-haspopup="dialog" disabled><i data-icon="search"></i><span>Buscar equipo o liga</span><kbd>/</kbd></button>
 </header>
 <nav class="atajos" aria-label="Accesos rápidos">
@@ -67,16 +69,17 @@
         <img src="assets/estadio.webp" srcset="assets/estadio-480.webp 480w, assets/estadio-800.webp 800w, assets/estadio.webp 1440w" sizes="(max-width:900px) 100vw, 80vw" width="1440" height="960" alt="" fetchpriority="high">
       </picture>
       <div class="inicio-texto">
-        <span class="sello-portada"><i data-icon="field"></i> Fútbol · Edición 5.4</span>
+        <span class="sello-portada"><i data-icon="field"></i> Fútbol · Edición 5.5</span>
         <h1 id="inicioTitulo" tabindex="-1">Cancha <em>Lab</em></h1>
         <p>Consulta la previa, compara los onces confirmados y sigue el partido en vivo.</p>
         <div class="acciones-portada"><button type="button" id="inicioElegir" class="btn primary" disabled><i data-icon="sliders"></i>Ver pronósticos</button><button id="irHoy" class="btn secondary" disabled><i data-icon="calendar"></i>Partidos de hoy</button></div>
       </div>
-      <section class="archivo-marcador" id="archivoMarcador" aria-labelledby="archivoTitulo" hidden>
+      <section class="archivo-marcador" id="archivoMarcador" aria-labelledby="archivoTitulo" aria-busy="true" aria-roledescription="carrusel">
         <div class="archivo-cab"><h2 id="archivoTitulo">Resultados recientes</h2>
           <select id="archivoLiga" aria-label="Competición de los resultados recientes"></select>
         </div>
-        <div id="archivoResultado" aria-live="off" aria-atomic="true"></div>
+        <div id="archivoResultado" aria-live="off" aria-atomic="true"><span></span><span class="archivo-tanteo">Cargando…</span><span></span></div>
+        <div class="archivo-posicion"><span id="archivoPosicion"></span><progress id="archivoProgreso" aria-label="Posición del resultado" max="1" value="0"></progress></div>
         <div class="archivo-pie">
           <button type="button" id="archivoAnterior" aria-label="Ver resultado anterior">‹</button>
           <button type="button" id="pausaArchivo">Pausar</button>

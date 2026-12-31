@@ -67,7 +67,8 @@ function gruposCatalogo(){
 }
 const KEY='cancha-lab-analisis-v1';
 let ligas       =[], liga     , local       , visita       , esc=inicial(), pane='resumen', vista='inicio', guardados           =[], aviso       ;
-const estimaciones=crearEstimaciones($('marketRows'));
+// Crear los selectores solo al abrir un pronóstico y conservar la elección entre vistas.
+let estimaciones                                               ;
 let directoUI                                ;
 const extras                      ={}, estadosExtras=new Map();
 const esLigaNueva=(l     )=>['saudi-pro','super-lig'].includes(l.id);
@@ -482,6 +483,7 @@ function pintar(){
     cargarExtras();
     const estado=estadosExtras.get(archivoExtras());
     $('retryMarkets').hidden=estado!=='error';
+    estimaciones??=crearEstimaciones($('marketRows'));
     estimaciones({liga,local,visita,nombre,neutral:esc.neutral,pred,extra:extras,estado,antesDe:base.fechaPronostico});
   }
   $('heroLeague').textContent=liga.nombre;$('heroLeagueLogo').innerHTML=logoLiga(liga.id);$('homeName').textContent=nombre(local);$('awayName').textContent=nombre(visita);
@@ -648,10 +650,16 @@ function iniciarResultados(){
     return club;
   }
   function pintarResultado(){
+    panel.setAttribute('aria-busy','false');
     panel.hidden=!lista.length;
     if(!lista.length)return;
     const {torneo,f,p,fecha}=lista[indice], [dia,local,visita,a,b]=f;
     $('archivoTitulo').textContent=p?'Resultados recientes':'Archivo de resultados';
+    const progreso=document.getElementById('archivoProgreso')                       ;
+    progreso.max=lista.length;
+    progreso.value=indice+1;
+    $('archivoPosicion').textContent=(indice+1)+' de '+lista.length;
+    $('archivoResultado').setAttribute('aria-live',pausado?'polite':'off');
     const marcador=document.createElement('div');marcador.className='archivo-tanteo';
     const fechaPartido=document.createElement('time');
     fechaPartido.dateTime=dia||fecha.toISOString();
@@ -674,7 +682,7 @@ function iniciarResultados(){
   }
   function programar(){
     clearTimeout(timer);
-    if(!pausado&&lista.length>1&&!document.hidden)timer=setTimeout(()=>{
+    if(!pausado&&lista.length>1&&!document.hidden&&visible)timer=setTimeout(()=>{
       if(vista==='inicio'&&!panel.querySelector('#archivoAnalizar:focus-visible,select:focus-visible'))avanzar(1);
       else programar();
     },5000);
@@ -696,17 +704,49 @@ function iniciarResultados(){
           for(const n of el.childNodes)if(n instanceof Text&&n.data===previo)n.data=mx.nombre;
         }
       }
-      if(!pausado||!lista[0]?.p)elegir();
+      if(!manual&&(!pausado||(!lista[0]?.p&&datos.length>0)))elegir();
     }finally{clearTimeout(limite);cargando=false;}
   }
-  selector.onchange=elegir;
-  $('archivoAnterior').onclick=()=>avanzar(-1);
-  $('archivoSiguiente').onclick=()=>avanzar(1);
+  // Suspende la rotación fuera de pantalla. Al volver conserva el resultado actual.
+  let visible=true,manual=false;
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(([entrada])=>{
+      visible=entrada.isIntersecting;
+      programar();
+    }).observe(panel);
+  }
+  // Solo un gesto horizontal deliberado cambia la tarjeta. El navegador conserva zoom y scroll vertical.
+  const resultado=$('archivoResultado');
+  let gesto                  =null;
+  resultado.addEventListener('pointerdown',(e             )=>{
+    gesto=e.isPrimary&&e.pointerType!=='mouse'?e:null;
+  });
+  resultado.addEventListener('pointercancel',()=>{gesto=null;});
+  resultado.addEventListener('pointerup',(e             )=>{
+    const inicio=gesto;
+    gesto=null;
+    if(!inicio||inicio.pointerId!==e.pointerId||lista.length<2)return;
+    const dx=e.clientX-inicio.clientX,dy=e.clientY-inicio.clientY;
+    if(Math.abs(dx)<42||Math.abs(dx)<Math.abs(dy)*1.5)return;
+    manual=pausado=true;
+    avanzar(dx<0?1:-1);
+  });
+  // Las flechas en los controles cambian de resultado sin alterar el selector de liga.
+  panel.addEventListener('keydown',(e              )=>{
+    if(!(e.target instanceof HTMLButtonElement)||e.altKey||e.ctrlKey||e.metaKey)return;
+    if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+    e.preventDefault();
+    manual=pausado=true;
+    avanzar(e.key==='ArrowLeft'?-1:1);
+  });
+  selector.onchange=()=>{manual=false;elegir();};
+  $('archivoAnterior').onclick=()=>{manual=pausado=true;avanzar(-1);};
+  $('archivoSiguiente').onclick=()=>{manual=pausado=true;avanzar(1);};
   // Al reducir el movimiento se detiene el carrusel. Solo la persona puede reanudarlo.
   const reducir=()=>{if(control.matches||document.documentElement.dataset.efectos==='quieto'){pausado=true;clearTimeout(timer);pausa.textContent='Reanudar';}};
   control.addEventListener('change',reducir);
   document.addEventListener('cancha-efectos',reducir);
-  pausa.onclick=()=>{pausado=!pausado;pintarResultado();};
+  pausa.onclick=()=>{manual=pausado=!pausado;pintarResultado();};
   document.addEventListener('visibilitychange',()=>{programar();cargar();});
   setInterval(cargar,30000);
   elegir();cargar();
@@ -781,7 +821,7 @@ async function iniciar(){
   $('methodBtn').onclick=$('methodInline').onclick=$('explainBtn').onclick=$('inicioModelo').onclick=metodologia;
   $('compartirCruce').onclick=compartirCruce;
   $('geminiBtn').onclick=pedirGemini;
-  fetch('./api/gemini/estado').then(r=>r.ok?r.json():null).then(d=>{if(d?.disponible)$('geminiPanel').hidden=false;}).catch(()=>{});
+  if(location.hostname!=='cancha-lab.saltycairn33.chatgpt.site')fetch('./api/gemini/estado').then(r=>r.ok?r.json():null).then(d=>{if(d?.disponible)$('geminiPanel').hidden=false;}).catch(()=>{});
   for(const id of ['liveFilter','liveLeague'])$(id).addEventListener('change',()=>{pintar();actualizarRuta();});
   tabs.forEach(tab=>tab.onclick=()=>{pane=tab.dataset.pane ;pintar();actualizarRuta();});
   $('scenarioBtn').onclick=editarEscenario;$('saveBtn').onclick=()=>{const x={id:idActual(),liga:liga.id,local,visita,esc:structuredClone(esc)};if(persistir([x,...guardados.filter(y=>y.id!==x.id)])){pintar();mensaje('Análisis guardado en este navegador.');}};

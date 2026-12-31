@@ -195,7 +195,8 @@ def logo(path,n):
 
 
 @lru_cache(6)
-def estadio(w,h,color):
+def estadio(w,h,color,luz=False):
+    """Prepara la portada por tamaño, acento y tema. Reutiliza la mezcla en cada repintado."""
     with Image.open(ASSETS/'estadio.webp') as fondo:
         base=ImageOps.fit(fondo.convert('L'),(w,h))
     base=ImageOps.colorize(base,mezcla(BG,color,.045),mezcla(WHITE,color,.16))
@@ -205,6 +206,8 @@ def estadio(w,h,color):
     mask=Image.new('L',(w,h))
     ImageDraw.Draw(mask).rounded_rectangle((0,0,w-1,h-1),16,fill=255)
     base=Image.composite(base,Image.new('RGB',(w,h),mezcla(BG,color,.05)),sombra)
+    if luz:
+        base=Image.blend(base,Image.new('RGB',base.size,'#ffffff'),.83)
     base.putalpha(mask)
     return base
 
@@ -734,7 +737,10 @@ class Vista:
             fn()
 
     def scroll(self,d):
-        self.pos=max(0,min(self.maximo,self.pos+d))
+        nueva=max(0,min(self.maximo,self.pos+d))
+        if nueva==self.pos:
+            return
+        self.pos=nueva
         self.repintar()
 
     def repintar(self,*_):
@@ -798,11 +804,7 @@ class Vista:
             self.sello('escudos/mini/'+archivo,x,y,n)
 
     def fondo(self,x,y,w,h):
-        img=estadio(w,h,self.a)
-        if self.luz:
-            alpha=img.getchannel("A")
-            img=Image.blend(img,Image.new('RGBA',img.size,'#ffffff'),.83)
-            img.putalpha(alpha)
+        img=estadio(w,h,self.a,self.luz)
         self.im.paste(img,(x,y),img)
         self.caja(x,y,w,h,None,mezcla(self.line,self.a,.32),16)
 
@@ -895,7 +897,7 @@ class Vista:
 
     def rotar_portada(self):
         """Avanza cada cinco segundos en inicio sin nuevas solicitudes ni cambios de scroll."""
-        if self.tab==-1 and not self.detalle and self.rotando and self.w.winfo_viewable() and len(self.recientes())>1:
+        if self.tab==-1 and self.pos<432 and not self.detalle and self.rotando and self.w.winfo_viewable() and len(self.recientes())>1:
             self.indice+=1
             self.repintar()
         self.w.after(5000,self.rotar_portada)
@@ -925,7 +927,12 @@ class Vista:
             self.boton(bx+ancho-106,y+82,90,'Pausar' if self.rotando else 'Reanudar',partial(self.cambiar,'rotando',not self.rotando),False,36)
         centro=bx+ancho//2
         if finals:
-            p=finals[self.indice%len(finals)]
+            posicion=self.indice%len(finals)
+            p=finals[posicion]
+            # La barra mide la posición en el carrusel, nunca la probabilidad.
+            self.d.line((bx+20,y+182,bx+ancho-20,y+182),self.line,3)
+            self.d.line((bx+20,y+182,bx+20+(ancho-40)*(posicion+1)//len(finals),y+182),self.a,3)
+            self.texto(centro,y+263,f'{posicion+1} de {len(finals)}',13,self.grey,1,'m')
             for k,cx in [('h',bx+ancho//6),('a',bx+ancho-ancho//6)]:
                 self.escudo(p,k,cx,y+228,50)
                 self.texto(cx,y+272,p[k]['nombre'],18,self.ink,2,'m',ancho//3-6)

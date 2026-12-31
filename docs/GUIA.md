@@ -471,3 +471,6 @@ Cuando tarda en abrir o falla la descarga, Cancha Lab muestra una pausa temporal
 
 ### Qué archivo abrir en Windows
 Descarga CanchaLab-Setup-x64.exe para instalar el programa. Si ya tienes la versión actual puedes volver a instalarla con la app cerrada. Usa después el acceso directo Cancha Lab. El archivo actualizar.exe es una herramienta de consola para mantener datos del repositorio. Para probar la edición Lite, extrae el ZIP completo antes de abrir cancha_lite.exe. Para reportar un error indica archivo, versión, paso y mensaje exacto sin datos personales.
+
+### 5.5.0 · Controlar los resultados
+El indicador «2 de 18» señala el segundo resultado de la lista. En la web y en Android puedes deslizar horizontalmente el marcador, pulsar los controles laterales o usar las flechas del teclado con un botón del carrusel enfocado. Al elegir un resultado se pausa el avance. Pulsa Reanudar para recuperar la rotación cada cinco segundos. En Windows usa las flechas en pantalla y el botón Pausar. La etiqueta Archivo identifica resultados históricos cuando aún no hay finales recientes disponibles.
