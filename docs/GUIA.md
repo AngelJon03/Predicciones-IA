@@ -477,3 +477,7 @@ El indicador «2 de 18» señala el segundo resultado de la lista. En la web y e
 
 ### 5.5.1 · Resultados recientes y banderas
 Esta versión sustituye el archivo de portada de 5.5.0. Verás hasta 13 partidos finalizados dentro de los últimos siete días, empezando por el de inicio más reciente. Si eliges una liga, la ventana se aplica solo a ella. Los goles en cero sí cuentan. Un marcador incompleto no se muestra. En la web y Android, «Últimos disponibles» indica que la consulta sigue en curso o que faltó alguna respuesta. La bandera identifica la liga y la insignia UEFA indica un torneo europeo.
+
+### 5.6.0 · Ver todos
+Pulsa **Ver todos** en Inicio para elegir un partido sin esperar a que avance la portada. La lista respeta la liga seleccionada y muestra hasta 13 finales recientes. En web y Android se agrupan por fecha local. En Windows se abre el menú de resultados. Tras seleccionar un partido pulsa **Reanudar** si quieres que vuelva a rotar. **Simular cruce** genera un escenario con los equipos de ese partido y no acredita una predicción anterior al inicio.
+Si falla la consulta sin datos guardados, en web y Android puedes usar **Reintentar** o esperar a que vuelva la conexión.

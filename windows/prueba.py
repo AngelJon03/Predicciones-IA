@@ -16,6 +16,12 @@ def evento(i,state):
     return dict(id=i,date=now,competitions=[dict(competitors=equipos,status=dict(type=dict(state=state)))])
 v.datos=motor(eventos={'premier':[evento(1,'pre'),evento(2,'in'),evento(3,'post')]})
 assert len(v.datos)==3
+# La navegación por clave debe pausar la rotación incluso con un marcador de cero.
+assert v.marcador({'h':{'marcador':0},'a':{'marcador':None}})=='0 - –'
+v.portada='premier'
+final=v.recientes()[0]
+v.elegir_final(final['clave'])
+assert not v.rotando and v.recientes()[v.indice]['clave']==final['clave']
 
 def esperar(ms=320):
     w.after(ms,w.quit)

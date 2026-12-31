@@ -329,7 +329,10 @@ class Vista:
                 self.estado='Sin actualización · Comprueba tu conexión'
             else:
                 self.eventos,lote=res
+                previos=self.recientes() if not self.rotando else []
                 self.datos,self.orden=lote['datos'],lote['orden']
+                if previos:
+                    self.elegir_final(previos[self.indice%len(previos)]['clave'])
                 LIGAS['liga-mx']['nombre']='Liga MX · '+lote['torneo']
                 self.notificar([a for p in self.datos if self.seguido(p) for a in p.get('avisos',[])])
                 self.cache.clear()
@@ -582,6 +585,8 @@ class Vista:
                     messagebox.showwarning('Ajustes','El cambio solo se aplicará durante esta sesión.')
         if k in ('dia','liga','seccion','compacta'):
             self.pos=0
+        if k=='indice':
+            self.rotando=False
         if k=='portada':
             self.indice=0
         if k=='simliga':
@@ -910,6 +915,21 @@ class Vista:
         por_clave={p['clave']:p for p in self.datos}
         return [por_clave[k] for k in self.orden if k in por_clave and vigente(por_clave[k])][:13]
 
+    def elegir_final(self,clave):
+        """Localiza la clave en el lote actual y deja su marcador en pausa."""
+        indice=next((i for i,p in enumerate(self.recientes()) if p['clave']==clave),None)
+        if indice is not None:
+            self.cambiar('indice',indice)
+
+    def ver_finales(self):
+        """Abre el menú nativo con la misma muestra del carrusel sin consultar la red."""
+        filas=[]
+        for p in self.recientes():
+            titulo=f"{fecha(p)}   {p['h']['nombre']}   {self.marcador(p)}   {p['a']['nombre']}   ·   {LIGAS[p['liga']]['nombre']}"
+            filas.append((titulo,partial(self.elegir_final,p['clave'])))
+        if filas:
+            self.menu(filas)
+
     def rotar_portada(self):
         """Avanza cada cinco segundos en inicio sin nuevas solicitudes ni cambios de scroll."""
         if self.tab==-1 and self.pos<432 and not self.detalle and self.rotando and self.w.winfo_viewable() and len(self.recientes())>1:
@@ -959,8 +979,10 @@ class Vista:
                 inicio=centro-min(ancho-44,fuente(14,0).getlength(leyenda))//2
                 self.sello('flags/'+pais+'.png',int(inicio)-6,y+299,18)
             self.texto(centro+10 if pais else centro,y+299,leyenda,14,self.grey,0,'m',ancho-44)
-            self.texto(centro,y+347,'Analizar cruce',16,self.claro,1,'m')
-            self.zona(bx+50,y+180,ancho-100,190,partial(self.abrir,p))
+            self.zona(bx+50,y+180,ancho-100,139,partial(self.abrir,p))
+            mitad=(ancho-110)//2
+            self.boton(bx+53,y+325,mitad,'Ver todos',self.ver_finales,False,42)
+            self.boton(centro+2,y+325,mitad,'Ver partido',partial(self.abrir,p),False,42)
             for i,cx in [(-1,bx+31),(1,bx+ancho-31)]:
                 self.texto(cx,y+347,'‹' if i<0 else '›',28,self.claro,1,'m')
                 self.zona(cx-21,y+321,42,50,partial(self.cambiar,'indice',self.indice+i))
@@ -999,7 +1021,7 @@ class Vista:
 
     @staticmethod
     def marcador(p):
-        return ' - '.join(str(p[k].get('marcador') or '–') for k in ('h','a'))
+        return ' - '.join(str(p[k]['marcador']) if p[k].get('marcador') not in (None,'') else '–' for k in ('h','a'))
 
     def agenda(self,x,y,w):
         self.caja(x,y,w,184)

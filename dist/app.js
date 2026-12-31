@@ -658,6 +658,8 @@ function iniciarResultados(){
     const aviso=$('avisoResultados');
     panel.classList.toggle('sin-resultados',!lista.length);
     aviso.hidden=!!lista.length;
+    $('reintentarFinales').hidden=!!lista.length||!consultado||!parcial;
+    $('reintentarFinales').disabled=cargando;
     if(!lista.length){
       clearTimeout(timer);
       $('archivoTitulo').textContent='Resultados recientes';
@@ -688,6 +690,50 @@ function iniciarResultados(){
     accion.onclick=()=>cambiar(torneo,local,visita);
     programar();
   }
+  // La lista solo se construye bajo demanda con los finales ya consultados.
+  // Resolver por identidad al seleccionar evita abrir otro partido tras un refresco.
+  $('verFinales').onclick=()=>{
+    clearTimeout(timer);
+    const cuerpo=document.createElement('div');
+    cuerpo.className='lista-finales';
+    let dia='';
+    for(const {p,torneo,fecha,f} of lista){
+      const etiqueta=fecha.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+      if(etiqueta!==dia){
+        const titulo=document.createElement('h3');
+        titulo.textContent=dia=etiqueta;
+        cuerpo.append(titulo);
+      }
+      const fila=document.createElement('button');
+      fila.type='button';
+      fila.className='final-fila';
+      if(p.id===lista[indice].p.id)fila.setAttribute('aria-current','true');
+      const cabecera=document.createElement('span');
+      cabecera.className='final-liga';
+      cabecera.innerHTML=banderaLiga(torneo.id);
+      cabecera.append(torneo.id==='liga-mx'?'Liga MX · '+torneoMX(fecha):torneo.nombre);
+      const hora=document.createElement('time');
+      hora.dateTime=fecha.toISOString();
+      hora.textContent=p.horaConfirmada?fecha.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'}):'Hora sin confirmar';
+      cabecera.append(hora);
+      const resultado=document.createElement('strong');
+      resultado.textContent=f[3]+' – '+f[4];
+      fila.append(cabecera,equipoArchivo(f[1],torneo),resultado,equipoArchivo(f[2],torneo));
+      fila.onclick=()=>{
+        const actual=lista.findIndex(x=>x.p.id===p.id&&x.torneo.id===torneo.id);
+        modal.close();
+        if(actual<0){mensaje('El partido ya salió de la lista.');return;}
+        indice=actual;
+        manual=pausado=true;
+        pintarResultado();
+      };
+      cuerpo.append(fila);
+    }
+    abrir('Resultados · '+lista.length,'');
+    $('modalBody').append(cuerpo);
+    modal.scrollTop=0;
+    modal.addEventListener('close',programar,{once:true});
+  };
   function avanzar(paso       ){
     if(!lista.length)return;
     indice=(indice+paso+lista.length)%lista.length;
@@ -695,18 +741,19 @@ function iniciarResultados(){
   }
   function programar(){
     clearTimeout(timer);
-    if(!pausado&&lista.length>1&&!document.hidden&&visible)timer=setTimeout(()=>{
+    if(!pausado&&lista.length>1&&!document.hidden&&visible&&!(modal.open&&modal.querySelector('.lista-finales')))timer=setTimeout(()=>{
       if(vista==='inicio'&&!panel.querySelector('#archivoAnalizar:focus-visible,select:focus-visible'))avanzar(1);
       else programar();
     },5000);
   }
   // Mantener el resultado a la vista si la persona ya pausó o está usando los controles.
-  async function cargar(){
-    if(cargando||document.hidden||vista!=='inicio'||Date.now()-ultima<(parcial?60000:300000))return;
+  async function cargar(forzar=false){
+    if(cargando||document.hidden||vista!=='inicio'||(!forzar&&Date.now()-ultima<(parcial?60000:300000)))return;
+    $('reintentarFinales').disabled=true;
     cargando=true;
     const aborto=new AbortController(),limite=setTimeout(()=>aborto.abort(),15000);
     try{
-      const r=await leer(ligas,new Date(),aborto.signal,{diasFuturos:1,historial:true});
+      const r=await leer(ligas,new Date(),aborto.signal,{diasFuturos:1,historial:true,forzar});
       consultado=true;
       parcial=aborto.signal.aborted||r.fallos.length>0;
       // Solo sustituir resultados guardados de ligas que sí respondieron.
@@ -729,8 +776,10 @@ function iniciarResultados(){
       }
       elegir(manual||pausado);
     }catch{consultado=parcial=true;ultima=Date.now();elegir(true);
-    }finally{clearTimeout(limite);cargando=false;}
+    }finally{clearTimeout(limite);cargando=false;$('reintentarFinales').disabled=false;}
   }
+  $('reintentarFinales').onclick=()=>cargar(true);
+  window.addEventListener('online',()=>{if(parcial)cargar(true);});
   // Suspende la rotación fuera de pantalla. Al volver conserva el resultado actual.
   let visible=true,manual=false;
   if('IntersectionObserver' in window){

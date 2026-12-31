@@ -148,3 +148,6 @@ En Windows, escritorio.py reutiliza la imagen por tema y tamaño y evita repinta
 
 ### 5.5.1 · Portada sin resultados antiguos
 dist/portada.js aplica siete días móviles, orden por inicio, clave por liga y evento y límite de 13. windows/motor.mjs entrega ese orden a escritorio.py. La portada de Windows filtra también al escoger liga. web/src/app.ts conserva localmente solo resúmenes de finales para interrupciones de ESPN. El histórico para el modelo sigue separado. dist/logos-ligas.js y Windows usan los PNG existentes de assets/flags. windows/build.py debe incluirlos al empaquetar. Ejecutar node --test tests/portada.mjs al modificar el catálogo.
+
+### 5.6.0 · Selector de resultados
+web/src/app.ts utiliza el diálogo existente y construye las filas solo al pulsar Ver todos. Identifica cada partido por liga e ID al seleccionar, incluso si cambió la lista abierta. El botón de reintento fuerza la fuente de jornada sin abrir una segunda consulta simultánea. dist/index.html y dist/estilos.css se empaquetan junto con dist/app.js para Android. Windows usa Vista.ver_finales y Vista.elegir_final con la clave del motor. Verifica los ceros y el estado de rotación en windows/prueba.py. Las ediciones experimentales Lite no incluyen este carrusel.
