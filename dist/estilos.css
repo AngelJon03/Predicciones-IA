@@ -1324,3 +1324,12 @@ main {container:contenido / inline-size}
  .final-fila{padding:.7rem;gap:.5rem}
  .final-fila .archivo-equipo,.final-fila .archivo-equipo:last-child{flex-direction:column;text-align:center}
 }
+
+/* El foco sigue visible cuando la lista se desplaza con el teclado. */
+.buscador .hallazgos{scroll-padding-block:.45rem;scrollbar-gutter:stable}
+.buscador .hallazgos button{min-block-size:46px;scroll-margin-block:.25rem}
+.buscador .hallazgos button:focus-visible,.buscador input:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.buscador .hallazgos .mas-clubes{color:var(--text);border:1px solid var(--line);background:var(--halo)}
+.buscador .hallazgos .mas-clubes:hover{border-color:var(--accent)}
+.buscador .hallazgos .insignia-liga>.pais-liga{width:17px;height:11px;object-fit:cover}
+.buscador .hallazgos .insignia-liga{margin-inline-end:.35rem}

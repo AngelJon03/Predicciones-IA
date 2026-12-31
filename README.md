@@ -111,6 +111,7 @@ Si el navegador no se abre, visita [localhost:8080](http://127.0.0.1:8080). En W
 | Cómo se calcula el resultado | [Referencia Python](predicciones.py) → [núcleo Rust](core-rust/) → [comparador](dist/contraste.js) |
 | Cómo se entrena y comprueba el modelo | [Laboratorio](laboratorio/ml/) → [pesos](dist/pesos-ml.js) → [pruebas](tests/) |
 | Cómo se distribuye | [Windows](windows/) · [Android](android/) · [Automatizaciones de GitHub](.github/workflows/) |
+| Cómo continuar con otra IA | [Skills del proyecto](.agents/skills/) · [Instrucciones](AGENTS.md) · [Prueba del buscador](laboratorio/revisar_buscador.py) |
 
 <details>
 <summary><strong>Lenguajes y comandos de compilación</strong></summary>

@@ -151,3 +151,8 @@ dist/portada.js aplica siete días móviles, orden por inicio, clave por liga y 
 
 ### 5.6.0 · Selector de resultados
 web/src/app.ts utiliza el diálogo existente y construye las filas solo al pulsar Ver todos. Identifica cada partido por liga e ID al seleccionar, incluso si cambió la lista abierta. El botón de reintento fuerza la fuente de jornada sin abrir una segunda consulta simultánea. dist/index.html y dist/estilos.css se empaquetan junto con dist/app.js para Android. Windows usa Vista.ver_finales y Vista.elegir_final con la clave del motor. Verifica los ceros y el estado de rotación en windows/prueba.py. Las ediciones experimentales Lite no incluyen este carrusel.
+
+### 5.7.0 · Búsqueda y skills
+dist/explorar.js prepara el filtro por palabras para dist/cartelera.js y dist/directo.js. Se aplica a tarjetas y alertas sin modificar las estadísticas. windows/escritorio.py implementa la misma regla en Python. Los casos de regresión están en tests/cartelera.mjs, tests/explorar.mjs y windows/prueba.py.
+
+Las guías de desarrollo están en .agents/skills. Ejecuta `npx skills list` desde la raíz para comprobar que el agente las detecta. Si no usas ese CLI, comparte con otra IA el SKILL.md que corresponda. El navegador de prueba necesita Python con Playwright y Chromium. En un entorno virtual ejecuta `python -m pip install playwright`, `python -m playwright install chromium` y `python laboratorio/revisar_buscador.py`. La prueba sirve dist en una dirección local temporal y bloquea las peticiones HTTPS de la página.

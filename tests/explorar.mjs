@@ -13,3 +13,9 @@ test('búsqueda por alias, acentos y competición',()=>{
   assert.deepEqual(coincidencias(indice,'zzz'),[]);
   assert.equal(coincidencias(indice,'').length,2);
 });
+
+test('La búsqueda conserva alfabetos distintos del latino y reconoce el país',()=>{
+  const grupos=indiceCatalogo([{nombre:'Saudi Pro League',pais:'Arabia Saudita',equipos:['الهلال','النصر']}]);
+  assert.deepEqual(coincidencias(grupos,'الهلال').map(f=>f.equipo),['الهلال']);
+  assert.equal(coincidencias(grupos,'arabia النصر')[0].equipo,'النصر');
+});

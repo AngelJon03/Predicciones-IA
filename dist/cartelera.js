@@ -1,6 +1,6 @@
 import {guardarAgenda,pintarAciertos} from './aciertos.js';
 import {favoritos} from './seguimiento.js';
-import {aliasClub} from './explorar.js';
+import {filtroPartido} from './explorar.js';
 import {crearFuenteJornada,esDirecto,hora} from './jornada.js';
 import {resumenPrevio} from './resumen-previo.js';
 import {nombre,formNames} from './partidos.js';
@@ -8,7 +8,6 @@ import {logoLiga} from './logos-ligas.js';
 
 const $=id=>document.getElementById(id);
 const fecha=new Intl.DateTimeFormat('es-MX',{weekday:'short',day:'numeric',month:'short'});
-const texto=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const club=t=>t.catalogo?nombre(t.catalogo):t.nombre;
 function nodo(tipo,clase,valor){
   const n=document.createElement(tipo);
@@ -18,7 +17,7 @@ function nodo(tipo,clase,valor){
 }
 export function coincide(p,liga,q,clubes){
   return (!liga||liga===p.liga.id)&&(!clubes||clubes.has(p.h.id)||clubes.has(p.a.id))&&
-    texto([p.h,p.a].flatMap(t=>[club(t),t.nombre,t.catalogo,aliasClub(t.catalogo)]).join(' ')).includes(texto(q));
+    (typeof q==='function'?q:filtroPartido(q))(p);
 }
 export function crearCartelera(ligas,crest,analizar,ver){
   const leer=crearFuenteJornada(),liga=$('ligaPr'),busca=$('buscarPr'),lista=$('partidosPr');
@@ -120,7 +119,7 @@ export function crearCartelera(ligas,crest,analizar,ver){
     return caja;
   }
   function pintar(){
-    const ahora=new Date(),q=texto(busca.value);
+    const ahora=new Date(),q=filtroPartido(busca.value);
     const seguidos=favoritos();
     favoritosPr.hidden=!seguidos.size;
     if(!seguidos.size)solo=false;

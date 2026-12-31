@@ -12,7 +12,7 @@
 <a class="skip" href="#principal">Ir al contenido</a>
 <header class="barra-app"><button type="button" id="abrirMenu" class="boton-menu" aria-label="Abrir menú principal" aria-haspopup="dialog" aria-controls="menuPrincipal" aria-expanded="false"><span class="rayas" aria-hidden="true"></span>Menú</button>
   <a href="./" class="brand" id="navHome" aria-current="page" aria-label="CanchaLab, inicio"><img src="./assets/marca.png" width="36" height="36" alt="">CANCHA<span>LAB</span></a>
-  <button id="buscarGlobal" type="button" aria-label="Buscar equipo o liga" aria-haspopup="dialog" disabled><i data-icon="search"></i><span>Buscar equipo o liga</span><kbd>/</kbd></button>
+  <button id="buscarGlobal" aria-keyshortcuts="/" type="button" aria-label="Buscar equipo o liga" aria-haspopup="dialog" disabled><i data-icon="search"></i><span>Buscar equipo o liga</span><kbd>/</kbd></button>
 </header>
 <nav class="atajos" aria-label="Accesos rápidos">
   <button data-vista="inicio" disabled><i data-icon="grid"></i>Inicio</button>
@@ -69,7 +69,7 @@
         <img src="assets/estadio.webp" srcset="assets/estadio-480.webp 480w, assets/estadio-800.webp 800w, assets/estadio.webp 1440w" sizes="(max-width:900px) 100vw, 80vw" width="1440" height="960" alt="" fetchpriority="high">
       </picture>
       <div class="inicio-texto">
-        <span class="sello-portada"><i data-icon="field"></i> Fútbol · Edición 5.6</span>
+        <span class="sello-portada"><i data-icon="field"></i> Fútbol · Edición 5.7</span>
         <h1 id="inicioTitulo" tabindex="-1">Cancha <em>Lab</em></h1>
         <p>Consulta la previa, compara los onces confirmados y sigue el partido en vivo.</p>
         <div class="acciones-portada"><button type="button" id="inicioElegir" class="btn primary" disabled><i data-icon="sliders"></i>Ver pronósticos</button><button id="irHoy" class="btn secondary" disabled><i data-icon="calendar"></i>Partidos de hoy</button></div>
@@ -114,7 +114,7 @@
       <div id="diasPr" role="group" aria-label="Fecha del partido"></div>
       <div class="opciones-pr">
         <select id="ligaPr" aria-label="Competición"><option value="">Todas las competiciones</option></select>
-        <input id="buscarPr" type="search" placeholder="Buscar equipo…" aria-label="Buscar equipo">
+        <input id="buscarPr" type="search" placeholder="Equipo, rival o liga…" aria-label="Buscar equipo, rival o liga">
         <button class="btn secondary" id="favoritosPr" aria-pressed="false" hidden>★ Favoritos</button>
         <button class="btn secondary" id="actualizarPr">Actualizar</button>
       </div>
@@ -251,7 +251,7 @@
       <button type="button" data-filtro="proximos">Próximos 5 días</button>
     </div>
     <div class="live-controls" id="liveFilters"><label>Competición<select id="liveLeague"><option value="">Todas mis ligas</option></select></label>
-    <label>Buscar equipo<input id="liveSearch" type="search" placeholder="Nombre del equipo" autocomplete="off"></label>
+    <label>Buscar partido<input id="liveSearch" type="search" placeholder="Equipo, rival o liga…" autocomplete="off"></label>
     <label hidden>Mostrar<select id="liveFilter"><option value="in">En juego</option><option value="all">Toda la jornada de hoy</option><option value="proximos">Próximos 5 días</option></select></label></div>
     <div id="seguimiento" hidden>
       <button id="soloFavoritos" type="button" aria-pressed="false">★ Solo favoritos</button>

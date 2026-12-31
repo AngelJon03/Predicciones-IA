@@ -15,3 +15,11 @@ test('combina torneo, alias y favoritos de cualquiera de los dos lados',()=>{
 test('admite equipos sin correspondencia en el catálogo',()=>{
   assert.ok(coincide({...p,h:{id:'4',nombre:'León'}},'','leon'));
 });
+
+test('Busca ambos rivales en cualquier orden y distingue competición sin perder favoritos',()=>{
+  const juego={...p,liga:{id:'mx',nombre:'Liga MX Femenil',pais:'México'}};
+  assert.ok(coincide(juego,'mx','RAYADOS vs. chívas',new Map([['1','Club']])));
+  assert.ok(coincide(juego,'','mexico   femenil monterrey'));
+  assert.ok(!coincide(juego,'','chivas pachuca'));
+  assert.ok(!coincide(juego,'otra','chivas rayados'));
+});

@@ -81,3 +81,9 @@ for p in v.datos[:2]:
     assert len(fila['forma'])==2 and len(fila['mercados'])==2
     assert sum(fila['porcentajes'])==100
     assert ('No' in fila['mercados'][1]['texto'])==(fila['pred'][8]<.4995)
+
+# La misma consulta debe coincidir en la agenda y en los avisos del cliente.
+from escritorio import filtro_partido
+ejemplo=dict(liga='liga-mx-femenil',h=dict(nombre='Guadalajara'),a=dict(nombre='Monterrey'))
+assert filtro_partido('Ráyados vs. Chivas femenil')(ejemplo)
+assert not filtro_partido('Chivas Pachuca')(ejemplo)

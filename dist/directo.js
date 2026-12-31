@@ -1,6 +1,6 @@
 import {iniciarAvisos,pintarProyeccion} from './avisos.js';
 import {pintarAciertos} from './aciertos.js';
-import {aliasClub} from './explorar.js';
+import {filtroPartido} from './explorar.js';
 import {favoritos,guardarFavoritos,calendario} from './seguimiento.js';
 import {pintarMomento} from './momento.js';
 import {crearTV,cerrarVideo} from './television.js';
@@ -15,7 +15,6 @@ import {conservarPosicion} from './posicion-vivo.js';
 import {consultarParte,fechaEncuentro,mostrarFichaPartido} from './ficha-partido.js';
 export {normalizarPartido,fechasConsulta} from './jornada.js';
 
-const normalizar=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const $=id=>document.getElementById(id);
 function elemento(tag,clase,texto){
   const el=document.createElement(tag);
@@ -402,9 +401,9 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
   }
   function actualizarLista(forzarDetalle){
     if(modo!=='directo')return;
-    const consulta=normalizar(busqueda.value.trim());
+    const consulta=filtroPartido(busqueda.value);
     const visibles=enfocado?datos.filter(p=>p.id===enfocado.id&&p.liga.id===enfocado.liga.id):datos.filter(p=>
-      (!filtrar||clubes.has(p.h.id)||clubes.has(p.a.id)) && (!selector.value||selector.value===p.liga.id) && (proximos()?p.fase==='previo':filtro.value==='all'?p.fecha.toDateString()===new Date().toDateString()||esDirecto(p):esDirecto(p)) && normalizar([p.h.nombre,p.a.nombre,p.h.catalogo,p.a.catalogo,aliasClub(p.h.catalogo),aliasClub(p.a.catalogo),nombreEquipo(p.h),nombreEquipo(p.a),p.liga.nombre].join(' ')).includes(consulta));
+      (!filtrar||clubes.has(p.h.id)||clubes.has(p.a.id)) && (!selector.value||selector.value===p.liga.id) && (proximos()?p.fase==='previo':filtro.value==='all'?p.fecha.toDateString()===new Date().toDateString()||esDirecto(p):esDirecto(p)) && consulta(p));
     const orden=p=>esDirecto(p)?0:p.fase==='previo'?1:2;
     visibles.sort((a,b)=>orden(a)-orden(b)||a.fecha-b.fecha);
     const claves=new Set(visibles.map(p=>p.liga.id+':'+p.id));
@@ -427,7 +426,7 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
       if(enfocado)texto=fallos.length?'No pudimos confirmar este partido con ESPN.':'Este encuentro ya no aparece en la jornada de ESPN.';
       else if(fallos.length)texto=ultima?'Sin coincidencias en los datos disponibles.':'No hay una consulta disponible. Pulsa Actualizar para reintentar.';
       else if(filtrar)texto='Tus favoritos no tienen partidos con estos filtros.';
-      else if(consulta)texto='Ningún partido coincide con tu búsqueda.';
+      else if(busqueda.value.trim())texto='Ningún partido coincide con tu búsqueda.';
       else if(proximos())texto='Sin partidos programados en los próximos cinco días para esta selección.';
       else texto=filtro.value==='in'?'En este momento no hay partidos en juego en estas ligas.':'No hay partidos en la jornada seleccionada.';
       vacio.append(elemento('p',null,texto));
@@ -486,10 +485,10 @@ export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizar
       if(turno!==generacion||!vigente())return;
       ({datos,ultima,fallos}=res);cargando=false;
       if(modo==='directo'&&(!proximos()||enfocado)&&!document.hidden){
-        const q=normalizar(busqueda.value.trim());
+        const q=filtroPartido(busqueda.value);
         avisos.actualizar(datos,p=>enfocado?p.id===enfocado.id&&p.liga.id===enfocado.liga.id:
           (!filtrar||clubes.has(p.h.id)||clubes.has(p.a.id))&&(!selector.value||selector.value===p.liga.id)&&
-          normalizar([p.h.nombre,p.a.nombre,p.h.catalogo,p.a.catalogo,aliasClub(p.h.catalogo),aliasClub(p.a.catalogo),nombreEquipo(p.h),nombreEquipo(p.a),p.liga.nombre].join(' ')).includes(q));
+          q(p));
       }
       if(modo==='analisis'){pintarAviso();alActualizarAnalisis?.(cruce?.vigente?cruce:null);return;}
       conservarPosicion(()=>{

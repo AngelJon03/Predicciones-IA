@@ -26,3 +26,7 @@ Estas instrucciones se aplican a todo el repositorio. Documenta en español cada
 ## Entrega manual a otra IA
 
 Consulta la [guía de capturas](docs/ayuda/README.md). Documenta cada línea cambiada de lógica relevante en su contexto. Para notas específicas usa `docs/notas.txt` y revisa las huellas tras mover líneas. Mantén fuera del lector secretos y archivos privados. Tras regenerar el mapa ejecuta `python docs/lector.py` y `python docs/lector.py --check`. Incluye `docs/CanchaLab.html` en la entrega. Es una copia generada para lectura local y queda fuera de `dist/`.
+
+## Skills del proyecto
+
+Usa las guías de `.agents/skills/` según la tarea. `cancha-interfaz` cubre accesibilidad y navegación, `cancha-pronosticos` cubre validación temporal y paridad y `cancha-entrega` cubre compilaciones y publicación. Si el agente no descubre skills, abre el SKILL.md de la carpeta correspondiente. Las instrucciones son de desarrollo y no se cargan en la app.

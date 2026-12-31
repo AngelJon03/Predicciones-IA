@@ -220,3 +220,4 @@ dist/ritmo.js|Comparte trazos de ritmo y tipos de jugada entre el directo web, A
 tests/ritmo.mjs|Comprueba el corte temporal de las curvas y la identificación de lesiones y faltas.
 dist/continuidad.js|Da una respuesta temporal a navegaciones fallidas en el sitio público, sin guardar contenido ni interceptar estadísticas.
 .github/workflows/comprobar-windows.yml|Descarga la versión estable, verifica integridad, reinstalación, acceso directo y arranque del cliente principal y Lite en Windows.
+laboratorio/revisar_buscador.py|Verifica en Chromium la búsqueda sin conexión externa, la paginación por teclado y el diálogo en cuatro anchos.

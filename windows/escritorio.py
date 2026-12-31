@@ -1,5 +1,6 @@
 """Cliente nativo. Red y cálculo fuera del hilo de Tk."""
 import textwrap
+import unicodedata
 import json
 from datetime import datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor
@@ -169,6 +170,29 @@ DIAS = 'lunes martes miércoles jueves viernes sábado domingo'.split()
 
 def local(p):
     return datetime.fromisoformat(p['fecha'].replace('Z','+00:00')).astimezone()
+
+
+def normalizar_busqueda(texto):
+    """Devuelve palabras sin tildes ni puntuación para comparar el filtro con la ficha."""
+    caracteres=unicodedata.normalize('NFD',texto.casefold())
+    return ''.join(c if c.isalnum() else ' ' for c in caracteres if not unicodedata.category(c).startswith('M')).split()
+
+
+def filtro_partido(texto):
+    """Comparte un predicado entre la agenda y sus avisos. Sin filtro evita normalizar las fichas."""
+    palabras=[t for t in normalizar_busqueda(texto) if t!='vs']
+    if not palabras:
+        return lambda p: True
+    alias={'Guadalajara':'chivas','Guadalajara Chivas':'chivas','Monterrey':'rayados'}
+    def coincide(p):
+        liga=LIGAS[p['liga']]
+        campos=[liga.get(k) for k in ('nombre','pais','grupo')]
+        for lado in (p['h'],p['a']):
+            club=lado.get('catalogo') or lado.get('nombre')
+            campos.extend((club,lado.get('nombre'),alias.get(club)))
+        clave=' '.join(normalizar_busqueda(' '.join(filter(None,campos))))
+        return all(t in clave for t in palabras)
+    return coincide
 
 
 def dia(d):
@@ -626,8 +650,7 @@ class Vista:
             return self.detalle['clave']==p['clave']
         if self.tab!=1 or self.liga and self.liga!=p['liga']:
             return False
-        nombres=[p['h']['nombre'],p['a']['nombre'],LIGAS[p['liga']]['nombre']]
-        return self.buscar.get().strip().casefold() in ' '.join(nombres).casefold()
+        return filtro_partido(self.buscar.get())(p)
 
     def notificar(self,eventos):
         nuevos=[e for e in eventos if self.op_avisos.get(e['tipo'])]
@@ -1026,9 +1049,8 @@ class Vista:
     def agenda(self,x,y,w):
         self.caja(x,y,w,184)
         hoy=datetime.now().date()
-        q=self.buscar.get().strip().casefold()
-        partidos=[p for p in self.datos if (not self.liga or self.liga==p['liga']) and
-            q in ' '.join([p['h']['nombre'],p['a']['nombre'],LIGAS[p['liga']]['nombre']]).casefold()]
+        coincide=filtro_partido(self.buscar.get())
+        partidos=[p for p in self.datos if (not self.liga or self.liga==p['liga']) and coincide(p)]
         if self.tab==3:
             partidos=[p for p in partidos if p['clave'] in self.favs]
             self.texto(x+20,y+46,'Mis análisis',22,self.ink,2)

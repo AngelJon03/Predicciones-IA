@@ -1,6 +1,6 @@
 # Mapa del código de Cancha Lab
 
-222 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
+223 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
 
 Generado con `python docs/mapa.py`. Edita las descripciones en [modulos.txt](modulos.txt).
 Los enlaces de dependencias cubren importaciones locales reconocibles en Python y JavaScript/TypeScript. Los símbolos son funciones y clases públicas de nivel superior de Python y exportaciones directas habituales de JS/TS. Las llamadas por procesos, archivos y red se explican en la guía. La ausencia de enlaces no implica que un archivo esté sin uso.
@@ -520,7 +520,7 @@ Calcula umbrales de goles y usa muestras de tarjetas y córners.
 
 Indexa nombres y alias para buscar equipos y explorar ligas.
 
-- Símbolos principales · `aliasClub`, `indiceCatalogo`, `coincidencias`, `explorar`, `carrilLigas`
+- Símbolos principales · `filtroPartido`, `aliasClub`, `indiceCatalogo`, `coincidencias`, `explorar`, `carrilLigas`
 - Importa · [dist/logos-ligas.js](../dist/logos-ligas.js), [dist/partidos.js](../dist/partidos.js)
 - Lo importan · [dist/app.js](../dist/app.js), [dist/cartelera.js](../dist/cartelera.js), [dist/directo.js](../dist/directo.js), [tests/explorar.mjs](../tests/explorar.mjs)
 
@@ -1049,6 +1049,12 @@ Registra pronósticos públicos previos para su evaluación posterior.
 
 Compara predicciones y resultados mediante métricas de error.
 
+### [laboratorio/revisar_buscador.py](../laboratorio/revisar_buscador.py)
+
+Verifica en Chromium la búsqueda sin conexión externa, la paginación por teclado y el diálogo en cuatro anchos.
+
+- Símbolos principales · `comprobar`, `main`
+
 ### [laboratorio/seleccionar.mjs](../laboratorio/seleccionar.mjs)
 
 Contrasta 30 configuraciones de memoria con la referencia sobre partidos de 2025.
@@ -1472,7 +1478,7 @@ Prepara el ejecutable y el instalador de Windows.
 
 Interfaz nativa Tk y Pillow, caché mensual, consultas y comunicación con Node.
 
-- Símbolos principales · `motor`, `vigencia_mes`, `agenda`, `analizar`, `fecha`, `historial_once`, `analizar_once`, `arbitraje`, `resumen`, `local`, `dia`, `mezcla`, `fuente`, `logo`, `estadio`, `marca`, `Vista`
+- Símbolos principales · `motor`, `vigencia_mes`, `agenda`, `analizar`, `fecha`, `historial_once`, `analizar_once`, `arbitraje`, `resumen`, `local`, `normalizar_busqueda`, `filtro_partido`, `dia`, `mezcla`, `fuente`, `logo`, `estadio`, `marca`, `Vista`
 - Importa · [cuotas_locales.py](../cuotas_locales.py), [windows/actualizador.py](../windows/actualizador.py)
 - Lo importan · [tests/test_agenda_cache.py](../tests/test_agenda_cache.py), [windows/prueba.py](../windows/prueba.py)
 

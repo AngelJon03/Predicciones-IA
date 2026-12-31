@@ -481,3 +481,8 @@ Esta versión sustituye el archivo de portada de 5.5.0. Verás hasta 13 partidos
 ### 5.6.0 · Ver todos
 Pulsa **Ver todos** en Inicio para elegir un partido sin esperar a que avance la portada. La lista respeta la liga seleccionada y muestra hasta 13 finales recientes. En web y Android se agrupan por fecha local. En Windows se abre el menú de resultados. Tras seleccionar un partido pulsa **Reanudar** si quieres que vuelva a rotar. **Simular cruce** genera un escenario con los equipos de ese partido y no acredita una predicción anterior al inicio.
 Si falla la consulta sin datos guardados, en web y Android puedes usar **Reintentar** o esperar a que vuelva la conexión.
+
+### 5.7.0 · Buscar partidos
+En **Pronósticos** o **En vivo**, prueba «Rayados vs Chivas» o «Chivas Rayados». Las palabras pueden ir en cualquier orden. La liga, el día y los favoritos seleccionados siguen limitando los resultados. Para distinguir los equipos de América, añade «femenil» o el nombre de la competición.
+
+En la web, pulsa la lupa o la tecla `/` para buscar un equipo o una liga. Usa las flechas para recorrer coincidencias. **Ver más** carga hasta 30 filas adicionales. Desde la lista, Inicio vuelve al campo y Fin selecciona el último control visible. Escape cierra el diálogo. En Windows, la búsqueda de la agenda y los avisos comparten el mismo filtro de partidos.
