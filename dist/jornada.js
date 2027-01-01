@@ -35,7 +35,7 @@ function lado(t,liga){
   const id=String(t.team.id);
   const catalogo=liga.equipos.find(n=>(liga.ids?.[n]||liga.escudos?.[n]?.split('.')[0])===id);
   const marcador=typeof t.score==='object'?t.score?.displayValue??t.score?.value:t.score;
-  return {id,nombre:t.team.displayName||t.team.name||catalogo||'Equipo',catalogo,marcador:marcador==null||marcador===''?null:String(marcador),penales:t.shootoutScore==null?null:String(t.shootoutScore)};
+  return {id,color:t.team.color,alterno:t.team.alternateColor,nombre:t.team.displayName||t.team.name||catalogo||'Equipo',catalogo,marcador:marcador==null||marcador===''?null:String(marcador),penales:t.shootoutScore==null?null:String(t.shootoutScore)};
 }
 export function normalizarPartido(e,liga,ahora,conservarId=null,diasFuturos=0){
   const c=e?.competitions?.[0],st=c?.status||e?.status;
@@ -61,7 +61,10 @@ export function normalizarPartido(e,liga,ahora,conservarId=null,diasFuturos=0){
   else if(estado==='pre'){fase='previo';etiqueta=horario.horaConfirmada?'Programado · '+hora.format(fecha):'Programado · horario por confirmar';}
   const reloj=fase==='juego' && /^\d{1,3}(?:[+:]\d{1,2})?['’′]?$/.test(st.displayClock||'')?st.displayClock:null;
   const corre=Boolean(reloj && tipo!=='STATUS_PENALTIES' && !/SHOOTOUT|BREAK|PENALTIES/.test(tipo));
-  return {id,liga,fecha,estado,fase,etiqueta,h,a,reloj,corre,final90:final90(c),totales:totales(c.competitors,[h.id,a.id]),cuotas:c.odds,goles:golesPartido(c.details),sede:normalizarSede(c.venue),...horario};
+  return {id,liga,fecha,estado,fase,etiqueta,h,a,reloj,corre,final90:final90(c),totales:totales(c.competitors,[h.id,a.id]),cuotas:c.odds,
+    expulsiones:(c.details||[]).filter(d=>d.redCard||/^(?:red-card|yellow-red-card|second-yellow-card)$/i.test(d.type?.type)).map(d=>({
+      equipo:String(d.team?.id),minuto:d.clock?.displayValue,autor:d.athletesInvolved?.[0]?.displayName
+    })),goles:golesPartido(c.details),sede:normalizarSede(c.venue),...horario};
 }
 
 export function buscarCruce(datos,liga,local,visita,idPreferido=null){
@@ -73,7 +76,7 @@ export function buscarCruce(datos,liga,local,visita,idPreferido=null){
   return posibles[0]||null;
 }
 
-export function crearFuenteJornada(){
+export function crearFuenteJornada(alRecibir){
   const cache=new Map();
   return async function leer(grupos,ahora,signal,{forzar=false,partido=null,diasFuturos=0,agenda=false,historial=false,diasArchivo=7}={}){
     const hoy=diasFuturos>0?[diaProveedor(ahora).slice(0,6),diaProveedor(new Date(finVentana(ahora,diasFuturos)-1)).slice(0,6)]:fechasConsulta(ahora);
@@ -96,7 +99,18 @@ export function crearFuenteJornada(){
           const j=await solicitar(base+(liga.codigo||codigos[liga.id])+'/scoreboard?dates='+dia+(diasFuturos?'&limit=1000':''),signal);
           if(!Array.isArray(j.events) || (diasFuturos && j.events.length>=1000))throw Error('Jornada inválida');
           const valor={eventos:j.events,instante:new Date()};
-          if(!signal.aborted)cache.set(clave,valor);
+          // Una liga lenta no debe retener los avisos de las demás. Las consultas
+          // mensuales pueden solaparse con la jornada y no alimentan este canal.
+          if(!signal.aborted){
+            if(cache.get(clave)?.inicio>+ahora)return {...cache.get(clave),liga,ok:true};
+            valor.inicio=+ahora;
+            cache.set(clave,valor);
+            if(alRecibir&&!diasFuturos&&!historial){
+              const partidos=j.events.map(e=>normalizarPartido(e,liga,ahora))
+                .filter(Boolean).map(p=>({...p,vigente:true,consultado:valor.instante}));
+              alRecibir(partidos);
+            }
+          }
           return {...valor,liga,ok:true};
         }catch{
           if(prev && cache.get(clave)===prev)prev.revalidar=true;

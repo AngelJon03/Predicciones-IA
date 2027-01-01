@@ -4,7 +4,10 @@ const clave=p=>[p.liga.id,p.id,p.h.id,p.a.id].join('/');
 function nodo(tag,texto=''){
   const n=document.createElement(tag);n.textContent=texto;return n;
 }
-export function iniciarAvisos(){
+export function iniciarAvisos(crest){
+  const jornada=new Map(),cola=[];
+  let actual;
+  const globales=()=>prefs.gol||prefs.roja;
   const previos=new Map(),revisiones=new Map(),prefs={...predeterminados};
   const panel=document.getElementById('avisosPartido'),lista=document.getElementById('registroAvisos');
   const toast=document.getElementById('avisoFlotante'),estado=document.getElementById('estadoAvisos');
@@ -21,11 +24,60 @@ export function iniciarAvisos(){
     if(!prefs.sonido)return;
     try{audio??=new AudioContext();audio.resume().catch(()=>{});}catch{}
   }
-  document.addEventListener('pointerdown',activar);
+  for(const tipo of ['pointerdown','click','keydown'])document.addEventListener(tipo,activar);
+  // No guardar marcadores de fondo ni anunciar resultados históricos al volver.
+  function detectar(datos){
+    if(document.hidden||!globales())return;
+    const eventos=[];
+    for(const p of datos){
+      if(!p.vigente||!['previo','juego','descanso','final'].includes(p.fase))continue;
+      const k=clave(p),antes=jornada.get(k),t=+p.consultado;
+      if(!Number.isFinite(t)||t<=(antes?.instante??0)||(!antes&&p.fase==='final'))continue;
+      for(const e of cambios(antes,p,t)){
+        if(e.tipo==='gol'||e.tipo==='roja')eventos.push({...e,liga:p.liga});
+      }
+      jornada.set(k,lectura(p,t));
+    }
+    for(const [k,v] of jornada)if(Date.now()-v.instante>120000)jornada.delete(k);
+    emitir(eventos);
+  }
+  function siguiente(){
+    clearTimeout(timer);
+    actual=cola.shift();
+    toast.hidden=!actual;
+    if(!actual)return;
+    const e=actual;
+    toast.replaceChildren();
+    toast.classList.toggle('jugada',Boolean(e.club||e.tipo==='roja'));
+    if(e.club||e.tipo==='roja'){
+      const [primario,secundario]=e.colores||['#ff465b','#65152d'];
+      toast.style.setProperty('--club',primario);
+      toast.style.setProperty('--alterno',secundario);
+      const sello=nodo('span'),info=nodo('span');
+      sello.className='insignia';
+      if(e.catalogo)sello.innerHTML=crest(e.catalogo,e.liga);
+      else sello.textContent=e.club?.slice(0,2)||'🟥';
+      info.append(nodo('small',[e.evento||'Tarjeta roja',e.minuto].filter(Boolean).join('  ·  ')),
+        nodo('strong',e.autor||e.club||e.texto),nodo('span',e.titulo));
+      toast.append(sello,info,nodo('span','×'));
+    }else toast.textContent=[e.texto,e.titulo,e.minuto].filter(Boolean).join(' · ');
+    toast.append(nodo('span',''));
+    toast.lastChild.className='duracion';
+    sonar();
+    const duracion=cola.length?3500:6500;
+    toast.lastChild.style.animationDuration=duracion+'ms';
+    timer=setTimeout(siguiente,duracion);
+  }
+  function vaciar(){cola.length=0;siguiente();}
   for(const [k,nombre] of Object.entries(opcionesAvisos)){
     const l=nodo('label'),c=nodo('input');c.type='checkbox';c.checked=prefs[k];
     c.onchange=()=>{
       prefs[k]=c.checked;
+      if(!c.checked){
+        for(let i=cola.length-1;i>=0;i--)if(cola[i].tipo===k)cola.splice(i,1);
+        if(actual?.tipo===k)siguiente();
+        if(!globales())jornada.clear();
+      }
       try{localStorage.setItem('avisos-v1',JSON.stringify(prefs));}catch{}
       if(k==='sonido'&&c.checked){activar();audio?.resume().then(sonar).catch(()=>{});}
     };
@@ -41,20 +93,18 @@ export function iniciarAvisos(){
       lista.prepend(item);
       if(lista.children.length>20)lista.lastChild.remove();
     }
-    const ultimo=nuevos.at(-1);
+    cola.push(...nuevos);
     contador+=nuevos.length;
     estado.textContent='Avisos en vivo · '+contador;
-    toast.textContent=[ultimo.texto,ultimo.titulo,ultimo.minuto,nuevos.length>1?'+'+(nuevos.length-1)+' avisos':''].filter(Boolean).join(' · ');
-    toast.hidden=false;clearTimeout(timer);timer=setTimeout(()=>toast.hidden=true,6500);
-    sonar();
+    if(!actual)siguiente();
   }
-  toast.onclick=()=>{toast.hidden=true;};
+  toast.onclick=siguiente;
   document.getElementById('limpiarAvisos').onclick=()=>{
-    contador=0;lista.replaceChildren();estado.textContent='Avisos en vivo';toast.hidden=true;
+    contador=0;lista.replaceChildren();estado.textContent='Avisos en vivo';vaciar();
   };
-  function pausa(){previos.clear();revisiones.clear();toast.hidden=true;}
-  document.addEventListener('visibilitychange',pausa);
-  return {pausa,actualizar(datos,acepta){
+  function pausa(){previos.clear();revisiones.clear();}
+  document.addEventListener('visibilitychange',()=>{pausa();jornada.clear();vaciar();});
+  return {pausa,globales,detectar,actualizar(datos,acepta){
     const eventos=[],vigentes=new Set();
     for(const p of datos){
       if(!p.vigente||!acepta(p))continue;
@@ -65,7 +115,7 @@ export function iniciarAvisos(){
       previos.set(k,lectura(p,p.consultado));
     }
     for(const k of previos.keys())if(!vigentes.has(k)){previos.delete(k);revisiones.delete(k);}
-    emitir(eventos);
+    emitir(eventos.filter(e=>e.tipo==='fase'));
   },revision(p,datos){
     const k=clave(p);
     if(!previos.has(k))return;

@@ -28,6 +28,23 @@ def esperar(ms=320):
     w.mainloop()
     assert not errores,errores
 
+# Los eventos globales llegan también a Pronósticos y se cierran de uno en uno.
+v.modo(0)
+partido=next(p for p in v.datos if p['vivo'])
+antes={partido['clave']:partido['lectura']}
+equipos[0]['score']='2'
+jugada=evento(2,'in')
+jugada['competitions'][0]['details']=[dict(redCard=True,team=dict(id=363),clock=dict(displayValue="51'"))]
+avisos=motor(eventos={'premier':[jugada]},anteriores=antes)[0]['avisos']
+v.notificar([dict(e,partido=partido) for e in avisos])
+esperar()
+assert v.actual_aviso['tipo']=='gol'
+v.ocultar_aviso()
+esperar()
+assert v.actual_aviso['tipo']=='roja'
+v.ocultar_aviso()
+equipos[0]['score']='1'
+
 for ancho,alto in [(820,540),(1210,800)]:
     w.geometry(f'{ancho}x{alto}')
     v.modo(-1)

@@ -485,4 +485,10 @@ Si falla la consulta sin datos guardados, en web y Android puedes usar **Reinten
 ### 5.7.0 · Buscar partidos
 En **Pronósticos** o **En vivo**, prueba «Rayados vs Chivas» o «Chivas Rayados». Las palabras pueden ir en cualquier orden. La liga, el día y los favoritos seleccionados siguen limitando los resultados. Para distinguir los equipos de América, añade «femenil» o el nombre de la competición.
 
-En la web, pulsa la lupa o la tecla `/` para buscar un equipo o una liga. Usa las flechas para recorrer coincidencias. **Ver más** carga hasta 30 filas adicionales. Desde la lista, Inicio vuelve al campo y Fin selecciona el último control visible. Escape cierra el diálogo. En Windows, la búsqueda de la agenda y los avisos comparten el mismo filtro de partidos.
+En la web, pulsa la lupa o la tecla `/` para buscar un equipo o una liga. Usa las flechas para recorrer coincidencias. **Ver más** carga hasta 30 filas adicionales. Desde la lista, Inicio vuelve al campo y Fin selecciona el último control visible. Escape cierra el diálogo. En Windows, el filtro de la agenda se aplica a los avisos de fase. Los goles y las expulsiones se siguen en todas las ligas.
+
+## Goles y tarjetas rojas en cualquier pantalla
+
+Con Cancha Lab visible puedes consultar Pronósticos y recibir goles, correcciones y expulsiones de todas las ligas con cobertura. En **En vivo → Avisos en vivo** puedes silenciar el sonido o desactivar cada categoría. Se conservan tus preferencias anteriores. En web y Android toca la pantalla una vez para permitir el audio. Windows usa el sonido del sistema.
+
+Toca un aviso para cerrarlo y pasar al siguiente. Si ESPN aún no identifica al jugador se muestra el equipo o el cambio de marcador. El minuto corresponde a la jugada cuando se conoce y, en su defecto, al reloj del partido. El primer marcador recibido sirve de referencia. Los avisos dependen del retraso de ESPN y de tu conexión. No son notificaciones del sistema con la aplicación cerrada.

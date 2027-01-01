@@ -69,7 +69,7 @@
         <img src="assets/estadio.webp" srcset="assets/estadio-480.webp 480w, assets/estadio-800.webp 800w, assets/estadio.webp 1440w" sizes="(max-width:900px) 100vw, 80vw" width="1440" height="960" alt="" fetchpriority="high">
       </picture>
       <div class="inicio-texto">
-        <span class="sello-portada"><i data-icon="field"></i> Fútbol · Edición 5.7</span>
+        <span class="sello-portada"><i data-icon="field"></i> Fútbol · Edición 5.8</span>
         <h1 id="inicioTitulo" tabindex="-1">Cancha <em>Lab</em></h1>
         <p>Consulta la previa, compara los onces confirmados y sigue el partido en vivo.</p>
         <div class="acciones-portada"><button type="button" id="inicioElegir" class="btn primary" disabled><i data-icon="sliders"></i>Ver pronósticos</button><button id="irHoy" class="btn secondary" disabled><i data-icon="calendar"></i>Partidos de hoy</button></div>
@@ -262,12 +262,12 @@
     <p class="sub" id="liveError"></p></article>
     <details class="panel centro-avisos">
       <summary id="estadoAvisos">Avisos en vivo</summary>
-      <p class="sub">Mientras tengas esta jornada abierta, verás cambios de los partidos de tu selección según la cobertura de ESPN. Los penales anotados se incluyen en goles.</p>
+      <p class="sub">Goles y rojas de todas las ligas en cualquier pantalla abierta. Fases y VAR según tu selección. Toca la página para habilitar el sonido. Datos de ESPN.</p>
       <div id="avisosPartido"></div>
       <ol id="registroAvisos" aria-label="Últimos 20 avisos"></ol>
       <button class="btn secondary" id="limpiarAvisos">Limpiar avisos</button>
     </details>
-    <button type="button" id="avisoFlotante" aria-live="polite" title="Cerrar aviso" hidden></button>
+
     <div id="liveList"></div><p class="sub">Fuente: ESPN. Los marcadores se consultan cada 5 segundos con partidos en juego y cada minuto en el resto de la jornada. El VAR depende de la cobertura de comentarios de ESPN. Los horarios se muestran en tu hora local.</p>
   </section>
   <section id="savedView" hidden>
@@ -279,6 +279,9 @@
     </section>
   </section>
 </main>
+<div aria-live="polite" aria-atomic="true">
+  <button type="button" id="avisoFlotante" title="Cerrar aviso" hidden></button>
+</div>
 <dialog id="modal" closedby="any" aria-labelledby="modalTitle"><div class="modalhead"><h2 id="modalTitle"></h2><button class="iconbtn" id="closeModal" aria-label="Cerrar"><i data-icon="close"></i></button></div><div id="modalBody"></div></dialog>
 <p class="toast" id="message" role="status"></p>
 <noscript>Activa JavaScript para calcular los escenarios en tu navegador.</noscript>

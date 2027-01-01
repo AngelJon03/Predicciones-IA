@@ -1333,3 +1333,23 @@ main {container:contenido / inline-size}
 .buscador .hallazgos .mas-clubes:hover{border-color:var(--accent)}
 .buscador .hallazgos .insignia-liga>.pais-liga{width:17px;height:11px;object-fit:cover}
 .buscador .hallazgos .insignia-liga{margin-inline-end:.35rem}
+
+/* El escudo y la franja conservan los colores del club sobre una base oscura estable. */
+#avisoFlotante.jugada:not([hidden]){
+  display:grid;grid-template-columns:3.25rem minmax(0,1fr) 1rem;gap:.85rem;align-items:center;
+  width:min(25rem,calc(100vw - 2rem));overflow:hidden;isolation:isolate;color:#fff;
+  background:linear-gradient(110deg,#0c1222ad,#0c1222fa 82%),var(--alterno);
+  border:1px solid #ffffff40;border-left:6px solid var(--club);line-height:1.3;
+}
+#avisoFlotante .insignia{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;background:#fff;color:#111;box-shadow:0 0 0 3px var(--club)}
+#avisoFlotante .insignia img{width:2.5rem;height:2.5rem;object-fit:contain}
+#avisoFlotante.jugada strong{display:block;font-size:1.22rem;overflow-wrap:anywhere;margin:.12rem 0}
+#avisoFlotante.jugada small{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:white}
+#avisoFlotante.jugada span span{font-size:.89rem;color:#e4eafa;overflow-wrap:anywhere}
+#avisoFlotante:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+@media(prefers-reduced-motion:no-preference){
+  #avisoFlotante .insignia{animation:escudo-gol .42s ease-out}
+  #avisoFlotante.jugada .duracion{position:absolute;inset:auto 0 0;height:3px;background:var(--club);transform-origin:left;animation:tiempo-aviso 6.5s linear forwards}
+  @keyframes escudo-gol{from{transform:scale(.5) rotate(-15deg)}65%{transform:scale(1.1)}}
+  @keyframes tiempo-aviso{to{transform:scaleX(0)}}
+}

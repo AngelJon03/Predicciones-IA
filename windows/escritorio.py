@@ -250,11 +250,13 @@ def marca(size,color,tinta=WHITE):
 class Vista:
     def __init__(self,w,conectar=True):
         self.w,self.online=w,conectar
-        self.op_avisos=dict(gol=True,fase=True,roja=True,var=True,sonido=False)
+        self.op_avisos=dict(gol=True,fase=True,roja=True,var=True,sonido=True)
         self.hist_avisos=[]
         self.revisiones={}
         self.aviso=''
         self.aviso_timer=None
+        self.cola_avisos=[]
+        self.actual_aviso=None
         self.centro=None
         self.compacta=False
         self.grafica=0
@@ -358,7 +360,9 @@ class Vista:
                 if previos:
                     self.elegir_final(previos[self.indice%len(previos)]['clave'])
                 LIGAS['liga-mx']['nombre']='Liga MX · '+lote['torneo']
-                self.notificar([a for p in self.datos if self.seguido(p) for a in p.get('avisos',[])])
+                if self.w.state()!='iconic':
+                    self.notificar([dict(a,partido=p) for p in self.datos for a in p.get('avisos',[])
+                                    if a['tipo'] in ('gol','roja') or self.seguido(p)])
                 self.cache.clear()
                 self.generacion+=1
                 n=sum(v is not None for v in self.eventos.values())
@@ -371,8 +375,9 @@ class Vista:
             if self.online:
                 if hasattr(self,'timer'):
                     self.w.after_cancel(self.timer)
-                self.timer=self.w.after(12000 if self.tab==1 or (self.detalle or {}).get('vivo') else 90000,partial(self.cargar,False))
-        anteriores={p['clave']:p.get('lectura') for p in self.datos if self.seguido(p)}
+                activa=any(p.get('vivo') for p in self.datos)
+                self.timer=self.w.after(5000 if activa else 12000 if self.tab==1 else 60000,partial(self.cargar,False))
+        anteriores={p['clave']:p.get('lectura') for p in self.datos if self.w.state()!='iconic' and (p.get('vivo') or self.seguido(p))}
         self.tarea(lambda:agenda(anteriores,self.cache_meses,forzar),terminar)
 
     def tarjetas(self):
@@ -657,22 +662,53 @@ class Vista:
         if not nuevos:
             return
         for e in nuevos:
-            self.aviso='   ·   '.join(filter(None,[e['texto'],e['titulo'],e.get('minuto')]))
-            self.hist_avisos.insert(0,self.aviso)
+            e['resumen']='   ·   '.join(filter(None,[e['texto'],e['titulo'],e.get('minuto')]))
+            self.hist_avisos.insert(0,e['resumen'])
         self.hist_avisos=self.hist_avisos[:20]
-        if self.aviso_timer:
-            self.w.after_cancel(self.aviso_timer)
-        self.aviso_timer=self.w.after(6500,self.ocultar_aviso)
-        if self.op_avisos['sonido']:
-            self.w.bell()
+        self.cola_avisos.extend(nuevos)
+        if not self.actual_aviso:
+            self.ocultar_aviso()
         if self.centro and self.centro.winfo_exists():
             self.llenar_avisos()
-        self.repintar()
 
     def ocultar_aviso(self):
+        """Avanza una sola tarjeta sin bloquear el hilo de Tk ni perder eventos simultáneos."""
+        if self.aviso_timer:
+            self.w.after_cancel(self.aviso_timer)
+        self.aviso_timer=self.actual_aviso=None
         self.aviso=''
-        self.aviso_timer=None
+        while self.cola_avisos:
+            e=self.cola_avisos.pop(0)
+            if not self.op_avisos.get(e['tipo']) or self.w.state()=='iconic':
+                continue
+            self.actual_aviso=e
+            self.aviso=e['resumen']
+            self.inicio_aviso=monotonic()
+            self.aviso_timer=self.w.after(3500 if self.cola_avisos else 6500,self.ocultar_aviso)
+            if self.op_avisos['sonido']:
+                self.w.bell()
+            break
         self.repintar()
+
+    def pintar_jugada(self,x,y,w):
+        """Dibuja sobre la vista actual con los colores validados por pulso.js."""
+        e=self.actual_aviso
+        t=min(1,(monotonic()-self.inicio_aviso)*4) if self.movimiento else 1
+        if t<1:
+            y+=round(32*(1-t)**2)
+            self.w.after(24,self.repintar)
+        color,base=e.get('colores',['#ff465b','#65152d'])
+        self.caja(x,y,w,104,mezcla(base,'#0c1222',.78),color,15)
+        self.caja(x+14,y+24,56,56,'#ffffff',color,28)
+        if e.get('catalogo') in LIGAS[e['partido']['liga']].get('escudos',{}):
+            self.escudo(e['partido'],e['lado'],x+42,y+52,44)
+        else:
+            self.texto(x+42,y+52,(e.get('club') or 'TR')[:2],17,'#101426',1,'m')
+        self.texto(x+84,y+22,e.get('evento','Tarjeta roja').upper()+'  ·  '+(e.get('minuto') or ''),14,'white',1,lim=w-124)
+        self.texto(x+84,y+50,e.get('autor') or e.get('club') or e['texto'],21,'white',1,lim=w-124)
+        self.texto(x+84,y+79,e['titulo'],15,'#e4eafa',lim=w-110)
+        self.texto(x+w-22,y+25,'×',24,'white',1,'m')
+        self.zona(x,y,w,104,self.ocultar_aviso)
 
     def llenar_avisos(self):
         self.registro.config(state='normal')
@@ -689,7 +725,7 @@ class Vista:
         win.config(bg=self.bg,padx=16,pady=14)
         win.transient(self.w)
         tk.Label(win,text='Avisos en vivo',bg=self.bg,fg=self.a,font=('Segoe UI',17,'bold')).pack(anchor='w')
-        tk.Label(win,text='Sigue la jornada o abre un partido. El VAR requiere la ficha abierta.\nLa cobertura depende de ESPN. Se conservan los últimos 20 avisos de la sesión.',
+        tk.Label(win,text='Goles y rojas en cualquier vista. Para el VAR abre la ficha.\nLa cobertura depende de ESPN. Se conservan los últimos 20 avisos de la sesión.',
                  justify='left',bg=self.bg,fg=self.grey).pack(anchor='w',pady=8)
         def alternar(k):
             self.cambiar('op_avisos',{**self.op_avisos,k:not self.op_avisos[k]})
@@ -704,6 +740,7 @@ class Vista:
         self.llenar_avisos()
         def limpiar():
             self.hist_avisos.clear()
+            self.cola_avisos.clear()
             self.llenar_avisos()
             self.ocultar_aviso()
         tk.Button(win,text='Limpiar avisos',command=limpiar,bg=self.card,fg=self.ink,pady=6).pack(anchor='e')
@@ -912,7 +949,10 @@ class Vista:
             self.zona(W-14,58,14,H-58,lambda:self.scroll(int((self.w.winfo_pointery()-self.w.winfo_rooty()-58)/(H-58)*self.maximo)-self.pos))
         if self.tab==1 or (self.detalle or {}).get('vivo'):
             self.boton(x+w-370,8,128,'Avisos en vivo',self.centro_avisos,False,41)
-        if self.aviso:
+        if self.actual_aviso and (self.actual_aviso.get('club') or self.actual_aviso['tipo']=='roja'):
+            ancho=min(462,w)
+            self.pintar_jugada(x+w-ancho,H-122,ancho)
+        elif self.aviso:
             self.caja(x,H-73,w,57,self.panel_bg,self.a,12)
             self.texto(x+18,H-45,self.aviso,16,self.claro,1,lim=w-55)
             self.texto(x+w-20,H-45,'×',22,self.ink,1,'m')

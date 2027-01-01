@@ -5,17 +5,28 @@ import {resumenPrevio} from './resumen-previo.js';
 
 const entero=x=>/^\d+$/.test(String(x))?Number(x):null;
 export const opcionesAvisos={gol:'Goles y correcciones',fase:'Inicio, descanso y final',roja:'Expulsiones',var:'Revisiones VAR',sonido:'Sonido'};
-export const predeterminados={gol:true,fase:true,roja:true,var:true,sonido:false};
+export const predeterminados={gol:true,fase:true,roja:true,var:true,sonido:true};
 const idGol=g=>[g.equipo,g.minuto,g.autor].join('/');
+// Los dos clientes usan la misma identidad. Solo se admiten colores hexadecimales de ESPN.
+function identidad(t,roja){
+  const hex=v=>typeof v==='string'&&/^#?[a-f0-9]{6}$/i.test(v)?'#'+v.replace('#',''):null;
+  const colores=/al[ -]?nass?r/i.test(t.nombre)?['#ffda29','#16429a']:
+    [hex(t.color)||'#45d7ae',hex(t.alterno)||'#14253d'];
+  return {club:t.nombre,catalogo:t.catalogo,colores:roja?['#ff465b','#65152d']:colores};
+}
+const rojaId=r=>[r.equipo,r.minuto,r.autor].join('/');
 export function lectura(p,instante){
-  return {goles:(p.goles||[]).map(idGol),fase:p.fase,h:entero(p.h.marcador),a:entero(p.a.marcador),rojas:entero(p.totales?.[2]),instante};
+  return {tarjetas:(p.expulsiones||[]).map(rojaId),goles:(p.goles||[]).map(idGol),fase:p.fase,h:entero(p.h.marcador),a:entero(p.a.marcador),rojas:entero(p.totales?.[2])??p.expulsiones?.length,instante};
 }
 export function cambios(anterior,p,ahora=Date.now()){
   const avisos=[],s=lectura(p,ahora);
   if(!anterior||p.vigente===false||ahora-anterior.instante>120000||ahora<=anterior.instante||
      !['juego','descanso','final'].includes(s.fase)||anterior.fase==='final')return avisos;
   const titulo=p.h.nombre+' '+(s.h??'–')+' – '+(s.a??'–')+' '+p.a.nombre;
-  function agregar(tipo,texto){avisos.push({tipo,titulo,texto,minuto:p.reloj||p.etiqueta});}
+  function agregar(tipo,texto,lado,jugada,evento){
+    const ficha=lado?{lado,...identidad(p[lado],tipo==='roja'),autor:jugada?.autor,evento}:null;
+    avisos.push({tipo,titulo,texto,minuto:jugada?.minuto||p.reloj||p.etiqueta,...ficha});
+  }
   if(anterior.fase!==s.fase){
     if(s.fase==='juego'&&anterior.fase==='previo')agregar('fase','Comenzó el partido');
     if(s.fase==='juego'&&anterior.fase==='descanso')agregar('fase','Comenzó el segundo tiempo');
@@ -29,10 +40,17 @@ export function cambios(anterior,p,ahora=Date.now()){
       const goles=(p.goles||[]).filter(g=>g.equipo===t.id);
       const distintos=goles.filter(g=>!anterior.goles?.includes(idGol(g)));
       const nuevo=goles.length===Number(t.marcador)&&distintos.length===1?distintos[0]:null;
-      agregar('gol',[nuevo?.clase==='Penal'?'Gol de penal':nuevo?.clase==='Autogol'?'Autogol':'Gol',t.nombre,nuevo?.autor].filter(Boolean).join(' · '));
+      const evento=nuevo?.clase==='Penal'?'Gol de penal':nuevo?.clase==='Autogol'?'Autogol':'Gol';
+      agregar('gol',[evento,t.nombre,nuevo?.autor].filter(Boolean).join(' · '),dh?'h':'a',nuevo,evento);
     }else if(dh+da>1)agregar('gol','Marcador actualizado');
   }
-  if(s.rojas!=null&&anterior.rojas!=null&&s.rojas>anterior.rojas)agregar('roja','Tarjeta roja · '+s.rojas+' en el partido');
+  if(s.rojas!=null&&anterior.rojas!=null&&s.rojas>anterior.rojas){
+    const nuevas=(p.expulsiones||[]).filter(r=>!anterior.tarjetas?.includes(rojaId(r)));
+    const r=nuevas.length===1&&s.tarjetas.length===s.rojas?nuevas[0]:null;
+    const lado=['h','a'].find(k=>r&&p[k].id===r.equipo);
+    agregar('roja',lado?['Tarjeta roja',p[lado].nombre,r.autor].filter(Boolean).join(' · '):
+      'Tarjeta roja · '+s.rojas+' en el partido',lado,r,'Tarjeta roja');
+  }
   if(s.fase==='final')agregar('fase','Final del partido');
   return avisos;
 }

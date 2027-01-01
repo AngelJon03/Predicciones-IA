@@ -108,3 +108,23 @@ test('El intervalo se recorta al 90 y el descanso se cuenta desde el 45',()=>{
   assert.deepEqual(proyectar({...p,fase:'descanso'},pred).tramos,proyectar({...p,reloj:"45'"},pred).tramos);
   assert.equal(proyectar({...p,reloj:"90'"},pred),null);
 });
+
+test('El evento usa el minuto de la jugada y la paleta del club, incluso junto a una expulsión',()=>{
+  const partido={...p,a:{...p.a,nombre:'Al Nassr',marcador:'1'},
+    goles:[{equipo:'2',minuto:"58'",autor:'Delantera'}],totales:[0,0,1],
+    expulsiones:[{equipo:'1',minuto:"59'",autor:'Defensa'}]};
+  const [gol,roja]=cambios(lectura(p,1),partido,2);
+  assert.deepEqual([gol.autor,gol.minuto,gol.lado],['Delantera',"58'",'a']);
+  assert.deepEqual(gol.colores,['#ffda29','#16429a']);
+  assert.deepEqual([roja.autor,roja.minuto,roja.lado],['Defensa',"59'",'h']);
+  assert.equal(roja.colores[0],'#ff465b');
+  assert.deepEqual(cambios(lectura(partido,2),partido,3),[]);
+});
+
+test('Una corrección o una ficha incompleta no inventan autor ni aceptan estilos externos',()=>{
+  const nuevo={...p,a:{...p.a,color:'url(no)',marcador:'1'}};
+  const [gol]=cambios(lectura(p,1),nuevo,2);
+  assert.equal(gol.autor,undefined);
+  assert.equal(gol.colores[0],'#45d7ae');
+  assert.equal(cambios(lectura(nuevo,2),p,3)[0].club,undefined);
+});

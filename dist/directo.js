@@ -62,8 +62,28 @@ const medidas=[['wonCorners','Córners'],['yellowCards','Amarillas'],['redCards'
 
 export function crearDirecto(ligas,{abrirAnalisis,irAlDirecto,crest,alActualizarAnalisis}){
   const selector=$('liveLeague'),filtro=$('liveFilter'),busqueda=$('liveSearch'),lista=$('liveList');
-  const avisos=iniciarAvisos();
-  const leer=crearFuenteJornada(),fichas=new Map();
+  const avisos=iniciarAvisos(crest);
+  const leer=crearFuenteJornada(avisos.detectar),fichas=new Map();
+  // Reutiliza las respuestas diarias del directo aunque el usuario cambie de pestaña.
+  let radar;
+  async function vigilar(){
+    if(document.hidden||radar||!avisos.globales())return;
+    const ctl=radar=new AbortController();
+    const limite=setTimeout(()=>ctl.abort(),4800);
+    try{
+      const res=await leer(ligas,new Date(),ctl.signal);
+      if(!ctl.signal.aborted)avisos.detectar(res.datos);
+    }finally{
+      clearTimeout(limite);
+      if(radar===ctl)radar=null;
+    }
+  }
+  setInterval(vigilar,5000);
+  setTimeout(vigilar,900);
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){radar?.abort();radar=null;}
+    else vigilar();
+  });
   const grupos=new Map(), tarjetas=new Map(), fechas=new Map(), pendientes=new WeakMap(), oncesAbiertos=new Set();
   const observador=typeof IntersectionObserver==='function'?new IntersectionObserver(entradas=>{
     for(const {target,isIntersecting} of entradas)if(isIntersecting){
