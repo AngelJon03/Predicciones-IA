@@ -734,7 +734,7 @@ Coeficientes fijos e indicadores de validación por torneo generados por entrena
 
 ### [dist/picks.js](../dist/picks.js)
 
-Ordena tres mercados previos por probabilidad y antecedentes y calcula su intersección condicionada al marcador.
+Ordena tres mercados previos por probabilidad y antecedentes y calcula su intersección condicionada al marcador. Resume los últimos cinco partidos en la sede correspondiente.
 
 - Símbolos principales · `informePicks`
 - Importa · [dist/modelo/predicciones.js](../dist/modelo/predicciones.js), [dist/partidos.js](../dist/partidos.js)

@@ -1353,3 +1353,13 @@ main {container:contenido / inline-size}
   @keyframes escudo-gol{from{transform:scale(.5) rotate(-15deg)}65%{transform:scale(1.1)}}
   @keyframes tiempo-aviso{to{transform:scaleX(0)}}
 }
+
+/* Serie legible también sin color. Cada equipo conserva su propia muestra. */
+.forma-sede{margin-block:1rem;border-block:1px solid var(--line);padding-block:.25rem}
+.forma-sede summary{cursor:pointer;padding:.85rem .25rem;font-weight:700}
+.forma-sede div{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem;padding:.7rem 0}
+.forma-sede strong{margin-inline-end:auto;overflow-wrap:anywhere}
+.forma-sede div p{flex-basis:100%;margin:0}
+.forma-sede [data-signo]{display:grid;place-items:center;width:1.65rem;height:1.65rem;border-radius:.48rem;color:#101925;background:#dae3f1;font-weight:750}
+.forma-sede [data-signo=G]{background:#78e9b5}
+.forma-sede [data-signo=P]{background:#ffa0aa}

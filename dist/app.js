@@ -427,6 +427,28 @@ function pintarPicks(informe                                ){
   conjunta.className='conjunta';
   root.replaceChildren(texto('h2','Tres picks previos · 90 minutos'),texto('p','Ordenados por probabilidad y antecedentes disponibles. Hasta cinco partidos por club, sin repetir cruces. Sin garantía de acierto.'),
     lista,conjunta,...informe.notas.map(t=>texto('p',t)));
+  // Conservar la expansión durante el refresco del mismo cruce.
+  if(informe.sedes.length){
+    const clave=JSON.stringify(informe.sedes.map(s=>s.titulo));
+    const bloque=document.createElement('details');
+    bloque.className='forma-sede';
+    bloque.open=root.dataset.sede===clave&&root.dataset.expandido==='true';
+    root.dataset.sede=clave;
+    bloque.ontoggle=()=>{if(bloque.isConnected)root.dataset.expandido=String(bloque.open);};
+    bloque.append(texto('summary','Forma por sede'),texto('p','Más reciente primero · G ganó, E empató, P perdió.'));
+    for(const fila of informe.sedes){
+      const linea=texto('div','');
+      linea.append(texto('strong',fila.titulo));
+      for(const resultado of fila.serie){
+        const marca=texto('span',resultado);
+        marca.dataset.signo=resultado;
+        linea.append(marca);
+      }
+      linea.append(texto('p',fila.detalle));
+      bloque.append(linea);
+    }
+    root.append(bloque);
+  }
   $('score').textContent=informe.central.join(' – ');
   $('detalleCentral').textContent='Mediana de goles por equipo · '+(informe.exacta*100).toFixed(1)+' % de que termine exactamente así.';
   $('goleadas').textContent=informe.amplitud.join('   /   ');

@@ -74,6 +74,25 @@ function racha(partidos,equipo){
   return nombre(equipo)+(n?' · Últimos '+n+' · '+goles+' goles a favor, '+recibidos+' en contra. Marcó 3 o más en '+altos+' y dejó su arco en cero en '+ceros+'.':' · Sin partidos previos disponibles.');
 }
 
+// El llamador entrega filas previas, en orden cronológico. La muestra es
+// individual por club. Un mismo cruce puede ilustrar la forma de los dos.
+function formaSede(partidos,equipo,visita){
+  const serie=[];
+  let favor=0,contra=0;
+  for(let i=partidos.length-1;i>=0&&serie.length<5;i--){
+    const [,h,v,a,b]=partidos[i];
+    if((visita?v:h)!==equipo||![a,b].every(n=>Number.isSafeInteger(n)&&n>=0))continue;
+    const [gf,gc]=visita?[b,a]:[a,b];
+    favor+=gf;contra+=gc;
+    serie.push(gf===gc?'E':gf>gc?'G':'P');
+  }
+  const titulo=nombre(equipo)+(visita?' · Fuera':' · En casa');
+  const puntos=serie.reduce((s,r)=>s+(r==='G'?3:r==='E'?1:0),0);
+  const detalle=serie.length?puntos+' de '+3*serie.length+' puntos · '+favor+' a favor y '+contra+' en contra'+
+    (serie.length<5?' · Muestra corta':''):'Sin partidos comparables';
+  return {titulo,serie,detalle};
+}
+
 // Ordena por probabilidad y respaldo observado con peso reducido para muestras pequeñas.
 // Solo una línea por familia. Solo se combinan condiciones compatibles y no redundantes.
 export function informePicks(pred,partidos,h,v,{neutral=false,contexto=null,ids=[],manual=false}={}){
@@ -126,7 +145,8 @@ export function informePicks(pred,partidos,h,v,{neutral=false,contexto=null,ids=
     combinacion='Picks '+indices.map(i=>i+1).join(' + ');
     break;
   }
-  return {central,exacta:d[0][central[0]]*d[1][central[1]],conjunta,combinacion,
+  const sedes=manual||neutral?[]:[formaSede(partidos,h,false),formaSede(partidos,v,true)];
+  return {sedes,central,exacta:d[0][central[0]]*d[1][central[1]],conjunta,combinacion,
     notas:[...(manual?[]:[racha(partidos,h),racha(partidos,v)]),...contextoPartido(contexto,ids,nombres,pred)],
     amplitud:nombres.map((equipo,i)=>equipo+' · 3+ goles '+(100*(1-d[i][0]-d[i][1]-d[i][2])).toFixed(1)+' %'),
     picks:elegidos.map(({grupo,titulo,p,motivo,aciertos})=>({grupo,titulo,p,motivo,

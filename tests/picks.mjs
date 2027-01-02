@@ -42,3 +42,14 @@ test('Ida, semifinal y tabla generan escenarios diferenciados sin cambiar la bas
   contexto.encuentro.local='2';
   assert.equal(leer().notas.length,2);
 });
+
+test('Forma por sede ordena, invierte al visitante y separa ausencias de ceros',()=>{
+  const filas=[['1','A','B',2,0],['2','B','A',4,1],['3','A','C',0,0],['4','C','B',0,1],['5','A','B',null,3]];
+  const leer=o=>informePicks(desde_tasas(1,1),filas,'A','B',o).sedes;
+  const [h,v]=leer();
+  assert.deepEqual(h.serie,['E','G']);
+  assert.deepEqual(v.serie,['G','P']);
+  assert.match(v.detalle,/3 de 6 puntos · 1 a favor y 2 en contra/);
+  assert.deepEqual(leer({neutral:true}),[]);
+  assert.deepEqual(leer({manual:true}),[]);
+});

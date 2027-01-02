@@ -496,3 +496,7 @@ Toca un aviso para cerrarlo y pasar al siguiente. Si ESPN aún no identifica al 
 ## 5.9 · Qué falta al 90′
 
 En la proyección en vivo, con 2–0 falta un gol del visitante para que ambos anoten. Para superar 2.5 sirve un gol de cualquiera. Cada porcentaje cubre el tiempo restante hasta el 90′, sin añadido. «Cumplido» refleja el marcador recibido y puede cambiar tras el VAR. Las filas siguientes se refieren a una ventana más corta. No sumes las probabilidades.
+
+## 5.10 · Forma por sede
+
+Despliega **Forma por sede** debajo de los tres picks. Lee de izquierda a derecha desde el partido más reciente. Los puntos comparan hasta cinco partidos en casa del local y cinco fuera del visitante. Son puntos de referencia a razón de tres por victoria y uno por empate, incluso en copas. La sección se oculta en una simulación manual o neutral.

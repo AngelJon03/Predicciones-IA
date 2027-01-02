@@ -399,7 +399,7 @@ class Vista:
             self.mapa_signo=self.mapa_goles=0
             self.mapa_abierto=False
             self.mc_abierto=False
-            self.ver_ficha=self.ver_proyeccion=self.ver_previa=self.ver_relato=False
+            self.ver_sede=self.ver_ficha=self.ver_proyeccion=self.ver_previa=self.ver_relato=False
             self.mc_opcion=0
             self.entorno={}
             self.rotaciones=[]
@@ -1568,6 +1568,15 @@ class Vista:
         # Ajustar las razones antes de medir el alto para que no se corten en pantallas estrechas.
         lineas=[(linea,b) for a,b in filas for linea in ([a] if b else textwrap.wrap(a,max(28,(w-58)//10)))]
         yy=self.panel(x,yy+16,w,'Tres picks previos · 90 minutos',lineas)
+        # Mostrar la misma serie individual que en el navegador, sin recargar la ficha.
+        if informe['sedes']:
+            yy=self.desplegable(x,yy+12,w,'ver_sede','Forma por sede')
+            if self.ver_sede:
+                filas=[]
+                for sede in informe['sedes']:
+                    filas.append((sede['titulo'],' · '.join(sede['serie'])))
+                    filas.append((sede['detalle'],''))
+                yy=self.panel(x,yy,w,'Reciente primero · G ganó, E empató, P perdió',filas)
         yy=self.escenarios(x,yy+16,w,r['escenarios'],p)
         if p['fase']=='sim' or 'radar' in r:
             for lectura in r.get('radar',[]):
