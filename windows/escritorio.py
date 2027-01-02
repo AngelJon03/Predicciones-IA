@@ -399,7 +399,7 @@ class Vista:
             self.mapa_signo=self.mapa_goles=0
             self.mapa_abierto=False
             self.mc_abierto=False
-            self.ver_sede=self.ver_ficha=self.ver_proyeccion=self.ver_previa=self.ver_relato=False
+            self.ver_rangos=self.ver_sede=self.ver_ficha=self.ver_proyeccion=self.ver_previa=self.ver_relato=False
             self.mc_opcion=0
             self.entorno={}
             self.rotaciones=[]
@@ -1577,6 +1577,12 @@ class Vista:
                     filas.append((sede['titulo'],' · '.join(sede['serie'])))
                     filas.append((sede['detalle'],''))
                 yy=self.panel(x,yy,w,'Reciente primero · G ganó, E empató, P perdió',filas)
+        # Cada fila de rangos es independiente. Mantener números visibles sin depender del color.
+        yy=self.desplegable(x,yy+12,w,'ver_rangos','Goles por equipo y en total')
+        if self.ver_rangos:
+            for grupo in informe['rangos']:
+                filas=[(limite+' goles',str(valor)+' %') for limite,valor in zip(grupo['lineas'],grupo['valores'])]
+                yy=self.panel(x,yy,w,grupo['nombre'],filas)+12
         yy=self.escenarios(x,yy+16,w,r['escenarios'],p)
         if p['fase']=='sim' or 'radar' in r:
             for lectura in r.get('radar',[]):

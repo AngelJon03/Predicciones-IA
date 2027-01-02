@@ -1363,3 +1363,10 @@ main {container:contenido / inline-size}
 .forma-sede [data-signo]{display:grid;place-items:center;width:1.65rem;height:1.65rem;border-radius:.48rem;color:#101925;background:#dae3f1;font-weight:750}
 .forma-sede [data-signo=G]{background:#78e9b5}
 .forma-sede [data-signo=P]{background:#ffa0aa}
+
+.rangos-goles summary{cursor:pointer;font-weight:700;padding-block:.8rem}
+.rangos-goles h3{margin:.9rem 0 .5rem;overflow-wrap:anywhere}
+.rangos-goles section div{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:.4rem}
+.rangos-goles section span{display:grid;text-align:center;gap:.3rem;padding:.65rem 0;border-radius:.55rem;background:var(--bg);font-variant-numeric:tabular-nums}
+.rangos-goles section b{font-size:clamp(.86rem,3vw,1.1rem)}
+.rangos-goles section span::after{content:"";height:.28rem;border-radius:1rem;background:linear-gradient(to right,var(--accent) var(--valor),var(--line) var(--valor));margin-inline:.4rem}

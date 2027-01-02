@@ -1,6 +1,6 @@
 // El módulo es puro. El navegador y el puente nativo reciben la misma lectura de 90 minutos.
 import {reparto} from './modelo/predicciones.js';
-import {marcadorCentral,nombre,tacticas} from './partidos.js';
+import {marcadorCentral,nombre,tacticas,porcentajes} from './partidos.js';
 
 // Orienta cada fila al lado del equipo actual. Un partido entre ambos cuenta una sola vez.
 function muestra(partidos,h,v,neutral){
@@ -93,6 +93,20 @@ function formaSede(partidos,equipo,visita){
   return {titulo,serie,detalle};
 }
 
+// Agrupa el mismo reparto de los picks. La columna final absorbe toda la
+// cola, también en escenarios de muchos goles. Redondeamos por fila al final.
+function rangosGoles(d,nombres){
+  const total=[0,0,0];
+  for(const [i,local] of d[0].entries()){
+    for(const [j,visita] of d[1].entries()){
+      total[Math.min(2,Math.floor((i+j)/2))]+=local*visita;
+    }
+  }
+  return [{nombre:'Partido',lineas:['0–1','2–3','4+'],valores:porcentajes(total)},
+    ...d.map((serie,i)=>({nombre:nombres[i],lineas:['0','1','2','3+'],
+      valores:porcentajes([...serie.slice(0,3),serie.slice(3).reduce((s,p)=>s+p,0)])}))];
+}
+
 // Ordena por probabilidad y respaldo observado con peso reducido para muestras pequeñas.
 // Solo una línea por familia. Solo se combinan condiciones compatibles y no redundantes.
 export function informePicks(pred,partidos,h,v,{neutral=false,contexto=null,ids=[],manual=false}={}){
@@ -146,7 +160,7 @@ export function informePicks(pred,partidos,h,v,{neutral=false,contexto=null,ids=
     break;
   }
   const sedes=manual||neutral?[]:[formaSede(partidos,h,false),formaSede(partidos,v,true)];
-  return {sedes,central,exacta:d[0][central[0]]*d[1][central[1]],conjunta,combinacion,
+  return {rangos:rangosGoles(d,nombres),sedes,central,exacta:d[0][central[0]]*d[1][central[1]],conjunta,combinacion,
     notas:[...(manual?[]:[racha(partidos,h),racha(partidos,v)]),...contextoPartido(contexto,ids,nombres,pred)],
     amplitud:nombres.map((equipo,i)=>equipo+' · 3+ goles '+(100*(1-d[i][0]-d[i][1]-d[i][2])).toFixed(1)+' %'),
     picks:elegidos.map(({grupo,titulo,p,motivo,aciertos})=>({grupo,titulo,p,motivo,

@@ -162,3 +162,5 @@ En 5.8.0 la jornada diaria de dist/jornada.js avisa al recibir cada liga. dist/d
 5.9.0 · dist/pulso.js valida reloj y marcador antes de llamar a desenlace en dist/lectura-vivo.js. pendientes usa las tasas a 90 minutos y devuelve dos filas de presentación. dist/avisos.js y windows/escritorio.py consumen la misma lista. No escribe resultados ni el historial. Casos en tests/lectura-vivo.mjs.
 
 5.10.0 · formaSede en dist/picks.js recorre hacia atrás el historial anterior al inicio recibido por informePicks. Devuelve sedes con título, serie y detalle para pintarPicks en web/src/app.ts y el panel de windows/escritorio.py. Cada club se analiza por separado. La muestra deduplicada de picks se mantiene independiente. Ver tests/picks.mjs.
+
+5.11.0 · rangosGoles en dist/picks.js agrupa los repartos ya calculados. El índice del total es el menor entre 2 y la parte entera de la mitad del total de goles. porcentajes de web/src/partidos.ts reparte el redondeo por restos mayores. Web y Android dibujan las barras de web/src/app.ts con dist/estilos.css. Windows consume los mismos grupos en ver_rangos. No se cambia el marcador central.

@@ -53,3 +53,17 @@ test('Forma por sede ordena, invierte al visitante y separa ausencias de ceros',
   assert.deepEqual(leer({neutral:true}),[]);
   assert.deepEqual(leer({manual:true}),[]);
 });
+
+test('Rangos cubren toda la masa y separan el total de cada ataque',()=>{
+  for(const [x,y] of [[0,0],[1,1],[.1,5],[8,8]]){
+    const {rangos}=informePicks(desde_tasas(x,y),[],'A','B');
+    for(const fila of rangos){
+      assert.equal(fila.valores.length,fila.lineas.length);
+      assert.equal(fila.valores.reduce((a,b)=>a+b),100);
+      assert.ok(fila.valores.every(v=>v>=0));
+    }
+    const t=x+y;
+    assert.ok(Math.abs(rangos[0].valores[0]-100*Math.exp(-t)*(1+t))<1);
+    assert.ok(Math.abs(rangos[2].valores[0]-100*Math.exp(-y))<1);
+  }
+});

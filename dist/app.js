@@ -449,6 +449,27 @@ function pintarPicks(informe                                ){
     }
     root.append(bloque);
   }
+  // Los porcentajes quedan escritos incluso con alto contraste o sin barras.
+  const rangos=document.createElement('details');
+  rangos.className='rangos-goles';
+  rangos.open=root.dataset.rangos==='true';
+  rangos.ontoggle=()=>{if(rangos.isConnected)root.dataset.rangos=String(rangos.open);};
+  rangos.append(texto('summary','Goles por equipo y en total'));
+  for(const fila of informe.rangos){
+    const grupo=texto('section','');
+    grupo.append(texto('h3',fila.nombre));
+    const barras=texto('div','');
+    for(const [i,valor] of fila.valores.entries()){
+      const barra=texto('span',fila.lineas[i]);
+      barra.style.setProperty('--valor',valor+'%');
+      barra.append(texto('b',valor+' %'));
+      barras.append(barra);
+    }
+    grupo.append(barras);
+    rangos.append(grupo);
+  }
+  rangos.append(texto('p','Cada fila suma 100 %. El signo + incluye esa cantidad y todas las superiores. Porcentajes redondeados.'));
+  root.append(rangos);
   $('score').textContent=informe.central.join(' – ');
   $('detalleCentral').textContent='Mediana de goles por equipo · '+(informe.exacta*100).toFixed(1)+' % de que termine exactamente así.';
   $('goleadas').textContent=informe.amplitud.join('   /   ');

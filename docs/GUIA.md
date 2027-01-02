@@ -500,3 +500,7 @@ En la proyección en vivo, con 2–0 falta un gol del visitante para que ambos a
 ## 5.10 · Forma por sede
 
 Despliega **Forma por sede** debajo de los tres picks. Lee de izquierda a derecha desde el partido más reciente. Los puntos comparan hasta cinco partidos en casa del local y cinco fuera del visitante. Son puntos de referencia a razón de tres por victoria y uno por empate, incluso en copas. La sección se oculta en una simulación manual o neutral.
+
+## 5.11 · Goles por equipo y en total
+
+Abre el desplegable bajo los picks para comparar tres rangos de goles totales y cuatro por equipo. Por ejemplo, un 3–1 entra en «4+» del partido, «3+» del local y «1» del visitante. Cada fila suma 100 %. Un 0 % redondeado puede representar una probabilidad pequeña.
