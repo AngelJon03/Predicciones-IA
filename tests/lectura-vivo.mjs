@@ -46,3 +46,11 @@ test('Actividad publicada usa solo bloques completos y nunca inventa dominio',()
   assert.match(iniciativa(datos,15).titulo,/Cambio.*local/);
   assert.equal(iniciativa([[0,0],[0,0]],10),null);
 });
+
+test('Metas al 90 distinguen 0–0, gol pendiente, intercambio de sedes y línea cumplida',()=>{
+  const metas=(h,a)=>proyectar({...p,reloj:'45',h:{marcador:h},a:{marcador:a}},desde_tasas(2,2)).desenlace.filas.slice(-5,-3);
+  assert.deepEqual(metas(0,0),[['Faltan goles de ambos','40,0 %'],['Más de 2.5 · faltan 3','32,3 %']]);
+  assert.deepEqual(metas(2,0),[['Falta gol visitante','63,2 %'],['Más de 2.5 · falta 1','86,5 %']]);
+  assert.equal(metas(0,1)[0][0],'Falta gol local');
+  assert.deepEqual(metas(1,2).map(f=>f[1]),['Cumplido','Cumplido']);
+});

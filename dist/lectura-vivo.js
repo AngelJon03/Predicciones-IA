@@ -11,13 +11,33 @@ export function alcanza(deficit,propios,rival){
 
 const pct=p=>p<=0?'0 %':p>=1?'100 %':p<.0005?'<0,1 %':p>.9995?'>99,9 %':(p*100).toFixed(1).replace('.',',')+' %';
 
+// Del marcador actual al 90′. Separamos los requisitos de cada mercado
+// de los próximos cinco minutos. Las dos filas pueden cumplirse a la vez.
+function pendientes(h,a,x,y,minuto){
+  const resto=(90-minuto)/90;
+  const local=-Math.expm1(-x*resto),visita=-Math.expm1(-y*resto);
+  const ambos=h&&a?['Ambos anotan','Cumplido']:
+    h?['Falta gol visitante',pct(visita)]:
+    a?['Falta gol local',pct(local)]:['Faltan goles de ambos',pct(local*visita)];
+  const faltan=3-h-a;
+  if(faltan<=0)return [ambos,['Más de 2.5','Cumplido']];
+  // Complemento de la suma Poisson hasta el último total insuficiente.
+  const media=(x+y)*resto;
+  let termino=Math.exp(-media),probabilidad=-Math.expm1(-media);
+  for(let i=1;i<faltan;i++){
+    termino*=media/i;
+    probabilidad-=termino;
+  }
+  return [ambos,['Más de 2.5 · '+(faltan===1?'falta 1':'faltan '+faltan),pct(probabilidad)]];
+}
+
 // Una remontada exige acabar ganando. Alcanzar el empate y conservarlo
 // hasta el 90 son sucesos distintos y sus probabilidades no se suman.
 export function desenlace(h,a,r,igualar,x,y,minuto){
   const tiempo=Math.min(5,90-minuto),tasa=x+y;
   const gol=-Math.expm1(-tasa*tiempo/90);
   const ventana=minuto<=85?'Próximos 5 min':'Hasta el 90′';
-  const filas=[[ventana+' · algún gol',pct(gol)],
+  const filas=[...pendientes(h,a,x,y,minuto),[ventana+' · algún gol',pct(gol)],
     ['Primero local',pct(tasa?gol*x/tasa:0)],['Primero visita',pct(tasa?gol*y/tasa:0)]];
   if(h===a)return {titulo:'Partido empatado',filas:[['Terminar en empate',pct(r[1])],...filas]};
   const lado=h<a?'local':'visita',ganar=r[h<a?0:2];

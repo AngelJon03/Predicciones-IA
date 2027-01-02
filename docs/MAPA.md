@@ -611,7 +611,7 @@ Textos compartidos y corte temporal de la comparación histórica.
 
 ### [dist/lectura-vivo.js](../dist/lectura-vivo.js)
 
-Calcula opciones de remontada, guarda la evolución de la sesión y compara tramos del relato.
+Calcula opciones de remontada, guarda la evolución de la sesión y compara tramos del relato. Explica qué falta para ambos anotan y más de 2.5.
 
 - Símbolos principales · `alcanza`, `desenlace`, `evolucion`, `iniciativa`
 - Lo importan · [dist/avisos.js](../dist/avisos.js), [dist/momento.js](../dist/momento.js), [dist/pulso.js](../dist/pulso.js), [tests/lectura-vivo.mjs](../tests/lectura-vivo.mjs), [windows/motor.mjs](../windows/motor.mjs)

@@ -492,3 +492,7 @@ En la web, pulsa la lupa o la tecla `/` para buscar un equipo o una liga. Usa la
 Con Cancha Lab visible puedes consultar Pronósticos y recibir goles, correcciones y expulsiones de todas las ligas con cobertura. En **En vivo → Avisos en vivo** puedes silenciar el sonido o desactivar cada categoría. Se conservan tus preferencias anteriores. En web y Android toca la pantalla una vez para permitir el audio. Windows usa el sonido del sistema.
 
 Toca un aviso para cerrarlo y pasar al siguiente. Si ESPN aún no identifica al jugador se muestra el equipo o el cambio de marcador. El minuto corresponde a la jugada cuando se conoce y, en su defecto, al reloj del partido. El primer marcador recibido sirve de referencia. Los avisos dependen del retraso de ESPN y de tu conexión. No son notificaciones del sistema con la aplicación cerrada.
+
+## 5.9 · Qué falta al 90′
+
+En la proyección en vivo, con 2–0 falta un gol del visitante para que ambos anoten. Para superar 2.5 sirve un gol de cualquiera. Cada porcentaje cubre el tiempo restante hasta el 90′, sin añadido. «Cumplido» refleja el marcador recibido y puede cambiar tras el VAR. Las filas siguientes se refieren a una ventana más corta. No sumes las probabilidades.
