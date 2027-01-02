@@ -21,6 +21,22 @@ def release(tag='v1.10.0'):
 
 
 class Actualizador(unittest.TestCase):
+    def test_reintenta_transporte_sin_omitir_actualizacion(self):
+        for fallo in (TimeoutError(), a.URLError(ConnectionResetError()),
+                      a.HTTPError(a.API, 503, 'Temporal', {}, None)):
+            datos = BytesIO(json.dumps(release('v5.10.0')).encode())
+            with patch.object(a, 'abrir', side_effect=[fallo, datos]) as abrir, patch.object(a, 'sleep'):
+                self.assertEqual(a.consultar('v5.9.0')[0], 'v5.10.0')
+                self.assertEqual(abrir.call_count, 2)
+
+    def test_reintentos_acotados_y_fallo_cerrado(self):
+        for fallo, llamadas in [(TimeoutError(), 2), (ValueError(), 1),
+                                (a.HTTPError(a.API, 403, 'Denegado', {}, None), 1)]:
+            with patch.object(a, 'abrir', side_effect=fallo) as abrir, patch.object(a, 'sleep'):
+                with self.assertRaises(type(fallo)):
+                    a.consultar('v5.12.0')
+                self.assertEqual(abrir.call_count, llamadas)
+
     def test_salto_directo_y_orden_numerico(self):
         for instalada in ['v1.0.0', 'v1.6.0', 'v1.9.9']:
             self.assertEqual(a.candidato(release(), instalada)[0], 'v1.10.0')

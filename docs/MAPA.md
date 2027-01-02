@@ -1463,7 +1463,7 @@ Interfaz TypeScript estricta · partidos.ts
 
 ### [windows/actualizador.py](../windows/actualizador.py)
 
-Consulta la última versión y comprueba la descarga antes de iniciar el cliente.
+Consulta la última versión y comprueba la descarga antes de iniciar el cliente. Reintenta una vez los fallos transitorios de la consulta.
 
 - Símbolos principales · `version`, `candidato`, `abrir`, `consultar`, `comprobar`, `descargar`, `aviso`, `descarga_con_ventana`, `permitir_inicio`
 - Lo importan · [tests/test_actualizador.py](../tests/test_actualizador.py), [windows/escritorio.py](../windows/escritorio.py)

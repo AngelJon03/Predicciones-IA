@@ -74,7 +74,7 @@ dist/modelo/org.transcrypt.__runtime__.js|Soporte de ejecución de Transcrypt pa
 dist/modelo/copy.js|Dependencia de copia de objetos del entorno Transcrypt.
 windows/escritorio.py|Interfaz nativa Tk y Pillow, caché mensual, consultas y comunicación con Node.
 windows/motor.mjs|Recibe JSON por entrada estándar y devuelve cálculos compartidos con la web.
-windows/actualizador.py|Consulta la última versión y comprueba la descarga antes de iniciar el cliente.
+windows/actualizador.py|Consulta la última versión y comprueba la descarga antes de iniciar el cliente. Reintenta una vez los fallos transitorios de la consulta.
 windows/build.py|Prepara el ejecutable y el instalador de Windows.
 windows/setup.nsi|Instrucciones de NSIS para instalar y desinstalar el cliente.
 windows/prueba.py|Ejercita el motor y la ventana de Windows con eventos de prueba.

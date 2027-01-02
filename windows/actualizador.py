@@ -8,7 +8,8 @@ import re
 import subprocess
 import tempfile
 from threading import Thread
-from time import monotonic
+from time import monotonic, sleep
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
@@ -56,8 +57,24 @@ def abrir(url, espera):
 
 
 def consultar(instalada):
-    with abrir(API, 6) as r:
-        datos = json.loads(r.read(512 * 1024))
+    """Obtiene una versión estable. Solo repite una vez los fallos temporales de transporte."""
+    for intento in range(2):
+        try:
+            with abrir(API, 3.5) as r:
+                datos = json.loads(r.read(512 * 1024))
+            break
+        except HTTPError as error:
+            error.close()
+            if intento or error.code not in (502, 503, 504):
+                raise
+        except URLError as error:
+            if intento or not isinstance(error.reason, (TimeoutError, ConnectionError)):
+                raise
+        except (TimeoutError, ConnectionError):
+            if intento:
+                raise
+        # El límite global de ocho segundos en comprobar cubre ambos intentos.
+        sleep(0.25)
     if datos.get('draft') or datos.get('prerelease'):
         raise ValueError('Se esperaba una versión estable')
     if version(datos.get('tag_name')) <= version(instalada):

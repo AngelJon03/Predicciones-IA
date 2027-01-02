@@ -508,3 +508,5 @@ Abre el desplegable bajo los picks para comparar tres rangos de goles totales y 
 ## 5.12 · Ejemplos para los picks
 
 En **¿Qué marcadores cumplen los picks?** verás un resultado compatible y un contraejemplo por condición del grupo seleccionado. El equipo local figura primero. Si el grupo incluye solo los picks 1 y 2, el 3 queda fuera de esa explicación. Son ejemplos matemáticos, no marcadores observados. Para continuar el proyecto abre [GEMINI.md](../GEMINI.md).
+
+Si Windows 5.12 muestra el diálogo de actualización después del reintento automático, verifica tu conexión y el acceso a GitHub antes de elegir **Reintentar**. Si no puede validar la versión, el cliente permanece cerrado.

@@ -62,3 +62,7 @@ Para revisar solo las cuatro entregas usa `node --test tests/lectura-vivo.mjs te
 6. La web se despliega aparte a partir de dist y .openai/hosting.json. Conserva la URL existente. Si no hay permiso de Sites, reporta esa limitación. La web local funciona independientemente de Sites.
 
 Una actualización de Windows puede ser obligatoria. Si aparece un defecto en producción, conserva la versión anterior, revierte el cambio en código y publica una versión superior corregida. No sustituyas silenciosamente binarios ya publicados.
+
+### Si Windows muestra «Cancha Lab · Actualizaciones»
+
+Consulta [actualizador.py](windows/actualizador.py) y [las pruebas](tests/test_actualizador.py). Desde 5.12 la consulta inicial permite un segundo intento ante fallos temporales. Una API inaccesible o un instalador que no supera la validación impiden abrir el cliente. Si Actions solo muestra el título del diálogo, no alcanza para diagnosticar la causa. Comprueba el estado de GitHub, el tag estable y los archivos de la publicación sin omitir el control de versión.
