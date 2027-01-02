@@ -510,3 +510,7 @@ Abre el desplegable bajo los picks para comparar tres rangos de goles totales y 
 En **¿Qué marcadores cumplen los picks?** verás un resultado compatible y un contraejemplo por condición del grupo seleccionado. El equipo local figura primero. Si el grupo incluye solo los picks 1 y 2, el 3 queda fuera de esa explicación. Son ejemplos matemáticos, no marcadores observados. Para continuar el proyecto abre [GEMINI.md](../GEMINI.md).
 
 Si Windows 5.12 muestra el diálogo de actualización después del reintento automático, verifica tu conexión y el acceso a GitHub antes de elegir **Reintentar**. Si no puede validar la versión, el cliente permanece cerrado.
+
+## 5.13 · Actualizar sin navegador en Android
+
+Instala una vez el APK oficial 5.13 o posterior encima del anterior. Las versiones previas todavía abren el navegador. Después, cuando aparezca **Actualizar**, permite instalar desde Cancha Lab si Android te lo solicita, vuelve y confirma la actualización. Evita desinstalar, porque se perderían los datos locales. Si cancelas, la versión instalada permanece intacta. El instalador puede pedirte que vuelvas a abrir la aplicación.

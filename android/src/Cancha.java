@@ -9,16 +9,13 @@ import android.view.*;
 import android.webkit.*;
 import android.widget.*;
 import java.io.*;
-import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.Locale;
-import javax.net.ssl.HttpsURLConnection;
-import org.json.*;
 
 public final class Cancha extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private static final String HOME = "https://" + HOST + "/";
-    private static final String REPO = "AngelJon03/Predicciones-IA";
+    private Actualizacion actualizacion;
     private WebView web;
     private byte[] agenda;
 
@@ -57,7 +54,7 @@ public final class Cancha extends Activity {
         if (Build.VERSION.SDK_INT>=33)
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(0,this::volver);
         web.loadUrl(HOME);
-        new Thread(this::actualizaciones,"version-android").start();
+        actualizacion=new Actualizacion(this);
     }
     private final class Cliente extends WebViewClient {
         @Override public WebResourceResponse shouldInterceptRequest(WebView w,WebResourceRequest r){
@@ -113,9 +110,10 @@ public final class Cancha extends Activity {
         });
     }
     @Override public void onBackPressed(){volver();}
-    @Override protected void onPause(){if(web!=null)web.onPause();super.onPause();}
-    @Override protected void onResume(){super.onResume();if(web!=null)web.onResume();}
+    @Override protected void onPause(){actualizacion.pausar();if(web!=null)web.onPause();super.onPause();}
+    @Override protected void onResume(){super.onResume();if(web!=null)web.onResume();actualizacion.reanudar();}
     @Override protected void onDestroy(){
+        if(actualizacion!=null)actualizacion.cerrar();
         if(web!=null){((ViewGroup)web.getParent()).removeView(web);web.destroy();web=null;}
         super.onDestroy();
     }
@@ -129,53 +127,12 @@ public final class Cancha extends Activity {
     }
     @Override protected void onActivityResult(int id,int result,Intent data){
         super.onActivityResult(id,result,data);
+        if(id==Actualizacion.PERMISO){actualizacion.trasPermiso();return;}
         if(id!=17||result!=RESULT_OK||data==null||data.getData()==null||agenda==null)return;
         try(OutputStream out=getContentResolver().openOutputStream(data.getData())){
             if(out==null)throw new IOException();
             out.write(agenda);aviso("Calendario guardado");
         }catch(IOException|SecurityException e){aviso("No se pudo guardar el calendario.");}
         finally{agenda=null;}
-    }
-    private void actualizaciones(){
-        // Solo versiones estables de Android publicadas en el repositorio del autor.
-        HttpsURLConnection c=null;
-        try{
-            int actual=getPackageManager().getPackageInfo(getPackageName(),0).versionCode;
-            c=(HttpsURLConnection)new URL("https://api.github.com/repos/"+REPO+"/releases?per_page=50").openConnection();
-            c.setConnectTimeout(4500);c.setReadTimeout(5000);
-            c.setRequestProperty("User-Agent","CanchaLab-Android");
-            ByteArrayOutputStream bytes=new ByteArrayOutputStream();
-            try(InputStream in=c.getInputStream()){
-                byte[] buf=new byte[8192];int n;
-                while((n=in.read(buf))!=-1){
-                    if(bytes.size()+n>4000000)return;
-                    bytes.write(buf,0,n);
-                }
-            }
-            JSONArray lista=new JSONArray(bytes.toString("UTF-8"));
-            for(int i=0;i<lista.length();i++){
-                JSONObject r=lista.getJSONObject(i);
-                String tag=r.getString("tag_name");
-                if(!tag.matches("(android-)?v[0-9]{1,3}\\.[0-9]{1,2}\\.[0-9]{1,2}")||r.optBoolean("prerelease")||r.optBoolean("draft"))continue;
-                String[] v=tag.substring(tag.indexOf("v")+1).split("\\.");
-                int nueva=Integer.parseInt(v[0])*10000+Integer.parseInt(v[1])*100+Integer.parseInt(v[2]);
-                if(nueva<=actual)continue;
-                JSONArray assets=r.getJSONArray("assets");
-                for(int j=0;j<assets.length();j++){
-                    if(!"CanchaLab.apk".equals(assets.getJSONObject(j).optString("name")))continue;
-                    runOnUiThread(()->{
-                        if(isFinishing()||isDestroyed())return;
-                        new AlertDialog.Builder(this).setTitle("Actualiza Cancha Lab")
-                            .setMessage("Ya está disponible la versión "+tag.substring(tag.indexOf("v")+1)+". Descarga la APK e instálala sobre la anterior.")
-                            .setCancelable(false).setNegativeButton("Salir",(d,b)->finish())
-                            .setPositiveButton("Descargar",(d,b)->{
-                                externo(Uri.parse("https://github.com/"+REPO+"/releases/download/"+tag+"/CanchaLab.apk"));finish();
-                            }).show();
-                    });
-                    return;
-                }
-            }
-        }catch(Exception sinConexion){/* El catálogo instalado sigue disponible. */}
-        finally{if(c!=null)c.disconnect();}
     }
 }

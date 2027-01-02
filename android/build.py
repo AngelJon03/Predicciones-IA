@@ -58,7 +58,7 @@ with tempfile.TemporaryDirectory(dir=out) as tmp:
     run('aapt2','compile','--dir',work/'res','-o',work/'resources.zip')
     run('aapt2','link','-I',api,'--manifest',base/'AndroidManifest.xml','-A',work/'assets',
         '--java',work/'java','-o',work/'app.apk',work/'resources.zip')
-    run('javac','-encoding','UTF-8','-source','8','-target','8','-classpath',api,'-d',classes,base/'src/Cancha.java',*list((work/'java').rglob('R.java')))
+    run('javac','-encoding','UTF-8','-source','8','-target','8','-classpath',api,'-d',classes,*sorted((base/'src').glob('*.java')),*list((work/'java').rglob('R.java')))
     run('kotlinc',widget/'Favorito.kt','-classpath',os.pathsep.join(map(str,[api,classes])),
         '-jvm-target','1.8','-include-runtime','-d',work/'widget.jar')
     run('jar','cf',work/'clases.jar','-C',classes,'.')

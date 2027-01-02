@@ -24,7 +24,7 @@ Compara la forma de los equipos, sigue la jornada y descubre qué pronósticos s
 | --- | --- |
 | [**Web**](https://cancha-lab.saltycairn33.chatgpt.site/) | Abre la página desde el celular o la computadora. Puedes empezar sin instalar nada. |
 | [**Windows · EXE**](https://github.com/AngelJon03/Predicciones-IA/releases/latest/download/CanchaLab-Setup-x64.exe) | Windows 10 u 11 x64. El instalador abre una aplicación de escritorio. Requiere acceso a GitHub al iniciar para buscar actualizaciones obligatorias. El instalador aún no tiene firma digital. |
-| [**Android · APK**](https://github.com/AngelJon03/Predicciones-IA/releases/latest/download/CanchaLab.apk) | Android 10 o posterior. Descarga la APK firmada desde este repositorio. Para actualizarla, instala la nueva versión sobre la anterior. |
+| [**Android · APK**](https://github.com/AngelJon03/Predicciones-IA/releases/latest/download/CanchaLab.apk) | Android 10 o posterior. Descarga la APK firmada desde este repositorio. Desde 5.13 toca **Actualizar** dentro de la app y confirma en Android. |
 
 **En Windows usa CanchaLab-Setup-x64.exe.** El archivo `actualizar.exe` solo actualiza datos para desarrolladores. [Guía de descargas](docs/GUIA.md#qué-archivo-abrir-en-windows) · [Pruebas de Windows](https://github.com/AngelJon03/Predicciones-IA/actions/workflows/comprobar-windows.yml)
 

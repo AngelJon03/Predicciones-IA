@@ -66,3 +66,7 @@ Una actualización de Windows puede ser obligatoria. Si aparece un defecto en pr
 ### Si Windows muestra «Cancha Lab · Actualizaciones»
 
 Consulta [actualizador.py](windows/actualizador.py) y [las pruebas](tests/test_actualizador.py). Desde 5.12 la consulta inicial permite un segundo intento ante fallos temporales. Una API inaccesible o un instalador que no supera la validación impiden abrir el cliente. Si Actions solo muestra el título del diálogo, no alcanza para diagnosticar la causa. Comprueba el estado de GitHub, el tag estable y los archivos de la publicación sin omitir el control de versión.
+
+### Actualizador de Android desde 5.13
+
+Lee [Actualizacion.java](android/src/Actualizacion.java) y [la guía Android](android/README.md). Conserva identificador, firma, nombre CanchaLab.apk y el versionCode creciente. Nunca borres la instalación para actualizarla. La ventana de confirmación y el permiso de instalación dependen de Android. La prueba de [reemplazo](android/prueba_actualizacion.py) solo usa recursos locales en una base efímera del emulador. No altera la descarga de producción.

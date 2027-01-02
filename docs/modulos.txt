@@ -221,3 +221,5 @@ tests/ritmo.mjs|Comprueba el corte temporal de las curvas y la identificación d
 dist/continuidad.js|Da una respuesta temporal a navegaciones fallidas en el sitio público, sin guardar contenido ni interceptar estadísticas.
 .github/workflows/comprobar-windows.yml|Descarga la versión estable, verifica integridad, reinstalación, acceso directo y arranque del cliente principal y Lite en Windows.
 laboratorio/revisar_buscador.py|Verifica en Chromium la búsqueda sin conexión externa, la paginación por teclado y el diálogo en cuatro anchos. Valida también el teclado y los rangos de los picks.
+android/src/Actualizacion.java|Descubre entregas estables, valida la firma y transfiere el APK al instalador de Android.
+android/prueba_actualizacion.py|Construye una base efímera en CI, simula la descarga y verifica el reemplazo en el emulador.

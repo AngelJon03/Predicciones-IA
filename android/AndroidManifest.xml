@@ -1,11 +1,13 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.angeljon03.canchalab" android:versionCode="51200" android:versionName="5.12.0">
+    package="com.angeljon03.canchalab" android:versionCode="51300" android:versionName="5.13.0">
     <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="36"/>
     <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
     <application android:label="Cancha Lab" android:icon="@drawable/icono"
         android:theme="@android:style/Theme.Material.NoActionBar"
         android:allowBackup="false" android:usesCleartextTraffic="false"
         android:hardwareAccelerated="true">
+        <receiver android:name=".Actualizacion$Resultado" android:exported="false"/>
         <activity android:name=".Cancha" android:exported="true"
             android:configChanges="orientation|keyboardHidden|screenSize|smallestScreenSize|screenLayout|uiMode"
             android:windowSoftInputMode="adjustResize">

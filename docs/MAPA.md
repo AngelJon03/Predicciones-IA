@@ -1,6 +1,6 @@
 # Mapa del código de Cancha Lab
 
-223 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
+225 archivos de código, configuración y pruebas. [Cómo retomar el proyecto](CONTEXTO.md) · [Bitácora](bitacora/)
 
 Generado con `python docs/mapa.py`. Edita las descripciones en [modulos.txt](modulos.txt).
 Los enlaces de dependencias cubren importaciones locales reconocibles en Python y JavaScript/TypeScript. Los símbolos son funciones y clases públicas de nivel superior de Python y exportaciones directas habituales de JS/TS. Las llamadas por procesos, archivos y red se explican en la guía. La ausencia de enlaces no implica que un archivo esté sin uso.
@@ -263,9 +263,19 @@ Comprueba las pantallas mediante textos y coordenadas del emulador.
 
 Ejecuta las comprobaciones de la APK mediante Android Debug Bridge.
 
+### [android/prueba_actualizacion.py](../android/prueba_actualizacion.py)
+
+Construye una base efímera en CI, simula la descarga y verifica el reemplazo en el emulador.
+
+- Símbolos principales · `ejecutar`, `pulsar`, `construir`
+
 <a id="grupo-7"></a>
 
 ## android/src
+
+### [android/src/Actualizacion.java](../android/src/Actualizacion.java)
+
+Descubre entregas estables, valida la firma y transfiere el APK al instalador de Android.
 
 ### [android/src/Cancha.java](../android/src/Cancha.java)
 
