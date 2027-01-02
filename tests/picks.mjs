@@ -67,3 +67,16 @@ test('Rangos cubren toda la masa y separan el total de cada ataque',()=>{
     assert.ok(Math.abs(rangos[2].valores[0]-100*Math.exp(-y))<1);
   }
 });
+
+test('Explica con un marcador compatible y un contraejemplo por cada condición',()=>{
+  const r=informePicks(desde_tasas(1.2,1.2),[],'A','B');
+  assert.match(r.explicacion[0],/1–1/);
+  assert.equal(r.explicacion.length,4);
+  const falla=r.explicacion.slice(1);
+  for(const [i,linea] of falla.entries()){
+    const [h,v]=linea.split(' ')[0].split('–').map(Number);
+    const pasan=r.picks.map(p=>p.grupo==='Total'?h+v<4:p.grupo==='Resultado'?h>=v:v>=1);
+    assert.equal(pasan.filter(Boolean).length,2);
+    assert.equal(pasan[i],false);
+  }
+});

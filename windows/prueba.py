@@ -70,6 +70,15 @@ for ancho,alto in [(820,540),(1210,800)]:
             assert len(v.resultado['escenarios']['marcadores'])==6
             v.scroll(820)
             esperar(120)
+        if i==0:
+            # Abrir los tres paneles sobre el mismo partido previo y validar el JSON del motor.
+            informe=v.resultado['informe']
+            assert len(informe['sedes'])==2
+            assert all(sum(fila['valores'])==100 for fila in informe['rangos'])
+            assert bool(informe['explicacion'])==(informe['conjunta'] is not None)
+            for clave in ('ver_sede','ver_rangos','ver_ejemplos'):
+                v.cambiar(clave,True)
+            esperar()
         for j in (0,1,2):
             v.cambiar('seccion',j)
             v.scroll(250)

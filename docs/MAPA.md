@@ -734,7 +734,7 @@ Coeficientes fijos e indicadores de validación por torneo generados por entrena
 
 ### [dist/picks.js](../dist/picks.js)
 
-Ordena tres mercados previos por probabilidad y antecedentes y calcula su intersección condicionada al marcador. Resume los últimos cinco partidos en la sede correspondiente. Agrupa goles por equipo y en total.
+Ordena tres mercados previos por probabilidad y antecedentes y calcula su intersección condicionada al marcador. Resume los últimos cinco partidos en la sede correspondiente. Agrupa goles por equipo y en total. Explica ejemplos y contraejemplos con ocho máscaras.
 
 - Símbolos principales · `informePicks`
 - Importa · [dist/modelo/predicciones.js](../dist/modelo/predicciones.js), [dist/partidos.js](../dist/partidos.js)
@@ -1051,7 +1051,7 @@ Compara predicciones y resultados mediante métricas de error.
 
 ### [laboratorio/revisar_buscador.py](../laboratorio/revisar_buscador.py)
 
-Verifica en Chromium la búsqueda sin conexión externa, la paginación por teclado y el diálogo en cuatro anchos.
+Verifica en Chromium la búsqueda sin conexión externa, la paginación por teclado y el diálogo en cuatro anchos. Valida también el teclado y los rangos de los picks.
 
 - Símbolos principales · `comprobar`, `main`
 

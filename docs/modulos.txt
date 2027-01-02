@@ -146,7 +146,7 @@ dist/radar.js|Muestra el radar prepartido y gestiona la comparación decimal man
 dist/temporada.js|Identifica el torneo mexicano por fecha y detecta el cierre de la vuelta de la final.
 dist/portada.js|Selecciona finales de tres días dando variedad a las competiciones en portada.
 tests/portada.mjs|Comprueba límites de semestre, final, clubes anteriores y orden de resultados.
-dist/picks.js|Ordena tres mercados previos por probabilidad y antecedentes y calcula su intersección condicionada al marcador. Resume los últimos cinco partidos en la sede correspondiente. Agrupa goles por equipo y en total.
+dist/picks.js|Ordena tres mercados previos por probabilidad y antecedentes y calcula su intersección condicionada al marcador. Resume los últimos cinco partidos en la sede correspondiente. Agrupa goles por equipo y en total. Explica ejemplos y contraejemplos con ocho máscaras.
 tests/picks.mjs|Prueba mediana, selección de picks, combinaciones, muestras y contexto de tabla y eliminatorias.
 laboratorio/centrales.mjs|Compara el error absoluto de mediana y moda por año sobre la salida progresiva del evaluador.
 core-rust/build.sh|Núcleo Rust y paridad WASM · build.sh
@@ -220,4 +220,4 @@ dist/ritmo.js|Comparte trazos de ritmo y tipos de jugada entre el directo web, A
 tests/ritmo.mjs|Comprueba el corte temporal de las curvas y la identificación de lesiones y faltas.
 dist/continuidad.js|Da una respuesta temporal a navegaciones fallidas en el sitio público, sin guardar contenido ni interceptar estadísticas.
 .github/workflows/comprobar-windows.yml|Descarga la versión estable, verifica integridad, reinstalación, acceso directo y arranque del cliente principal y Lite en Windows.
-laboratorio/revisar_buscador.py|Verifica en Chromium la búsqueda sin conexión externa, la paginación por teclado y el diálogo en cuatro anchos.
+laboratorio/revisar_buscador.py|Verifica en Chromium la búsqueda sin conexión externa, la paginación por teclado y el diálogo en cuatro anchos. Valida también el teclado y los rangos de los picks.

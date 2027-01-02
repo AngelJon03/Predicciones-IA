@@ -242,15 +242,15 @@ web/src/partidos.ts|78|2f96417c59b8|Evita declarar un líder cuando los valores 
 web/src/partidos.ts|79|23285f648702|Expone ambas alternativas para que se entienda el margen.
 web/src/partidos.ts|80|94f321a4acaf|Conserva las muestras de cero partidos e identifica la entrada manual.
 web/src/partidos.ts|81|a0940b83be50|Devuelve textos y margen compartidos por los tres clientes.
-web/src/app.ts|540|c7005159d028|Solicita al módulo compartido el desglose de la previsión abierta.
-web/src/app.ts|541|a4d6e0f65f63|Crea las etiquetas del líder y del margen.
-web/src/app.ts|542|64e310bb0879|Presenta el desenlace con mayor porcentaje o la igualdad.
-web/src/app.ts|543|4cffe3056d05|Muestra el margen entre las dos opciones principales.
-web/src/app.ts|544|676f6b397b8d|Explica la unidad de la diferencia.
-web/src/app.ts|545|ad3e5a5838d3|Reserva elementos para el contraste y el tamaño de la muestra.
-web/src/app.ts|546|3770956fc13e|Incorpora los dos porcentajes que originan la diferencia.
-web/src/app.ts|547|0e5148b34582|Indica el historial utilizado o la edición manual.
-web/src/app.ts|548|f75ef8b31a0f|Reemplaza el panel anterior al cambiar de partido.
+web/src/app.ts|552|c7005159d028|Solicita al módulo compartido el desglose de la previsión abierta.
+web/src/app.ts|553|a4d6e0f65f63|Crea las etiquetas del líder y del margen.
+web/src/app.ts|554|64e310bb0879|Presenta el desenlace con mayor porcentaje o la igualdad.
+web/src/app.ts|555|4cffe3056d05|Muestra el margen entre las dos opciones principales.
+web/src/app.ts|556|676f6b397b8d|Explica la unidad de la diferencia.
+web/src/app.ts|557|ad3e5a5838d3|Reserva elementos para el contraste y el tamaño de la muestra.
+web/src/app.ts|558|3770956fc13e|Incorpora los dos porcentajes que originan la diferencia.
+web/src/app.ts|559|0e5148b34582|Indica el historial utilizado o la edición manual.
+web/src/app.ts|560|f75ef8b31a0f|Reemplaza el panel anterior al cambiar de partido.
 windows/escritorio.py|1513|7c0b4766b6a4|Recibe los textos calculados en Node y evita diferencias de redondeo en Python.
 windows/escritorio.py|1514|a6c9cc78afed|Dibuja el fondo con el tema seleccionado.
 windows/escritorio.py|1515|829078de2bc1|Alinea el líder y el margen a la izquierda.
@@ -287,14 +287,14 @@ dist/radar.js|5|cf3d0e4b31a9|Utiliza texto plano para cualquier dato externo.
 dist/radar.js|12|d1372eb606c9|Presenta cada lectura en una tabla accesible y conserva las probabilidades ausentes.
 dist/radar.js|42|72b02f32666b|Conecta el formulario con el partido de la pantalla sin escribir en el historial.
 dist/radar.js|55|05cccdd44dd5|Oculta la comparación automática al arrancar el juego.
-windows/escritorio.py|1603|1c17d54334a5|Abre la captura manual en Tk y delega los cálculos al mismo motor de la web.
+windows/escritorio.py|1608|1c17d54334a5|Abre la captura manual en Tk y delega los cálculos al mismo motor de la web.
 cuotas_locales.py|39|3bd443853c02|Solo guarda valores escalares compatibles con JSON. Descarta infinitos y listas.
 dist/temporada.js|3|9842da53356e|Resuelve el semestre usando la fecha civil en Ciudad de México.
 dist/temporada.js|11|83331983cf70|Adelanta la etiqueta del menú tras la vuelta confirmada del torneo.
 dist/temporada.js|26|129470ba7e6e|Comprueba la fase de ESPN con la fecha propia de cada encuentro.
 dist/portada.js|3|b99eae131ca8|Recibe partidos normalizados, selecciona finales de tres días y alterna ligas sin usar cifras de audiencia.
-web/src/app.ts|665|68b9a23f450c|Separa la rotación del intervalo de consulta. Usa el archivo con fecha si falla la red.
-web/src/app.ts|785|b20ce2aaa328|Mantiene un único temporizador de cinco segundos y respeta pausa y visibilidad.
+web/src/app.ts|677|68b9a23f450c|Separa la rotación del intervalo de consulta. Usa el archivo con fecha si falla la red.
+web/src/app.ts|797|b20ce2aaa328|Mantiene un único temporizador de cinco segundos y respeta pausa y visibilidad.
 windows/escritorio.py|996|1271eb56b5bc|Reutiliza las claves del motor y evita repintar otras vistas.
 windows/escritorio.py|970|79c5048627b6|Devuelve los partidos destacados o la selección manual de una liga.
 web/src/partidos.ts|86|6283accacb98|Toma la primera suma acumulada mayor o igual al 50 % para cada distribución marginal.
@@ -302,8 +302,8 @@ dist/picks.js|6|4a0ba046d4d9|Orienta al local y visitante las filas de sedes equ
 dist/picks.js|23|0da61e47a8b7|Suma la masa conjunta de los marcadores que satisfacen la condición.
 dist/picks.js|31|aa44fa5ddede|Distingue motivos verificables por tabla o ida de un cambio táctico hipotético.
 dist/picks.js|65|9b29b743fe68|Cuenta porterías imbatidas y partidos con al menos tres goles propios.
-dist/picks.js|112|36555f373d6c|Devuelve la lectura de 90 minutos del partido abierto, sin cambiar las probabilidades originales.
-dist/picks.js|119|aa1caa078e54|Aplica diez observaciones equivalentes del modelo como referencia antes de ponderar las frecuencias.
-dist/picks.js|153|fa23d356a481|Busca una combinada de tres o de dos en la que todas las selecciones aporten una condición.
+dist/picks.js|143|36555f373d6c|Devuelve la lectura de 90 minutos del partido abierto, sin cambiar las probabilidades originales.
+dist/picks.js|150|aa1caa078e54|Aplica diez observaciones equivalentes del modelo como referencia antes de ponderar las frecuencias.
+dist/picks.js|184|81dd62785f39|Busca una combinada de tres o de dos en la que todas las selecciones aporten una condición.
 web/src/app.ts|415|814179ec030a|Inserta la proyección y tres opciones mediante nodos de texto. No dispara consultas.
 windows/motor.mjs|77|3e78b83281a3|Reutiliza el mismo análisis de picks que Android y web con los datos del corte disponible.

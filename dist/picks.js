@@ -107,6 +107,37 @@ function rangosGoles(d,nombres){
       valores:porcentajes([...serie.slice(0,3),serie.slice(3).reduce((s,p)=>s+p,0)])}))];
 }
 
+// Recorre la cuadrícula una vez para las siete intersecciones posibles.
+// Cada bit representa un pick. Ninguna función ni máscara cruza el puente JSON.
+function combinar(d,elegidos){
+  const pesos=Array(8).fill(0),ejemplos=Array(8).fill(null);
+  for(const [h,local] of d[0].entries())for(const [a,visita] of d[1].entries()){
+    const p=local*visita;
+    if(!p)continue;
+    const mascara=elegidos.reduce((m,o,i)=>o.cumple(h,a)?m|(1<<i):m,0);
+    pesos[mascara]+=p;
+    if(!ejemplos[mascara]||p>ejemplos[mascara].p)ejemplos[mascara]={p,marcador:h+'–'+a};
+  }
+  // Las máscaras exactas son disjuntas. Sumamos los marcadores que incluyen el grupo.
+  const probabilidad=grupo=>pesos.reduce((s,p,m)=>(m&grupo)===grupo?s+p:s,0);
+  for(const grupo of [7,3,5,6]){
+    const indices=[0,1,2].filter(i=>grupo&(1<<i));
+    const conjunta=probabilidad(grupo);
+    if(!conjunta||indices.some(i=>probabilidad(grupo^(1<<i))<=conjunta+1e-9))continue;
+    const combinacion='Picks '+indices.map(i=>i+1).join(' + ');
+    const mejor=ejemplos.reduce((prev,e,m)=>e&&(m&grupo)===grupo&&(!prev||e.p>prev.p)?e:prev,null);
+    const explicacion=['Ejemplo compatible · '+mejor.marcador+' (local primero).'];
+    for(const i of indices){
+      // Ejemplo que cumple el resto y falla exclusivamente esta condición del grupo.
+      const sin=grupo^(1<<i);
+      const falla=ejemplos.reduce((prev,e,m)=>e&&(m&grupo)===sin&&(!prev||e.p>prev.p)?e:prev,null);
+      if(falla)explicacion.push(falla.marcador+' · Falla solo el pick '+(i+1)+' del grupo.');
+    }
+    return {conjunta,combinacion,explicacion};
+  }
+  return {conjunta:null,combinacion:'',explicacion:[]};
+}
+
 // Ordena por probabilidad y respaldo observado con peso reducido para muestras pequeñas.
 // Solo una línea por familia. Solo se combinan condiciones compatibles y no redundantes.
 export function informePicks(pred,partidos,h,v,{neutral=false,contexto=null,ids=[],manual=false}={}){
@@ -150,17 +181,9 @@ export function informePicks(pred,partidos,h,v,{neutral=false,contexto=null,ids=
     mejores=trio;peso=prioridad;
   }
   const elegidos=mejores||opciones.filter((o,i)=>opciones.findIndex(t=>t.grupo===o.grupo)===i).slice(0,3);
-  const interseccion=grupo=>masa(d,(x,y)=>grupo.every(i=>elegidos[i].cumple(x,y)));
-  let conjunta=null,combinacion='';
-  for(const indices of [[0,1,2],[0,1],[0,2],[1,2]]){
-    const p=interseccion(indices);
-    if(p<=0||indices.some(i=>interseccion(indices.filter(j=>j!==i))<=p+1e-9))continue;
-    conjunta=p;
-    combinacion='Picks '+indices.map(i=>i+1).join(' + ');
-    break;
-  }
+  const {conjunta,combinacion,explicacion}=combinar(d,elegidos);
   const sedes=manual||neutral?[]:[formaSede(partidos,h,false),formaSede(partidos,v,true)];
-  return {rangos:rangosGoles(d,nombres),sedes,central,exacta:d[0][central[0]]*d[1][central[1]],conjunta,combinacion,
+  return {explicacion,rangos:rangosGoles(d,nombres),sedes,central,exacta:d[0][central[0]]*d[1][central[1]],conjunta,combinacion,
     notas:[...(manual?[]:[racha(partidos,h),racha(partidos,v)]),...contextoPartido(contexto,ids,nombres,pred)],
     amplitud:nombres.map((equipo,i)=>equipo+' · 3+ goles '+(100*(1-d[i][0]-d[i][1]-d[i][2])).toFixed(1)+' %'),
     picks:elegidos.map(({grupo,titulo,p,motivo,aciertos})=>({grupo,titulo,p,motivo,

@@ -12,7 +12,7 @@ Compara la forma de los equipos, sigue la jornada y descubre qué pronósticos s
   <a href="https://cancha-lab.saltycairn33.chatgpt.site/"><strong>Abrir Cancha Lab</strong></a>　·　
   <a href="https://github.com/AngelJon03/Predicciones-IA/releases/latest">Descargas</a>　·　
   <a href="docs/GUIA.md">Guía de uso</a>　·　
-  <a href="docs/MAPA.md">Código</a>
+  <a href="docs/MAPA.md">Código</a>　·　<a href="GEMINI.md">Continuar con Gemini</a>
 </p>
 <p align="center">Creado por <a href="https://github.com/AngelJon03"><strong>Angel Jon</strong></a> con la colaboración de ChatGPT y Codex de OpenAI.</p>
 

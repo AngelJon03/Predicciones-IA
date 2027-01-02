@@ -504,3 +504,7 @@ Despliega **Forma por sede** debajo de los tres picks. Lee de izquierda a derech
 ## 5.11 · Goles por equipo y en total
 
 Abre el desplegable bajo los picks para comparar tres rangos de goles totales y cuatro por equipo. Por ejemplo, un 3–1 entra en «4+» del partido, «3+» del local y «1» del visitante. Cada fila suma 100 %. Un 0 % redondeado puede representar una probabilidad pequeña.
+
+## 5.12 · Ejemplos para los picks
+
+En **¿Qué marcadores cumplen los picks?** verás un resultado compatible y un contraejemplo por condición del grupo seleccionado. El equipo local figura primero. Si el grupo incluye solo los picks 1 y 2, el 3 queda fuera de esa explicación. Son ejemplos matemáticos, no marcadores observados. Para continuar el proyecto abre [GEMINI.md](../GEMINI.md).

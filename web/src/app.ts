@@ -427,6 +427,18 @@ function pintarPicks(informe:ReturnType<typeof informePicks>){
   conjunta.className='conjunta';
   root.replaceChildren(texto('h2','Tres picks previos · 90 minutos'),texto('p','Ordenados por probabilidad y antecedentes disponibles. Hasta cinco partidos por club, sin repetir cruces. Sin garantía de acierto.'),
     lista,conjunta,...informe.notas.map(t=>texto('p',t)));
+  // Los ejemplos explican las condiciones sin confundir simulaciones con resultados.
+  if(informe.explicacion.length){
+    const ejemplos=document.createElement('details');
+    ejemplos.className='ejemplos-picks';
+    ejemplos.open=root.dataset.grupo===informe.combinacion&&root.dataset.ejemplos==='true';
+    root.dataset.grupo=informe.combinacion;
+    ejemplos.ontoggle=()=>{if(ejemplos.isConnected)root.dataset.ejemplos=String(ejemplos.open);};
+    ejemplos.append(texto('summary','¿Qué marcadores cumplen los picks?'),
+      texto('p','Simulación a 90 minutos. Se suman los marcadores compatibles porque los picks comparten el mismo resultado.'));
+    for(const linea of informe.explicacion)ejemplos.append(texto('p',linea));
+    conjunta.append(ejemplos);
+  }
   // Conservar la expansión durante el refresco del mismo cruce.
   if(informe.sedes.length){
     const clave=JSON.stringify(informe.sedes.map(s=>s.titulo));

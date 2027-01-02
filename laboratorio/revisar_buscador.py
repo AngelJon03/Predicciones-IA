@@ -37,6 +37,21 @@ def comprobar(pagina, url):
         assert pagina.locator('#modal').evaluate('e=>e.scrollWidth<=e.clientWidth'), ancho
     pagina.keyboard.press('Escape')
     pagina.wait_for_function('document.activeElement.id==="buscarGlobal"')
+    # Reutilizar la sesión sin depender de ESPN ni de una fecha concreta.
+    pagina.locator('#inicioElegir').click()
+    pagina.locator('#manualPr').click()
+    pagina.locator('#matchForm button[type=submit]').click()
+    pagina.locator('#picks li').first.wait_for()
+    for selector in ('.forma-sede', '.rangos-goles', '.ejemplos-picks'):
+        resumen = pagina.locator(selector+' summary')
+        resumen.focus()
+        resumen.press('Enter')
+        assert pagina.locator(selector).evaluate('n=>n.open')
+    for ancho in (320, 390, 768, 1280):
+        pagina.set_viewport_size({'width': ancho, 'height': 800})
+        assert pagina.evaluate('document.documentElement.scrollWidth<=innerWidth'), ancho
+    for fila in pagina.locator('.rangos-goles section div').all():
+        assert fila.evaluate('n=>Array.from(n.querySelectorAll("b")).reduce((a,b)=>a+parseInt(b.textContent),0)') == 100
     assert not errores, errores
 
 
@@ -51,7 +66,7 @@ def main():
                 comprobar(browser.new_page(), f'http://127.0.0.1:{http.server_port}/')
         finally:
             http.shutdown()
-    print('Búsqueda, teclado y cuatro anchos verificados.')
+    print('Búsqueda, picks, teclado y cuatro anchos verificados.')
 
 
 if __name__ == '__main__':

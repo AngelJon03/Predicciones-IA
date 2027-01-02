@@ -399,7 +399,7 @@ class Vista:
             self.mapa_signo=self.mapa_goles=0
             self.mapa_abierto=False
             self.mc_abierto=False
-            self.ver_rangos=self.ver_sede=self.ver_ficha=self.ver_proyeccion=self.ver_previa=self.ver_relato=False
+            self.ver_ejemplos=self.ver_rangos=self.ver_sede=self.ver_ficha=self.ver_proyeccion=self.ver_previa=self.ver_relato=False
             self.mc_opcion=0
             self.entorno={}
             self.rotaciones=[]
@@ -1568,6 +1568,11 @@ class Vista:
         # Ajustar las razones antes de medir el alto para que no se corten en pantallas estrechas.
         lineas=[(linea,b) for a,b in filas for linea in ([a] if b else textwrap.wrap(a,max(28,(w-58)//10)))]
         yy=self.panel(x,yy+16,w,'Tres picks previos · 90 minutos',lineas)
+        if informe['explicacion']:
+            yy=self.desplegable(x,yy+12,w,'ver_ejemplos','¿Qué marcadores cumplen los picks?')
+            if self.ver_ejemplos:
+                ejemplos=[(t,'') for t in informe['explicacion']]
+                yy=self.panel(x,yy,w,'Simulación a 90 minutos · '+informe['combinacion'],ejemplos)
         # Mostrar la misma serie individual que en el navegador, sin recargar la ficha.
         if informe['sedes']:
             yy=self.desplegable(x,yy+12,w,'ver_sede','Forma por sede')
